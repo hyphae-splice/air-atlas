@@ -1,85 +1,85 @@
 # Method and validation
 
-How the maps are built, how they were tested, and how accurate they are. All numbers below are from held-out tests: the stations being scored were not used to fit the step being tested.
+How the maps are built, how they were tested, and how accurate they are. All accuracy numbers are from held-out tests: the stations being scored were not used to fit the step being tested.
 
 ## 1. Starting maps
 
 - **PM2.5 1998–2024:** ACAG SatPM2.5 V6.GL.03 (satellite aerosol + GEOS-Chem + ground monitors, 0.01°; Shen et al. 2024).
 - **NO₂ 2005–2024:** ACAG satellite NO₂ V4.GL.01 (OMI/TROPOMI + GEOS-Chem + monitors, 0.01°; method of Cooper et al. 2022), monthly → annual with ≥ 9 months, 1 ppb = 1.88 µg/m³.
-- **Earlier years and PM10, ozone, SO₂:** EMEP MSC-W rv5.8 (2026 reporting, 0.1°; Simpson et al. 2012), scaled cell by cell to the satellite products in their first overlapping years (PM2.5 1998–99, NO₂ 2005–06).
+- **Earlier years, and PM10, ozone, SO₂ in all years:** EMEP MSC-W rv5.8 (2026 reporting, 0.1°; Simpson et al. 2012), scaled cell by cell to the satellite products in their first overlapping years (PM2.5 1998–99, NO₂ 2005–06).
+- **2025:** no satellite maps exist yet. Every pollutant uses EMEP 2025 × the smoothed 2024 ratio (map ÷ EMEP), i.e. the 2024 satellite pattern carried forward for PM2.5 and NO₂, then the 2025 station correction. Held-out accuracy for 2025 is in the table below.
 
 ## 2. Year-by-year station correction
 
-For pollutant *k* and year *y*: `corrected = map × exp(R)`, where R is a smooth surface of `log(measured / map)` at that year's background stations
-(rural, suburban and urban background; traffic and industrial sites excluded), with Gaussian distance weights and shrinkage towards no correction where stations are sparse:
+`corrected = map × exp(R)`, where R is a smooth surface of `log(measured / map)` at that year's background stations (traffic and industrial sites excluded), with Gaussian distance weights and shrinkage towards no correction where stations are sparse:
 
     R(x) = b + Σ wᵢ (rᵢ − b) / (Σ wᵢ + λ),   wᵢ = exp(−dᵢ² / 2L²),   rᵢ capped at ±log 3
 
-For NO₂, ozone and SO₂, rural and urban stations get separate surfaces, merged by population density (GPW v4.11, 2020; rural below 100, urban above 500 inhabitants/km², linear between), as in the EEA's rural/urban mapping.
+For NO₂, ozone and SO₂, rural and urban stations get separate surfaces, merged by population density (JRC GHSL 2020 at 1 km; rural below 100, urban above 500 inhabitants/km², linear between), as in the EEA's rural/urban mapping (Horálek et al.).
 
-**Stations:** EEA AirBase (1990–2012) and e-Reporting (2013–2024, 2024 from verified E1a data), the EMEP rural network, and UK DEFRA AURN sites (added because the EEA set lacks the UK after 2020; ozone not added because DEFRA's annual summaries don't include the WHO peak-season metric).
+**Stations:** EEA AirBase (1990–2012) and e-Reporting (2013–2025; 2024–25 from verified E1a data), the EMEP rural network, UK DEFRA AURN sites (the EEA set lacks the UK after 2020; ozone not added because DEFRA's annual summaries lack the WHO peak-season metric), and OpenAQ reference monitors (see section 6).
 
-**How settings were chosen:** spatial block cross-validation (Roberts et al. 2017): stations grouped in 2° × 2° blocks, five folds, every station predicted by a correction fitted without its block, pooled over all years. Per pollutant, the variant with the lowest pooled RMSE was kept; when two variants were within 1%, the one that didn't make any area type worse was preferred.
+**Model selection:** spatial block cross-validation (Roberts et al. 2017): stations grouped in 2° × 2° blocks, five folds, every station predicted by a correction fitted without its block, pooled over all years. Lowest pooled RMSE wins; if two variants are within 1%, the one that doesn't make any area type worse is preferred.
 
 | Pollutant | Weighting distance | Rural/urban separately | Europe-wide bias term |
 |---|---|---|---|
-| PM2.5 | 80 km | no | no |
-| NO₂ | 300 km | yes | no |
-| PM10 | 150 km | no | no |
-| Ozone (peak season) | 150 km | yes | no |
-| SO₂ | 80 km | yes | no |
+| PM2.5 | 80 km | yes | yes |
+| NO₂ | 150 km | yes | yes |
+| PM10 | 150 km | yes | no |
+| Ozone (peak season) | 150 km | yes | yes |
+| SO₂ | 80 km | no | no |
 
 ## 3. Accuracy at held-out background stations
 
-Typical error = mean absolute error in µg/m³, with mean bias in brackets. *Before* is the starting map, *after* is the corrected map.
+Typical error = mean absolute error in µg/m³, mean bias in brackets. *Before* = starting map, *after* = corrected map.
 
-| Pollutant | 1990s before | 1990s after | 2000–2012 before | 2000–2012 after | 2013–2023 before | 2013–2023 after | Station-years |
-|---|---|---|---|---|---|---|---|
-| PM2.5 | – | – | ±2.5 (-3%) | ±2.4 (-2%) | ±1.7 (-3%) | ±1.6 (-2%) | 8,477 |
-| NO₂ | ±5.9 (-8%) | ±5.4 (-2%) | ±5.7 (-20%) | ±4.8 (-5%) | ±5.5 (-24%) | ±4.5 (-9%) | 32,670 |
-| PM10 | ±6.1 (+8%) | ±5.3 (+3%) | ±4.9 (-2%) | ±4.5 (-2%) | ±4.1 (-3%) | ±3.8 (-1%) | 17,646 |
-| Ozone (peak season) | ±9.6 (+4%) | ±7.8 (+0%) | ±6.9 (+2%) | ±6.1 (+0%) | ±7.1 (+2%) | ±6.7 (+0%) | 25,424 |
-| SO₂ | ±5.9 (+31%) | ±4.3 (+10%) | ±2.5 (-2%) | ±2.3 (-1%) | ±3.7 (-35%) | ±3.6 (-20%) | 19,592 |
+| Pollutant | 1990s before → after | 2000–2012 before → after | 2013–2023 before → after | 2025 before → after | Station-years |
+|---|---|---|---|---|---|
+| PM2.5 | – → – | ±2.5 (-3%) → ±2.3 (-4%) | ±1.7 (-3%) → ±1.6 (-2%) | ±1.6 (+1%) → ±1.5 (-0%) | 9,411 |
+| NO₂ | ±5.9 (-8%) → ±5.0 (-3%) | ±5.7 (-20%) → ±4.5 (-4%) | ±5.5 (-24%) → ±4.2 (-6%) | ±3.4 (-10%) → ±3.1 (-5%) | 34,235 |
+| PM10 | ±6.1 (+8%) → ±5.2 (+3%) | ±4.9 (-2%) → ±4.3 (-2%) | ±4.1 (-3%) → ±3.8 (-1%) | ±3.4 (+11%) → ±2.9 (+2%) | 18,867 |
+| Ozone (peak season) | ±9.6 (+4%) → ±7.3 (+0%) | ±6.9 (+2%) → ±6.0 (+0%) | ±7.1 (+2%) → ±6.5 (+0%) | ±5.9 (+1%) → ±5.7 (+0%) | 26,847 |
+| SO₂ | ±5.9 (+31%) → ±4.3 (+10%) | ±2.5 (-2%) → ±2.2 (-0%) | ±3.7 (-36%) → ±3.6 (-15%) | ±3.0 (-50%) → ±2.9 (-31%) | 20,213 |
 
 **By type of area (all years):**
 
-| Pollutant | Rural before → after | Suburban before → after | Urban background before → after |
+| Pollutant | Rural | Suburban | Urban background |
 |---|---|---|---|
-| PM2.5 | ±2.2 (+5%) → ±2.1 (+4%) | ±1.6 (-4%) → ±1.6 (-4%) | ±1.9 (-5%) → ±1.8 (-5%) |
-| NO₂ | ±3.3 (+12%) → ±3.3 (+8%) | ±4.7 (-18%) → ±4.6 (-2%) | ±7.4 (-31%) → ±5.5 (-13%) |
-| PM10 | ±3.7 (+9%) → ±3.5 (+6%) | ±4.1 (-0%) → ±3.8 (-2%) | ±5.2 (-7%) → ±4.5 (-4%) |
-| Ozone (peak season) | ±6.6 (-1%) → ±6.3 (-2%) | ±6.7 (+2%) → ±6.1 (+0%) | ±8.0 (+5%) → ±7.0 (+2%) |
-| SO₂ | ±1.5 (+1%) → ±1.4 (-5%) | ±4.2 (+16%) → ±3.4 (+8%) | ±5.3 (-3%) → ±4.7 (-4%) |
+| PM2.5 | ±2.1 (+5%) → ±1.9 (-1%) | ±1.6 (-4%) → ±1.6 (-3%) | ±1.9 (-5%) → ±1.7 (-3%) |
+| NO₂ | ±3.3 (+13%) → ±3.0 (+7%) | ±4.6 (-17%) → ±4.2 (+0%) | ±7.2 (-30%) → ±5.1 (-10%) |
+| PM10 | ±3.7 (+9%) → ±3.2 (+2%) | ±4.1 (+0%) → ±3.8 (-1%) | ±5.0 (-6%) → ±4.5 (-3%) |
+| Ozone (peak season) | ±6.5 (-1%) → ±6.2 (-1%) | ±6.7 (+2%) → ±6.0 (-0%) | ±7.9 (+5%) → ±6.8 (+1%) |
+| SO₂ | ±1.5 (-0%) → ±1.3 (-5%) | ±4.1 (+15%) → ±3.3 (+9%) | ±5.3 (-5%) → ±4.7 (-4%) |
 
 **Typical relative error by distance to the nearest monitor** (median absolute % error; shown in the map's hover readout):
 
 | Pollutant | < 25 km | 25–75 km | 75–200 km | > 200 km |
 |---|---|---|---|---|
-| PM2.5 | 11% | 9% | 11% | 16% |
-| NO₂ | 20% | 19% | 25% | 39% |
-| PM10 | 11% | 12% | 14% | 19% |
+| PM2.5 | 10% | 9% | 11% | 16% |
+| NO₂ | 19% | 18% | 24% | 42% |
+| PM10 | 12% | 12% | 14% | 19% |
 | Ozone (peak season) | 5% | 4% | 5% | 10% |
-| SO₂ | 36% | 38% | 50% | 46% |
+| SO₂ | 35% | 38% | 49% | 47% |
 
-Known weak spots: SO₂ (dominated by a few large point sources; correlation with stations r ≈ 0.5), PM2.5 before 1998 (too few monitors to test), and anywhere more than 200 km from a monitor.
+Known weak spots: SO₂ (a few large point sources dominate; r ≈ 0.5 against stations), PM2.5 before 1998 (too few monitors to test), anywhere more than 200 km from a monitor, and 2025 (model + carried-forward satellite pattern, though held-out errors are no worse than recent years).
 
 ## 4. Which interpolator? Kernel vs IDW vs kriging
 
-Same data, same block cross-validation, single (not rural/urban) correction so the methods are compared like for like. Held-out RMSE in µg/m³ (lower is better), best settings of each method:
+Same data and block cross-validation, single correction, best settings of each method. Held-out RMSE in µg/m³:
 
 | Pollutant | No correction | Kernel with shrinkage (used) | Inverse distance weighting | Simple kriging |
 |---|---|---|---|---|
-| PM2.5 | 2.98 | 2.88 | 2.99 | 2.86 |
-| NO₂ | 7.83 | 6.69 | 6.67 | 6.83 |
-| PM10 | 7.38 | 6.68 | 6.66 | 6.73 |
-| Ozone (peak season) | 10.75 | 9.85 | 9.83 | 9.77 |
-| SO₂ | 8.79 | 7.63 | 8.07 | 7.98 |
+| PM2.5 | 2.96 | 2.85 | 2.95 | 2.83 |
+| NO₂ | 7.72 | 6.61 | 6.59 | 6.74 |
+| PM10 | 7.26 | 6.56 | 6.55 | 6.62 |
+| Ozone (peak season) | 10.65 | 9.78 | 9.76 | 9.71 |
+| SO₂ | 8.75 | 7.61 | 8.04 | 7.95 |
 
-The three are within about 2% of each other for every pollutant. The kernel method is never the worst and is the most robust (IDW is clearly worse for PM2.5 and SO₂, kriging for SO₂), so it is kept. Kriging's main extra, an uncertainty estimate, is covered here by the empirical error-by-distance table above.
+The three are within about 2% of each other. The kernel method is never the worst and is the most robust, so it is kept.
 
 ## 5. Street-level NO₂ (100 m, 88 cities, 2024)
 
-Gradient-boosted land-use regression on log NO₂ at 20 m, averaged to 100 m (cf. Vienneau et al. 2013; de Hoogh et al. 2016). Predictors: road length by class within 25–1000 m and distance to the nearest major road (Overture Maps / OpenStreetMap), built-up and green fraction within 300 m and 1 km (ESA WorldCover 2021), satellite NO₂ at 1 and 5 km, location and year. Trained on EEA stations of every type, 2021–2023; five-fold cross-validation holding out whole cities:
+Gradient-boosted land-use regression on log NO₂ at 20 m, averaged to 100 m (cf. Vienneau et al. 2013; de Hoogh et al. 2016). Predictors: road length by class within 25–1000 m and distance to the nearest major road (Overture Maps / OpenStreetMap), built-up and green fraction within 300 m and 1 km (ESA WorldCover 2021), satellite NO₂ at 1 and 5 km, location and year. Trained on EEA stations of every type 2021–2023; five-fold CV holding out whole cities:
 
 | | n | RMSE (µg/m³) | Bias | R² |
 |---|---|---|---|---|
@@ -90,25 +90,70 @@ Gradient-boosted land-use regression on log NO₂ at 20 m, averaged to 100 m (cf
 | street-level model | traffic | 669 | 8.64 | -2.47 | 0.377 |
 | street-level model | background | 892 | 5.63 | +0.73 | 0.507 |
 
-Anchoring the street map to the satellite at 0.5–4 km scales was tested and rejected: it raised the held-out error at monitors (RMSE 7.0 → 8.1).
+## 6. OpenAQ
 
-## 6. What is measured and what is estimated
+Yearly means for reference monitors (OpenAQ v3 `isMonitor`) in Türkiye, Ukraine, the Western Balkans, Moldova, Georgia and western Russia; PM2.5, PM10, NO₂, SO₂; station-years with ≥ 75% coverage. OpenAQ does not report station type, so a monitor is added only where no EEA/DEFRA background station lies within 50 km that year, and it is treated as urban. Result: of 663 qualifying station-years most duplicate stations already in the EEA set; 68 fill real gaps (Kosovo, Bosnia and Herzegovina, Serbia, Türkiye). Ukraine had no OpenAQ reference monitor with enough coverage.
 
-- **Measured:** the station squares.
-- **Satellite + monitors:** PM2.5 from 1998, NO₂ from 2005.
-- **Model + monitors:** PM2.5 before 1998, NO₂ before 2005, PM10, ozone and SO₂ in all years.
-- **Statistical estimate:** the 100 m NO₂ street map.
-- **Forecast:** CAMS European ensemble via Open-Meteo.
+## 7. Health toll
 
-## 7. References
+EEA method (natural-cause mortality above the WHO 2021 guideline levels), at 1 km:
 
-- Shen S, Li C, van Donkelaar A, Jacobs N, Wang C, Martin RV (2024). Enhancing global estimation of fine particulate matter concentrations by including geophysical a priori information in deep learning. *ACS ES&T Air*. doi:10.1021/acsestair.3c00054
-- Cooper MJ, Martin RV, Hammer MS et al. (2022). Global fine-scale changes in ambient NO₂ during COVID-19 lockdowns. *Nature* 601, 380–387. doi:10.1038/s41586-021-04229-0
-- Simpson D et al. (2012). The EMEP MSC-W chemical transport model – technical description. *Atmos. Chem. Phys.* 12, 7825–7865. doi:10.5194/acp-12-7825-2012
-- Horálek J et al. European air quality maps, regression – interpolation – merging mapping (annual ETC reports, e.g. ETC HE Report 2024/4, maps for 2022).
-- Roberts DR et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. *Ecography* 40, 913–929. doi:10.1111/ecog.02881
-- Vienneau D et al. (2013). Western European land use regression incorporating satellite- and ground-based measurements of NO₂ and PM10. *Environ. Sci. Technol.* 47, 13555–13564. doi:10.1021/es403089q
-- de Hoogh K et al. (2016). Development of West-European PM2.5 and NO₂ land use regression models incorporating satellite-derived and chemical transport modelling data. *Environ. Res.* 151, 1–10. doi:10.1016/j.envres.2016.07.005
-- Hoesly R, Smith SJ et al. (2024). CEDS v_2024_07_08 release emission data. Zenodo. doi:10.5281/zenodo.12803197
-- CIESIN (2018). Gridded Population of the World, v4.11. NASA SEDAC.
+- AF = 1 − exp(−ln(RR)/10 · max(0, C − C₀)); deaths = Σ AF × baseline deaths over 1 km cells.
+- PM2.5: RR 1.08 (95% CI 1.06–1.09) per 10 µg/m³, C₀ = 5 µg/m³ (Chen & Hoek 2020; recommended by WHO and COMEAP).
+- NO₂: RR 1.02 (1.01–1.04) per 10 µg/m³, C₀ = 10 µg/m³ (Huangfu & Atkinson 2020).
+- Concentrations: the station-corrected 1 km maps (before the satellite record: the first satellite year's 1 km pattern × the corrected change). Population: JRC GHSL 2020 at 1 km, scaled by World Bank population over time. Baseline: World Bank crude death rate × 0.95 (natural causes).
+- PM2.5 and NO₂ estimates overlap and must not be added.
+
+**Check against the EEA:** for the EU-27 in 2023 this method gives 175,817 PM2.5 deaths (range 134,015–196,222); the EEA's official figure is 182,000. For NO₂: 38,999 (19,707–76,394); EEA 34,000. Both official figures lie inside our ranges. A first version at 10 km gave 159,648 for PM2.5, below the EEA's figure, because coarse cells smooth the city peaks where most people live; that is why the calculation runs at 1 km.
+
+| Year | Europe, PM2.5 | Europe, NO₂ |
+|---|---|---|
+| 1990 | 815,440 (630,723–903,609) | 290,323 (150,029–547,543) |
+| 2000 | 504,818 (387,056–561,791) | 180,356 (93,026–341,472) |
+| 2010 | 511,547 (392,485–569,090) | 145,854 (74,118–282,609) |
+| 2020 | 365,404 (279,295–407,263) | 89,983 (45,565–175,553) |
+| 2023 | 292,116 (223,161–325,664) | 63,104 (31,944–123,195) |
+| 2024 | 297,665 (227,475–331,795) | 56,518 (28,618–110,287) |
+| 2025 | 327,721 (250,583–365,200) | 61,078 (30,968–118,887) |
+
+The 2025 rise follows the measurements: at 850 background stations reporting in both years, PM2.5 rose 4–6% from 2024 to 2025, and the excess above 5 µg/m³ about 8%.
+
+## 8. Imagery and labels
+
+- 1984–2022: Google Earth Timelapse annual mosaics (Landsat/Sentinel-2), CC-BY 4.0, via Earth Engine; about 1 km tiles for every year from 1990, about 30 m around the 88 cities (2022).
+- 2023–2025: Copernicus Sentinel-2 surface reflectance, May–mid-September median of scenes under 20% cloud with Cloud Score+ masking; land colour-matched to Timelapse 2022 by per-channel histogram matching, seas and lakes kept from Timelapse 2022. Whole-Europe photos only; when zoomed into these years, the detail tiles come from 2022 (the label says so).
+- Place and street labels: CARTO Voyager label tiles (© CARTO, © OpenStreetMap contributors), from city zoom upward, on the hosted site.
+
+## 9. Data sources
+
+**Satellite-based maps:** PM2.5 from 1998 and NO₂ from 2005 at about 1 km (Washington University ACAG datasets, combining satellite data, a chemistry model and ground monitors).
+
+**Model years:** before that, and for PM10, ozone and SO₂, the EMEP model (the official European air pollution model), adjusted to match the satellites and monitors.
+
+**Stations:** European Environment Agency measurements, 1990–2025, OpenAQ reference monitors where the EEA has none within 50 km (parts of Kosovo, Bosnia and Herzegovina, Serbia and Türkiye), the EMEP rural network, and UK DEFRA (AURN) sites, which the EEA set lacks after 2020. Stations that closed before 2015 are shown only where their location could be found (about half).
+
+**Today & forecast:** Copernicus Atmosphere Monitoring Service (CAMS) European forecast via Open-Meteo, and Sensor.Community citizen sensors. Updated daily.
+
+**Street-level NO₂:** roads from OpenStreetMap (via Overture Maps), land cover from ESA WorldCover, trained on EEA stations 2021–2023.
+
+**Imagery:** Google Earth Timelapse (Google, Landsat, Copernicus), CC‑BY 4.0, via Google Earth Engine.
+
+### Technical details (as previously shown on the page)
+
+PM2.5: ACAG SatPM2.5 V6.GL.03 (1998–2024, 0.01°). NO₂: ACAG SatNO₂ V4.GL.01 (2005–2024, 0.01°, monthly → annual with ≥ 9 months, 1 ppb = 1.88 µg/m³). EMEP MSC‑W rv5.8 (2026 reporting), scaled cell by cell to the satellite products in 1998–99 (PM2.5) and 2005–06 (NO₂). Ozone is WHO's peak-season metric. **Station correction (all layers, every year):** corrected = map × exp(R), where R is a smooth surface of log(measured ÷ map) at that year's background stations (rural, suburban and urban background; traffic and industrial sites excluded), with Gaussian distance weights and shrinkage towards no correction where stations are sparse. For NO₂, ozone and SO₂, rural and urban stations are corrected separately and merged by population density (GPW v4.11, 2020: rural below 100, urban above 500 inhabitants/km²), following the EEA practice of mapping rural and urban areas separately. The weighting distance (40–300 km), shrinkage and an optional Europe-wide bias term were chosen per pollutant by spatial block cross-validation (2° × 2° blocks, five folds); the chosen settings and all test results are in the method notes on GitHub. Corrections are capped at a factor of 3. Index breakpoints are 50/100/150/200/250 at the WHO guideline and interim targets 4–1: PM2.5 5/10/15/25/35, PM10 15/20/30/50/70, NO₂ 10/15/20/30/40 (15 is halfway, since WHO has no NO₂ interim target 4). The index reaches 300 at PM2.5 50, PM10 100 or NO₂ 60. Detail levels are 0.2° → 0.05° (0.1° for EMEP-only layers) → 0.01° tiles for 2024. Forecast: CAMS Europe ensemble on a 0.75° land grid, the daily maximum of hourly European AQI (0–20 good … above 100 extremely poor). Sensors: outdoor PM2.5, 24‑hour means. Stations: EEA AirBase 1990–2012 and e‑Reporting 2013–2023 (≥ 75% coverage), EMEP TFMM rural set 1990–2012. Live stations: EEA up-to-date (E2a, unverified) hourly data, 24‑hour means of PM2.5, PM10, NO₂ and O₃ scored on EEA index bands (which are set for hourly NO₂ and O₃, so 24‑hour means read lower). Street-level NO₂: gradient-boosted land-use regression on log NO₂ at 20 m, averaged to 100 m, in a 28 km window round each city. Predictors: road length by class (motorway/trunk, primary/secondary, tertiary, local) within 25–1000 m and distance to the nearest major road (Overture 2026-11-18), built-up and green fraction within 300 m and 1 km (WorldCover 2021), satellite NO₂ at 1 km and 5 km, location and year. Trained on 1,691 station-years at 670 stations of every type; five-fold cross-validation holding out whole cities. Applied to 2024 satellite NO₂, feathered into the 1 km map at the window edge.
+
+## 10. References
+
+- Shen S, Li C, van Donkelaar A, Jacobs N, Wang C, Martin RV (2024). *ACS ES&T Air*. doi:10.1021/acsestair.3c00054
+- Cooper MJ, Martin RV, Hammer MS et al. (2022). *Nature* 601, 380–387. doi:10.1038/s41586-021-04229-0
+- Simpson D et al. (2012). *Atmos. Chem. Phys.* 12, 7825–7865. doi:10.5194/acp-12-7825-2012
+- Horálek J et al. European air quality maps (annual ETC reports, e.g. ETC HE Report 2024/4).
+- Roberts DR et al. (2017). *Ecography* 40, 913–929. doi:10.1111/ecog.02881
+- Vienneau D et al. (2013). *Environ. Sci. Technol.* 47, 13555–13564. doi:10.1021/es403089q
+- de Hoogh K et al. (2016). *Environ. Res.* 151, 1–10. doi:10.1016/j.envres.2016.07.005
+- Chen J, Hoek G (2020). *Environ. Int.* 143, 105974. doi:10.1016/j.envint.2020.105974
+- Huangfu P, Atkinson R (2020). *Environ. Int.* 144, 105998. doi:10.1016/j.envint.2020.105998
+- EEA (2025). Harm to human health from air pollution in Europe: burden of disease status 2025.
+- Hoesly R, Smith SJ et al. (2024). CEDS v_2024_07_08. Zenodo. doi:10.5281/zenodo.12803197
+- Schiavina M et al. GHS-POP R2023A, JRC; World Bank World Development Indicators (SP.POP.TOTL, SP.DYN.CDRT.IN).
 - World Health Organization (2021). WHO global air quality guidelines.

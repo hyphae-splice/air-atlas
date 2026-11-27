@@ -3,7 +3,7 @@
 Spatial block CV (2x2 deg blocks, 5 folds), every station predicted without its block."""
 import json, sys, numpy as np
 from scipy.ndimage import map_coordinates
-S = '/home/claude/site5'; F = np.load('/home/claude/dl/fin.npz'); P = np.load('/home/claude/dl/popdens.npz')['p001']; Y = list(range(1990, 2025))
+S = '/home/claude/site5'; F = np.load('/home/claude/dl/fin_ext.npz'); P = np.load('/home/claude/dl/popdens.npz')['p001']; Y = list(range(1990, 2026))
 k = sys.argv[1]; st = json.load(open(f'{S}/st/{k}.json'))
 def xyz(la, lo):
     la, lo = np.radians(la), np.radians(lo); return np.c_[np.cos(la) * np.cos(lo), np.cos(la) * np.sin(lo), np.sin(la)] * 6371.0

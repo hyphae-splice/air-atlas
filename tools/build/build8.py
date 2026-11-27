@@ -6,8 +6,15 @@ Writes: corrected fields (/home/claude/dl/fin_corr.npz), b/, d1/, d2/ PNGs, meta
 import json, os, numpy as np
 from PIL import Image
 from scipy.ndimage import map_coordinates, zoom
-S = '/home/claude/site5'; DL = '/home/claude/dl'; F = np.load(f'{DL}/fin.npz'); Y = list(range(1990, 2025)); NY, NX = 360, 700
+S = '/home/claude/site5'; DL = '/home/claude/dl'; F = np.load(f'{DL}/fin_ext.npz'); Y = list(range(1990, 2026)); NY, NX = 360, 700
 M = json.load(open(f'{S}/meta.json')); Q = {l['id']: l['q'] for l in M['layers']}
+# always start from the original (uncorrected) city values, plus 2025 from ext2025.py, so re-running never corrects twice
+P0 = {c['n']: c for c in json.load(open('/home/claude/site5_bak_v7/meta.json'))['cities']}; C25 = json.load(open(f'{DL}/city2025.json'))
+for c in M['cities']:
+    for k in ('pm', 'no2', 'pm10', 'o3', 'so2'): c['v'][k] = P0[c['n']]['v'][k][:35] + [C25[c['n']][k]]
+M['years'] = Y
+for L_ in M['layers']:
+    L_['years'] = Y; src = L_.get('src', [])[:35]; L_['src'] = src + [('aqi' if L_['id'] == 'aqi' else 'emep')] * (len(Y) - len(src))
 CHOSEN = {}
 for k in ('pm', 'no2', 'pm10', 'o3', 'so2'):  # variant with the lower pooled held-out RMSE (resid_cv2.py)
     b = json.load(open(f'/home/claude/work/resid_cv2_{k}.json'))['best']; c = sorted(b.values(), key=lambda r: r['all']['rmse'])
@@ -153,7 +160,7 @@ for k, ch in CHOSEN.items():
         e = p[m] - o[m]; return dict(n=int(m.sum()), mae=round(float(np.abs(e).mean()), 2), rmse=round(float(np.sqrt((e**2).mean())), 2),
                                      bias_pct=round(float((p[m].mean() / o[m].mean() - 1) * 100), 1), r=round(float(np.corrcoef(o[m], p[m])[0, 1]), 2), obs=round(float(o[m].mean()), 1))
     V = {'method': ch}
-    for nm, (a, b) in {'1990-1999': (1990, 1999), '2000-2012': (2000, 2012), '2013-2023': (2013, 2023), 'all': (1990, 2024)}.items():
+    for nm, (a, b) in {'1990-1999': (1990, 1999), '2000-2012': (2000, 2012), '2013-2023': (2013, 2023), '2024-2025': (2024, 2025), '2025': (2025, 2025), 'all': (1990, 2025)}.items():
         m = (yy >= a) & (yy <= b); V[nm] = {'before': sc(m, bef), 'after': sc(m, aft)}
     for a in ('rural', 'suburban', 'urban'): m = ar == a; V['area_' + a] = {'before': sc(m, bef), 'after': sc(m, aft)}
     VAL[k] = V

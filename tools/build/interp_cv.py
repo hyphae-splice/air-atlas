@@ -6,7 +6,7 @@ All on a single (not rural/urban split) correction, so the interpolators are com
 import json, sys, numpy as np
 from scipy.ndimage import map_coordinates
 from scipy.linalg import cho_factor, cho_solve
-S = '/home/claude/site5'; F = np.load('/home/claude/dl/fin.npz'); Y = list(range(1990, 2025)); k = sys.argv[1]
+S = '/home/claude/site5'; F = np.load('/home/claude/dl/fin_ext.npz'); Y = list(range(1990, 2026)); k = sys.argv[1]
 st = json.load(open(f'{S}/st/{k}.json'))
 def xyz(la, lo):
     la, lo = np.radians(la), np.radians(lo); return np.c_[np.cos(la) * np.cos(lo), np.cos(la) * np.sin(lo), np.sin(la)] * 6371.0
