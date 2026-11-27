@@ -124,7 +124,53 @@ The 2025 rise follows the measurements: at 850 background stations reporting in 
 - 2023–2025: Copernicus Sentinel-2 surface reflectance, May–mid-September median of scenes under 20% cloud with Cloud Score+ masking; land colour-matched to Timelapse 2022 by per-channel histogram matching, seas and lakes kept from Timelapse 2022. Whole-Europe photos only; when zoomed into these years, the detail tiles come from 2022 (the label says so).
 - Place and street labels: CARTO Voyager label tiles (© CARTO, © OpenStreetMap contributors), from city zoom upward, on the hosted site.
 
-## 9. Data sources
+## 9. Policy markers on the timeline
+
+Thirteen laws and decisions are marked under the timeline, filtered to the pollutant on screen. Each card gives what the policy did, what a published study or official evaluation found, and a before/after comparison from this project's own data.
+
+**Measured change.** The same background stations are averaged over three years before and three years after the policy. A station counts only if it has at least two of the three years in both periods. The year 2020 is never used, because of COVID lockdowns. The same calculation is repeated for a comparison area over the same years: a ring around the city for local policies (for example 40–250 km around London), or the rest of Europe for national and sea-area policies. Europe-wide policies have no comparison area.
+
+**Map fallback.** UK SO₂ stations change identifiers between the EEA (before 2013) and DEFRA (from 2015) records, so no station appears in both periods. For that card only, the change is the average of the corrected map over a box around Great Britain, compared with the rest of the map.
+
+**What it doesn't show.** A before/after difference includes weather, the economy and every other policy at the same time. The comparison area removes some of that, but these are descriptive numbers, not causal estimates. The published studies linked on each card use stronger designs (for example difference-in-differences or weather normalisation).
+
+Source script: `tools/build/policies.py`. It embeds the result in `site/index.html` (`<script id="poldata">`).
+
+| Year | Policy | Measured here | Comparison area | Published evidence |
+|---|---|---|---|---|
+| 1990 | Dublin bans smoky coal | not measured: Our records start in 1990, so there is no "before" to compare here. | – | [The Lancet, 2002 (Clancy et al.), via Harvard Gazette](https://news.harvard.edu/gazette/story/2002/10/report-clears-the-air-on-coal-ban-in-dublin) |
+| 1999 | Gothenburg Protocol: national caps on emissions | SO2 1990–1992 → 2008–2010: 17.2 → 3.2 µg/m³, **-82%** (146 stations, across Europe) | – | [European Parliament legislative summary, 2002](https://oeil.europarl.europa.eu/oeil/en/procedure-document-summary/pdf?id=53691) |
+| 2001 | Large Combustion Plant Directive tightened | SO2 2004–2006 → 2014–2016: 7.7 → 2.8 µg/m³, **-63%** (166 stations, across Europe) | – | [European Environment Agency, Report 7/2019](https://www.eea.europa.eu/publications/effectiveness-of-eu-policy-on) |
+| 2008 | Germany’s first low-emission zones | PM10 2005–2007 → 2009–2011: 29.0 → 27.1 µg/m³, **-7%** (12 stations, in Berlin) | -5% (the area 30–200 km around Berlin) | [Morfeld et al., 2014, Pneumologie](https://thieme-connect.de/products/all/doi/10.1055/s-0033-1359180) |
+| 2013 | UK carbon price floor squeezes out coal | SO2 2010–2012 → 2016–2018: 1.1 → 0.5 µg/m³, **-51%** (map average, in Great Britain) | -25% (the rest of Europe) | [Ember, The UK’s journey to a coal power phase-out, 2024](https://ember-energy.org/latest-insights/the-uks-journey-to-a-coal-power-phase-out) |
+| 2015 | Low-sulphur ship fuel in the North Sea and Baltic | SO2 2012–2014 → 2015–2017: 3.3 → 2.8 µg/m³, **-13%** (35 stations, around the North Sea and Baltic) | -9% (the rest of Europe) | [CE Delft for NABU, 2016](https://en.nabu.de/topics/traffic/25234.html) |
+| 2017 | Real-world emissions test for new cars | NO2 2014–2016 → 2022–2024: 22.5 → 15.4 µg/m³, **-32%** (1820 stations, across Europe) | – | [Suarez-Bertoa et al., SAE 2020-01-2219](https://saemobilus.sae.org/content/2020-01-2219/) |
+| 2018 | Madrid Central low-emission zone | NO2 2016–2018 → 2021–2023: 39.8 → 28.8 µg/m³, **-28%** (24 stations, in central Madrid) | -20% (the area 30–200 km around Madrid) | [Lebrusán & Toutouh, 2021, Air Quality, Atmosphere & Health](https://dspace.mit.edu/handle/1721.1/132013) |
+| 2019 | London Ultra Low Emission Zone | NO2 2016–2018 → 2021–2023: 43.7 → 24.2 µg/m³, **-45%** (8 stations, in London) | -29% (the area 40–250 km around London) | [University of Birmingham study, 2025](https://www.birmingham.ac.uk/news/2025/londons-ulez-cut-air-pollution-high-vehicle-compliance-left-little-room-for-post-expansion-gains) |
+| 2019 | Kraków bans coal and wood heating | PM10 2016–2018 → 2021–2023: 46.9 → 31.4 µg/m³, **-33%** (4 stations, in Kraków) | -29% (the area 25–150 km around Kraków) | [AGH University for Kraków Smog Alert, via Notes from Poland](https://notesfrompoland.com/2021/01/28/pioneering-anti-smog-measures-improve-air-in-one-of-polands-most-polluted-cities/) |
+| 2020 | Global cap on sulphur in ship fuel | SO2 2017–2019 → 2021–2023: 4.1 → 3.1 µg/m³, **-23%** (41 stations, in Mediterranean port cities) | -13% (the rest of Europe) | [International Maritime Organization, 2025](https://www.imo.org/en/mediacentre/pages/whatsnew-2254.aspx) |
+| 2020 | Spain shuts half its coal plants | SO2 2017–2019 → 2021–2023: 4.9 → 3.6 µg/m³, **-27%** (27 stations, within 40 km of the closed plants) | -13% (the rest of Europe) | [AFP via CGTN, 2020](https://news.cgtn.com/news/2020-07-01/Spain-closes-half-its-coal-fired-power-stations-RLmZCviec0/index.html) |
+| 2025 | Mediterranean becomes an emission control area | not measured: Too recent to measure: one year of data is not enough to separate the effect from weather. | – | [European Commission, 2025](https://environment.ec.europa.eu/news/stricter-air-water-pollution-limits-shipping-mediterranean-2025-04-30_en) |
+
+## 10. Text removed from the page (kept for later)
+
+**The air quality index.** One number per place and year. It takes the year's average PM2.5, PM10 and NO₂, scores each against the WHO's 2021 guidelines, and shows the worst of the three. 50 or less means all three meet the WHO guideline. (The page showed a table of index bands, ratings and meanings, built from `AQC`/`AQM` in the page script.)
+
+**Today & forecast.** The daily worst hour on the European Air Quality Index, the scale the EEA uses for day-to-day air: yesterday, today and the next three days. It comes from the CAMS European forecast and is refreshed every morning. It's a different scale from the yearly index. Short spells matter for it, and in winter its PM2.5 limits are looser than the WHO yearly guideline. Squares on yesterday and today are official stations: their last 24 hours of measurements, scored on the same index. Small dots are citizen sensors (Sensor.Community) showing PM2.5. Cheap sensors read high in fog and humid weather.
+
+**What you're looking at** (now shortened into "Reading the map"). Colours show pollution levels: green meets the WHO guideline, then yellow, orange, red and purple as pollution rises. Squares are measurements from official monitoring stations. Dots are 88 major cities. Zooming in sharpens the map from 20 km squares to 5 km (PM2.5, NO₂ and the index) or 10 km (PM10, ozone, SO₂). For 2024 it goes down to 1 km, and for NO₂ around the 88 cities down to 100 m, street by street. The background is a satellite photo of that year: Google Earth Timelapse up to 2022, then cloud-free Sentinel-2 summer composites, colour-matched to Timelapse, for 2023–25. It sharpens as you zoom: about 1 km across Europe, and about 30 m around the 88 cities (2022 photo).
+
+**How the map is built.**
+1. For each year, start from the best available map: satellite-based estimates where they exist (PM2.5 from 1998, NO₂ from 2005), otherwise the EMEP model, scaled to match the satellites in the years both exist.
+2. Correct that year's map with that year's measurements from monitoring stations away from busy roads. This is the same idea as the EEA's official air quality maps (regression, interpolation of the leftover differences, and separate rural and urban maps).
+3. Test every step on stations in regions left out of the fit, and keep a step only if it lowers the error there.
+4. Publish the remaining error, by period, by kind of area and by distance from the nearest monitor: hover the map to see it for any place, and see the tables above.
+
+**Side-panel health line.** For the selected city, the panel showed early deaths a year linked to PM2.5 above the WHO guideline among people within 15 km, with the uncertainty range, e.g. "Health: about 2.9k early deaths a year (range 2.3k–3.3k) linked to PM2.5 above the WHO guideline, among the 2.4 million people within 15 km, 2024." The numbers are still in `site/health.json` (`cities`), and the code (`healthCity`) is still in the page; restoring `<p class="hline" id="cityhealth"></p>` in the city card brings it back.
+
+**Map source chip.** A label at the top-left of the map named the source of the year on screen and the photo year, e.g. "Satellite-based estimates · photo 2022", or "CAMS forecast · updated …" on the Today tab. Restoring `<div class="srcchip" id="srcchip"></div>` in the map box brings it back (`updChip`).
+
+## 11. Data sources
 
 **Satellite-based maps:** PM2.5 from 1998 and NO₂ from 2005 at about 1 km (Washington University ACAG datasets, combining satellite data, a chemistry model and ground monitors).
 
@@ -142,7 +188,7 @@ The 2025 rise follows the measurements: at 850 background stations reporting in 
 
 PM2.5: ACAG SatPM2.5 V6.GL.03 (1998–2024, 0.01°). NO₂: ACAG SatNO₂ V4.GL.01 (2005–2024, 0.01°, monthly → annual with ≥ 9 months, 1 ppb = 1.88 µg/m³). EMEP MSC‑W rv5.8 (2026 reporting), scaled cell by cell to the satellite products in 1998–99 (PM2.5) and 2005–06 (NO₂). Ozone is WHO's peak-season metric. **Station correction (all layers, every year):** corrected = map × exp(R), where R is a smooth surface of log(measured ÷ map) at that year's background stations (rural, suburban and urban background; traffic and industrial sites excluded), with Gaussian distance weights and shrinkage towards no correction where stations are sparse. For NO₂, ozone and SO₂, rural and urban stations are corrected separately and merged by population density (GPW v4.11, 2020: rural below 100, urban above 500 inhabitants/km²), following the EEA practice of mapping rural and urban areas separately. The weighting distance (40–300 km), shrinkage and an optional Europe-wide bias term were chosen per pollutant by spatial block cross-validation (2° × 2° blocks, five folds); the chosen settings and all test results are in the method notes on GitHub. Corrections are capped at a factor of 3. Index breakpoints are 50/100/150/200/250 at the WHO guideline and interim targets 4–1: PM2.5 5/10/15/25/35, PM10 15/20/30/50/70, NO₂ 10/15/20/30/40 (15 is halfway, since WHO has no NO₂ interim target 4). The index reaches 300 at PM2.5 50, PM10 100 or NO₂ 60. Detail levels are 0.2° → 0.05° (0.1° for EMEP-only layers) → 0.01° tiles for 2024. Forecast: CAMS Europe ensemble on a 0.75° land grid, the daily maximum of hourly European AQI (0–20 good … above 100 extremely poor). Sensors: outdoor PM2.5, 24‑hour means. Stations: EEA AirBase 1990–2012 and e‑Reporting 2013–2023 (≥ 75% coverage), EMEP TFMM rural set 1990–2012. Live stations: EEA up-to-date (E2a, unverified) hourly data, 24‑hour means of PM2.5, PM10, NO₂ and O₃ scored on EEA index bands (which are set for hourly NO₂ and O₃, so 24‑hour means read lower). Street-level NO₂: gradient-boosted land-use regression on log NO₂ at 20 m, averaged to 100 m, in a 28 km window round each city. Predictors: road length by class (motorway/trunk, primary/secondary, tertiary, local) within 25–1000 m and distance to the nearest major road (Overture 2026-11-18), built-up and green fraction within 300 m and 1 km (WorldCover 2021), satellite NO₂ at 1 km and 5 km, location and year. Trained on 1,691 station-years at 670 stations of every type; five-fold cross-validation holding out whole cities. Applied to 2024 satellite NO₂, feathered into the 1 km map at the window edge.
 
-## 10. References
+## 12. References
 
 - Shen S, Li C, van Donkelaar A, Jacobs N, Wang C, Martin RV (2024). *ACS ES&T Air*. doi:10.1021/acsestair.3c00054
 - Cooper MJ, Martin RV, Hammer MS et al. (2022). *Nature* 601, 380–387. doi:10.1038/s41586-021-04229-0

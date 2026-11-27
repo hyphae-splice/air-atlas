@@ -74,7 +74,18 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ptr);outline-of
 .loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px;background:color-mix(in srgb,var(--sea) 60%,transparent)}
 .dock{display:flex;gap:12px;align-items:stretch;background:var(--panel);border-radius:0 0 6px 6px;padding:8px 12px 6px}
 .play{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:18px;cursor:pointer;align-self:center}
-.scale{position:relative;flex:1;height:128px;cursor:pointer;touch-action:none;user-select:none}
+.scale{position:relative;flex:1;height:150px;cursor:pointer;touch-action:none;user-select:none}
+.cols.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.cols.c2{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+@media(max-width:1180px){.cols.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.cols.c4,.cols.c2{grid-template-columns:minmax(0,1fr)}}
+.scale .pk{cursor:pointer}.scale .pk:focus{outline:none}.scale .pk:focus-visible path{stroke:#ff4f00;stroke-width:2}
+.pcard{position:absolute;right:58px;top:10px;z-index:4;width:min(380px,calc(100% - 80px));max-height:calc(100% - 60px);overflow:auto;background:var(--panel);color:var(--ink);border-radius:8px;box-shadow:0 8px 28px rgba(0,0,0,.25);padding:12px 14px 10px;font-size:13.5px;line-height:1.45}
+@media(max-width:700px){.pcard{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:58%}}
+.pcard[hidden]{display:none}.pcard .ph1{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.pcard .pd{font-size:12px;color:var(--mute);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+.pcard h4{margin:2px 0 6px;font-size:16px;font-weight:600;line-height:1.25}.pcard p{margin:0 0 7px}.pcard .px{background:color-mix(in srgb,var(--ptr) 10%,transparent);border-radius:6px;padding:7px 9px}
+.pcard .pbtn{display:flex;gap:4px;flex:none}.pcard .pbtn button{border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:6px;min-width:30px;height:30px;cursor:pointer;font-size:15px}
+.pcard .psrc{font-size:12px;color:var(--mute)}.pcard .psrc a{color:inherit}.pcard .pbar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.4em;gap:6px;align-items:center;font-size:12.5px;margin:3px 0}
+.pcard .pbar i{display:block;height:9px;border-radius:2px;background:var(--ink)}.pcard .pbar i.r{background:var(--mute);opacity:.6}.pcard .pbar span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 .scale svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .note{font-size:13px;color:var(--mute);margin:6px 0 0}
 .credit{white-space:normal}
@@ -149,11 +160,12 @@ document.querySelectorAll('link[media=print]').forEach(l=>{if(l.sheet)l.media='a
     <img class="ph" id="ph" src="placeholder.jpg" alt="" aria-hidden="true">
     <canvas id="map" aria-label="Heat map of air pollution in Europe"></canvas>
     <div class="yearbig" id="yearbig" aria-live="polite">2024</div>
-    <div class="srcchip" id="srcchip"></div>
-    <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset" aria-label="Reset view">⟲</button></div>
+        <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset" aria-label="Reset view">⟲</button></div>
     <div class="legend"><div class="t"><span id="lgt"></span><span id="lgs"></span></div><div class="lbar" id="lbar"></div></div>
     <div class="res" id="res">20 km</div>
     <div class="tip" id="tip"></div>
+    <div class="pcard" id="pcard" hidden role="dialog" aria-label="Policy"></div>
+    <script type="application/json" id="poldata">[{"id":"dublin","y":1990,"m":9,"t":"Dublin bans smoky coal","where":"Dublin","pol":["pm","pm10","so2"],"at":[53.35,-6.26,7],"what":"Ireland banned the sale of bituminous (\"smoky\") coal in Dublin after years of winter smog. The ban was later extended to the whole country.","found":"In the six years after the ban, black smoke in Dublin was about 70% lower than in the six years before, and death rates from heart and lung disease fell.","src":["The Lancet, 2002 (Clancy et al.), via Harvard Gazette","https://news.harvard.edu/gazette/story/2002/10/report-clears-the-air-on-coal-ban-in-dublin"],"note":"Our records start in 1990, so there is no \"before\" to compare here."},{"id":"gothenburg","y":1999,"m":12,"t":"Gothenburg Protocol: national caps on emissions","where":"Europe","pol":["so2","no2","pm","pm10"],"at":null,"what":"European countries agreed binding ceilings on sulphur dioxide, nitrogen oxides, VOCs and ammonia. The EU wrote the same caps into law in 2001 (National Emission Ceilings Directive).","found":"Europe as a whole committed to cut sulphur emissions by at least 63% and nitrogen oxides by 41% compared with 1990.","src":["European Parliament legislative summary, 2002","https://oeil.europarl.europa.eu/oeil/en/procedure-document-summary/pdf?id=53691"],"where_m":"across Europe","x":{"n":146,"b":17.2,"a":3.2,"pct":-82,"pol":"so2","b0":1990,"b1":1992,"a0":2008,"a1":2010,"where":"across Europe"}},{"id":"lcpd","y":2001,"m":10,"t":"Large Combustion Plant Directive tightened","where":"EU","pol":["so2","pm","pm10"],"at":null,"what":"Stricter limits on sulphur dioxide, nitrogen oxides and dust from power stations and big industrial boilers, applying in full from 2008. Replaced in 2010 by the Industrial Emissions Directive.","found":"From 2004 to 2015, SO₂ from large combustion plants fell 81% and dust 77%; the EEA found the directive was the main reason.","src":["European Environment Agency, Report 7/2019","https://www.eea.europa.eu/publications/effectiveness-of-eu-policy-on"],"where_m":"across Europe","x":{"n":166,"b":7.7,"a":2.8,"pct":-63,"pol":"so2","b0":2004,"b1":2006,"a0":2014,"a1":2016,"where":"across Europe"}},{"id":"umweltzone","y":2008,"m":1,"t":"Germany’s first low-emission zones","where":"Berlin, Cologne, Hanover","pol":["pm10","no2"],"at":[52.52,13.4,8],"what":"Berlin, Cologne and Hanover barred the oldest diesel and petrol vehicles from their centres. Dozens of German cities followed.","found":"Not every policy shows up clearly: a study of 19 German cities found the first-stage zones cut PM10 by 1% or less.","src":["Morfeld et al., 2014, Pneumologie","https://thieme-connect.de/products/all/doi/10.1055/s-0033-1359180"],"where_m":"in Berlin","x":{"n":12,"b":29.0,"a":27.1,"pct":-7,"pol":"pm10","b0":2005,"b1":2007,"a0":2009,"a1":2011,"where":"in Berlin","ref":{"n":48,"b":23.7,"a":22.5,"pct":-5},"refl":"the area 30–200 km around Berlin"}},{"id":"ukcoal","y":2013,"m":4,"t":"UK carbon price floor squeezes out coal","where":"Great Britain","pol":["so2","pm"],"at":[53.5,-2.0,4],"what":"An extra carbon tax on power stations made coal more expensive than gas. Coal went from almost 40% of British electricity in 2012 to 2% in 2019, and the last coal plant, Ratcliffe-on-Soar, closed in September 2024.","found":"Ember found the carbon price floor had a significant effect, driving a sharp fall in coal generation.","src":["Ember, The UK’s journey to a coal power phase-out, 2024","https://ember-energy.org/latest-insights/the-uks-journey-to-a-coal-power-phase-out"],"where_m":"in Great Britain","x":{"n":0,"src":"map","b":1.1,"a":0.5,"pct":-51,"pol":"so2","b0":2010,"b1":2012,"a0":2016,"a1":2018,"where":"in Great Britain","ref":{"n":0,"src":"map","b":1.1,"a":0.8,"pct":-25},"refl":"the rest of Europe"}},{"id":"seca","y":2015,"m":1,"t":"Low-sulphur ship fuel in the North Sea and Baltic","where":"North Sea, Baltic, Channel","pol":["so2"],"at":[56.0,9.0,4],"what":"Ships in the North Sea, Baltic and English Channel had to switch to fuel with 0.1% sulphur, down from 1%.","found":"A study for NABU found SO₂ concentrations near shipping lanes fell by 50% or more.","src":["CE Delft for NABU, 2016","https://en.nabu.de/topics/traffic/25234.html"],"where_m":"around the North Sea and Baltic","x":{"n":35,"b":3.3,"a":2.8,"pct":-13,"pol":"so2","b0":2012,"b1":2014,"a0":2015,"a1":2017,"where":"around the North Sea and Baltic","ref":{"n":159,"b":3.6,"a":3.2,"pct":-9},"refl":"the rest of Europe"}},{"id":"rde","y":2017,"m":9,"t":"Real-world emissions test for new cars","where":"EU","pol":["no2"],"at":null,"what":"After the diesel emissions scandal, new car models had to pass an on-road test as well as the lab test, with all new cars covered from 2019.","found":"Before the test, most Euro 5 and Euro 6b diesel cars emitted far more NOₓ on the road than their lab limit allowed.","src":["Suarez-Bertoa et al., SAE 2020-01-2219","https://saemobilus.sae.org/content/2020-01-2219/"],"where_m":"across Europe","note":"Cars, buses, heating and industry all changed over these years, so this is the combined change.","x":{"n":1820,"b":22.5,"a":15.4,"pct":-32,"pol":"no2","b0":2014,"b1":2016,"a0":2022,"a1":2024,"where":"across Europe"}},{"id":"madrid","y":2018,"m":11,"t":"Madrid Central low-emission zone","where":"Madrid","pol":["no2"],"at":[40.42,-3.7,9],"what":"Madrid closed its historic centre to most polluting through-traffic.","found":"Studies of the Plaza del Carmen monitor found NO₂ fell significantly, without pushing pollution into nearby streets.","src":["Lebrusán & Toutouh, 2021, Air Quality, Atmosphere & Health","https://dspace.mit.edu/handle/1721.1/132013"],"where_m":"in central Madrid","x":{"n":24,"b":39.8,"a":28.8,"pct":-28,"pol":"no2","b0":2016,"b1":2018,"a0":2021,"a1":2023,"where":"in central Madrid","ref":{"n":31,"b":14.6,"a":11.7,"pct":-20},"refl":"the area 30–200 km around Madrid"}},{"id":"ulez","y":2019,"m":4,"t":"London Ultra Low Emission Zone","where":"London","pol":["no2","pm"],"at":[51.51,-0.13,8],"what":"Older petrol and diesel vehicles had to pay a daily charge to enter central London. The zone grew to the North and South Circular roads in 2021 and to all of London in 2023.","found":"NO₂ at roadside sites in central London fell by about 20% within three months. A follow-up found no detectable extra effect from the 2023 expansion, as most vehicles already complied.","src":["University of Birmingham study, 2025","https://www.birmingham.ac.uk/news/2025/londons-ulez-cut-air-pollution-high-vehicle-compliance-left-little-room-for-post-expansion-gains"],"where_m":"in London","x":{"n":8,"b":43.7,"a":24.2,"pct":-45,"pol":"no2","b0":2016,"b1":2018,"a0":2021,"a1":2023,"where":"in London","ref":{"n":66,"b":23.8,"a":16.9,"pct":-29},"refl":"the area 40–250 km around London"}},{"id":"krakow","y":2019,"m":9,"t":"Kraków bans coal and wood heating","where":"Kraków","pol":["pm","pm10"],"at":[50.06,19.94,9],"what":"Kraków became the first Polish city to ban burning coal and wood for heating, after replacing more than 25,000 old stoves and boilers.","found":"PM2.5 and PM10 in the 2019/20 heating season were about 45% lower than in 2012/13, a much bigger improvement than in the rest of the province.","src":["AGH University for Kraków Smog Alert, via Notes from Poland","https://notesfrompoland.com/2021/01/28/pioneering-anti-smog-measures-improve-air-in-one-of-polands-most-polluted-cities/"],"where_m":"in Kraków","x":{"n":4,"b":46.9,"a":31.4,"pct":-33,"pol":"pm10","b0":2016,"b1":2018,"a0":2021,"a1":2023,"where":"in Kraków","ref":{"n":31,"b":36.2,"a":25.8,"pct":-29},"refl":"the area 25–150 km around Kraków"}},{"id":"imo2020","y":2020,"m":1,"t":"Global cap on sulphur in ship fuel","where":"All seas","pol":["so2"],"at":[39.0,12.0,3],"what":"Outside the special control areas, ships worldwide had to cut the sulphur in their fuel from 3.5% to 0.5%.","found":"The IMO says the cap cut sulphur oxide emissions from shipping by 70%.","src":["International Maritime Organization, 2025","https://www.imo.org/en/mediacentre/pages/whatsnew-2254.aspx"],"where_m":"in Mediterranean port cities","x":{"n":41,"b":4.1,"a":3.1,"pct":-23,"pol":"so2","b0":2017,"b1":2019,"a0":2021,"a1":2023,"where":"in Mediterranean port cities","ref":{"n":721,"b":4.8,"a":4.2,"pct":-13},"refl":"the rest of Europe"}},{"id":"escoal","y":2020,"m":6,"t":"Spain shuts half its coal plants","where":"Spain","pol":["so2"],"at":[41.5,-4.5,5],"what":"Seven coal power stations closed on 30 June 2020, the deadline to meet EU industrial emission limits, rather than pay for cleaner equipment.","found":"Spain’s coal capacity more than halved overnight; coal was already down to about 5% of its electricity in 2019.","src":["AFP via CGTN, 2020","https://news.cgtn.com/news/2020-07-01/Spain-closes-half-its-coal-fired-power-stations-RLmZCviec0/index.html"],"where_m":"within 40 km of the closed plants","x":{"n":27,"b":4.9,"a":3.6,"pct":-27,"pol":"so2","b0":2017,"b1":2019,"a0":2021,"a1":2023,"where":"within 40 km of the closed plants","ref":{"n":735,"b":4.8,"a":4.2,"pct":-13},"refl":"the rest of Europe"}},{"id":"medeca","y":2025,"m":5,"t":"Mediterranean becomes an emission control area","where":"Mediterranean","pol":["so2"],"at":[39.0,12.0,3],"what":"Ships in the Mediterranean must now use fuel with 0.1% sulphur, down from 0.5%. A North-East Atlantic area covering both sulphur and nitrogen oxides is due in 2027.","found":"Sulphur oxide emissions in EU waters are already about 70% lower than in 2014, mainly thanks to the northern control area.","src":["European Commission, 2025","https://environment.ec.europa.eu/news/stricter-air-water-pollution-limits-shipping-mediterranean-2025-04-30_en"],"note":"Too recent to measure: one year of data is not enough to separate the effect from weather."}]</script>
     <div class="loading" id="loading" style="display:none"></div>
    </div>
    <div class="dock">
@@ -163,7 +175,7 @@ document.querySelectorAll('link[media=print]').forEach(l=>{if(l.sheet)l.media='a
    <p class="note"><span id="scalenote"></span> <span class="credit">Satellite photo: Google Earth Timelapse (Google, Landsat, Copernicus), CC‑BY 4.0; 2023–25 Copernicus Sentinel-2. Labels © <a href="https://carto.com/attributions">CARTO</a>, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</span></p>
   </div>
   <div class="side">
-   <div class="card"><h3 id="cityname">London</h3><div class="sub" id="citysub"></div><p class="hline" id="cityhealth"></p><div id="cityfig"><svg id="citysvg"></svg></div><div class="days" id="days" hidden></div>
+   <div class="card"><h3 id="cityname">London</h3><div class="sub" id="citysub"></div><div id="cityfig"><svg id="citysvg"></svg></div><div class="days" id="days" hidden></div>
     <div class="emis" id="emis"><div class="emh"><span id="emtitle">What the country emits</span><div class="seg" id="emsp" role="group" aria-label="Pollutant emitted">
       <button data-s="nox">NOₓ</button><button data-s="so2">SO₂</button><button data-s="nh3">NH₃</button><button data-s="bc">Soot</button></div></div>
      <div id="emfig"><svg id="emsvg" aria-label="Emissions by sector"></svg></div><div class="emleg" id="emleg"></div><p class="note" id="emnote"></p></div></div>
@@ -174,7 +186,7 @@ document.querySelectorAll('link[media=print]').forEach(l=>{if(l.sheet)l.media='a
 
 <section class="band" style="border-top:1px solid var(--rule)" id="pollutants"><div class="wrap">
  <h2>What's in the air</h2>
- <div class="cols">
+ <div class="cols c4">
   <div>
    <h3>PM2.5: fine particles</h3>
    <p>Specks of soot, dust and droplets smaller than 2.5 thousandths of a millimetre, about thirty times thinner than a hair. In Europe they come mostly from wood and coal stoves, traffic, industry and farming (ammonia from manure and fertiliser turns into particles in the air).</p>
@@ -190,6 +202,13 @@ document.querySelectorAll('link[media=print]').forEach(l=>{if(l.sheet)l.media='a
    <p>The WHO's 2021 guidelines say yearly averages should stay below <b>5 µg/m³</b> for PM2.5 and <b>10 µg/m³</b> for NO₂. There's no level known to be completely safe; those are the points where clear harm shows up in studies.</p>
    <p>The EU's own limits are looser: 25 for PM2.5 and 40 for NO₂ today, tightening to 10 and 20 in 2030. On this map, green means a place meets the WHO guideline.</p>
   </div>
+  <div>
+   <h3>Reading the map</h3>
+   <p><b>Colours</b> show pollution levels: green meets the WHO guideline, then yellow, orange, red and purple as pollution rises. <b>Squares</b> are official monitoring stations. <b>Dots</b> are 88 major cities.</p>
+   <p><b>Zooming in</b> sharpens the map from 20 km squares to 5–10 km, to 1 km for 2024, and to 100 m street-level NO₂ around the 88 cities. The label in the corner shows the current detail.</p>
+   <p><b>The background</b> is a satellite photo of that year: Google Earth Timelapse up to 2022, then cloud-free Sentinel-2 summer composites for 2023–25.</p>
+   <p><b>Under the timeline</b>, the dark markers are laws and decisions that changed the air. Click one to see what it did and how much pollution changed nearby.</p>
+  </div>
  </div>
 </div></section>
 
@@ -203,38 +222,9 @@ document.querySelectorAll('link[media=print]').forEach(l=>{if(l.sheet)l.media='a
  </div>
 </div></section>
 
-<section class="band" style="border-top:1px solid var(--rule)"><div class="wrap">
- <h2>How to read the map</h2>
- <div class="cols">
-  <div>
-   <h3>The air quality index</h3>
-   <p>One number per place and year. It takes the year's average PM2.5, PM10 and NO₂, scores each against the WHO's 2021 guidelines, and shows the worst of the three. 50 or less means all three meet the WHO guideline.</p>
-   <table><thead><tr><th>Index</th><th>Rating</th><th>Meaning</th></tr></thead><tbody id="aqitable"></tbody></table>
-  </div>
-  <div>
-   <h3>Today &amp; forecast</h3>
-   <p>The daily worst hour on the <b>European Air Quality Index</b>, the scale the EEA uses for day-to-day air: yesterday, today and the next three days. It comes from the CAMS European forecast and is refreshed every morning.</p>
-   <p>It's a different scale from the yearly index above. Short spells matter for it, and in winter its PM2.5 limits are looser than the WHO yearly guideline.</p>
-   <p><b>Squares</b> on yesterday and today are official stations: their last 24 hours of measurements, scored on the same index. <b>Small dots</b> are citizen sensors (Sensor.Community) showing PM2.5. Cheap sensors read high in fog and humid weather.</p>
-  </div>
-  <div>
-   <h3>What you're looking at</h3>
-   <p><b>Colours</b> show pollution levels: green meets the WHO guideline, then yellow, orange, red and purple as pollution rises. <b>Squares</b> are measurements from official monitoring stations. <b>Dots</b> are 88 major cities.</p>
-   <p><b>Zooming in</b> sharpens the map from 20 km squares to 5 km (PM2.5, NO₂ and the index) or 10 km (PM10, ozone, SO₂). For 2024 it goes down to 1 km, and for NO₂ around the 88 cities down to 100 m, street by street. The label in the corner shows the current detail.</p>
-   <p><b>The background</b> is a satellite photo of that year: Google Earth Timelapse up to 2022, then cloud-free Sentinel-2 summer composites, colour-matched to Timelapse, for 2023–25. It sharpens as you zoom: about 1 km across Europe, and about 30 m around the 88 cities (2022 photo). The label at the top says which year's photo you're seeing.</p>
-  </div>
- </div>
-</div></section>
-
-
 <section class="band" style="border-top:1px solid var(--rule)" id="method"><div class="wrap">
  <h2>Method and references</h2>
- <div class="cols">
-  <div><h3>How the map is built</h3>
-   <ol class="steps"><li>For each year, start from the best available map: satellite-based estimates where they exist (PM2.5 from 1998, NO₂ from 2005), otherwise the EMEP model, scaled to match the satellites in the years both exist.</li>
-   <li>Correct that year's map with that year's measurements from monitoring stations away from busy roads. This is the same idea as the EEA's official air quality maps (regression, interpolation of the leftover differences, and separate rural and urban maps).</li>
-   <li>Test every step on stations in regions left out of the fit, and keep a step only if it lowers the error there.</li>
-   <li>Publish the remaining error, by period, by kind of area and by distance from the nearest monitor: hover the map to see it for any place, and see the method notes on GitHub for the full tables.</li></ol></div>
+ <div class="cols c2">
   <div><h3>What is measured and what is estimated</h3>
    <p><b>Measured:</b> the squares, which are individual monitoring stations.</p>
    <p><b>Estimated from satellites and monitors:</b> PM2.5 from 1998 and NO₂ from 2005, at 1 km.</p>
@@ -252,6 +242,7 @@ document.querySelectorAll('link[media=print]').forEach(l=>{if(l.sheet)l.media='a
     <li>de Hoogh K et al. (2016). Development of West-European PM2.5 and NO₂ land use regression models incorporating satellite-derived and chemical transport modelling data. <i>Environ. Res.</i> 151, 1–10. <a href="https://doi.org/10.1016/j.envres.2016.07.005">doi:10.1016/j.envres.2016.07.005</a></li>
     <li>Chen J, Hoek G (2020). Long-term exposure to PM and all-cause and cause-specific mortality: a systematic review and meta-analysis. <i>Environ. Int.</i> 143, 105974. <a href="https://doi.org/10.1016/j.envint.2020.105974">doi:10.1016/j.envint.2020.105974</a></li>
     <li>Huangfu P, Atkinson R (2020). Long-term exposure to NO₂ and O₃ and all-cause and respiratory mortality: a systematic review and meta-analysis. <i>Environ. Int.</i> 144, 105998. <a href="https://doi.org/10.1016/j.envint.2020.105998">doi:10.1016/j.envint.2020.105998</a></li>
+    <li>Policy markers: each one links its own source. The before/after numbers compare the same background monitors over three years either side, never using 2020 (COVID lockdowns); see the method notes on GitHub.</li>
     <li>World Health Organization (2021). <a href="https://www.who.int/publications/i/item/9789240034228">WHO global air quality guidelines</a>.</li>
     <li>Schiavina M et al. GHS-POP R2023A: GHS population grid, multitemporal. European Commission, Joint Research Centre.</li>
     <li>Hoesly R, Smith SJ et al. (2024). CEDS v_2024_07_08 release emission data. Zenodo. <a href="https://doi.org/10.5281/zenodo.12803197">doi:10.5281/zenodo.12803197</a></li>
@@ -330,7 +321,7 @@ let OFFI=null,flyTo=()=>{},CEDS=null,emSp=null,HEALTH=null,hSp='pm';
 const CN2={AD:'Andorra',LI:'Liechtenstein',MC:'Monaco',SM:'San Marino',XK:'Kosovo'};
 const fmtK=n=>n>=10000?Math.round(n/1000).toLocaleString('en-GB')+'k':n>=1000?(n/1000).toFixed(1)+'k':Math.round(n).toLocaleString('en-GB');
 function loadHealth(){if(HEALTH!==null)return;HEALTH=false;fetch('health.json').then(r=>r.json()).then(j=>{HEALTH=j;healthAll()}).catch(()=>{})}
-function healthCity(){const el=$('cityhealth');if(!HEALTH||!sel||ind==='live'){el.textContent='';return}const h=HEALTH.cities[sel.n],j=HEALTH.years.indexOf(frame);if(!h||j<0){el.textContent='';return}
+function healthCity(){const el=$('cityhealth');if(!el)return;if(!HEALTH||!sel||ind==='live'){el.textContent='';return}const h=HEALTH.cities[sel.n],j=HEALTH.years.indexOf(frame);if(!h||j<0){el.textContent='';return}
  const d=h.pm[j],p=h.pop[j];el.textContent=d[0]>0?`Health: about ${fmtK(d[0])} early deaths a year (range ${fmtK(d[1])}–${fmtK(d[2])}) linked to PM2.5 above the WHO guideline, among the ${(p/1e6).toFixed(1)} million people within 15 km, ${frame}.`:`Health: PM2.5 within 15 km met the WHO guideline in ${frame}.`}
 function healthAll(){healthCity();if(!HEALTH)return;const H=HEALTH,Y=H.years,sp=hSp,E=H.europe[sp],svg=d3.select('#hsvg'),w=$('hsvg').clientWidth,h=$('hsvg').clientHeight;if(!w)return;svg.selectAll('*').remove();
  document.querySelectorAll('#hsp button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===sp));
@@ -475,7 +466,7 @@ function labelsLayer(){if(zoomT.k<5||playing||!TL.look||(LBL.fails>6&&!LBL.loads
  const lat=y=>Math.atan(Math.sinh(Math.PI*(1-2*y/n)))*180/Math.PI;
  for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){const im=lblTile(z,x,y);if(!im){all=false;continue}warp(g,im,{x0:x/n*360-180,x1:(x+1)/n*360-180,y0:lat(y+1),y1:lat(y),sx:0,sy:0,sw:im.naturalWidth,sh:im.naturalHeight,merc:true})}
  LBL.cv=cv2;LBL.key=all?key:'';return cv2}
-function updChip(){$('srcchip').textContent=srcText()+(ind!=='live'?` · photo ${TL.shown||tlPair()[0]}`:'')}
+function updChip(){const e=$('srcchip');if(!e)return;e.textContent=srcText()+(ind!=='live'?` · photo ${TL.shown||tlPair()[0]}`:'')}
 
 /* ---------- drawing ---------- */
 function stationsNow(){if(ind==='live')return [...(LIVE&&LIVE.sensors||[]).map(s=>[s[0],s[1],s[2],'sensor']),...(frame<=1&&OFFI?OFFI:[])];const s=ST[ind];if(!s)return [];const f=tween?(tween.t<.5?tween.a:tween.b):frame;return (s.v[f]||[]).map(([i,v])=>[s.s[i][0],s.s[i][1],v,s.s[i][2]==='openaq'?'OpenAQ monitor, type not reported':s.s[i][3]])}
@@ -518,7 +509,7 @@ function readouts(){const P=IND[ind],f=frame,v=euMean(ind,f),ranked=M.cities.map
  const q=$('q').value.trim().toLowerCase();
  $('list').innerHTML=ranked.map((d,i)=>[d,i]).filter(([d])=>!q||d[0].n.toLowerCase().includes(q)||d[0].c.toLowerCase()===q).map(([d,i])=>{const c=colorFor(ind,d[1]);return `<li><button data-i="${M.cities.indexOf(d[0])}" aria-current="${sel===d[0]}"><span class="n">${i+1}</span><span>${esc(d[0].n)} <span class="n">${esc(d[0].c)}</span></span><span class="v" style="background:${c};color:${txtOn(c)}">${fmt(d[1],ind)}</span></button></li>`}).join('')||'<li class="note">No city matches.</li>'}
 function scale(){const s=$('scalesvg'),Wd=s.clientWidth,Hd=s.clientHeight,fs=framesOf(ind),ser=euSeries(ind),P=IND[ind];if(!Wd)return;
- const x=d3.scaleBand().domain(fs).range([0,Wd]).paddingInner(ind==='live'?.3:.18),top=22,bot=Hd-24,mx=Math.max(d3.max(ser)*1.08,1),yS=v=>bot-(v/mx)*(bot-top);
+ const pols=polsFor(ind),x=d3.scaleBand().domain(fs).range([0,Wd]).paddingInner(ind==='live'?.3:.18),top=22,bot=Hd-(pols.length?44:24),mx=Math.max(d3.max(ser)*1.08,1),yS=v=>bot-(v/mx)*(bot-top);
  let h=`<defs><pattern id="hat" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="rgba(0,0,0,.35)" stroke-width="2"/></pattern></defs>`;
  for(const t of P.who){if(t.v<mx)h+=`<line x1="0" x2="${Wd}" y1="${yS(t.v)}" y2="${yS(t.v)}" stroke="var(--rule)" stroke-dasharray="2 3"/>`+(Wd<700||P.aqi||P.live?'':`<text x="2" y="${yS(t.v)-3}" font-size="11" fill="var(--mute)">${esc(t.l)}</text>`)}
  const isM=f=>ind!=='live'&&(ind==='aqi'?M.lsrc.pm[M.years.indexOf(f)]==='emep':M.lsrc[ind][M.years.indexOf(f)]==='emep');
@@ -527,6 +518,7 @@ function scale(){const s=$('scalesvg'),Wd=s.clientWidth,Hd=s.clientHeight,fs=fra
  else{const step=Wd<520?10:5;fs.forEach(f=>{if(f%step===0)h+=`<line x1="${x(f)+x.bandwidth()/2}" x2="${x(f)+x.bandwidth()/2}" y1="${bot}" y2="${bot+5}" stroke="var(--ink)"/><text x="${x(f)+x.bandwidth()/2}" y="${bot+18}" text-anchor="middle" font-size="12" fill="var(--ink)">${f}</text>`})}
  h+=`<line x1="0" x2="${Wd}" y1="${bot}" y2="${bot}" stroke="var(--ink)"/>`;const px=x(frame)+x.bandwidth()/2,ev=euMean(ind,frame);
  h+=`<line x1="${px}" x2="${px}" y1="2" y2="${bot+4}" stroke="#ff4f00" stroke-width="2"/><circle cx="${px}" cy="${yS(ev)}" r="4.5" fill="#ff4f00"/><text x="${Math.min(Wd-50,Math.max(50,px))}" y="12" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ff4f00">${esc(frameLabel(ind,frame))} · ${fmt(ev,ind)}</text>`;
+ if(pols.length){const yy=bot+33,cnt={};pols.forEach(p=>{const k=p.y,o=(cnt[k]=(cnt[k]||0)+1)-1,tot=pols.filter(q=>q.y===k).length,cx=x(k)+x.bandwidth()/2+(o-(tot-1)/2)*13,on=PSEL===p;h+=`<g class="pk" data-p="${POLS.indexOf(p)}" tabindex="0" role="button" aria-label="${esc(p.y+': '+p.t)}"><title>${esc(p.y+': '+p.t)}</title><circle cx="${cx}" cy="${yy}" r="12" fill="transparent"/><path d="M${cx} ${yy-6.5}L${cx+6.5} ${yy}L${cx} ${yy+6.5}L${cx-6.5} ${yy}Z" fill="${on?'#ff4f00':'var(--ink)'}" stroke="var(--panel)" stroke-width="1.5"/></g>`})}
  s.innerHTML=h;s._fs=fs;const sc=$('scale');sc.setAttribute('aria-label',ind==='live'?'Day':'Year');sc.setAttribute('aria-valuemin',0);sc.setAttribute('aria-valuemax',fs.length-1);sc.setAttribute('aria-valuenow',fs.indexOf(frame));sc.setAttribute('aria-valuetext',frameLabel(ind,frame))}
 function cityChart(){const c=sel;if(!c)return;emChart();healthAll();const P=IND[ind],s=$('citysvg');$('cityname').textContent=`${c.n}, ${c.c}`;
  if(ind==='live'){$('cityfig').hidden=true;const dd=$('days');dd.hidden=false;const f=frame;
@@ -543,9 +535,31 @@ function cityChart(){const c=sel;if(!c)return;emChart();healthAll();const P=IND[
  const vi=vals[fs.indexOf(frame)];h+=`<line x1="${xS(frame)}" x2="${xS(frame)}" y1="${T}" y2="${Hd-B}" stroke="#ff4f00" stroke-width="1.5"/>`;if(vi!=null)h+=`<circle cx="${xS(frame)}" cy="${yS(vi)}" r="4.5" fill="#ff4f00"/>`;s.innerHTML=h;
  let sub;if(P.aqi){const d=c.dom[fs.indexOf(frame)];sub=`${frame}: index ${fmt(vi,ind)}, ${aqCat(vi)}${d?`, driven mainly by ${POLN[d]}`:''}`}else{sub=`${frame}: ${fmt(vi,ind)} ${P.unit}`;if(P.who.length&&vi!=null)sub+=` · ${(vi/Math.min(...P.who.map(t=>t.v))).toFixed(1)}× the WHO guideline`}
  const first=vals.findIndex(v=>v!=null),last=vals[vals.length-1];if(first>=0&&last!=null)sub+=P.aqi?`. Since ${fs[first]}: ${Math.round(last-vals[first])} points`:`. ${fs[first]}–${fs[fs.length-1]}: ${Math.round((last/vals[first]-1)*100)}%`;$('citysub').textContent=sub+'. Dashed line: model years.'}
-function aqiTable(){ $('aqitable').innerHTML=AQC.map((n,i)=>{const c=colorFor('aqi',i*50+25);return `<tr><td style="white-space:nowrap">${i*50+(i?1:0)}–${i<5?(i+1)*50:'300+'}</td><td><span style="background:${c};color:${txtOn(c)};padding:2px 8px;border-radius:4px;white-space:nowrap">${n}</span></td><td style="white-space:normal;text-align:left">${AQM[i]}</td></tr>`}).join('')}
-function scaleNote(){$('scalenote').textContent=ind==='live'?'Bars: average of 88 cities for each day. Refreshed every morning.':'Bars: average of 88 cities. Striped years come from a model rather than satellites. Drag along the bars or use the ← → keys.'}
+function aqiTable(){const t=$('aqitable');if(!t)return;t.innerHTML=AQC.map((n,i)=>{const c=colorFor('aqi',i*50+25);return `<tr><td style="white-space:nowrap">${i*50+(i?1:0)}–${i<5?(i+1)*50:'300+'}</td><td><span style="background:${c};color:${txtOn(c)};padding:2px 8px;border-radius:4px;white-space:nowrap">${n}</span></td><td style="white-space:normal;text-align:left">${AQM[i]}</td></tr>`}).join('')}
+function scaleNote(){$('scalenote').textContent=ind==='live'?'Bars: average of 88 cities for each day. Refreshed every morning.':'Bars: average of 88 cities. Striped years come from a model rather than satellites. Drag along the bars or use the ← → keys. ◆ marks a law or decision that changed the air: click it.'}
 
+
+/* ---------- policy markers ---------- */
+let POLS=[],PSEL=null;
+const PIND={pm:['pm'],pm10:['pm10'],no2:['no2'],so2:['so2'],o3:['no2'],aqi:['pm','pm10','no2']};
+const POLNAME={pm:'PM2.5',pm10:'PM10',no2:'NO₂',so2:'SO₂'};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function polsFor(k){if(k==='live'||!POLS.length)return[];const ks=PIND[k]||[];return POLS.filter(p=>p.pol.some(q=>ks.includes(q)))}
+function loadPols(){try{POLS=JSON.parse($('poldata').textContent)}catch(e){POLS=[]}scale()}
+function polBars(x){const mx=Math.max(x.b,x.a,x.ref?Math.max(x.ref.b,x.ref.a):0)||1,u=POLNAME[x.pol],row=(l,v,c)=>`<div class="pbar"><span>${l}</span><i class="${c}" style="width:${Math.max(2,v/mx*100)}%"></i><span>${v}</span></div>`;
+ return row(`${x.b0}–${String(x.b1).slice(2)}`,x.b,'')+row(`${x.a0}–${String(x.a1).slice(2)}`,x.a,'')}
+function polText(p){const x=p.x;if(!x)return p.note?`<p class="px">${esc(p.note)}</p>`:'';const u=POLNAME[x.pol],pc=v=>(v>0?'+':v<0?'−':'±')+Math.abs(v)+'%';
+ let t=x.src==='map'?`<b>Our map ${esc(x.where)}:</b> ${u} averaged ${x.b} µg/m³ in ${x.b0}–${String(x.b1).slice(2)} and ${x.a} in ${x.a0}–${String(x.a1).slice(2)}: <b>${pc(x.pct)}</b>.`
+  :`<b>Our monitors:</b> ${u} at ${x.n} background station${x.n>1?'s':''} ${esc(x.where)} averaged ${x.b} µg/m³ in ${x.b0}–${String(x.b1).slice(2)} and ${x.a} in ${x.a0}–${String(x.a1).slice(2)}: <b>${pc(x.pct)}</b>.`;
+ if(x.ref)t+=` In ${esc(x.refl)} the change was ${pc(x.ref.pct)} over the same years.`;
+ return `<div class="px"><p style="margin:0 0 4px">${t}</p>${polBars(x)}</div>`+(p.note?`<p class="psrc">${esc(p.note)}</p>`:'')}
+function openPol(p,nofly){if(!p)return;PSEL=p;const L=polsFor(ind).length?polsFor(ind):POLS,i=L.indexOf(p),c=$('pcard');
+ c.innerHTML=`<div class="ph1"><div><div class="pd">${MON[p.m-1]} ${p.y} · ${esc(p.where)}</div><h4>${esc(p.t)}</h4></div><div class="pbtn"><button data-d="-1" aria-label="Previous policy"${i<=0?' disabled':''}>‹</button><button data-d="1" aria-label="Next policy"${i<0||i>=L.length-1?' disabled':''}>›</button><button data-d="x" aria-label="Close">×</button></div></div>
+ <p>${esc(p.what)}</p><p><b>What studies found:</b> ${esc(p.found)}</p>${polText(p)}<p class="psrc">Source: <a href="${esc(p.src[1])}" target="_blank" rel="noopener">${esc(p.src[0])}</a>. A before/after change also includes weather and other policies; the comparison helps show what's specific to this place.</p>`;
+ c.hidden=false;const want=p.x?p.x.pol:p.pol[0];
+ const go=()=>{setFrame(Math.min(p.y,M.years[M.years.length-1]));if(!nofly){if(p.at)flyTo({lat:p.at[0],lon:p.at[1]},p.at[2]);else flyTo({lat:50,lon:12},1)}};
+ const rel=(PIND[ind]||[]).some(q=>p.pol.includes(q)),tgt=p.x?want:(rel?ind:want);if(tgt!==ind)setInd(tgt).then(go);else go()}
+function closePol(){PSEL=null;$('pcard').hidden=true;scale()}
 /* ---------- state, links, copy ---------- */
 let hashLock=false;function writeHash(){const f=ind==='live'?LIVEF[frame]:frame,h=`${ind}-${f}-${sel?slug(sel.n):''}`.replace(/-$/,'');if(location.hash.slice(1)!==h){hashLock=true;location.replace('#'+h);setTimeout(()=>hashLock=false,0)}}
 function readHash(){const h=location.hash.slice(1).toLowerCase();if(!h)return null;const [k,f,...rest]=h.split('-');if(!IND[k])return null;const c=rest.length?M.cities.find(x=>slug(x.n)===rest.join('')):null;
@@ -593,7 +607,7 @@ async function init(){
  const zb=d3.zoom().scaleExtent([1,48]).on('zoom',e=>{zoomT=e.transform;gesturing=true;const s=zoomT.k/rz.k;cv.style.transformOrigin='0 0';cv.style.transform=`translate(${zoomT.x-s*rz.x}px,${zoomT.y-s*rz.y}px) scale(${s})`;tip.style.display='none';
   clearTimeout(zb._t);zb._t=setTimeout(settle,e.sourceEvent&&e.sourceEvent.type==='wheel'?160:60)}).on('end',()=>{clearTimeout(zb._t);zb._t=setTimeout(settle,60)});
  function settle(){gesturing=false;buildLook();draw();cv.style.transform='';rz={k:zoomT.k,x:zoomT.x,y:zoomT.y}}const zs=d3.select(cv).call(zb);
- flyTo=c=>{const k=Math.max(zoomT.k,5),q=proj([c.lon,c.lat]);zs.transition().duration(900).call(zb.transform,d3.zoomIdentity.translate(W/2-q[0]*k,H/2-q[1]*k).scale(k))};
+ flyTo=(c,kk)=>{const k=kk||Math.max(zoomT.k,5),q=proj([c.lon,c.lat]),fy=innerWidth<=700&&!$('pcard').hidden?.22:.5;zs.transition().duration(900).call(zb.transform,d3.zoomIdentity.translate(W/2-q[0]*k,H*fy-q[1]*k).scale(k))};
  if(window.__dbg)Object.assign(window.__dbg,{zoomTo:(k,lon,lat)=>{const q=proj([lon,lat]);zs.call(zb.transform,d3.zoomIdentity.translate(W/2-q[0]*k,H/2-q[1]*k).scale(k))},setInd,res:()=>$('res').textContent,lvl:()=>level()});
  $('zin').onclick=()=>zs.transition().duration(250).call(zb.scaleBy,2);$('zout').onclick=()=>zs.transition().duration(250).call(zb.scaleBy,.5);$('zreset').onclick=()=>zs.transition().duration(300).call(zb.transform,d3.zoomIdentity);
  cv.addEventListener('pointermove',hover);cv.addEventListener('pointerleave',()=>tip.style.display='none');
@@ -601,10 +615,12 @@ async function init(){
  $('play').onclick=play;
  $('list').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){sel=M.cities[+b.dataset.i];setFrame(frame);flyTo(sel);if(innerWidth<900)box.scrollIntoView({behavior:'smooth',block:'center'})}});
  $('hsp').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b){hSp=b.dataset.s;healthAll()}});
+ $('pcard').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;if(b.dataset.d==='x'){closePol();return}const L=polsFor(ind).length?polsFor(ind):POLS,i=L.indexOf(PSEL);openPol(L[i+(+b.dataset.d)])});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&PSEL)closePol()});loadPols();
  $('emsp').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b){emSp=b.dataset.s;emChart()}});$('q').addEventListener('input',readouts);
  const sc=$('scale'),pick=e=>{const s=$('scalesvg'),r=s.getBoundingClientRect(),fs=s._fs,bw=r.width/fs.length;setFrame(fs[Math.max(0,Math.min(fs.length-1,Math.floor((e.clientX-r.left)/bw)))])};
- sc.addEventListener('pointerdown',e=>{stop();sc.setPointerCapture(e.pointerId);pick(e);sc.onpointermove=pick});sc.addEventListener('pointerup',()=>sc.onpointermove=null);
- sc.addEventListener('keydown',e=>{const fs=framesOf(ind),i=fs.indexOf(frame);if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();stop();setFrame(fs[Math.max(0,i-1)])}if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();stop();setFrame(fs[Math.min(fs.length-1,i+1)])}if(e.key==='Home'){stop();setFrame(fs[0])}if(e.key==='End'){stop();setFrame(fs[fs.length-1])}});
+ sc.addEventListener('pointerdown',e=>{const pk=e.target.closest('.pk');if(pk){e.preventDefault();openPol(POLS[+pk.dataset.p]);return}stop();sc.setPointerCapture(e.pointerId);pick(e);sc.onpointermove=pick});sc.addEventListener('pointerup',()=>sc.onpointermove=null);
+ sc.addEventListener('keydown',e=>{const pk=e.target.closest&&e.target.closest('.pk');if(pk&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPol(POLS[+pk.dataset.p]);return}const fs=framesOf(ind),i=fs.indexOf(frame);if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();stop();setFrame(fs[Math.max(0,i-1)])}if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();stop();setFrame(fs[Math.min(fs.length-1,i+1)])}if(e.key==='Home'){stop();setFrame(fs[0])}if(e.key==='End'){stop();setFrame(fs[fs.length-1])}});
  window.addEventListener('hashchange',()=>{if(hashLock)return;const h=readHash();if(!h)return;if(h.c)sel=h.c;if(h.k!==ind)setInd(h.k,h.f);else setFrame(h.f)});
  const k0=hs?hs.k:'pm';if(k0==='live')await loadLive();else await loadBase(k0);ind=k0;ready=true;
  const ro=new ResizeObserver(()=>{resize();scale();cityChart();legend()});ro.observe(box);ro.observe($('scale'));ro.observe($('cityfig'));ro.observe($('emfig'));ro.observe($('hfig'));
@@ -613,7 +629,7 @@ async function init(){
  setTimeout(()=>{loadOfficial();loadHealth()},900);
  setTimeout(()=>{loadLive().then(()=>{if(ind!=='live')readouts()}).catch(()=>{})},1500);
 }
-if(/[?&]debug/.test(location.search))window.__dbg={st:()=>({ready,look:!!look,k:zoomT.k,playing,miss:TL.miss||0,tf:cv.style.transform}),buildLook,draw,play,setFrame};
+if(/[?&]debug/.test(location.search))window.__dbg={st:()=>({ready,look:!!look,k:zoomT.k,playing,miss:TL.miss||0,tf:cv.style.transform,ind,frame}),buildLook,draw,play,setFrame,pols:()=>POLS,openPol};
 init().catch(err=>showLoad('Could not load the data files: '+err.message));
 }
 </script>
