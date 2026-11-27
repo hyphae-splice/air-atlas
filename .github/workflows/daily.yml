@@ -1,0 +1,43 @@
+name: Refresh forecast and deploy
+on:
+  schedule:
+    - cron: "17 5 * * *"   # every day 05:17 UTC
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pandas pyarrow requests
+      - name: Forecast (CAMS via Open-Meteo)
+        run: python tools/refresh_live_eu.py site || echo "forecast refresh failed, keeping previous"
+      - name: Official stations, last 24 h (EEA)
+        run: python tools/live_stations.py site tools/st_lookup.json || echo "station refresh failed, keeping previous"
+      - name: Fires, last 48 h (NASA FIRMS)
+        run: python tools/fires_now.py site
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - name: Also deploy to Cloudflare Pages (only if a token is set)
+        if: ${{ env.CF_TOKEN != '' }}
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@3 pages deploy site --project-name europe-air --branch main
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4

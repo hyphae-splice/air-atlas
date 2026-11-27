@@ -1,0 +1,24 @@
+"""ESA WorldCover 2021 around each city on a 20 m local grid: built-up fraction and green (tree+grass+crop) fraction, uint8 0-100."""
+import ee,json,math,os,numpy as np
+from concurrent.futures import ThreadPoolExecutor
+k=json.load(open('/home/claude/secrets/ee.json'));ee.Initialize(ee.ServiceAccountCredentials(k['client_email'],'/home/claude/secrets/ee.json'),project=k['project_id'])
+C=json.load(open('/home/claude/site5/meta.json'))['cities']
+wc=ee.ImageCollection('ESA/WorldCover/v200').first()
+img=ee.Image.cat(wc.eq(50).rename('b'),wc.eq(10).Or(wc.eq(30)).Or(wc.eq(40)).rename('g')).multiply(100)
+def grid(c):
+    hy=0.125+0.016; dy=20/111320; dx=dy/math.cos(math.radians(c['lat'])); hx=hy/math.cos(math.radians(c['lat']))
+    nx=int(round(2*hx/dx)); ny=int(round(2*hy/dy)); return c['lon']-hx,c['lat']+hy,dx,dy,nx,ny
+def job(i):
+    out=f'/home/claude/dl/lur/wc_{i}.npz'
+    if os.path.exists(out): return i
+    x0,y0,dx,dy,nx,ny=grid(C[i]); im=img.reduceResolution(ee.Reducer.mean(),False,64).reproject(crs='EPSG:4326',crsTransform=[dx,0,x0,0,-dy,y0]).toUint8()
+    B=np.zeros((ny,nx),np.uint8);G=np.zeros((ny,nx),np.uint8);T=800
+    for r0 in range(0,ny,T):
+        for c0 in range(0,nx,T):
+            w=min(T,nx-c0);h=min(T,ny-r0)
+            a=ee.data.computePixels({'expression':im,'fileFormat':'NUMPY_NDARRAY','grid':{'dimensions':{'width':w,'height':h},'affineTransform':{'scaleX':dx,'shearX':0,'translateX':x0+c0*dx,'shearY':0,'scaleY':-dy,'translateY':y0-r0*dy},'crsCode':'EPSG:4326'}})
+            B[r0:r0+h,c0:c0+w]=a['b'];G[r0:r0+h,c0:c0+w]=a['g']
+    np.savez_compressed(out,b=B,g=G,geo=np.array([x0,y0,dx,dy])); return i
+if __name__=='__main__':
+    with ThreadPoolExecutor(4) as ex:
+        for r in ex.map(job,range(len(C))): print(r,flush=True)

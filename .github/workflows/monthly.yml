@@ -1,0 +1,16 @@
+name: Monthly check for new source data
+on:
+  schedule:
+    - cron: "41 6 3 * *"   # 3rd of each month
+  workflow_dispatch:
+permissions: { issues: write, contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tools/check_new_data.py
+      - name: Open an issue if something new was found
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          if [ -s new_data.txt ]; then gh issue create --title "New source data available ($(date +%Y-%m))" --body-file new_data.txt; fi
