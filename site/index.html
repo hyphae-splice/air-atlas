@@ -137,8 +137,7 @@ document.querySelectorAll('link[media=print]').forEach(l=>{if(l.sheet)l.media='a
 </head>
 <body>
 <header class="mast v3" id="mast"><div class="mwrap">
- <h1 class="brand"><a href="./" aria-label="Europe's Air: back to the start"><span class="kick">An atlas of air pollution</span><span class="ttl">Europe’s Air</span><span class="yrs">1990–2025</span></a></h1>
- <nav class="mnav" aria-label="Sections"><a href="#health">Health toll</a><a href="#method">Method</a><a href="https://github.com/hyphae-splice/europe-air-map">Code</a></nav>
+ <h1 class="brand"><a href="./" aria-label="Europe's Air: back to the start"><span class="ttl">Europe’s Air</span><span class="yrs">1990–2025</span></a></h1>
 </div></header>
 <section class="band"><div class="wrap">
  
@@ -169,6 +168,27 @@ document.querySelectorAll('link[media=print]').forEach(l=>{if(l.sheet)l.media='a
       <button data-s="nox">NOₓ</button><button data-s="so2">SO₂</button><button data-s="nh3">NH₃</button><button data-s="bc">Soot</button></div></div>
      <div id="emfig"><svg id="emsvg" aria-label="Emissions by sector"></svg></div><div class="emleg" id="emleg"></div><p class="note" id="emnote"></p></div></div>
    <div class="card rank"><h3 id="ranktitle">Cities ranked</h3><input id="q" type="search" placeholder="Find a city" aria-label="Find a city"><ul class="list" id="list"></ul></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--rule)" id="pollutants"><div class="wrap">
+ <h2>What's in the air</h2>
+ <div class="cols">
+  <div>
+   <h3>PM2.5: fine particles</h3>
+   <p>Specks of soot, dust and droplets smaller than 2.5 thousandths of a millimetre, about thirty times thinner than a hair. In Europe they come mostly from wood and coal stoves, traffic, industry and farming (ammonia from manure and fertiliser turns into particles in the air).</p>
+   <p><b>Why it's harmful:</b> they're small enough to get deep into the lungs and into the blood. Breathing them for years raises the risk of heart attacks, strokes, lung cancer and lung disease. It's the air pollutant that causes the most early deaths in Europe.</p>
+  </div>
+  <div>
+   <h3>NO₂: nitrogen dioxide</h3>
+   <p>A gas made when fuel burns hot, above all in diesel engines, so it's highest along busy roads and in city centres. Power plants and industry add more.</p>
+   <p><b>Why it's harmful:</b> it irritates and inflames the airways, makes asthma worse and is linked to children developing asthma. It also helps form fine particles and ozone. Because it drops off quickly away from roads, it varies street by street.</p>
+  </div>
+  <div>
+   <h3>How much is too much</h3>
+   <p>The WHO's 2021 guidelines say yearly averages should stay below <b>5 µg/m³</b> for PM2.5 and <b>10 µg/m³</b> for NO₂. There's no level known to be completely safe; those are the points where clear harm shows up in studies.</p>
+   <p>The EU's own limits are looser: 25 for PM2.5 and 40 for NO₂ today, tightening to 10 and 20 in 2030. On this map, green means a place meets the WHO guideline.</p>
   </div>
  </div>
 </div></section>
