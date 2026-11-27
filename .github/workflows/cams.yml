@@ -26,8 +26,10 @@ jobs:
         run: |
           git config user.name "github-actions"; git config user.email "actions@github.com"
           cp out/*.npz /tmp/
-          for i in 1 2 3 4 5; do
+          ok=0
+          for i in 1 2 3 4 5 6 7 8; do
             if git fetch origin cams-data 2>/dev/null; then git checkout -f -B cams-data origin/cams-data; else git checkout -f --orphan cams-data; git rm -rq --cached . ; git clean -fdq; fi
-            mkdir -p cams && cp /tmp/cams_*.npz cams/ && git add cams && git commit -qm "CAMS ${{ matrix.variable }} ${{ matrix.year }}" && git push origin cams-data && break
-            sleep $((RANDOM % 20 + 5))
+            mkdir -p cams && cp /tmp/cams_*.npz cams/ && git add cams && git commit -qm "CAMS ${{ matrix.variable }} ${{ matrix.year }}" && git push origin cams-data && { ok=1; break; }
+            sleep $((RANDOM % 30 + 5))
           done
+          [ "$ok" = 1 ] || { echo "::error::could not push the result to cams-data"; exit 1; }
