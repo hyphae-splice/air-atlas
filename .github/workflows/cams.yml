@@ -1,0 +1,33 @@
+name: CAMS reanalysis (one-off, run by hand)
+on:
+  workflow_dispatch:
+    inputs:
+      variables: { description: 'JSON list, e.g. ["ozone","particulate_matter_10um"]', default: '["ozone","particulate_matter_10um"]' }
+      years: { description: 'JSON list of years', default: '[2021,2022]' }
+permissions: { contents: write }
+jobs:
+  year:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      max-parallel: 2      # the Atmosphere Data Store queues requests per user
+      fail-fast: false
+      matrix:
+        variable: ${{ fromJSON(inputs.variables) }}
+        year: ${{ fromJSON(inputs.years) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install cdsapi xarray netcdf4 numpy
+      - run: python tools/cams_annual.py ${{ matrix.variable }} ${{ matrix.year }} out
+        env: { ADS_KEY: "${{ secrets.ADS_KEY }}" }
+      - name: Commit the small result to the cams-data branch
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          cp out/*.npz /tmp/
+          for i in 1 2 3 4 5; do
+            if git fetch origin cams-data 2>/dev/null; then git checkout -f -B cams-data origin/cams-data; else git checkout -f --orphan cams-data; git rm -rq --cached . ; git clean -fdq; fi
+            mkdir -p cams && cp /tmp/cams_*.npz cams/ && git add cams && git commit -qm "CAMS ${{ matrix.variable }} ${{ matrix.year }}" && git push origin cams-data && break
+            sleep $((RANDOM % 20 + 5))
+          done

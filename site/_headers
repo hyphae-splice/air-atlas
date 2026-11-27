@@ -1,0 +1,21 @@
+# Cloudflare caching rules (GitHub Pages ignores this file)
+/tl/*
+  Cache-Control: public, max-age=2592000
+/tlx/*
+  Cache-Control: public, max-age=2592000
+/tlc/*
+  Cache-Control: public, max-age=2592000
+/b/*
+  Cache-Control: public, max-age=604800
+/d1/*
+  Cache-Control: public, max-age=604800
+/d2/*
+  Cache-Control: public, max-age=604800
+/d3/*
+  Cache-Control: public, max-age=604800
+/live.json
+  Cache-Control: public, max-age=1800
+/stations_now.json
+  Cache-Control: public, max-age=1800
+/fires_now.json
+  Cache-Control: public, max-age=1800

@@ -38,7 +38,7 @@ def job(x):
     if len(v) < 12: return None
     la, lo, typ = ST[code]
     return [code, la, lo, typ, p, round(float(v.mean()), 1), last.strftime("%Y-%m-%dT%H:00Z")]
-with ThreadPoolExecutor(16) as ex: rows = [r for r in ex.map(job, urls) if r]
+with ThreadPoolExecutor(int(os.environ.get('THREADS', 32))) as ex: rows = [r for r in ex.map(job, urls) if r]
 st = {}
 for code, la, lo, typ, p, v, t in rows:
     s = st.setdefault(code, {"lat": la, "lon": lo, "type": typ, "t": t}); s[p] = max(v, s.get(p, 0)); s["t"] = max(s["t"], t)

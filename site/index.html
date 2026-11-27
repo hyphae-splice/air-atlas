@@ -163,7 +163,7 @@ document.querySelectorAll('link[media=print]').forEach(l=>{if(l.sheet)l.media='a
    <p><b>Colours</b> show pollution levels: green meets the WHO guideline, then yellow, orange, red and purple as pollution rises. <b>Squares</b> are measurements from official monitoring stations. <b>Dots</b> are 88 major cities.</p>
    <p><b>Zooming in</b> sharpens the map from 20 km squares to 5 km (PM2.5, NO₂ and the index) or 10 km (PM10, ozone, SO₂). For 2024 it goes down to 1 km, and for NO₂ around the 88 cities down to 100 m, street by street. The label in the corner shows the current detail.</p>
    <p><b>Orange triangles</b> on the PM2.5, PM10 and index maps are fires seen by satellite that year (2001–2024); bigger means more fire. The ▲ button hides them.</p>
-   <p><b>The background</b> is a satellite photo of that year (2022 is shown for 2023–24).</p>
+   <p><b>The background</b> is a satellite photo of that year (2022 is shown for 2023–24). It sharpens as you zoom: about 1 km across Europe, and about 30 m around the 88 cities (2022 photo). The label at the top says which year's photo you're seeing.</p>
   </div>
  </div>
 </div></section>
@@ -300,17 +300,17 @@ function buildLook(){RS=zoomT.k>=10?1:0.5;const w=Math.ceil(W*RS),h=Math.ceil(H*
 function raster(){const {w,h,lo,la,fd}=look,d=img.data,L=lut[ind];if(!L)return;
  let A,B=null,t=0;if(tween&&ind!=='live'){A=[BASE[ind][tween.a]];B=BASE[ind][tween.b];t=tween.t}else A=sourcesFor(frame);
  const LV=level(),L2=LV>=2,tiles={},cg=[];if(LV===3){for(const [i,g] of d3Visible()){if(D3[i])cg.push(D3[i]);else needD3(g.a)}}if(L2){for(const tid of visibleTiles()){const g=D2[ind+'_'+tid];if(g)tiles[tid]=g;else needD2(ind,tid)}}
- const tsz=M.d2.tile;
+ const tsz=M.d2.tile,AF=zoomT.k<=3?1:Math.max(.62,1-(zoomT.k-3)*.042);  /* let streets show through when zoomed in */
  for(let i=0,n=w*h;i<n;i++){const x=lo[i];if(x!==x){d[i*4+3]=0;continue}const y=la[i];let q=0;
   let q3=0,ew=0;for(let c=0;c<cg.length&&!q3;c++){const G=cg[c],gx=(x-G.lon0)/G.dx,gy=(y-G.lat0)/G.d;if(gx<0||gy<0||gx>G.nx-1||gy>G.ny-1)continue;q3=sampleQ(G,x,y);ew=Math.min(1,Math.min(gx,gy,G.nx-1-gx,G.ny-1-gy)/40);ew=ew*ew*(3-2*ew)}
   if(L2&&!(q3&&ew>=1)){const g=tiles[Math.floor((y-34)/tsz)+'_'+Math.floor((x+25)/tsz)];if(g)q=sampleQ(g,x,y)}
   if(q3){q=q?q3*ew+q*(1-ew):q3}
   if(!q){for(let s=0;s<A.length&&!q;s++)q=sampleQ(A[s],x,y);if(q&&B){const qb=sampleQ(B,x,y);if(qb)q=q*(1-t)+qb*t}}
-  if(!q){d[i*4+3]=0;continue}const k=Math.round(q)*4;d[i*4]=L[k];d[i*4+1]=L[k+1];d[i*4+2]=L[k+2];d[i*4+3]=L[k+3]*(ind==='live'?1:fd[i])}
+  if(!q){d[i*4+3]=0;continue}const k=Math.round(q)*4;d[i*4]=L[k];d[i*4+1]=L[k+1];d[i*4+2]=L[k+2];d[i*4+3]=L[k+3]*(ind==='live'?1:fd[i])*AF}
  octx.putImageData(img,0,0)}
 
 /* ---------- satellite photo backdrop ---------- */
-const TL={img:{},q:{},busy:{},look:null,lid:0,back:new Map()},BS=0.75;
+const TL={img:{},q:{},busy:{},look:null,lid:0,back:new Map(),tile:new Map(),shown:null};
 function tlMap(y){const a=M.tl;return a.includes(y)?y:(y>a[a.length-1]?a[a.length-1]:a[0])}
 function tlPair(){const a=M.tl;if(ind==='live')return [a[a.length-1],null,0];if(tween)return [tlMap(tween.a),tlMap(tween.b),tween.t];return [tlMap(frame),null,0]}
 function tlLoad(y,full){const key=y+(full?'f':'s');if(TL.busy[key]||TL.q[y]==='f'||(!full&&TL.q[y]))return TL.busy[key]||Promise.resolve();
@@ -320,25 +320,42 @@ function tlLoad(y,full){const key=y+(full?'f':'s');if(TL.busy[key]||TL.q[y]==='f
    if(!playing)draw();res()};
   im.onerror=()=>{delete TL.busy[key];res()};im.src=full?`tl/tl_${y}.webp`:`tl/s/tl_${y}.webp`})}
 function tlPreloadAll(){return Promise.all(M.tl.map(y=>tlLoad(y,false)))}
-function buildBack(){if(!(W>0&&H>0))return;const w=Math.ceil(W*BS),h=Math.ceil(H*BS),p=curProj(),ix=new Float32Array(w*h).fill(-1),iy=new Float32Array(w*h);
- const g=gridInvert(p,w,h,BS);for(let i=0,n=w*h;i<n;i++){const lo=g.lo[i];if(lo!==lo)continue;const u=(lo+32)/94,v=(74-g.la[i])/44;if(u<0||u>=1||v<0||v>=1)continue;ix[i]=u;iy[i]=v}
- TL.look={w,h,ix,iy};TL.lid++;TL.back.clear()}
-const tlScratch=document.createElement('canvas'),tlsx=tlScratch.getContext('2d',{willReadFrequently:true});
-/* Reprojected photo for one year, cached per view: drawn once per zoom level instead of once per frame. */
-function backFor(y){if(y==null||!TL.look)return null;const c=TL.back.get(y);if(c&&c.lid===TL.lid){TL.back.delete(y);TL.back.set(y,c);return c.cv}
- const im=TL.img[y];if(!im)return null;const sw=im.naturalWidth,sh=im.naturalHeight;tlScratch.width=sw;tlScratch.height=sh;tlsx.drawImage(im,0,0);const sd=tlsx.getImageData(0,0,sw,sh).data;
- const {w,h,ix,iy}=TL.look,cv2=document.createElement('canvas');cv2.width=w;cv2.height=h;const x2=cv2.getContext('2d'),bi=x2.createImageData(w,h),d=bi.data,smooth=zoomT.k>2;
- for(let i=0,n=w*h;i<n;i++){if(ix[i]<0)continue;
-  if(!smooth){const j=((iy[i]*sh|0)*sw+(ix[i]*sw|0))*4;d[i*4]=sd[j];d[i*4+1]=sd[j+1];d[i*4+2]=sd[j+2];d[i*4+3]=255;continue}
-  const fx=ix[i]*sw-.5,fy=iy[i]*sh-.5,x0=Math.max(0,fx|0),y0=Math.max(0,fy|0),x1=Math.min(sw-1,x0+1),y1=Math.min(sh-1,y0+1),ax=Math.min(1,Math.max(0,fx-x0)),ay=Math.min(1,Math.max(0,fy-y0)),j00=(y0*sw+x0)*4,j10=(y0*sw+x1)*4,j01=(y1*sw+x0)*4,j11=(y1*sw+x1)*4;
-  for(let c=0;c<3;c++)d[i*4+c]=(sd[j00+c]*(1-ax)+sd[j10+c]*ax)*(1-ay)+(sd[j01+c]*(1-ax)+sd[j11+c]*ax)*ay;d[i*4+3]=255}
- x2.putImageData(bi,0,0);TL.back.set(y,{cv:cv2,lid:TL.lid});while(TL.back.size>4)TL.back.delete(TL.back.keys().next().value);return cv2}
+/* detail tiles (1 km Europe, ~30 m city windows), loaded on demand */
+function tileImg(url){let t=TL.tile.get(url);if(t){TL.tile.delete(url);TL.tile.set(url,t);return t.ok?t.im:null}
+ const im=new Image();im.decoding='async';t={im,ok:false};TL.tile.set(url,t);im.onload=()=>{t.ok=true;TL.back.clear();if(!playing)draw()};im.src=url;
+ while(TL.tile.size>36){const k=TL.tile.keys().next().value;TL.tile.delete(k)}return null}
+/* screen mesh: every 48 px, inverse-projected once per view */
+function buildBack(){if(!(W>0&&H>0))return;const S=48,nx=Math.ceil(W/S)+1,ny=Math.ceil(H/S)+1,p=curProj(),lo=new Float64Array(nx*ny),la=new Float64Array(nx*ny),X=new Float32Array(nx),Y=new Float32Array(ny);
+ for(let i=0;i<nx;i++)X[i]=Math.min(W,i*S);for(let j=0;j<ny;j++)Y[j]=Math.min(H,j*S);
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const ll=p.invert([X[i],Y[j]]);lo[j*nx+i]=ll?ll[0]:NaN;la[j*nx+i]=ll?ll[1]:NaN}
+ const sc=zoomT.k>=2.2?Math.min(2,DPR):0.75;TL.look={nx,ny,X,Y,lo,la,sc,w:Math.ceil(W*sc),h:Math.ceil(H*sc)};TL.lid++;TL.back.clear()}
+/* draw one geographic image (or a sub-rectangle of an atlas) through the mesh, two affine triangles per cell */
+function warp(g,img,s){const {nx,ny,X,Y,lo,la,sc}=TL.look,ku=s.sw/(s.x1-s.x0),kv=s.sh/(s.y1-s.y0),xs=new Float64Array(3),ys=new Float64Array(3),us=new Float64Array(3),vs=new Float64Array(3);
+ const tri=(...pp)=>{for(let k=0;k<3;k++){const q=pp[k];xs[k]=X[q%nx]*sc;ys[k]=Y[(q/nx)|0]*sc;us[k]=s.sx+(lo[q]-s.x0)*ku;vs[k]=s.sy+(s.y1-la[q])*kv}
+  const du1=us[1]-us[0],dv1=vs[1]-vs[0],du2=us[2]-us[0],dv2=vs[2]-vs[0],det=du1*dv2-du2*dv1;if(Math.abs(det)<1e-9)return;
+  const dx1=xs[1]-xs[0],dy1=ys[1]-ys[0],dx2=xs[2]-xs[0],dy2=ys[2]-ys[0],a=(dx1*dv2-dx2*dv1)/det,c=(du1*dx2-du2*dx1)/det,b=(dy1*dv2-dy2*dv1)/det,d=(du1*dy2-du2*dy1)/det,e=xs[0]-a*us[0]-c*vs[0],f=ys[0]-b*us[0]-d*vs[0];
+  const u0=Math.max(s.sx,Math.floor(Math.min(us[0],us[1],us[2]))-1),u1=Math.min(s.sx+s.sw,Math.ceil(Math.max(us[0],us[1],us[2]))+1),v0=Math.max(s.sy,Math.floor(Math.min(vs[0],vs[1],vs[2]))-1),v1=Math.min(s.sy+s.sh,Math.ceil(Math.max(vs[0],vs[1],vs[2]))+1);if(u1<=u0||v1<=v0)return;
+  const cx=(xs[0]+xs[1]+xs[2])/3,cy=(ys[0]+ys[1]+ys[2])/3;g.save();g.beginPath();for(let k=0;k<3;k++){const ex=xs[k]-cx,ey=ys[k]-cy,l=Math.hypot(ex,ey)||1,px=xs[k]+ex/l*.9,py=ys[k]+ey/l*.9;k?g.lineTo(px,py):g.moveTo(px,py)}g.closePath();g.clip();
+  g.setTransform(a,b,c,d,e,f);g.drawImage(img,u0,v0,u1-u0,v1-v0,u0,v0,u1-u0,v1-v0);g.restore()};
+ for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const A=j*nx+i,B=A+1,C=A+nx,D=C+1;if(lo[A]!==lo[A]||lo[B]!==lo[B]||lo[C]!==lo[C]||lo[D]!==lo[D])continue;
+  if(Math.max(lo[A],lo[B],lo[C],lo[D])<s.x0||Math.min(lo[A],lo[B],lo[C],lo[D])>s.x1||Math.max(la[A],la[B],la[C],la[D])<s.y0||Math.min(la[A],la[B],la[C],la[D])>s.y1)continue;tri(A,B,D);tri(A,D,C)}}
+function nearestOf(a,y){let b=a[0];for(const v of a)if(Math.abs(v-y)<Math.abs(b-y))b=v;return b}
+/* the photo for one year at the current view: base mosaic, then 1 km tiles, then ~30 m city windows; cached per view */
+function backFor(y){if(y==null||!TL.look)return null;const tier=playing?0:1,c=TL.back.get(y);if(c&&c.lid===TL.lid&&c.tier===tier){TL.back.delete(y);TL.back.set(y,c);return c}
+ const im=TL.img[y];if(!im)return null;const L=TL.look,cv2=document.createElement('canvas');cv2.width=L.w;cv2.height=L.h;const g=cv2.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
+ warp(g,im,{x0:-32,x1:62,y0:30,y1:74,sx:0,sy:0,sw:im.naturalWidth,sh:im.naturalHeight});let shown=y,done=true;
+ if(zoomT.k>=2.2&&!playing&&M.tlx){const dy=nearestOf(M.tlx.years,y),b=viewBox();if(b){for(const t of M.tlx.tiles){const [r,cc]=t.split('_').map(Number),x0=-25+10*cc,y1=74-10*r;if(x0>b[1]||x0+10<b[0]||y1-10>b[3]||y1<b[2])continue;
+   const ti=tileImg(`tlx/${dy}/${t}.webp`);if(ti){warp(g,ti,{x0,x1:x0+10,y0:y1-10,y1,sx:0,sy:0,sw:ti.naturalWidth,sh:ti.naturalHeight});shown=dy}else done=false}}}
+ if(zoomT.k>=8&&!playing&&M.tlc){const b=viewBox();if(b)for(const k in M.tlc.cities){const q=M.tlc.cities[k];if(q.lon0>b[1]||q.lon1<b[0]||q.lat0>b[3]||q.lat1<b[2])continue;
+   const ti=tileImg(`tlc/${q.f}`);if(ti){warp(g,ti,{x0:q.lon0,x1:q.lon1,y0:q.lat0,y1:q.lat1,sx:q.ox,sy:q.oy,sw:q.nx,sh:q.ny});shown=M.tlc.year}else done=false}}
+ const o={cv:cv2,lid:TL.lid,shown,tier};if(done){TL.back.set(y,o);while(TL.back.size>(L.sc>1?3:5))TL.back.delete(TL.back.keys().next().value)}return o}
 function nearestLoaded(y){let best=null;for(const k of Object.keys(TL.img))if(best==null||Math.abs(k-y)<Math.abs(best-y))best=+k;return best}
 /* Never fall back to the flat land fill once any photo is loaded; crossfade year A into year B during playback. */
 function paintBack(pa){const [ya,yb,t]=tlPair();if(!TL.img[ya])tlLoad(ya,false);else if(!playing&&TL.q[ya]!=='f')tlLoad(ya,true);if(yb!=null&&!TL.img[yb])tlLoad(yb,false);
  let A=backFor(ya);if(!A){TL.miss=(TL.miss||0)+1;A=backFor(nearestLoaded(ya))}const B=yb!=null&&yb!==ya?backFor(yb):null;
- if(A){ctx.drawImage(A,0,0,W,H);if(B&&t>0){ctx.globalAlpha=t;ctx.drawImage(B,0,0,W,H);ctx.globalAlpha=1}return}
+ if(A){ctx.drawImage(A.cv,0,0,W,H);if(B&&t>0){ctx.globalAlpha=t;ctx.drawImage(B.cv,0,0,W,H);ctx.globalAlpha=1}if(TL.shown!==A.shown){TL.shown=A.shown;updChip()}return}
  ctx.fillStyle=cssc('--land');ctx.fill(look.landP)}
+function updChip(){$('srcchip').textContent=srcText()+(ind!=='live'?` · photo ${TL.shown||tlPair()[0]}`:'')}
 
 /* ---------- drawing ---------- */
 function stationsNow(){if(ind==='live')return [...(LIVE&&LIVE.sensors||[]).map(s=>[s[0],s[1],s[2],'sensor']),...(frame<=1&&OFFI?OFFI:[])];const s=ST[ind];if(!s)return [];const f=tween?(tween.t<.5?tween.a:tween.b):frame;return (s.v[f]||[]).map(([i,v])=>[s.s[i][0],s.s[i][1],v,s.s[i][3]])}
@@ -379,7 +396,7 @@ function readouts(){const P=IND[ind],f=frame,v=euMean(ind,f),ranked=M.cities.map
  else if(P.aqi){const v0=euMean(ind,1990);r=[[`${fmt(v,ind)} <small style="font-size:.5em">${aqCat(v)}</small>`,`Average of 88 cities, ${f}`],[`${v-v0>0?'+':''}${Math.round(v-v0)}`,`Change in index since 1990`],[`${Math.round(sh*100)}%`,`Land rated Good (index 50 or less)`],[esc(ranked[0]?ranked[0][0].n:'–'),`Worst city: ${fmt(ranked[0]&&ranked[0][1],ind)} (${aqCat(ranked[0]&&ranked[0][1])})`]]}
  else{const v0=euMean(ind,1990),ch=(v/v0-1)*100;r=[[`${fmt(v,ind)} <small style="font-size:.5em">${P.unit}</small>`,`Average of 88 cities, ${f}`],[`${ch>0?'+':''}${Math.round(ch)}%`,`Change since 1990`],sh==null?['–','No yearly WHO guideline for SO₂']:[`${Math.round(sh*100)}%`,`Land meeting the WHO guideline (${Math.min(...P.who.map(t=>t.v))} ${P.unit})`],[esc(ranked[0]?ranked[0][0].n:'–'),`Worst city: ${fmt(ranked[0]&&ranked[0][1],ind)} ${P.unit}`]]}
  $('reads').innerHTML=r.map(([b,s])=>`<div class="read"><b>${b}</b><span>${s}</span></div>`).join('');
- const ty=tlPair()[0];$('srcchip').textContent=srcText()+(ind!=='live'?` · photo ${ty}`:'');$('yearbig').textContent=frameLabel(ind,f);
+ TL.shown=null;updChip();$('yearbig').textContent=frameLabel(ind,f);
  $('ranktitle').textContent=ind==='live'?`Cities ranked, ${frameLabel('live',f).toLowerCase()}`:`Cities ranked by ${P.aqi?'air quality index':P.name}, ${f}`;
  const q=$('q').value.trim().toLowerCase();
  $('list').innerHTML=ranked.map((d,i)=>[d,i]).filter(([d])=>!q||d[0].n.toLowerCase().includes(q)||d[0].c.toLowerCase()===q).map(([d,i])=>{const c=colorFor(ind,d[1]);return `<li><button data-i="${M.cities.indexOf(d[0])}" aria-current="${sel===d[0]}"><span class="n">${i+1}</span><span>${esc(d[0].n)} <span class="n">${esc(d[0].c)}</span></span><span class="v" style="background:${c};color:${txtOn(c)}">${fmt(d[1],ind)}</span></button></li>`}).join('')||'<li class="note">No city matches.</li>'}
