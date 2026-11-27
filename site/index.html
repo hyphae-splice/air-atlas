@@ -25,6 +25,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-weight:500;margin:0}
 h1{font-size:clamp(26px,3vw,40px);line-height:1.08;text-wrap:balance;max-width:30ch}
+.logo{margin:0;line-height:0}.logo svg{height:clamp(54px,6vw,72px);width:auto;max-width:100%;color:var(--ink);overflow:visible}
 h2{font-size:24px;line-height:1.15}
 .band{padding:clamp(18px,2.6vw,36px) max(3vw,14px)}
 .wrap{max-width:1440px;margin:0 auto}
@@ -47,8 +48,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ptr);outline-of
 .yearbig{position:absolute;left:16px;top:10px;font-size:clamp(44px,6vw,84px);font-weight:500;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink);text-shadow:0 1px 0 color-mix(in srgb,var(--bg) 70%,transparent);pointer-events:none}
 .srcchip{position:absolute;left:18px;top:clamp(58px,7vw,98px);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--panel) 90%,transparent);color:var(--mute);pointer-events:none;max-width:calc(100% - 90px)}
 .zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
-.zoom button.fire{color:#ff6a00;font-size:15px}.zoom button.fire[aria-pressed=false]{color:var(--mute);opacity:.6}.zoom button.fire[hidden]{display:none}
 .zoom button{width:40px;height:40px;border-radius:6px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);font:500 18px Geist,sans-serif;cursor:pointer}
+.foot{border-top:1px solid var(--rule)}.foot h2{font-size:18px}.links{font-size:14px;line-height:2;color:var(--mute)}.links a{color:var(--ink)}
+.steps,.refs{padding-left:20px;margin:8px 0}.steps li,.refs li{margin-bottom:8px}.refs{font-size:13.5px;color:var(--mute)}.refs a{color:inherit}
 .legend{position:absolute;left:12px;bottom:12px;width:min(470px,calc(100% - 24px));background:color-mix(in srgb,var(--panel) 92%,transparent);border-radius:6px;padding:8px 12px 4px}
 .legend .t{font-size:12.5px;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
 .lbar{position:relative;height:11px;border-radius:2px;margin:6px 0 18px}
@@ -70,6 +72,13 @@ details summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;alig
 #cityfig{position:relative;height:180px;margin-top:8px}
 #cityfig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .rank{display:flex;flex-direction:column;flex:1}
+.emis{border-top:1px solid var(--rule);margin-top:12px;padding-top:10px}
+.emh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;font-weight:500}
+.seg{display:flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;flex:none}
+.seg button{font:500 12px Geist,sans-serif;border:0;background:none;color:var(--mute);padding:4px 7px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+#emfig{position:relative;height:118px;margin-top:6px}#emfig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.emleg{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:11.5px;color:var(--mute);margin-top:4px}.emleg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
 .rank input{font:inherit;font-size:16px;width:100%;padding:9px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);margin:8px 0}
 .list{overflow:auto;max-height:340px;margin:0;padding:0;list-style:none}
 .list li button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;padding:7px 4px;border-bottom:1px solid var(--rule);cursor:pointer;font-size:14.5px}
@@ -95,23 +104,31 @@ a{color:inherit;text-underline-offset:3px}
 .res{position:absolute;right:10px;bottom:12px;font-size:12px;padding:3px 8px;border-radius:999px;background:color-mix(in srgb,var(--panel) 90%,transparent);color:var(--mute);pointer-events:none}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .acts button{font:inherit;font-size:14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
-.copied{font-size:13px;color:var(--mute);align-self:center}
-.fallback{width:100%;height:120px;font:12px/1.4 ui-monospace,monospace;margin-top:8px;display:none}
 .days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
 .days div{border-radius:6px;padding:8px 4px;text-align:center;font-size:12.5px;line-height:1.3}
 .days b{display:block;font-size:20px;font-weight:500}
-@media(max-width:600px){.res{bottom:auto;top:62px;right:58px}}
+@media(max-width:600px){.res{bottom:auto;top:calc(clamp(58px,7vw,98px) + 30px);left:18px;right:auto}}
 </style>
 <link rel="preload" href="meta.json" as="fetch" crossorigin>
-<link rel="preload" href="b/aqi.png" as="fetch" crossorigin>
+<link rel="preload" href="b/pm.png" as="fetch" crossorigin>
 <link rel="preload" href="borders.topo.json" as="fetch" crossorigin>
 <script>
 document.querySelectorAll('link[media=print]').forEach(l=>{if(l.sheet)l.media='all';else l.addEventListener('load',()=>l.media='all')});new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <section class="band"><div class="wrap">
- <h1>Europe's air is much cleaner than in 1990, but almost nowhere meets the WHO's health guidelines</h1>
- <p class="lede">Press play to watch 35 years of air pollution across Europe, or switch to <b>Today &amp; forecast</b> for the next three days. Zoom in for more detail: down to 1 km for 2024. Click any city to see its history.</p>
+ <h1 class="logo"><svg viewBox="0 0 470 72" role="img" aria-labelledby="logot"><title id="logot">Europe's Air since 1990</title>
+  <defs><clipPath id="lgc"><rect x="2" y="6" width="60" height="60" rx="14"/></clipPath></defs>
+  <g clip-path="url(#lgc)"><rect x="2" y="6" width="60" height="60" fill="#4c1736"/>
+   <path d="M-4 22 C10 12 22 30 36 20 S58 12 68 18 V-4 H-4Z" fill="#1f7a55"/>
+   <path d="M-4 34 C10 24 22 42 36 32 S58 24 68 30 V18 C58 12 50 10 36 20 S10 12 -4 22Z" fill="#5dbb6c"/>
+   <path d="M-4 46 C10 36 22 54 36 44 S58 36 68 42 V30 C58 24 50 22 36 32 S10 24 -4 34Z" fill="#d4d64a"/>
+   <path d="M-4 58 C10 48 22 66 36 56 S58 48 68 54 V42 C58 36 50 34 36 44 S10 36 -4 46Z" fill="#ec6b33"/>
+   <path d="M-4 70 C10 60 22 78 36 68 S58 60 68 66 V54 C58 48 50 46 36 56 S10 48 -4 58Z" fill="#c92f3f"/></g>
+  <text x="78" y="44" font-family="Geist,system-ui,sans-serif" font-size="38" font-weight="600" letter-spacing="-1" fill="currentColor">Europe’s Air</text>
+  <text x="80" y="64" font-family="Geist,system-ui,sans-serif" font-size="12.5" font-weight="500" letter-spacing="3.2" fill="currentColor" opacity=".62">SINCE 1990 · PM2.5 · NO₂ · OZONE</text>
+ </svg></h1>
+ <p class="lede">Press play to watch 35 years of air pollution across Europe, or switch to <b>Today &amp; forecast</b> for the next three days. Zoom in for more detail: down to 1 km for 2024, and 100 m for NO₂ around big cities. Pick a city on the map or in the ranking to see its history.</p>
  <div class="reads" id="reads"></div>
  <div class="ctrl"><div class="chips" role="group" aria-label="Indicator" id="chips"></div></div>
  <div class="main">
@@ -121,7 +138,7 @@ document.querySelectorAll('link[media=print]').forEach(l=>{if(l.sheet)l.media='a
     <canvas id="map" aria-label="Heat map of air pollution in Europe"></canvas>
     <div class="yearbig" id="yearbig" aria-live="polite">2024</div>
     <div class="srcchip" id="srcchip"></div>
-    <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset" aria-label="Reset view">⟲</button><button id="firebtn" class="fire" aria-pressed="true" aria-label="Show satellite fire detections" title="Satellite fire detections (NASA FIRMS)">▲</button></div>
+    <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset" aria-label="Reset view">⟲</button></div>
     <div class="legend"><div class="t"><span id="lgt"></span><span id="lgs"></span></div><div class="lbar" id="lbar"></div></div>
     <div class="res" id="res">20 km</div>
     <div class="tip" id="tip"></div>
@@ -135,9 +152,9 @@ document.querySelectorAll('link[media=print]').forEach(l=>{if(l.sheet)l.media='a
   </div>
   <div class="side">
    <div class="card"><h3 id="cityname">London</h3><div class="sub" id="citysub"></div><div id="cityfig"><svg id="citysvg"></svg></div><div class="days" id="days" hidden></div>
-    <div class="acts"><button id="copydata">Copy this city's data</button><span class="copied" id="copied" aria-live="polite"></span></div>
-    <textarea class="fallback" id="fallback" readonly aria-label="City data to copy"></textarea>
-    <p class="note">The page address follows what you're looking at, so a link copied from Share opens this layer, year and city.</p></div>
+    <div class="emis" id="emis"><div class="emh"><span id="emtitle">What the country emits</span><div class="seg" id="emsp" role="group" aria-label="Pollutant emitted">
+      <button data-s="nox">NOₓ</button><button data-s="so2">SO₂</button><button data-s="nh3">NH₃</button><button data-s="bc">Soot</button></div></div>
+     <div id="emfig"><svg id="emsvg" aria-label="Emissions by sector"></svg></div><div class="emleg" id="emleg"></div><p class="note" id="emnote"></p></div></div>
    <div class="card rank"><h3 id="ranktitle">Cities ranked</h3><input id="q" type="search" placeholder="Find a city" aria-label="Find a city"><ul class="list" id="list"></ul></div>
   </div>
  </div>
@@ -156,23 +173,14 @@ document.querySelectorAll('link[media=print]').forEach(l=>{if(l.sheet)l.media='a
    <p>The daily worst hour on the <b>European Air Quality Index</b>, the scale the EEA uses for day-to-day air: yesterday, today and the next three days. It comes from the CAMS European forecast and is refreshed every morning.</p>
    <p>It's a different scale from the yearly index above. Short spells matter for it, and in winter its PM2.5 limits are looser than the WHO yearly guideline.</p>
    <p><b>Squares</b> on yesterday and today are official stations: their last 24 hours of measurements, scored on the same index. <b>Small dots</b> are citizen sensors (Sensor.Community) showing PM2.5. Cheap sensors read high in fog and humid weather.</p>
-   <p><b>Orange triangles</b> are fires seen by satellite in the last 48 hours. Smoke from big fires can raise PM2.5 far downwind.</p>
   </div>
   <div>
    <h3>What you're looking at</h3>
    <p><b>Colours</b> show pollution levels: green meets the WHO guideline, then yellow, orange, red and purple as pollution rises. <b>Squares</b> are measurements from official monitoring stations. <b>Dots</b> are 88 major cities.</p>
    <p><b>Zooming in</b> sharpens the map from 20 km squares to 5 km (PM2.5, NO₂ and the index) or 10 km (PM10, ozone, SO₂). For 2024 it goes down to 1 km, and for NO₂ around the 88 cities down to 100 m, street by street. The label in the corner shows the current detail.</p>
-   <p><b>Orange triangles</b> on the PM2.5, PM10 and index maps are fires seen by satellite that year (2001–2024); bigger means more fire. The ▲ button hides them.</p>
    <p><b>The background</b> is a satellite photo of that year (2022 is shown for 2023–24). It sharpens as you zoom: about 1 km across Europe, and about 30 m around the 88 cities (2022 photo). The label at the top says which year's photo you're seeing.</p>
   </div>
  </div>
-</div></section>
-
-<section class="band" style="border-top:1px solid var(--rule)"><div class="wrap">
- <h2>How accurate is it?</h2>
- <p class="lede">The map has been checked against thousands of real monitoring stations that weren't used to build it. Background stations away from busy roads are the fair comparison, because each map square averages a wide area.</p>
- <div class="scroll"><table class="stack" id="valtable"></table></div>
- <p class="note">Striped years on the timeline come from a computer model rather than satellites. They are less certain, especially PM2.5 before 1998, when almost no monitors measured it. The 1 km detail is satellite-based and is best for comparing neighbourhoods within a city. The 100 m NO₂ street map is an estimate from roads and land use, tested on cities it never saw: it cuts the typical error at monitors from <span id="cv1">9.3</span> to <span id="cv2">7.0</span> µg/m³, and at roadside monitors it removes most of the satellite's under-reading. It still misses things it can't see, such as traffic volume, street canyons and ports. Forecasts are model predictions and can miss local events.</p>
 </div></section>
 
 <section class="band" style="border-top:1px solid var(--rule)"><div class="wrap">
@@ -180,17 +188,47 @@ document.querySelectorAll('link[media=print]').forEach(l=>{if(l.sheet)l.media='a
  <div class="cols">
   <div><p><b>Satellite-based maps:</b> PM2.5 from 1998 and NO₂ from 2005 at about 1 km (Washington University ACAG datasets, combining satellite data, a chemistry model and ground monitors).</p>
    <p><b>Model years:</b> before that, and for PM10, ozone and SO₂, the EMEP model (the official European air pollution model), adjusted to match the satellites and monitors.</p></div>
-  <div><p><b>Stations:</b> European Environment Agency measurements, 1990–2023, plus the EMEP rural network. Stations that closed before 2015 are shown only where their location could be found (about half).</p>
+  <div><p><b>Stations:</b> European Environment Agency measurements, 1990–2024, the EMEP rural network, and UK DEFRA (AURN) sites, which the EEA set lacks after 2020. Stations that closed before 2015 are shown only where their location could be found (about half).</p>
    <p><b>Today &amp; forecast:</b> Copernicus Atmosphere Monitoring Service (CAMS) European forecast via Open-Meteo, and Sensor.Community citizen sensors. Updated <span id="fetched">daily</span>.</p>
    <p><b>Street-level NO₂:</b> roads from OpenStreetMap (via Overture Maps), land cover from ESA WorldCover, trained on EEA stations 2021–2023.</p>
-   <p><b>Fires:</b> NASA FIRMS (MODIS yearly, VIIRS for the last 48 hours).</p>
    <p><b>Imagery:</b> Google Earth Timelapse (Google, Landsat, Copernicus), CC‑BY 4.0, via Google Earth Engine.</p></div>
   <div><details><summary>Technical details</summary>
-   <p class="note">PM2.5: ACAG SatPM2.5 V6.GL.03 (1998–2024, 0.01°). NO₂: ACAG SatNO₂ V4.GL.01 (2005–2024, 0.01°, monthly → annual with ≥ 9 months, 1 ppb = 1.88 µg/m³). EMEP MSC‑W rv5.8 (2026 reporting), scaled cell by cell to the satellite products in 1998–99 (PM2.5) and 2005–06 (NO₂). PM10 and ozone are corrected with a smooth field fitted to 2015–2019 EEA background stations. Ozone is WHO's peak-season metric. SO₂ is uncorrected. Index breakpoints are 50/100/150/200/250 at the WHO guideline and interim targets 4–1: PM2.5 5/10/15/25/35, PM10 15/20/30/50/70, NO₂ 10/15/20/30/40 (15 is halfway, since WHO has no NO₂ interim target 4). The index reaches 300 at PM2.5 50, PM10 100 or NO₂ 60. Detail levels are 0.2° → 0.05° (0.1° for EMEP-only layers) → 0.01° tiles for 2024. Forecast: CAMS Europe ensemble on a 0.75° land grid, the daily maximum of hourly European AQI (0–20 good … above 100 extremely poor). Sensors: outdoor PM2.5, 24‑hour means. Stations: EEA AirBase 1990–2012 and e‑Reporting 2013–2023 (≥ 75% coverage), EMEP TFMM rural set 1990–2012. Live stations: EEA up-to-date (E2a, unverified) hourly data, 24‑hour means of PM2.5, PM10, NO₂ and O₃ scored on EEA index bands (which are set for hourly NO₂ and O₃, so 24‑hour means read lower). Street-level NO₂: gradient-boosted land-use regression on log NO₂ at 20 m, averaged to 100 m, in a 28 km window round each city. Predictors: road length by class (motorway/trunk, primary/secondary, tertiary, local) within 25–1000 m and distance to the nearest major road (Overture 2026-11-18), built-up and green fraction within 300 m and 1 km (WorldCover 2021), satellite NO₂ at 1 km and 5 km, location and year. Trained on <span id="cvn">1,691</span> station-years at 670 stations of every type; five-fold cross-validation holding out whole cities. Applied to 2024 satellite NO₂, feathered into the 1 km map at the window edge. Fires: FIRMS MCD14 (MODIS Collection 6.1) fire pixel-days per 0.2° square per year, shown where ≥ 200 (about half of all detections; small farm burns are left out); VIIRS NOAA‑20 375 m detections binned to 0.05°.</p>
-   <p class="note"><a href="https://sites.wustl.edu/acag/datasets/surface-pm2-5/">ACAG</a> · <a href="https://emep.int/mscw/mscw_ydata.html">EMEP</a> · <a href="https://atmosphere.copernicus.eu/">CAMS</a> · <a href="https://open-meteo.com/en/docs/air-quality-api">Open-Meteo</a> · <a href="https://sensor.community/">Sensor.Community</a> · <a href="https://eeadmz1-downloads-webapp.azurewebsites.net/">EEA download service</a> · <a href="https://zenodo.org/records/17085064">EEA stations 2015–2023</a> · <a href="https://www.who.int/publications/i/item/9789240034228">WHO guidelines 2021</a> · <a href="https://earthengine.google.com/timelapse/">Earth Timelapse</a> · <a href="https://overturemaps.org/">Overture Maps</a> / <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://esa-worldcover.org/">ESA WorldCover</a> · <a href="https://firms.modaps.eosdis.nasa.gov/">NASA FIRMS</a> · Natural Earth</p></details></div>
+   <p class="note">PM2.5: ACAG SatPM2.5 V6.GL.03 (1998–2024, 0.01°). NO₂: ACAG SatNO₂ V4.GL.01 (2005–2024, 0.01°, monthly → annual with ≥ 9 months, 1 ppb = 1.88 µg/m³). EMEP MSC‑W rv5.8 (2026 reporting), scaled cell by cell to the satellite products in 1998–99 (PM2.5) and 2005–06 (NO₂). Ozone is WHO's peak-season metric. <b>Station correction (all layers, every year):</b> corrected = map × exp(R), where R is a smooth surface of log(measured ÷ map) at that year's background stations (rural, suburban and urban background; traffic and industrial sites excluded), with Gaussian distance weights and shrinkage towards no correction where stations are sparse. For NO₂, ozone and SO₂, rural and urban stations are corrected separately and merged by population density (GPW v4.11, 2020: rural below 100, urban above 500 inhabitants/km²), following the EEA practice of mapping rural and urban areas separately. The weighting distance (40–300 km), shrinkage and an optional Europe-wide bias term were chosen per pollutant by spatial block cross-validation (2° × 2° blocks, five folds); the chosen settings and all test results are in the method notes on GitHub. Corrections are capped at a factor of 3. Index breakpoints are 50/100/150/200/250 at the WHO guideline and interim targets 4–1: PM2.5 5/10/15/25/35, PM10 15/20/30/50/70, NO₂ 10/15/20/30/40 (15 is halfway, since WHO has no NO₂ interim target 4). The index reaches 300 at PM2.5 50, PM10 100 or NO₂ 60. Detail levels are 0.2° → 0.05° (0.1° for EMEP-only layers) → 0.01° tiles for 2024. Forecast: CAMS Europe ensemble on a 0.75° land grid, the daily maximum of hourly European AQI (0–20 good … above 100 extremely poor). Sensors: outdoor PM2.5, 24‑hour means. Stations: EEA AirBase 1990–2012 and e‑Reporting 2013–2023 (≥ 75% coverage), EMEP TFMM rural set 1990–2012. Live stations: EEA up-to-date (E2a, unverified) hourly data, 24‑hour means of PM2.5, PM10, NO₂ and O₃ scored on EEA index bands (which are set for hourly NO₂ and O₃, so 24‑hour means read lower). Street-level NO₂: gradient-boosted land-use regression on log NO₂ at 20 m, averaged to 100 m, in a 28 km window round each city. Predictors: road length by class (motorway/trunk, primary/secondary, tertiary, local) within 25–1000 m and distance to the nearest major road (Overture 2026-11-18), built-up and green fraction within 300 m and 1 km (WorldCover 2021), satellite NO₂ at 1 km and 5 km, location and year. Trained on <span id="cvn">1,691</span> station-years at 670 stations of every type; five-fold cross-validation holding out whole cities. Applied to 2024 satellite NO₂, feathered into the 1 km map at the window edge.</p></details></div>
  </div>
 </div></section>
 
+<section class="band" style="border-top:1px solid var(--rule)"><div class="wrap">
+ <h2>Method and references</h2>
+ <div class="cols">
+  <div><h3>How the map is built</h3>
+   <ol class="steps"><li>For each year, start from the best available map: satellite-based estimates where they exist (PM2.5 from 1998, NO₂ from 2005), otherwise the EMEP model, scaled to match the satellites in the years both exist.</li>
+   <li>Correct that year's map with that year's measurements from monitoring stations away from busy roads. This is the same idea as the EEA's official air quality maps (regression, interpolation of the leftover differences, and separate rural and urban maps).</li>
+   <li>Test every step on stations in regions left out of the fit, and keep a step only if it lowers the error there.</li>
+   <li>Publish the remaining error, by period, by kind of area and by distance from the nearest monitor: hover the map to see it for any place, and see the method notes on GitHub for the full tables.</li></ol></div>
+  <div><h3>What is measured and what is estimated</h3>
+   <p><b>Measured:</b> the squares, which are individual monitoring stations.</p>
+   <p><b>Estimated from satellites and monitors:</b> PM2.5 from 1998 and NO₂ from 2005, at 1 km.</p>
+   <p><b>Estimated from a model and monitors:</b> PM2.5 before 1998, NO₂ before 2005, and PM10, ozone and SO₂ in every year. These are the striped years on the timeline for PM2.5 and NO₂.</p>
+   <p><b>Statistical estimate:</b> the 100 m NO₂ street map. <b>Forecast:</b> the Today tab.</p></div>
+  <div><h3>References</h3>
+   <ol class="refs">
+    <li>Shen S, Li C, van Donkelaar A, Jacobs N, Wang C, Martin RV (2024). Enhancing global estimation of fine particulate matter concentrations by including geophysical a priori information in deep learning. <i>ACS ES&amp;T Air</i>. <a href="https://doi.org/10.1021/acsestair.3c00054">doi:10.1021/acsestair.3c00054</a> (method of the SatPM2.5 V6 maps)</li>
+    <li>Cooper MJ, Martin RV, Hammer MS et al. (2022). Global fine-scale changes in ambient NO₂ during COVID-19 lockdowns. <i>Nature</i> 601, 380–387. <a href="https://doi.org/10.1038/s41586-021-04229-0">doi:10.1038/s41586-021-04229-0</a> (method of the satellite NO₂ maps)</li>
+    <li>Simpson D et al. (2012). The EMEP MSC-W chemical transport model – technical description. <i>Atmos. Chem. Phys.</i> 12, 7825–7865. <a href="https://doi.org/10.5194/acp-12-7825-2012">doi:10.5194/acp-12-7825-2012</a></li>
+    <li>Horálek J et al. European air quality maps (annual ETC reports), regression – interpolation – merging mapping, e.g. <a href="https://www.eionet.europa.eu/etcs/etc-he/products/etc-he-products/etc-he-reports/etc-he-report-2024-4-air-quality-maps-of-eea-member-and-cooperating-countries-for-2022-pm10-pm2-5-o3-no2-nox-and-bap-spatial-estimates-and-their-uncertainties">ETC HE Report 2024/4</a> (maps for 2022)</li>
+    <li>Roberts DR et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. <i>Ecography</i> 40, 913–929. <a href="https://doi.org/10.1111/ecog.02881">doi:10.1111/ecog.02881</a></li>
+    <li>Vienneau D et al. (2013). Western European land use regression incorporating satellite- and ground-based measurements of NO₂ and PM10. <i>Environ. Sci. Technol.</i> 47, 13555–13564. <a href="https://doi.org/10.1021/es403089q">doi:10.1021/es403089q</a></li>
+    <li>de Hoogh K et al. (2016). Development of West-European PM2.5 and NO₂ land use regression models incorporating satellite-derived and chemical transport modelling data. <i>Environ. Res.</i> 151, 1–10. <a href="https://doi.org/10.1016/j.envres.2016.07.005">doi:10.1016/j.envres.2016.07.005</a></li>
+    <li>World Health Organization (2021). <a href="https://www.who.int/publications/i/item/9789240034228">WHO global air quality guidelines</a>.</li>
+    <li>CIESIN (2018). Gridded Population of the World, v4.11: population density. NASA SEDAC.</li>
+    <li>Hoesly R, Smith SJ et al. (2024). CEDS v_2024_07_08 release emission data. Zenodo. <a href="https://doi.org/10.5281/zenodo.12803197">doi:10.5281/zenodo.12803197</a></li>
+   </ol></div>
+ </div>
+</div></section>
+
+<footer class="band foot"><div class="wrap"><h2>Data, sources and code</h2>
+ <p class="links"><a href="https://sites.wustl.edu/acag/datasets/surface-pm2-5/">ACAG</a> · <a href="https://emep.int/mscw/mscw_ydata.html">EMEP</a> · <a href="https://atmosphere.copernicus.eu/">CAMS</a> · <a href="https://open-meteo.com/en/docs/air-quality-api">Open-Meteo</a> · <a href="https://sensor.community/">Sensor.Community</a> · <a href="https://eeadmz1-downloads-webapp.azurewebsites.net/">EEA download service</a> · <a href="https://zenodo.org/records/17085064">EEA stations 2015–2023</a> · <a href="https://www.who.int/publications/i/item/9789240034228">WHO guidelines 2021</a> · <a href="https://earthengine.google.com/timelapse/">Earth Timelapse</a> · <a href="https://overturemaps.org/">Overture Maps</a> / <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://esa-worldcover.org/">ESA WorldCover</a> · Natural Earth · <a href="https://uk-air.defra.gov.uk/">UK-AIR (DEFRA)</a> · <a href="https://www.ceds-community.org/">CEDS emissions</a> · <a href="https://sedac.ciesin.columbia.edu/data/collection/gpw-v4">GPW population</a> · <a href="https://github.com/hyphae-splice/europe-air-map">Source code and method notes on GitHub</a></p>
+</div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script>
@@ -209,10 +247,10 @@ const IND={
  so2:{name:'SO₂',long:'SO₂ annual mean',unit:'µg/m³',who:[],marks:[{v:20,l:'EU ecosystem limit 20'}],stops:[[0,0],[3,1],[8,2],[14,3],[20,4],[35,5],[60,6],[100,7]],max:60},
  live:{name:'Today & forecast',long:'European Air Quality Index, worst hour of the day',unit:'',who:[{v:20,l:'20'},{v:40,l:'40'},{v:60,l:'60'},{v:80,l:'80'},{v:100,l:'100'}],stops:[[0,1],[20,1],[40,2],[60,3],[80,4],[100,5],[130,6]],max:120,live:true}
 };
-const ORDER=['aqi','pm','no2','pm10','o3','so2','live'];
+const ORDER=['pm','no2','pm10','o3','so2','aqi','live'];
 const SRCL={sat:'Satellite-based estimate',emep:'Model estimate (EMEP, calibrated)'};
 const POLN={pm:'PM2.5',pm10:'PM10',no2:'NO₂'};
-let M,LIVE=null,BASE={},D1={},D2={},ST={},land,border,proj,zoomT=d3.zoomIdentity,ind='aqi',frame=2024,tween=null,sel=null,lut={},playing=false,raf=0,ready=false;
+let M,LIVE=null,BASE={},D1={},D2={},ST={},land,border,proj,zoomT=d3.zoomIdentity,ind='pm',frame=2024,tween=null,sel=null,lut={},playing=false,raf=0,ready=false;
 const cv=$('map'),ctx=cv.getContext('2d'),box=$('mapbox'),tip=$('tip');
 let gesturing=false,rz={k:1,x:0,y:0},W=0,H=0,DPR=1,RS=0.5,look=null,img=null,off=document.createElement('canvas'),octx=off.getContext('2d');
 const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
@@ -255,10 +293,27 @@ function needD3(a){if(d3Busy[a]||D3['a'+a])return;d3Busy[a]=1;pngBytes(`d3/no2_$
 function viewBox(){const p=curProj(),pts=[];for(let i=0;i<=6;i++)for(let j=0;j<=6;j++){const ll=p.invert([W*j/6,H*i/6]);if(ll)pts.push(ll)}if(!pts.length)return null;
  const la=pts.map(x=>x[1]),lo=pts.map(x=>x[0]);return [Math.min(...lo),Math.max(...lo),Math.min(...la),Math.max(...la)]}
 function d3Visible(){const c=M.d3,b=viewBox();if(!c||!b)return [];return Object.entries(c.cities).filter(([i,g])=>g.lon0<b[1]&&g.lon0+g.dlon*g.nx>b[0]&&g.lat0<b[3]&&g.lat0+g.dlat*g.ny>b[2])}
-let FIRE=null,fireOn=true,OFFI=null;
-function loadFires(){if(FIRE)return;FIRE={};fetch('fires.json').then(r=>r.json()).then(j=>{const g=j.g;FIRE.y={};for(const y in j.y){const a=j.y[y],o=[];for(let i=0;i<a.length;i+=2){const r=Math.floor(a[i]/g.nx),c=a[i]%g.nx;o.push(+(g.lat0-(r+.5)*g.d).toFixed(2),+(g.lon0+(c+.5)*g.d).toFixed(2),a[i+1])}FIRE.y[y]=o}draw()}).catch(()=>{});fetch('fires_now.json').then(r=>r.json()).then(j=>{FIRE.recent=j;if(ind==='live')draw()}).catch(()=>{})}
-const FIRE_TABS=['pm','pm10','aqi','live'];
-function firesNow(){if(!fireOn||!FIRE||!FIRE_TABS.includes(ind))return null;if(ind==='live')return FIRE.recent?FIRE.recent.p:null;return FIRE.y&&FIRE.y[frame]||null}
+let OFFI=null,flyTo=()=>{},CEDS=null,emSp=null;
+/* country emissions by sector (CEDS), stacked areas, 1990-2022 */
+const EMC=['#3b4a6b','#7a6a58','#d06b2d','#2f8f9d','#c9a227','#6a9a3f','#9a9aa3'],EMN={nox:'NOₓ',so2:'SO₂',nh3:'ammonia (NH₃)',bc:'soot (black carbon)'};
+const CN={AL:'Albania',AT:'Austria',BA:'Bosnia and Herzegovina',BE:'Belgium',BG:'Bulgaria',BY:'Belarus',CH:'Switzerland',CY:'Cyprus',CZ:'Czechia',DE:'Germany',DK:'Denmark',EE:'Estonia',ES:'Spain',FI:'Finland',FR:'France',GB:'the UK',GR:'Greece',HR:'Croatia',HU:'Hungary',IE:'Ireland',IS:'Iceland',IT:'Italy',LT:'Lithuania',LU:'Luxembourg',LV:'Latvia',MD:'Moldova',ME:'Montenegro',MK:'North Macedonia',MT:'Malta',NL:'the Netherlands',NO:'Norway',PL:'Poland',PT:'Portugal',RO:'Romania',RS:'Serbia',RU:'Russia',SE:'Sweden',SI:'Slovenia',SK:'Slovakia',TR:'Türkiye',UA:'Ukraine'};
+function emDefault(){return ind==='so2'?'so2':(ind==='pm'||ind==='pm10')?'bc':'nox'}
+function emChart(){const el=$('emis');if(!CEDS){if(CEDS===null){CEDS=false;fetch('ceds.json').then(r=>r.json()).then(j=>{CEDS=j;emChart()}).catch(()=>{el.hidden=true})}return}
+ const c=sel,d=c&&CEDS.c[c.c];if(!d){el.hidden=true;return}el.hidden=false;const sp=emSp||emDefault();
+ document.querySelectorAll('#emsp button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===sp));
+ const rows=d[sp],Y=CEDS.years,svg=d3.select('#emsvg'),w=$('emsvg').clientWidth,h=$('emsvg').clientHeight;if(!w||!h)return;svg.selectAll('*').remove();
+ const tot=Y.map((_,i)=>rows.reduce((a,r)=>a+r[i],0)),x=d3.scaleLinear().domain([Y[0],Y[Y.length-1]]).range([30,w-4]),y=d3.scaleLinear().domain([0,d3.max(tot)*1.05||1]).range([h-16,4]).nice();
+ const st=d3.stack().keys(rows.map((_,i)=>i))(Y.map((yy,i)=>Object.fromEntries(rows.map((r,j)=>[j,r[i]]))));
+ svg.selectAll('path').data(st).join('path').attr('fill',(_,i)=>EMC[i]).attr('opacity',.92).attr('d',d3.area().x((_,i)=>x(Y[i])).y0(v=>y(v[0])).y1(v=>y(v[1])));
+ const ax=svg.append('g').attr('font-size',10.5).attr('fill',cssc('--mute'));
+ [1990,2000,2010,2022].forEach(t=>ax.append('text').attr('x',x(t)).attr('y',h-3).attr('text-anchor',t===1990?'start':t===2022?'end':'middle').text(t));
+ y.ticks(3).forEach(t=>{ax.append('text').attr('x',26).attr('y',y(t)+3.5).attr('text-anchor','end').text(t>=1000?(t/1000)+'k':t);svg.append('line').attr('x1',30).attr('x2',w-4).attr('y1',y(t)).attr('y2',y(t)).attr('stroke',cssc('--rule')).attr('stroke-width',.6).lower()});
+ if(frame>=Y[0]&&frame<=Y[Y.length-1]&&ind!=='live')svg.append('line').attr('x1',x(frame)).attr('x2',x(frame)).attr('y1',4).attr('y2',h-16).attr('stroke','#ff4f00').attr('stroke-width',1.5);
+ const last=Y.length-1,ch=Math.round((tot[last]/tot[0]-1)*100),drops=rows.map((r,i)=>[i,r[0]-r[last]]).sort((a,b)=>b[1]-a[1]);
+ $('emtitle').textContent=`What ${CN[c.c]||c.c} emits`;
+ $('emleg').innerHTML=CEDS.sectors.map((n,i)=>`<span><i style="background:${EMC[i]}"></i>${esc(n)}</span>`).join('');
+ const big=drops[0][1]>0?` Most of the change came from ${CEDS.sectors[drops[0][0]].toLowerCase()}.`:'';
+ $('emnote').textContent=`${EMN[sp][0].toUpperCase()+EMN[sp].slice(1)} emissions ${ch<0?'fell':'rose'} ${Math.abs(ch)}% from 1990 to 2022 (${Math.round(tot[0]).toLocaleString('en-GB')} → ${Math.round(tot[last]).toLocaleString('en-GB')} thousand tonnes a year).${big} Source: CEDS.`}
 function stationEAQI(r){const B={pm:[0,10,20,25,50,75,800],pm10:[0,20,40,50,100,150,1200],no2:[0,40,90,120,230,340,1000],o3:[0,50,100,130,240,380,800]},I=[0,20,40,60,80,100,500];let m=null;
  for(const k in B){const v=r[k];if(v==null)continue;const b=B[k];let x=500;for(let i=1;i<b.length;i++)if(v<=b[i]){x=I[i-1]+(v-b[i-1])/(b[i]-b[i-1])*(I[i]-I[i-1]);break}m=m==null?x:Math.max(m,x)}return m}
 function loadOfficial(){if(OFFI)return;OFFI=[];fetch('stations_now.json').then(r=>r.json()).then(j=>{OFFI=j.stations.map(([la,lo,typ,pm,pm10,no2,o3,t])=>{const r={pm,pm10,no2,o3,t,typ};return [la,lo,stationEAQI(r),'official',r]}).filter(x=>x[2]!=null);OFFI.fetched=j.fetched;if(ind==='live')draw()}).catch(()=>{})}
@@ -284,7 +339,7 @@ function visibleTiles(){const p=curProj(),c=M.d2,pts=[];for(let i=0;i<=8;i++)for
 
 /* ---------- projection + raster ---------- */
 function resize(){const r=box.getBoundingClientRect();W=r.width;H=r.height;DPR=Math.min(2,devicePixelRatio||1);cv.width=W*DPR;cv.height=H*DPR;
- const sm=W<600,lg=document.querySelector('.legend'),tp=sm?($('srcchip').offsetTop+$('srcchip').offsetHeight+4):10,bt=sm?lg.offsetHeight+18:10;
+ const sm=W<600,lg=document.querySelector('.legend'),tp=sm?($('res').offsetTop+$('res').offsetHeight+4):10,bt=sm?lg.offsetHeight+18:10;
  proj=d3.geoAzimuthalEqualArea().rotate([-12,-53]).fitExtent([[sm?6:10,tp],[W-(sm?52:10),H-bt]],{type:'MultiPoint',coordinates:[[-24,64],[-11,37],[5,35.5],[38,36],[44,45],[42,62],[28,70.5],[-10,58]]});gesturing=false;cv.style.transform='';rz={k:zoomT.k,x:zoomT.x,y:zoomT.y};buildLook();draw()}
 function curProj(){return d3.geoAzimuthalEqualArea().rotate(proj.rotate()).scale(proj.scale()*zoomT.k).translate([proj.translate()[0]*zoomT.k+zoomT.x,proj.translate()[1]*zoomT.k+zoomT.y])}
 /* Inverse projection on a coarse grid (every 4th pixel), bilinearly interpolated: ~16x fewer invert() calls. */
@@ -364,11 +419,7 @@ function draw(){if(!ready||!look||gesturing)return;if(ind!=='live'&&!BASE[ind])r
  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
  paintBack(pa);
  ctx.drawImage(off,0,0,W,H);ctx.strokeStyle=cssc('--border');ctx.lineWidth=zoomT.k>4?1:.7;ctx.stroke(look.borderP);
- const k=zoomT.k,isLive=ind==='live',fz=firesNow();
- if(fz){const key=fz.length+'|'+frame+'|'+ind+'|'+(look&&look.w)+'|'+zoomT.k+'|'+zoomT.x+'|'+zoomT.y;if(!look.fireP||look.fireK!==key){const P2=new Path2D();
-  for(let i=0;i<fz.length;i+=3){const n=fz[i+2],xy=p([fz[i+1],fz[i]]);if(!xy||xy[0]<-5||xy[1]<-5||xy[0]>W+5||xy[1]>H+5)continue;const r=isLive?(k>3?4:3):Math.min(7,1.4+Math.sqrt(n)*.085)*(k>3?1.3:1);
-   P2.moveTo(xy[0],xy[1]-r);P2.lineTo(xy[0]+r*.9,xy[1]+r*.6);P2.lineTo(xy[0]-r*.9,xy[1]+r*.6);P2.closePath()}look.fireP=P2;look.fireK=key}
-  ctx.fillStyle='#ff6a00';ctx.strokeStyle='rgba(60,0,0,.85)';ctx.lineWidth=.8;ctx.fill(look.fireP);ctx.stroke(look.fireP)}
+ const k=zoomT.k,isLive=ind==='live';
  let si=0;for(const [la,lo,v,typ] of stationsNow()){si++;const xy=p([lo,la]);if(!xy||xy[0]<-5||xy[1]<-5||xy[0]>W+5||xy[1]>H+5)continue;
   if(isLive&&typ==='official'){const sz=k>6?9:k>2.5?7:k>1.5?5:4;ctx.fillStyle=colorFor('live',v);ctx.fillRect(xy[0]-sz/2,xy[1]-sz/2,sz,sz);ctx.lineWidth=.8;ctx.strokeStyle='rgba(0,0,0,.65)';ctx.strokeRect(xy[0]-sz/2,xy[1]-sz/2,sz,sz)}
   else if(isLive){if(k<1.6&&si%5>1)continue;ctx.beginPath();ctx.arc(xy[0],xy[1],k>3?3:1.8,0,7);ctx.fillStyle=colorFor('live',sensorEAQI(v));ctx.fill()}
@@ -411,14 +462,14 @@ function scale(){const s=$('scalesvg'),Wd=s.clientWidth,Hd=s.clientHeight,fs=fra
  h+=`<line x1="0" x2="${Wd}" y1="${bot}" y2="${bot}" stroke="var(--ink)"/>`;const px=x(frame)+x.bandwidth()/2,ev=euMean(ind,frame);
  h+=`<line x1="${px}" x2="${px}" y1="2" y2="${bot+4}" stroke="#ff4f00" stroke-width="2"/><circle cx="${px}" cy="${yS(ev)}" r="4.5" fill="#ff4f00"/><text x="${Math.min(Wd-50,Math.max(50,px))}" y="12" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ff4f00">${esc(frameLabel(ind,frame))} · ${fmt(ev,ind)}</text>`;
  s.innerHTML=h;s._fs=fs;const sc=$('scale');sc.setAttribute('aria-label',ind==='live'?'Day':'Year');sc.setAttribute('aria-valuemin',0);sc.setAttribute('aria-valuemax',fs.length-1);sc.setAttribute('aria-valuenow',fs.indexOf(frame));sc.setAttribute('aria-valuetext',frameLabel(ind,frame))}
-function cityChart(){const c=sel;if(!c)return;const P=IND[ind],s=$('citysvg');$('cityname').textContent=`${c.n}, ${c.c}`;
+function cityChart(){const c=sel;if(!c)return;emChart();const P=IND[ind],s=$('citysvg');$('cityname').textContent=`${c.n}, ${c.c}`;
  if(ind==='live'){$('cityfig').hidden=true;const dd=$('days');dd.hidden=false;const f=frame;
   dd.innerHTML=[0,1,2,3,4].map(i=>{const v=c.live.eaqi[i],col=colorFor('live',v);return `<div style="background:${col};color:${txtOn(col)};outline:${i===f?'2px solid #ff4f00':'none'}">${esc(frameLabel('live',i,true))}<b>${fmt(v,'live')}</b>${esc(eaCat(v))}</div>`}).join('');
   const L=c.live,f2=x=>x==null?'–':Math.round(x);$('citysub').textContent=`${frameLabel('live',f)}: worst hour ${fmt(L.eaqi[f],'live')} (${eaCat(L.eaqi[f])}). Daily average PM2.5 ${f2(L.pm[f])}, NO₂ ${f2(L.no2[f])}, PM10 ${f2(L.pm10[f])} µg/m³; peak ozone ${f2(L.o3[f])} µg/m³.`;return}
  $('cityfig').hidden=false;$('days').hidden=true;const Wd=s.clientWidth,Hd=s.clientHeight;if(!Wd)return;const fs=M.years,vals=fs.map(y=>cityVal(c,ind,y)),vv=vals.filter(v=>v!=null),mx=Math.max(d3.max(vv)||1,P.who.length?Math.min(...P.who.map(t=>t.v))*1.6:0)*1.1;
  const Lp=30,R=8,T=8,B=22,xS=d3.scaleLinear().domain([fs[0],fs[fs.length-1]]).range([Lp,Wd-R]),yS=d3.scaleLinear().domain([0,mx]).range([Hd-B,T]);let h='';const th=[0,...P.who.map(t=>t.v).sort((a,b)=>a-b),mx];
  if(P.who.length)for(let i=0;i<th.length-1;i++){const a=th[i],b=Math.min(th[i+1],mx);if(a>=mx)break;h+=`<rect x="${Lp}" width="${Wd-Lp-R}" y="${yS(b)}" height="${yS(a)-yS(b)}" fill="${colorFor(ind,(a+b)/2)}" opacity=".16"/>`}
- for(const t of P.who.concat(P.marks||[]))if(t.v<mx)h+=`<line x1="${Lp}" x2="${Wd-R}" y1="${yS(t.v)}" y2="${yS(t.v)}" stroke="var(--rule)"/>`+(P.aqi?'':`<text x="${Wd-R-8}" y="${yS(t.v)-3}" font-size="11" text-anchor="end" fill="var(--mute)">${esc(t.l)}</text>`);
+ {let lastY=1e9;for(const t of [...P.who.concat(P.marks||[])].sort((a,b)=>a.v-b.v))if(t.v<mx){const yy=yS(t.v);h+=`<line x1="${Lp}" x2="${Wd-R}" y1="${yy}" y2="${yy}" stroke="var(--rule)"/>`;if(!P.aqi&&lastY-yy>=12){h+=`<text x="${Wd-R-8}" y="${yy-3}" font-size="11" text-anchor="end" fill="var(--mute)">${esc(t.l)}</text>`;lastY=yy}}}  /* skip labels that would overlap */
  yS.ticks(4).forEach(t=>{h+=`<text x="${Lp-6}" y="${yS(t)+4}" font-size="11" text-anchor="end" fill="var(--mute)">${t}</text>`});
  const isM=i=>ind==='aqi'?fs[i]<1998:M.lsrc[ind][i]==='emep',ln=d3.line().defined(d=>d[1]!=null).x(d=>xS(d[0])).y(d=>yS(d[1]));
  h+=`<path d="${ln(fs.map((y,i)=>[y,(isM(i)||(i>0&&isM(i-1)))?vals[i]:null]))||''}" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="3 3"/><path d="${ln(fs.map((y,i)=>[y,!isM(i)?vals[i]:null]))||''}" fill="none" stroke="var(--ink)" stroke-width="2.2"/>`;
@@ -426,11 +477,7 @@ function cityChart(){const c=sel;if(!c)return;const P=IND[ind],s=$('citysvg');$(
  const vi=vals[fs.indexOf(frame)];h+=`<line x1="${xS(frame)}" x2="${xS(frame)}" y1="${T}" y2="${Hd-B}" stroke="#ff4f00" stroke-width="1.5"/>`;if(vi!=null)h+=`<circle cx="${xS(frame)}" cy="${yS(vi)}" r="4.5" fill="#ff4f00"/>`;s.innerHTML=h;
  let sub;if(P.aqi){const d=c.dom[fs.indexOf(frame)];sub=`${frame}: index ${fmt(vi,ind)}, ${aqCat(vi)}${d?`, driven mainly by ${POLN[d]}`:''}`}else{sub=`${frame}: ${fmt(vi,ind)} ${P.unit}`;if(P.who.length&&vi!=null)sub+=` · ${(vi/Math.min(...P.who.map(t=>t.v))).toFixed(1)}× the WHO guideline`}
  const first=vals.findIndex(v=>v!=null),last=vals[vals.length-1];if(first>=0&&last!=null)sub+=P.aqi?`. Since ${fs[first]}: ${Math.round(last-vals[first])} points`:`. ${fs[first]}–${fs[fs.length-1]}: ${Math.round((last/vals[first]-1)*100)}%`;$('citysub').textContent=sub+'. Dashed line: model years.'}
-function valTable(){const V=M.val,rows=[['pm','PM2.5'],['no2','NO₂'],['pm10','PM10'],['o3','Ozone'],['so2','SO₂']];
- const w=x=>{if(!x)return '<td class="note">Not enough monitors</td>';const b=x.bias_pct,a=Math.abs(b),t=a<=5?'Very close':a<=15?`Close (${a}% ${b<0?'low':'high'})`:`${a}% too ${b<0?'low':'high'}`;return `<td><span class="${a<=15?'good':'warn'}">${t}</span> <span class="note">${x.n.toLocaleString()} readings</span></td>`};
- const tr=t=>{if(!t)return '<td class="note">–</td>';const d=Math.abs(t.obs_change_pct-t.grid_change_pct);return `<td><span class="${d<=10?'good':'warn'}">${d<=10?'Yes':'Roughly'}</span> <span class="note">measured ${t.obs_change_pct}%, map ${t.grid_change_pct}% (${t.y0}–${t.y1})</span></td>`};
- $('valtable').innerHTML=`<thead><tr><th>Pollutant</th><th>Recent years (2020–23)</th><th>2000–2012</th><th>1990s</th><th>Does the trend match?</th></tr></thead><tbody>`+rows.map(([k,n])=>{const v=V[k]||{};return `<tr><td>${n}</td>${w(v.eea_2020_2023_background)}${w(v.eea_2000_2012_background)}${w(v.eea_1990_1999_background)}${tr(v.eea_trend)}</tr>`}).join('')+'</tbody>';
- $('aqitable').innerHTML=AQC.map((n,i)=>{const c=colorFor('aqi',i*50+25);return `<tr><td style="white-space:nowrap">${i*50+(i?1:0)}–${i<5?(i+1)*50:'300+'}</td><td><span style="background:${c};color:${txtOn(c)};padding:2px 8px;border-radius:4px;white-space:nowrap">${n}</span></td><td style="white-space:normal;text-align:left">${AQM[i]}</td></tr>`}).join('')}
+function aqiTable(){ $('aqitable').innerHTML=AQC.map((n,i)=>{const c=colorFor('aqi',i*50+25);return `<tr><td style="white-space:nowrap">${i*50+(i?1:0)}–${i<5?(i+1)*50:'300+'}</td><td><span style="background:${c};color:${txtOn(c)};padding:2px 8px;border-radius:4px;white-space:nowrap">${n}</span></td><td style="white-space:normal;text-align:left">${AQM[i]}</td></tr>`}).join('')}
 function scaleNote(){$('scalenote').textContent=ind==='live'?'Bars: average of 88 cities for each day. Refreshed every morning.':'Bars: average of 88 cities. Striped years come from a model rather than satellites. Drag along the bars or use the ← → keys.'}
 
 /* ---------- state, links, copy ---------- */
@@ -438,7 +485,7 @@ let hashLock=false;function writeHash(){const f=ind==='live'?LIVEF[frame]:frame,
 function readHash(){const h=location.hash.slice(1).toLowerCase();if(!h)return null;const [k,f,...rest]=h.split('-');if(!IND[k])return null;const c=rest.length?M.cities.find(x=>slug(x.n)===rest.join('')):null;
  let fr=k==='live'?Math.max(0,LIVEF.indexOf(f)):parseInt(f,10);if(k!=='live'&&!M.years.includes(fr))fr=2024;return {k,f:k==='live'&&fr<0?1:fr,c}}
 function setFrame(f,keep){const fs=framesOf(ind);if(!fs.includes(f))f=fs[Math.max(0,Math.min(fs.length-1,f))]??fs[fs.length-1];if(!keep)tween=null;frame=f;draw();readouts();scale();cityChart();writeHash()}
-async function setInd(k,f){stop();ind=k;$('firebtn').hidden=!FIRE_TABS.includes(k);document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+async function setInd(k,f){stop();ind=k;emSp=null;document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
  try{if(k==='live')await loadLive();else{await loadBase(k);loadStations(k)}}catch(e){showLoad('Could not load this layer: '+e.message);return}
  const fs=framesOf(k);frame=f!=null&&fs.includes(f)?f:(k==='live'?1:(fs.includes(frame)?frame:2024));legend();scaleNote();setFrame(frame)}
 function play(){if(playing){stop();return}const fs=framesOf(ind);if(frame>=fs[fs.length-1])frame=fs[0];playing=true;$('play').textContent='❚❚';$('play').setAttribute('aria-label','Pause');
@@ -450,23 +497,21 @@ function play(){if(playing){stop();return}const fs=framesOf(ind);if(frame>=fs[fs
   else if(!reduce&&ind!=='live'&&b!=null){tween={a,b,t};draw()}raf=requestAnimationFrame(step)};
  setFrame(a);const go=()=>{if(playing)raf=requestAnimationFrame(step)};if(ind==='live')go();else tlPreloadAll().then(go)}
 function stop(){playing=false;cancelAnimationFrame(raf);tween=null;$('play').textContent='▶';$('play').setAttribute('aria-label','Play');draw()}
-function cityCSV(c){if(ind==='live'){const L=c.live;return ['City,Country,Date,European AQI (worst hour),PM2.5 daily mean,NO2 daily mean,PM10 daily mean,Ozone peak'].concat(LIVE.days.map((d,i)=>[c.n,c.c,d,fmt(L.eaqi[i],'live'),...['pm','no2','pm10','o3'].map(k=>L[k][i]==null?'':L[k][i].toFixed(1))].join(','))).join('\n')+'\nSource: CAMS European forecast via Open-Meteo'}
- return ['City,Country,Year,Air quality index,Main pollutant,PM2.5 (ug/m3),NO2 (ug/m3),PM10 (ug/m3),Ozone peak season (ug/m3),SO2 (ug/m3),Source'].concat(M.years.map((y,i)=>[c.n,c.c,y,c.v.aqi[i]??'',POLN[c.dom[i]]||'',...['pm','no2','pm10','o3','so2'].map(k=>c.v[k][i]??''),y<1998?'model':y<2005?'satellite PM2.5; model NO2/PM10':'satellite PM2.5/NO2; model PM10'].join(','))).join('\n')+'\nSource: Europe\'s Air since 1990 (ACAG, EMEP, WHO 2021 index)'}
-async function copyData(){const t=cityCSV(sel),fb=$('fallback');try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied — paste into a spreadsheet';fb.style.display='none'}catch(e){fb.value=t;fb.style.display='block';fb.focus();fb.select();$('copied').textContent='Copy blocked here: select the text below and copy it'}setTimeout(()=>$('copied').textContent='',4000)}
 
 /* ---------- tooltip ---------- */
 function nearest(mx,my){const p=curProj();let best=null,bd=14*14,bs=null,bsd=8*8;for(const c of M.cities){const xy=p([c.lon,c.lat]);if(!xy)continue;const d=(xy[0]-mx)**2+(xy[1]-my)**2;if(d<bd){bd=d;best=c}}
- const fz=firesNow();if(!best&&fz){const mn=1;for(let i=0;i<fz.length;i+=3){if(fz[i+2]<mn)continue;const xy=p([fz[i+1],fz[i]]);if(!xy)continue;const d=(xy[0]-mx)**2+(xy[1]-my)**2;if(d<bsd){bsd=d;bs=[fz[i],fz[i+1],fz[i+2],'fire']}}}
  if(!best)for(const s of stationsNow()){const xy=p([s[1],s[0]]);if(!xy)continue;const d=(xy[0]-mx)**2+(xy[1]-my)**2;if(d<bsd){bsd=d;bs=s}}return{city:best,st:bs}}
+function errHere(lat,lon){const u=M.unc&&M.unc[ind],s=ST[ind];if(!u||!s||ind==='live'||ind==='aqi')return '';const v=s.v[frame]||[];let d=1e9;const cl=Math.cos(lat*Math.PI/180);
+ for(const [i] of v){const q=s.s[i];if(!q[3].endsWith('background'))continue;const dy=(q[0]-lat)*111.2,dx=(q[1]-lon)*111.2*cl,e=dx*dx+dy*dy;if(e<d)d=e}d=Math.sqrt(d);
+ let pct=null;for(const [d0,p] of u)if(d>=d0&&p!=null)pct=p;if(pct==null)return '';return `<br><span style="opacity:.75">Typical error here ±${pct}% · nearest monitor ${d<1e4?Math.round(d)+' km':'none that year'}</span>`}
 function pointVal(lat,lon){if(ind==='live'){const q=sampleQ(LIVE.G[frame],lon,lat);return q?q-1:null}let q=0;if(level()===3){for(const [i] of d3Visible()){if(D3[i]){q=sampleQ(D3[i],lon,lat);if(q)break}}if(q)return qval(ind,q)}if(level()===2){const t=Math.floor((lat-34)/M.d2.tile)+'_'+Math.floor((lon+25)/M.d2.tile),g=D2[ind+'_'+t];if(g)q=sampleQ(g,lon,lat)}
  if(!q)for(const g of sourcesFor(frame)){q=sampleQ(g,lon,lat);if(q)break}return q?qval(ind,q):null}
 function hover(e){if(!ready)return;const r=box.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,p=curProj(),ll=p.invert([mx,my]);if(!ll){tip.style.display='none';return}
  const {city,st}=nearest(mx,my),P=IND[ind];let h;
  if(city){const v=cityVal(city,ind,frame);h=`<b>${esc(city.n)}</b>, ${esc(city.c)}<br>${P.name} ${esc(frameLabel(ind,frame))}: <b>${fmt(v,ind)}</b> ${P.unit}`;if(v!=null&&(P.who.length))h+=`<br>${esc(bandName(ind,v))}`;if(P.aqi){const d=city.dom[M.years.indexOf(frame)];if(d)h+=` · mainly ${POLN[d]}`}}
  else if(st&&st[3]==='official'){const r=st[4],f=x=>x==null?'–':Math.round(x);h=`<b>Official station: ${esc(eaCat(st[2]))}</b><br>${esc(r.typ)} · 24-hour average to ${esc(r.t.slice(11,16))} UTC<br>PM2.5 ${f(r.pm)} · PM10 ${f(r.pm10)} · NO₂ ${f(r.no2)} · O₃ ${f(r.o3)} µg/m³`}
- else if(st&&st[3]==='fire'){h=ind==='live'?`<b>Fire detected by satellite</b><br>NASA FIRMS (VIIRS), last 48 hours`:`<b>${st[2].toLocaleString('en-GB')} satellite fire detections</b> in ${frame}<br>pixel-days in this ~20 km square (NASA FIRMS, MODIS)`}
  else if(st){h=st[3]==='sensor'?`<b>Citizen sensor: PM2.5 ${fmt(st[2],'pm')}</b> µg/m³<br>average over the last 24 hours`:`<b>Station measured ${fmt(st[2],ind)}</b> ${P.unit}<br>${esc(st[3])} site<br>Map shows ${fmt(pointVal(st[0],st[1]),ind)} ${P.unit} here`}
- else{const v=pointVal(ll[1],ll[0]);if(v==null){tip.style.display='none';return}h=`${P.name} ${esc(frameLabel(ind,frame))}: <b>${fmt(v,ind)}</b> ${P.unit}`;if(P.who.length)h+=`<br>${esc(bandName(ind,v))}`;
+ else{const v=pointVal(ll[1],ll[0]);if(v==null){tip.style.display='none';return}h=`${P.name} ${esc(frameLabel(ind,frame))}: <b>${fmt(v,ind)}</b> ${P.unit}`;if(P.who.length)h+=`<br>${esc(bandName(ind,v))}`;h+=errHere(ll[1],ll[0]);
   if(ind==='live'){const g=LIVE.V,lv=k=>{const x=liveAt(g[k][frame],ll[1],ll[0]);return x==null?'–':Math.round(x)};h+=`<br>PM2.5 ${lv('pm')} · NO₂ ${lv('no2')} · PM10 ${lv('pm10')} µg/m³`}}
  tip.innerHTML=h;tip.style.display='block';const tw=tip.offsetWidth,th=tip.offsetHeight;tip.style.left=Math.min(W-tw-6,mx+14)+'px';tip.style.top=Math.max(6,my-th-10)+'px'}
 
@@ -477,27 +522,28 @@ async function init(){
  const o=t.objects[Object.keys(t.objects)[0]];land=topojson.merge(t,o.geometries);border=topojson.mesh(t,o);
  $('chips').innerHTML=ORDER.map(k=>`<button class="chip${k==='live'?' live':''}" data-k="${k}" aria-pressed="false">${esc(IND[k].name)}</button>`).join('');
  $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setInd(b.dataset.k)});
- valTable();if(M.d3&&M.d3.cv){const c=M.d3.cv,g=k=>c[k]||{};$('cv1').textContent=g('1 km satellite only (calibrated) | all').rmse;$('cv2').textContent=g('street-level model | all').rmse;$('cvn').textContent=(g('street-level model | all').n||0).toLocaleString('en-GB')}
+ aqiTable();
  const hs=readHash();sel=(hs&&hs.c)||M.cities.find(c=>c.n==='London');
  const zb=d3.zoom().scaleExtent([1,48]).on('zoom',e=>{zoomT=e.transform;gesturing=true;const s=zoomT.k/rz.k;cv.style.transformOrigin='0 0';cv.style.transform=`translate(${zoomT.x-s*rz.x}px,${zoomT.y-s*rz.y}px) scale(${s})`;tip.style.display='none';
   clearTimeout(zb._t);zb._t=setTimeout(settle,e.sourceEvent&&e.sourceEvent.type==='wheel'?160:60)}).on('end',()=>{clearTimeout(zb._t);zb._t=setTimeout(settle,60)});
  function settle(){gesturing=false;buildLook();draw();cv.style.transform='';rz={k:zoomT.k,x:zoomT.x,y:zoomT.y}}const zs=d3.select(cv).call(zb);
+ flyTo=c=>{const k=Math.max(zoomT.k,5),q=proj([c.lon,c.lat]);zs.transition().duration(900).call(zb.transform,d3.zoomIdentity.translate(W/2-q[0]*k,H/2-q[1]*k).scale(k))};
  if(window.__dbg)Object.assign(window.__dbg,{zoomTo:(k,lon,lat)=>{const q=proj([lon,lat]);zs.call(zb.transform,d3.zoomIdentity.translate(W/2-q[0]*k,H/2-q[1]*k).scale(k))},setInd,res:()=>$('res').textContent,lvl:()=>level()});
  $('zin').onclick=()=>zs.transition().duration(250).call(zb.scaleBy,2);$('zout').onclick=()=>zs.transition().duration(250).call(zb.scaleBy,.5);$('zreset').onclick=()=>zs.transition().duration(300).call(zb.transform,d3.zoomIdentity);
  cv.addEventListener('pointermove',hover);cv.addEventListener('pointerleave',()=>tip.style.display='none');
  cv.addEventListener('click',e=>{const r=box.getBoundingClientRect(),{city}=nearest(e.clientX-r.left,e.clientY-r.top);if(city){sel=city;setFrame(frame)}});
- $('firebtn').onclick=()=>{fireOn=!fireOn;$('firebtn').setAttribute('aria-pressed',fireOn);draw()};
- $('play').onclick=play;$('copydata').onclick=copyData;
- $('list').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){sel=M.cities[+b.dataset.i];setFrame(frame)}});$('q').addEventListener('input',readouts);
+ $('play').onclick=play;
+ $('list').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){sel=M.cities[+b.dataset.i];setFrame(frame);flyTo(sel);if(innerWidth<900)box.scrollIntoView({behavior:'smooth',block:'center'})}});
+ $('emsp').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b){emSp=b.dataset.s;emChart()}});$('q').addEventListener('input',readouts);
  const sc=$('scale'),pick=e=>{const s=$('scalesvg'),r=s.getBoundingClientRect(),fs=s._fs,bw=r.width/fs.length;setFrame(fs[Math.max(0,Math.min(fs.length-1,Math.floor((e.clientX-r.left)/bw)))])};
  sc.addEventListener('pointerdown',e=>{stop();sc.setPointerCapture(e.pointerId);pick(e);sc.onpointermove=pick});sc.addEventListener('pointerup',()=>sc.onpointermove=null);
  sc.addEventListener('keydown',e=>{const fs=framesOf(ind),i=fs.indexOf(frame);if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();stop();setFrame(fs[Math.max(0,i-1)])}if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();stop();setFrame(fs[Math.min(fs.length-1,i+1)])}if(e.key==='Home'){stop();setFrame(fs[0])}if(e.key==='End'){stop();setFrame(fs[fs.length-1])}});
  window.addEventListener('hashchange',()=>{if(hashLock)return;const h=readHash();if(!h)return;if(h.c)sel=h.c;if(h.k!==ind)setInd(h.k,h.f);else setFrame(h.f)});
- const k0=hs?hs.k:'aqi';if(k0==='live')await loadLive();else await loadBase(k0);ind=k0;ready=true;
- const ro=new ResizeObserver(()=>{resize();scale();cityChart();legend()});ro.observe(box);ro.observe($('scale'));ro.observe($('cityfig'));
+ const k0=hs?hs.k:'pm';if(k0==='live')await loadLive();else await loadBase(k0);ind=k0;ready=true;
+ const ro=new ResizeObserver(()=>{resize();scale();cityChart();legend()});ro.observe(box);ro.observe($('scale'));ro.observe($('cityfig'));ro.observe($('emfig'));
  new MutationObserver(()=>draw()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>draw());
  await setInd(k0,hs?hs.f:null);
- setTimeout(()=>{loadFires();loadOfficial()},900);
+ setTimeout(()=>loadOfficial(),900);
  setTimeout(()=>{loadLive().then(()=>{if(ind!=='live')readouts()}).catch(()=>{})},1500);
 }
 if(/[?&]debug/.test(location.search))window.__dbg={st:()=>({ready,look:!!look,k:zoomT.k,playing,miss:TL.miss||0,tf:cv.style.transform}),buildLook,draw,play,setFrame};

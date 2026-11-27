@@ -1,0 +1,936 @@
+{
+ "correction": {
+  "val": {
+   "pm": {
+    "method": {
+     "L_km": 80,
+     "lam": 1,
+     "continent_bias": false,
+     "split": false
+    },
+    "1990-1999": {
+     "before": null,
+     "after": null
+    },
+    "2000-2012": {
+     "before": {
+      "n": 2461,
+      "mae": 2.46,
+      "rmse": 3.68,
+      "bias_pct": -2.6,
+      "r": 0.85,
+      "obs": 13.1
+     },
+     "after": {
+      "n": 2461,
+      "mae": 2.41,
+      "rmse": 3.61,
+      "bias_pct": -2.0,
+      "r": 0.85,
+      "obs": 13.1
+     }
+    },
+    "2013-2023": {
+     "before": {
+      "n": 5135,
+      "mae": 1.67,
+      "rmse": 2.67,
+      "bias_pct": -2.9,
+      "r": 0.87,
+      "obs": 11.9
+     },
+     "after": {
+      "n": 5135,
+      "mae": 1.56,
+      "rmse": 2.57,
+      "bias_pct": -2.4,
+      "r": 0.88,
+      "obs": 11.9
+     }
+    },
+    "all": {
+     "before": {
+      "n": 8477,
+      "mae": 1.89,
+      "rmse": 2.98,
+      "bias_pct": -2.2,
+      "r": 0.86,
+      "obs": 12.0
+     },
+     "after": {
+      "n": 8477,
+      "mae": 1.79,
+      "rmse": 2.88,
+      "bias_pct": -2.0,
+      "r": 0.87,
+      "obs": 12.0
+     }
+    },
+    "area_rural": {
+     "before": {
+      "n": 2081,
+      "mae": 2.17,
+      "rmse": 3.35,
+      "bias_pct": 4.8,
+      "r": 0.81,
+      "obs": 10.0
+     },
+     "after": {
+      "n": 2081,
+      "mae": 2.08,
+      "rmse": 3.21,
+      "bias_pct": 4.5,
+      "r": 0.83,
+      "obs": 10.0
+     }
+    },
+    "area_suburban": {
+     "before": {
+      "n": 1594,
+      "mae": 1.65,
+      "rmse": 2.51,
+      "bias_pct": -4.0,
+      "r": 0.89,
+      "obs": 12.4
+     },
+     "after": {
+      "n": 1594,
+      "mae": 1.62,
+      "rmse": 2.49,
+      "bias_pct": -4.4,
+      "r": 0.88,
+      "obs": 12.4
+     }
+    },
+    "area_urban": {
+     "before": {
+      "n": 4203,
+      "mae": 1.9,
+      "rmse": 3.05,
+      "bias_pct": -5.0,
+      "r": 0.87,
+      "obs": 13.1
+     },
+     "after": {
+      "n": 4203,
+      "mae": 1.76,
+      "rmse": 2.95,
+      "bias_pct": -4.6,
+      "r": 0.87,
+      "obs": 13.1
+     }
+    }
+   },
+   "no2": {
+    "method": {
+     "L_km": 300,
+     "lam": 0.3,
+     "continent_bias": false,
+     "split": true
+    },
+    "1990-1999": {
+     "before": {
+      "n": 3790,
+      "mae": 5.89,
+      "rmse": 8.17,
+      "bias_pct": -8.3,
+      "r": 0.82,
+      "obs": 21.6
+     },
+     "after": {
+      "n": 3790,
+      "mae": 5.36,
+      "rmse": 7.24,
+      "bias_pct": -2.4,
+      "r": 0.85,
+      "obs": 21.6
+     }
+    },
+    "2000-2012": {
+     "before": {
+      "n": 10986,
+      "mae": 5.7,
+      "rmse": 7.79,
+      "bias_pct": -20.0,
+      "r": 0.77,
+      "obs": 19.2
+     },
+     "after": {
+      "n": 10986,
+      "mae": 4.77,
+      "rmse": 6.62,
+      "bias_pct": -4.9,
+      "r": 0.81,
+      "obs": 19.2
+     }
+    },
+    "2013-2023": {
+     "before": {
+      "n": 16357,
+      "mae": 5.47,
+      "rmse": 7.99,
+      "bias_pct": -23.8,
+      "r": 0.64,
+      "obs": 16.3
+     },
+     "after": {
+      "n": 16357,
+      "mae": 4.48,
+      "rmse": 6.65,
+      "bias_pct": -8.7,
+      "r": 0.74,
+      "obs": 16.3
+     }
+    },
+    "all": {
+     "before": {
+      "n": 32670,
+      "mae": 5.51,
+      "rmse": 7.83,
+      "bias_pct": -19.9,
+      "r": 0.74,
+      "obs": 17.6
+     },
+     "after": {
+      "n": 32670,
+      "mae": 4.62,
+      "rmse": 6.62,
+      "bias_pct": -6.5,
+      "r": 0.8,
+      "obs": 17.6
+     }
+    },
+    "area_rural": {
+     "before": {
+      "n": 7877,
+      "mae": 3.34,
+      "rmse": 4.79,
+      "bias_pct": 12.5,
+      "r": 0.79,
+      "obs": 9.7
+     },
+     "after": {
+      "n": 7877,
+      "mae": 3.26,
+      "rmse": 4.72,
+      "bias_pct": 8.2,
+      "r": 0.8,
+      "obs": 9.7
+     }
+    },
+    "area_suburban": {
+     "before": {
+      "n": 7171,
+      "mae": 4.69,
+      "rmse": 6.67,
+      "bias_pct": -17.5,
+      "r": 0.73,
+      "obs": 18.6
+     },
+     "after": {
+      "n": 7171,
+      "mae": 4.64,
+      "rmse": 6.36,
+      "bias_pct": -2.0,
+      "r": 0.74,
+      "obs": 18.6
+     }
+    },
+    "area_urban": {
+     "before": {
+      "n": 15263,
+      "mae": 7.38,
+      "rmse": 9.79,
+      "bias_pct": -30.9,
+      "r": 0.73,
+      "obs": 22.5
+     },
+     "after": {
+      "n": 15263,
+      "mae": 5.52,
+      "rmse": 7.74,
+      "bias_pct": -13.0,
+      "r": 0.76,
+      "obs": 22.5
+     }
+    }
+   },
+   "pm10": {
+    "method": {
+     "L_km": 150,
+     "lam": 1,
+     "continent_bias": false,
+     "split": false
+    },
+    "1990-1999": {
+     "before": {
+      "n": 196,
+      "mae": 6.11,
+      "rmse": 8.33,
+      "bias_pct": 8.2,
+      "r": 0.62,
+      "obs": 31.4
+     },
+     "after": {
+      "n": 196,
+      "mae": 5.29,
+      "rmse": 8.28,
+      "bias_pct": 3.0,
+      "r": 0.61,
+      "obs": 31.4
+     }
+    },
+    "2000-2012": {
+     "before": {
+      "n": 6925,
+      "mae": 4.93,
+      "rmse": 7.61,
+      "bias_pct": -1.7,
+      "r": 0.58,
+      "obs": 22.2
+     },
+     "after": {
+      "n": 6925,
+      "mae": 4.45,
+      "rmse": 6.77,
+      "bias_pct": -2.3,
+      "r": 0.68,
+      "obs": 22.2
+     }
+    },
+    "2013-2023": {
+     "before": {
+      "n": 9377,
+      "mae": 4.11,
+      "rmse": 7.41,
+      "bias_pct": -3.3,
+      "r": 0.67,
+      "obs": 19.8
+     },
+     "after": {
+      "n": 9377,
+      "mae": 3.79,
+      "rmse": 6.79,
+      "bias_pct": -1.0,
+      "r": 0.75,
+      "obs": 19.8
+     }
+    },
+    "all": {
+     "before": {
+      "n": 17646,
+      "mae": 4.44,
+      "rmse": 7.38,
+      "bias_pct": -1.6,
+      "r": 0.65,
+      "obs": 20.7
+     },
+     "after": {
+      "n": 17646,
+      "mae": 4.01,
+      "rmse": 6.68,
+      "bias_pct": -1.3,
+      "r": 0.73,
+      "obs": 20.7
+     }
+    },
+    "area_rural": {
+     "before": {
+      "n": 4030,
+      "mae": 3.74,
+      "rmse": 5.03,
+      "bias_pct": 8.8,
+      "r": 0.75,
+      "obs": 17.2
+     },
+     "after": {
+      "n": 4030,
+      "mae": 3.53,
+      "rmse": 5.0,
+      "bias_pct": 6.3,
+      "r": 0.74,
+      "obs": 17.2
+     }
+    },
+    "area_suburban": {
+     "before": {
+      "n": 3823,
+      "mae": 4.12,
+      "rmse": 6.37,
+      "bias_pct": -0.2,
+      "r": 0.62,
+      "obs": 20.5
+     },
+     "after": {
+      "n": 3823,
+      "mae": 3.83,
+      "rmse": 5.82,
+      "bias_pct": -1.9,
+      "r": 0.68,
+      "obs": 20.5
+     }
+    },
+    "area_urban": {
+     "before": {
+      "n": 8605,
+      "mae": 5.16,
+      "rmse": 8.96,
+      "bias_pct": -6.7,
+      "r": 0.61,
+      "obs": 23.1
+     },
+     "after": {
+      "n": 8605,
+      "mae": 4.55,
+      "rmse": 7.96,
+      "bias_pct": -4.5,
+      "r": 0.72,
+      "obs": 23.1
+     }
+    }
+   },
+   "o3": {
+    "method": {
+     "L_km": 150,
+     "lam": 1,
+     "continent_bias": false,
+     "split": true
+    },
+    "1990-1999": {
+     "before": {
+      "n": 2450,
+      "mae": 9.55,
+      "rmse": 12.97,
+      "bias_pct": 4.2,
+      "r": 0.5,
+      "obs": 87.8
+     },
+     "after": {
+      "n": 2450,
+      "mae": 7.83,
+      "rmse": 10.78,
+      "bias_pct": 0.5,
+      "r": 0.6,
+      "obs": 87.8
+     }
+    },
+    "2000-2012": {
+     "before": {
+      "n": 9516,
+      "mae": 6.91,
+      "rmse": 10.18,
+      "bias_pct": 1.9,
+      "r": 0.63,
+      "obs": 88.8
+     },
+     "after": {
+      "n": 9516,
+      "mae": 6.12,
+      "rmse": 9.12,
+      "bias_pct": 0.4,
+      "r": 0.7,
+      "obs": 88.8
+     }
+    },
+    "2013-2023": {
+     "before": {
+      "n": 12037,
+      "mae": 7.08,
+      "rmse": 10.72,
+      "bias_pct": 2.1,
+      "r": 0.63,
+      "obs": 90.1
+     },
+     "after": {
+      "n": 12037,
+      "mae": 6.65,
+      "rmse": 10.23,
+      "bias_pct": 0.5,
+      "r": 0.66,
+      "obs": 90.1
+     }
+    },
+    "all": {
+     "before": {
+      "n": 25424,
+      "mae": 7.24,
+      "rmse": 10.75,
+      "bias_pct": 2.3,
+      "r": 0.61,
+      "obs": 89.4
+     },
+     "after": {
+      "n": 25424,
+      "mae": 6.54,
+      "rmse": 9.86,
+      "bias_pct": 0.4,
+      "r": 0.67,
+      "obs": 89.4
+     }
+    },
+    "area_rural": {
+     "before": {
+      "n": 4977,
+      "mae": 6.57,
+      "rmse": 9.46,
+      "bias_pct": -1.3,
+      "r": 0.67,
+      "obs": 92.1
+     },
+     "after": {
+      "n": 4977,
+      "mae": 6.26,
+      "rmse": 9.26,
+      "bias_pct": -1.5,
+      "r": 0.69,
+      "obs": 92.1
+     }
+    },
+    "area_suburban": {
+     "before": {
+      "n": 6415,
+      "mae": 6.74,
+      "rmse": 10.02,
+      "bias_pct": 2.5,
+      "r": 0.64,
+      "obs": 90.7
+     },
+     "after": {
+      "n": 6415,
+      "mae": 6.06,
+      "rmse": 8.94,
+      "bias_pct": 0.4,
+      "r": 0.71,
+      "obs": 90.7
+     }
+    },
+    "area_urban": {
+     "before": {
+      "n": 11605,
+      "mae": 8.0,
+      "rmse": 12.02,
+      "bias_pct": 4.8,
+      "r": 0.57,
+      "obs": 86.5
+     },
+     "after": {
+      "n": 11605,
+      "mae": 7.02,
+      "rmse": 10.82,
+      "bias_pct": 1.9,
+      "r": 0.62,
+      "obs": 86.5
+     }
+    }
+   },
+   "so2": {
+    "method": {
+     "L_km": 80,
+     "lam": 1,
+     "continent_bias": false,
+     "split": true
+    },
+    "1990-1999": {
+     "before": {
+      "n": 4172,
+      "mae": 5.94,
+      "rmse": 12.23,
+      "bias_pct": 31.4,
+      "r": 0.61,
+      "obs": 9.3
+     },
+     "after": {
+      "n": 4172,
+      "mae": 4.29,
+      "rmse": 8.88,
+      "bias_pct": 10.5,
+      "r": 0.66,
+      "obs": 9.3
+     }
+    },
+    "2000-2012": {
+     "before": {
+      "n": 8699,
+      "mae": 2.46,
+      "rmse": 5.96,
+      "bias_pct": -2.1,
+      "r": 0.43,
+      "obs": 4.0
+     },
+     "after": {
+      "n": 8699,
+      "mae": 2.26,
+      "rmse": 5.02,
+      "bias_pct": -1.0,
+      "r": 0.5,
+      "obs": 4.0
+     }
+    },
+    "2013-2023": {
+     "before": {
+      "n": 6135,
+      "mae": 3.68,
+      "rmse": 9.58,
+      "bias_pct": -35.1,
+      "r": 0.14,
+      "obs": 4.4
+     },
+     "after": {
+      "n": 6135,
+      "mae": 3.65,
+      "rmse": 9.67,
+      "bias_pct": -19.7,
+      "r": 0.15,
+      "obs": 4.4
+     }
+    },
+    "all": {
+     "before": {
+      "n": 19592,
+      "mae": 3.59,
+      "rmse": 8.79,
+      "bias_pct": 0.8,
+      "r": 0.48,
+      "obs": 5.3
+     },
+     "after": {
+      "n": 19592,
+      "mae": 3.14,
+      "rmse": 7.63,
+      "bias_pct": -2.4,
+      "r": 0.5,
+      "obs": 5.3
+     }
+    },
+    "area_rural": {
+     "before": {
+      "n": 6664,
+      "mae": 1.53,
+      "rmse": 2.86,
+      "bias_pct": 0.6,
+      "r": 0.76,
+      "obs": 3.0
+     },
+     "after": {
+      "n": 6664,
+      "mae": 1.35,
+      "rmse": 2.66,
+      "bias_pct": -5.1,
+      "r": 0.76,
+      "obs": 3.0
+     }
+    },
+    "area_suburban": {
+     "before": {
+      "n": 3525,
+      "mae": 4.18,
+      "rmse": 8.36,
+      "bias_pct": 15.8,
+      "r": 0.67,
+      "obs": 5.8
+     },
+     "after": {
+      "n": 3525,
+      "mae": 3.4,
+      "rmse": 6.1,
+      "bias_pct": 7.8,
+      "r": 0.67,
+      "obs": 5.8
+     }
+    },
+    "area_urban": {
+     "before": {
+      "n": 8082,
+      "mae": 5.29,
+      "rmse": 12.16,
+      "bias_pct": -3.3,
+      "r": 0.37,
+      "obs": 7.0
+     },
+     "after": {
+      "n": 8082,
+      "mae": 4.7,
+      "rmse": 10.81,
+      "bias_pct": -4.1,
+      "r": 0.38,
+      "obs": 7.0
+     }
+    }
+   }
+  },
+  "unc": {
+   "pm": [
+    [
+     0,
+     11
+    ],
+    [
+     25,
+     9
+    ],
+    [
+     75,
+     11
+    ],
+    [
+     200,
+     16
+    ]
+   ],
+   "no2": [
+    [
+     0,
+     20
+    ],
+    [
+     25,
+     19
+    ],
+    [
+     75,
+     25
+    ],
+    [
+     200,
+     39
+    ]
+   ],
+   "pm10": [
+    [
+     0,
+     11
+    ],
+    [
+     25,
+     12
+    ],
+    [
+     75,
+     14
+    ],
+    [
+     200,
+     19
+    ]
+   ],
+   "o3": [
+    [
+     0,
+     5
+    ],
+    [
+     25,
+     4
+    ],
+    [
+     75,
+     5
+    ],
+    [
+     200,
+     10
+    ]
+   ],
+   "so2": [
+    [
+     0,
+     36
+    ],
+    [
+     25,
+     38
+    ],
+    [
+     75,
+     50
+    ],
+    [
+     200,
+     46
+    ]
+   ]
+  },
+  "chosen": {
+   "pm": {
+    "L_km": 80,
+    "lam": 1,
+    "continent_bias": false,
+    "split": false
+   },
+   "no2": {
+    "L_km": 300,
+    "lam": 0.3,
+    "continent_bias": false,
+    "split": true
+   },
+   "pm10": {
+    "L_km": 150,
+    "lam": 1,
+    "continent_bias": false,
+    "split": false
+   },
+   "o3": {
+    "L_km": 150,
+    "lam": 1,
+    "continent_bias": false,
+    "split": true
+   },
+   "so2": {
+    "L_km": 80,
+    "lam": 1,
+    "continent_bias": false,
+    "split": true
+   }
+  }
+ },
+ "interpolators": {
+  "pm": {
+   "no correction": {
+    "rmse": 2.976,
+    "mae": 1.894,
+    "bias_pct": -2.2
+   },
+   "kernel (best)": {
+    "rmse": 2.876,
+    "mae": 1.79,
+    "bias_pct": -2.0
+   },
+   "idw (best)": {
+    "rmse": 2.992,
+    "mae": 1.83,
+    "bias_pct": -2.3
+   },
+   "kriging (best)": {
+    "rmse": 2.862,
+    "mae": 1.764,
+    "bias_pct": -2.1
+   }
+  },
+  "no2": {
+   "no correction": {
+    "rmse": 7.831,
+    "mae": 5.511,
+    "bias_pct": -19.9
+   },
+   "kernel (best)": {
+    "rmse": 6.694,
+    "mae": 4.78,
+    "bias_pct": -6.8
+   },
+   "idw (best)": {
+    "rmse": 6.674,
+    "mae": 4.759,
+    "bias_pct": -6.8
+   },
+   "kriging (best)": {
+    "rmse": 6.826,
+    "mae": 4.889,
+    "bias_pct": -5.8
+   }
+  },
+  "pm10": {
+   "no correction": {
+    "rmse": 7.378,
+    "mae": 4.44,
+    "bias_pct": -1.6
+   },
+   "kernel (best)": {
+    "rmse": 6.676,
+    "mae": 4.008,
+    "bias_pct": -1.3
+   },
+   "idw (best)": {
+    "rmse": 6.664,
+    "mae": 4.008,
+    "bias_pct": -1.4
+   },
+   "kriging (best)": {
+    "rmse": 6.733,
+    "mae": 4.008,
+    "bias_pct": -0.0
+   }
+  },
+  "o3": {
+   "no correction": {
+    "rmse": 10.748,
+    "mae": 7.24,
+    "bias_pct": 2.3
+   },
+   "kernel (best)": {
+    "rmse": 9.853,
+    "mae": 6.608,
+    "bias_pct": -0.2
+   },
+   "idw (best)": {
+    "rmse": 9.827,
+    "mae": 6.538,
+    "bias_pct": -0.2
+   },
+   "kriging (best)": {
+    "rmse": 9.768,
+    "mae": 6.565,
+    "bias_pct": 0.2
+   }
+  },
+  "so2": {
+   "no correction": {
+    "rmse": 8.792,
+    "mae": 3.59,
+    "bias_pct": 0.8
+   },
+   "kernel (best)": {
+    "rmse": 7.634,
+    "mae": 3.105,
+    "bias_pct": -0.9
+   },
+   "idw (best)": {
+    "rmse": 8.067,
+    "mae": 3.148,
+    "bias_pct": 3.4
+   },
+   "kriging (best)": {
+    "rmse": 7.981,
+    "mae": 3.158,
+    "bias_pct": -2.1
+   }
+  }
+ },
+ "street_level_no2": {
+  "1 km satellite only (calibrated) | all": {
+   "n": 1691,
+   "rmse": 9.33,
+   "bias": -1.76,
+   "r2": 0.205
+  },
+  "1 km satellite only (calibrated) | traffic": {
+   "n": 669,
+   "rmse": 12.34,
+   "bias": -7.74,
+   "r2": -0.273
+  },
+  "1 km satellite only (calibrated) | background": {
+   "n": 892,
+   "rmse": 6.85,
+   "bias": 2.3,
+   "r2": 0.27
+  },
+  "street-level model | all": {
+   "n": 1691,
+   "rmse": 7.02,
+   "bias": -0.74,
+   "r2": 0.55
+  },
+  "street-level model | traffic": {
+   "n": 669,
+   "rmse": 8.64,
+   "bias": -2.47,
+   "r2": 0.377
+  },
+  "street-level model | background": {
+   "n": 892,
+   "rmse": 5.63,
+   "bias": 0.73,
+   "r2": 0.507
+  }
+ }
+}
