@@ -61,6 +61,8 @@ Typical error = mean absolute error in µg/m³, mean bias in brackets. *Before* 
 | Ozone (peak season) | 5% | 4% | 5% | 10% |
 | SO₂ | 35% | 38% | 49% | 47% |
 
+The "> 200 km" column comes from cross-validation, which leaves out blocks of monitors 2° across, so it only covers places roughly 200–300 km from the nearest kept monitor. Further out than 300 km the error has never been measured, so since 28 Nov 2026 the hover readout no longer shows a percentage there: it says the error is not measured that far out, or, where a country has no monitors for that pollutant and year at all, that the value is a satellite or model estimate only. (Before, the "> 200 km" figure was shown for any distance, which understated the error in places such as eastern Ukraine or central Turkey.)
+
 Known weak spots: SO₂ (a few large point sources dominate; r ≈ 0.5 against stations), PM2.5 before 1998 (too few monitors to test), anywhere more than 200 km from a monitor, and 2025 (model + carried-forward satellite pattern, though held-out errors are no worse than recent years).
 
 ## 4. Which interpolator? Kernel vs IDW vs kriging
@@ -121,7 +123,9 @@ The 2025 rise follows the measurements: at 850 background stations reporting in 
 ## 8. Imagery and labels
 
 - 1984–2022: Google Earth Timelapse annual mosaics (Landsat/Sentinel-2), CC-BY 4.0, via Earth Engine; about 1 km tiles for every year from 1990, and about 30 m windows (28 km square) around each of the 88 cities for every year 1990–2022. The city windows are exported from the same Earth Engine asset (`projects/ee-earth-timelapse/assets/annual`) by `tools/build/tlc_years.py` and stored as AVIF (quality 50; 2022 stays WebP). 2023–25 windows come from Sentinel-2 (May to mid-September median of scenes under 20% cloud, Cloud Score+ ≥ 0.6) on the same grid, colour-matched per city to its 2022 Timelapse window, with gaps filled from 2022 (`tools/build/tlc_s2.py`). Zoomed in, the page shows the city photo for the year on screen. Browsers without AVIF support fall back to the 2022 window too. The page has one setting (`IMG`) to load these photos from another host, such as Cloudflare R2, instead of the site itself.
-- 2023–2025: Copernicus Sentinel-2 surface reflectance, May–mid-September median of scenes under 20% cloud with Cloud Score+ masking; land colour-matched to Timelapse 2022 by per-channel histogram matching, seas and lakes kept from Timelapse 2022. Whole-Europe photos only; when zoomed into these years, the detail tiles come from 2022 (the label says so).
+- Town windows (from 28 Nov 2026): the same 28 km windows, 30 m, around 617 more towns of over 100,000 people (GeoNames), made the same way as the city windows: Timelapse up to 2022, colour-matched Sentinel-2 for 2023–25. Shown from about 8× zoom; years still being exported fall back to the nearest finished year.
+- Street-level tiles (from 28 Nov 2026): Sentinel-2 at its full 10 m, around the 88 cities, each city window split 3 × 3 into 834-pixel tiles and colour-matched to that year's 30 m window. Sentinel-2 began in 2015 with full coverage from 2017, so these exist for 2017–2025 only and are shown from about 64× zoom (the zoom limit is now 400×), only for the exact year on screen. Made by `tools/build/photos_more.py`; all photos are hosted on Cloudflare R2 (img.airmaps.earth) and copied there by the `r2-release` workflow from a temporary staging branch.
+- 2023–2025: Copernicus Sentinel-2 surface reflectance, May–mid-September median of scenes under 20% cloud with Cloud Score+ masking; land colour-matched to Timelapse 2022 by per-channel histogram matching, seas and lakes kept from Timelapse 2022. Whole-Europe photos at 1 km, plus the city and town windows described here.
 - Place and street labels: CARTO Voyager label tiles (© CARTO, © OpenStreetMap contributors), from city zoom upward, on the hosted site.
 
 ## 9. Policy markers on the timeline
