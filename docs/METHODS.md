@@ -101,20 +101,20 @@ EEA method (natural-cause mortality above the WHO 2021 guideline levels), at 1 k
 - AF = 1 − exp(−ln(RR)/10 · max(0, C − C₀)); deaths = Σ AF × baseline deaths over 1 km cells.
 - PM2.5: RR 1.08 (95% CI 1.06–1.09) per 10 µg/m³, C₀ = 5 µg/m³ (Chen & Hoek 2020; recommended by WHO and COMEAP).
 - NO₂: RR 1.02 (1.01–1.04) per 10 µg/m³, C₀ = 10 µg/m³ (Huangfu & Atkinson 2020).
-- Concentrations: the station-corrected 1 km maps (before the satellite record: the first satellite year's 1 km pattern × the corrected change). Population: JRC GHSL 2020 at 1 km, scaled by World Bank population over time. Baseline: World Bank crude death rate × 0.95 (natural causes).
+- Concentrations: the station-corrected 1 km maps (before the satellite record: the first satellite year's 1 km pattern × the corrected change). Population: JRC GHSL 2020 at 1 km, scaled by World Bank population over time. Baseline: World Bank crude death rate × 0.95 (natural causes), spread within each country over its NUTS 3 regions in proportion to Eurostat regional crude death rates (`demo_r_gind3`, mean of 2017–19 and 2022–23; UK from its 2017–18 figures), so the national population-weighted average is unchanged (`tools/build/health1km_r.py`). Cities with younger populations get a lower baseline than their country's average: London's PM2.5 toll for 2023 falls from 1,033 to 605, Paris from 2,411 to 1,569. Countries outside the NUTS system keep a single national rate.
 - PM2.5 and NO₂ estimates overlap and must not be added.
 
-**Check against the EEA:** for the EU-27 in 2023 this method gives 175,817 PM2.5 deaths (range 134,015–196,222); the EEA's official figure is 182,000. For NO₂: 38,999 (19,707–76,394); EEA 34,000. Both official figures lie inside our ranges. A first version at 10 km gave 159,648 for PM2.5, below the EEA's figure, because coarse cells smooth the city peaks where most people live; that is why the calculation runs at 1 km.
+**Check against the EEA:** for the EU-27 in 2023 this method gives 173,630 (132,343–193,784) PM2.5 deaths; the EEA's official figure is 182,000. For NO₂: 36,439 (18,411–71,391); EEA 34,000. Both official figures lie inside our ranges. With a single national death rate per country the figures were 175,817 and 38,999; regional rates move NO₂ closer to the EEA because NO₂ is highest in cities, where crude death rates are lowest. A first version at 10 km gave 159,648 for PM2.5, below the EEA's figure, because coarse cells smooth the city peaks where most people live; that is why the calculation runs at 1 km.
 
 | Year | Europe, PM2.5 | Europe, NO₂ |
 |---|---|---|
-| 1990 | 815,440 (630,723–903,609) | 290,323 (150,029–547,543) |
-| 2000 | 504,818 (387,056–561,791) | 180,356 (93,026–341,472) |
-| 2010 | 511,547 (392,485–569,090) | 145,854 (74,118–282,609) |
-| 2020 | 365,404 (279,295–407,263) | 89,983 (45,565–175,553) |
-| 2023 | 292,116 (223,161–325,664) | 63,104 (31,944–123,195) |
-| 2024 | 297,665 (227,475–331,795) | 56,518 (28,618–110,287) |
-| 2025 | 327,721 (250,583–365,200) | 61,078 (30,968–118,887) |
+| 1990 | 811,815 (627,894–899,611) | 281,852 (145,573–532,017) |
+| 2000 | 501,774 (384,692–558,424) | 172,984 (89,180–327,780) |
+| 2010 | 507,161 (389,084–564,235) | 138,846 (70,532–269,211) |
+| 2020 | 360,999 (275,904–402,370) | 84,883 (42,976–165,652) |
+| 2023 | 287,599 (219,667–320,659) | 58,594 (29,654–114,437) |
+| 2024 | 293,616 (224,343–327,309) | 52,758 (26,710–102,983) |
+| 2025 | 322,877 (246,830–359,836) | 56,934 (28,862–110,861) |
 
 The 2025 rise follows the measurements: at 850 background stations reporting in both years, PM2.5 rose 4–6% from 2024 to 2025, and the excess above 5 µg/m³ about 8%.
 

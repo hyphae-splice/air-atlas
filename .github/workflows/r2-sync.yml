@@ -6,8 +6,16 @@ name: Upload imagery to R2 (run by hand)
 on:
   workflow_dispatch:
     inputs:
+      region:
+        description: "Region folder under site/"
+        default: "europe"
+        required: true
+      prefix:
+        description: "Key prefix in the bucket (Europe's photos sit at the bucket root)"
+        default: ""
+        required: false
       folders:
-        description: "Folders under site/ to upload, space-separated"
+        description: "Folders under site/<region>/ to upload, space-separated"
         default: "tlc tlx"
         required: true
       bucket:
@@ -33,21 +41,22 @@ jobs:
           BUCKET: ${{ inputs.bucket }}
         run: |
           set -euo pipefail
-          cd site
-          : > ../files.txt
-          for d in ${{ inputs.folders }}; do find "$d" -type f \( -name '*.avif' -o -name '*.webp' -o -name '*.png' -o -name '*.jpg' \) >> ../files.txt; done
-          echo "Uploading $(wc -l < ../files.txt) files to $BUCKET"
+          cd "site/${{ inputs.region }}"
+          PREFIX="${{ inputs.prefix }}"; export PREFIX
+          : > /tmp/files.txt
+          for d in ${{ inputs.folders }}; do find "$d" -type f \( -name '*.avif' -o -name '*.webp' -o -name '*.png' -o -name '*.jpg' \) >> /tmp/files.txt; done
+          echo "Uploading $(wc -l < /tmp/files.txt) files to $BUCKET"
           put() {
             f="$1"
             case "$f" in *.avif) ct=image/avif;; *.webp) ct=image/webp;; *.png) ct=image/png;; *) ct=image/jpeg;; esac
             for t in 1 2 3 4; do
-              if wrangler r2 object put "$BUCKET/$f" --file "$f" --remote --ct "$ct" --cc "public, max-age=604800" > /dev/null 2>../err.$$; then return 0; fi
+              if wrangler r2 object put "$BUCKET/$PREFIX$f" --file "$f" --remote --ct "$ct" --cc "public, max-age=604800" > /dev/null 2>/tmp/err.$$; then return 0; fi
               sleep $((t * 5))
             done
-            echo "FAILED $f: $(tail -2 ../err.$$)"; return 1
+            echo "FAILED $f: $(tail -2 /tmp/err.$$)"; return 1
           }
           export -f put
           # stop at the first permission error rather than retrying thousands of files
-          put "$(head -1 ../files.txt)"
-          xargs -a ../files.txt -P 12 -I{} bash -c 'put "$@"' _ {} | tee ../failed.txt
-          n=$(grep -c FAILED ../failed.txt || true); echo "Failed: $n"; [ "$n" = 0 ]
+          put "$(head -1 /tmp/files.txt)"
+          xargs -a /tmp/files.txt -P 12 -I{} bash -c 'put "$@"' _ {} | tee /tmp/failed.txt
+          n=$(grep -c FAILED /tmp/failed.txt || true); echo "Failed: $n"; [ "$n" = 0 ]

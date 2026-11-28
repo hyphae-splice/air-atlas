@@ -20,9 +20,9 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install pandas pyarrow requests
       - name: Forecast (CAMS via Open-Meteo)
-        run: python tools/refresh_live_eu.py site || echo "forecast refresh failed, keeping previous"
+        run: python tools/refresh_live_eu.py site/europe || echo "forecast refresh failed, keeping previous"
       - name: Official stations, last 24 h (EEA)
-        run: python tools/live_stations.py site tools/st_lookup.json || echo "station refresh failed, keeping previous"
+        run: python tools/live_stations.py site/europe tools/st_lookup.json || echo "station refresh failed, keeping previous"
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
       - name: Also deploy to Cloudflare (Worker europe-air-map; only if a token is set)

@@ -1,0 +1,42 @@
+# North America page: plan and status
+
+Target address: `airmaps.earth/north-america/`. Same page code as Europe, driven by a region settings file.
+
+## Region and grids
+- Area: lat 15–60°N, lon 130–60°W (contiguous US, southern Canada, Mexico). Alaska, Hawaii and Puerto Rico later.
+- Grids: 0.1° (450 × 700, same scale as Europe's 360 × 700), then 1 km for the health toll and zoomed-in detail.
+- Units: µg/m³ throughout; gases converted from ppb at 20 °C as the EU does (NO₂ × 1.91, SO₂ × 2.66).
+
+## Stage 1: data foundations (started 28 Nov 2026)
+| Item | Status |
+|---|---|
+| US EPA AQS annual means 1990–2025 → station files (`tools/build/na_stations.py`) | done: PM2.5 2,398 monitors, PM10 2,853, NO₂ 1,074, SO₂ 1,468; near-road and microscale monitors labelled `urban traffic` and kept out of the background correction |
+| Satellite PM2.5 (ACAG V6.GL.03, 0.1°), 1998–2024 | done (cropped from the global files) |
+| Satellite NO₂ (ACAG SatNO₂ V4.GL.01, monthly 0.01°), 2005–2024 (`tools/build/na_no2_extract.py`) | in progress (newest years first) |
+
+First check, satellite PM2.5 vs US background monitors (0.1° cell, not yet held out):
+
+| Year | Monitors | R² | Bias | RMSE | Monitor mean |
+|---|---|---|---|---|---|
+| 2000 | 627 | 0.80 | −0.62 | 1.89 | 12.8 |
+| 2005 | 1,053 | 0.85 | −0.38 | 1.65 | 11.5 |
+| 2010 | 1,107 | 0.73 | −0.24 | 1.64 | 9.0 |
+| 2015 | 1,092 | 0.62 | +0.06 | 1.53 | 7.8 |
+| 2020 | 1,020 | 0.56 | +0.00 | 2.00 | 7.8 |
+| 2024 | 1,091 | 0.55 | +0.37 | 1.51 | 6.7 |
+
+ACAG uses many of these monitors in its own calibration, so this is an upper bound on accuracy. The held-out test comes with the station correction (stage 2), using the same spatial block cross-validation as Europe.
+
+## Stage 2: complete the maps
+- Canada: NAPS annual station data (about 260 stations).
+- Ozone, WHO peak-season metric: from AQS daily files (`daily_44201_YYYY.zip`), six-month running mean of the daily maximum 8-hour average.
+- Early years: PM2.5 1990–1997 from the ACAG North American history file (Meng et al. 2019, 1981–2016, Zenodo 10.5281/zenodo.2616769); NO₂ 1990–2004 from the 2005 satellite pattern carried back with the station trend. MERRA-2 is not used for trends (it shows +4% for US PM2.5 2000–2020 where monitors show −45%).
+- PM10, ozone, SO₂ base maps: MERRA-2 GMI vs CAMS global reanalysis, chosen by held-out error after station correction.
+- Station correction and spatial block cross-validation exactly as in Europe; published errors per period and area type.
+
+## Stage 3: the page
+- Region settings: projection (Albers equal-area), borders, the largest ~80 metro areas, the satellite photo windows.
+- Health toll: county death rates (CDC WONDER), Statistics Canada and INEGI for Mexico, GHSL population.
+- Policy markers: Clean Air Act Amendments (1990) and the Acid Rain Program (1995), the NOx SIP Call (2003–04), Tier 2 vehicles and ultra-low-sulphur diesel (2004–07), the Mercury and Air Toxics Standards (2015–16), Ontario's coal phase-out (2014).
+- Today tab: CAMS global forecast via Open-Meteo, EPA AirNow for current station readings (free key).
+- Satellite photos: Timelapse covers the region; Sentinel-2 windows for the metro areas as for Europe.
