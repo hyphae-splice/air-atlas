@@ -120,7 +120,7 @@ The 2025 rise follows the measurements: at 850 background stations reporting in 
 
 ## 8. Imagery and labels
 
-- 1984–2022: Google Earth Timelapse annual mosaics (Landsat/Sentinel-2), CC-BY 4.0, via Earth Engine; about 1 km tiles for every year from 1990, about 30 m around the 88 cities (2022).
+- 1984–2022: Google Earth Timelapse annual mosaics (Landsat/Sentinel-2), CC-BY 4.0, via Earth Engine; about 1 km tiles for every year from 1990, and about 30 m windows (28 km square) around each of the 88 cities for every year 1990–2022. The city windows are exported from the same Earth Engine asset (`projects/ee-earth-timelapse/assets/annual`) by `tools/build/tlc_years.py` and stored as AVIF (quality 50; 2022 stays WebP). Zoomed in, the page shows the city photo for the year on screen; for 2023–25 it falls back to the 2022 window. Browsers without AVIF support fall back to the 2022 window too. The page has one setting (`IMG`) to load these photos from another host, such as Cloudflare R2, instead of the site itself.
 - 2023–2025: Copernicus Sentinel-2 surface reflectance, May–mid-September median of scenes under 20% cloud with Cloud Score+ masking; land colour-matched to Timelapse 2022 by per-channel histogram matching, seas and lakes kept from Timelapse 2022. Whole-Europe photos only; when zoomed into these years, the detail tiles come from 2022 (the label says so).
 - Place and street labels: CARTO Voyager label tiles (© CARTO, © OpenStreetMap contributors), from city zoom upward, on the hosted site.
 
