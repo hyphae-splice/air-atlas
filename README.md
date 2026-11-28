@@ -1,6 +1,6 @@
-# Europe's Air since 1990
+# Europe's air quality since 1990
 
-**Interactive map of Europe's air pollution since 1990: PM2.5, NO₂, PM10, ozone, SO₂ and a WHO-based index, built from satellites, models and 5,000+ monitoring stations, with held-out validation, 100 m street-level NO₂ for 88 cities and a daily forecast.**
+**Interactive map of Europe's air pollution: PM2.5, NO₂, PM10, ozone, SO₂ and a WHO-based index, built from satellites, models and 5,000+ monitoring stations, with held-out validation, 100 m street-level NO₂ for 88 cities and a daily forecast.**
 
 Live site: https://hyphae-splice.github.io/europe-air-map/ · Method and validation: [docs/METHODS.md](docs/METHODS.md)
 
@@ -9,9 +9,6 @@ Live site: https://hyphae-splice.github.io/europe-air-map/ · Method and validat
 - `.github/workflows/daily.yml` refreshes the forecast and the last 24 h of official station data every morning, then deploys to GitHub Pages and, when `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets are set, to the Cloudflare Worker `europe-air-map`.
 - `.github/workflows/monthly.yml` checks for newer source data and opens an issue if it finds any.
 - `tools/build/` holds the one-off scripts that built the historical layers (they need Earth Engine credentials, which are never stored here).
-
-## Turn on hosting
-Settings → Pages → Source: **GitHub Actions**. Then run "Refresh forecast and deploy" once from the Actions tab.
 
 ## Licence
 Code: MIT (`LICENSE`). Maps and data made by this project: CC BY 4.0 (`LICENSE-DATA.md`). Source data keep their own licences.
