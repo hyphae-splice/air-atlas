@@ -49,7 +49,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ptr);outline-of
 .srcchip{position:absolute;left:18px;top:clamp(58px,7vw,98px);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--panel) 90%,transparent);color:var(--mute);pointer-events:none;max-width:calc(100% - 90px)}
 .zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
 .zoom button{width:40px;height:40px;border-radius:6px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);font:500 18px Geist,sans-serif;cursor:pointer}
-.foot{border-top:1px solid var(--rule)}.foot h2{font-size:18px}.links{font-size:14px;line-height:2;color:var(--mute)}.links a{color:var(--ink)}
+.foot{border-top:1px solid var(--rule)}.foot h2{font-size:18px}.foot .lic{font-size:12.5px;line-height:1.55;color:var(--mute);max-width:1100px;margin-top:10px}.foot .lic a{color:inherit}.links{font-size:14px;line-height:2;color:var(--mute)}.links a{color:var(--ink)}
 .steps,.refs{padding-left:20px;margin:8px 0}.steps li,.refs li{margin-bottom:8px}.refs{font-size:13.5px;color:var(--mute)}.refs a{color:inherit}
 /* masthead: four styles, v3 is the default; ?banner=1..4 previews the others */
 .mast{padding:0 max(3vw,14px)}.mwrap{max-width:1440px;margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -79,7 +79,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ptr);outline-of
 @media(max-width:1180px){.cols.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.cols.c4,.cols.c2{grid-template-columns:minmax(0,1fr)}}
 .scale .pk{cursor:pointer}.scale .pk:focus{outline:none}.scale .pk:focus-visible path{stroke:#ff4f00;stroke-width:2}
-.pcard{position:absolute;right:58px;top:10px;z-index:4;width:min(380px,calc(100% - 80px));max-height:calc(100% - 60px);overflow:auto;background:var(--panel);color:var(--ink);border-radius:8px;box-shadow:0 8px 28px rgba(0,0,0,.25);padding:12px 14px 10px;font-size:13.5px;line-height:1.45}
+.bgsw{position:absolute;right:10px;bottom:44px;z-index:3;display:flex;padding:3px;gap:2px;border-radius:999px;background:color-mix(in srgb,var(--panel) 92%,transparent);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.bgsw button{border:0;background:transparent;color:var(--mute);font:500 12.5px/1 Geist,sans-serif;padding:7px 12px;border-radius:999px;cursor:pointer;min-height:30px}
+.bgsw button[aria-pressed=true]{background:var(--ink);color:var(--panel)}.bgsw button:focus-visible{outline:2px solid #ff4f00;outline-offset:1px}
+@media(max-width:700px){.bgsw{bottom:auto;top:152px}}
+.pcard{position:absolute;right:58px;top:10px;z-index:4;width:min(380px,calc(100% - 80px));max-height:calc(100% - 96px);overflow:auto;background:var(--panel);color:var(--ink);border-radius:8px;box-shadow:0 8px 28px rgba(0,0,0,.25);padding:12px 14px 10px;font-size:13.5px;line-height:1.45}
 @media(max-width:700px){.pcard{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:58%}}
 .pcard[hidden]{display:none}.pcard .ph1{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.pcard .pd{font-size:12px;color:var(--mute);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
 .pcard h4{margin:2px 0 6px;font-size:16px;font-weight:600;line-height:1.25}.pcard p{margin:0 0 7px}.pcard .px{background:color-mix(in srgb,var(--ptr) 10%,transparent);border-radius:6px;padding:7px 9px}
@@ -160,6 +164,7 @@ document.querySelectorAll('link[media=print]').forEach(l=>{if(l.sheet)l.media='a
     <img class="ph" id="ph" src="placeholder.jpg" alt="" aria-hidden="true">
     <canvas id="map" aria-label="Heat map of air pollution in Europe"></canvas>
     <div class="yearbig" id="yearbig" aria-live="polite">2024</div>
+        <div class="bgsw" id="bgsw" role="group" aria-label="Background"><button data-bg="sat" aria-pressed="true">Satellite</button><button data-bg="map" aria-pressed="false">Map</button></div>
         <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset" aria-label="Reset view">⟲</button></div>
     <div class="legend"><div class="t"><span id="lgt"></span><span id="lgs"></span></div><div class="lbar" id="lbar"></div></div>
     <div class="res" id="res">20 km</div>
@@ -172,7 +177,7 @@ document.querySelectorAll('link[media=print]').forEach(l=>{if(l.sheet)l.media='a
     <button class="play" id="play" aria-label="Play">▶</button>
     <div class="scale" id="scale" role="slider" tabindex="0" aria-label="Year"><svg id="scalesvg"></svg></div>
    </div>
-   <p class="note"><span id="scalenote"></span> <span class="credit">Satellite photo: Google Earth Timelapse (Google, Landsat, Copernicus), CC‑BY 4.0; 2023–25 Copernicus Sentinel-2. Labels © <a href="https://carto.com/attributions">CARTO</a>, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</span></p>
+   <p class="note"><span id="scalenote"></span> <span class="credit">Satellite photo: Google Earth Timelapse (Google, Landsat, Copernicus), CC BY 4.0; 2023–25 contains modified Copernicus Sentinel data. Map and labels © <a href="https://carto.com/attributions">CARTO</a>, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</span></p>
   </div>
   <div class="side">
    <div class="card"><h3 id="cityname">London</h3><div class="sub" id="citysub"></div><div id="cityfig"><svg id="citysvg"></svg></div><div class="days" id="days" hidden></div>
@@ -201,6 +206,7 @@ document.querySelectorAll('link[media=print]').forEach(l=>{if(l.sheet)l.media='a
    <h3>How much is too much</h3>
    <p>The WHO's 2021 guidelines say yearly averages should stay below <b>5 µg/m³</b> for PM2.5 and <b>10 µg/m³</b> for NO₂. There's no level known to be completely safe; those are the points where clear harm shows up in studies.</p>
    <p>The EU's own limits are looser: 25 for PM2.5 and 40 for NO₂ today, tightening to 10 and 20 in 2030. On this map, green means a place meets the WHO guideline.</p>
+   <p>The <b>IT‑1 to IT‑4</b> marks on the legend are the WHO's interim targets: steps towards the guideline for places still far above it. IT‑1 is the loosest (35 µg/m³ for PM2.5, 40 for NO₂) and each step after it is stricter.</p>
   </div>
   <div>
    <h3>Reading the map</h3>
@@ -252,6 +258,7 @@ document.querySelectorAll('link[media=print]').forEach(l=>{if(l.sheet)l.media='a
 
 <footer class="band foot"><div class="wrap"><h2>Data, sources and code</h2>
  <p class="links"><a href="https://sites.wustl.edu/acag/datasets/surface-pm2-5/">ACAG</a> · <a href="https://emep.int/mscw/mscw_ydata.html">EMEP</a> · <a href="https://atmosphere.copernicus.eu/">CAMS</a> · <a href="https://open-meteo.com/en/docs/air-quality-api">Open-Meteo</a> · <a href="https://sensor.community/">Sensor.Community</a> · <a href="https://eeadmz1-downloads-webapp.azurewebsites.net/">EEA download service</a> · <a href="https://zenodo.org/records/17085064">EEA stations 2015–2023</a> · <a href="https://www.who.int/publications/i/item/9789240034228">WHO guidelines 2021</a> · <a href="https://earthengine.google.com/timelapse/">Earth Timelapse</a> · <a href="https://overturemaps.org/">Overture Maps</a> / <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://esa-worldcover.org/">ESA WorldCover</a> · Natural Earth · <a href="https://uk-air.defra.gov.uk/">UK-AIR (DEFRA)</a> · <a href="https://openaq.org/">OpenAQ</a> · <a href="https://data.worldbank.org/">World Bank population and death rates</a> · <a href="https://www.eea.europa.eu/en/analysis/publications/harm-to-human-health-from-air-pollution-burden-of-disease-status-2025">EEA burden of disease</a> · <a href="https://dataspace.copernicus.eu/">Sentinel-2 (Copernicus)</a> · <a href="https://www.ceds-community.org/">CEDS emissions</a> · <a href="https://human-settlement.emergency.copernicus.eu/">GHSL population (JRC)</a> · <a href="https://github.com/hyphae-splice/europe-air-map">Source code and method notes on GitHub</a></p>
+ <p class="lic"><b>Licences and credits.</b> Air quality data © European Environment Agency, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Model data based on data from MET Norway (EMEP MSC-W), CC BY 4.0. Satellite PM2.5 and NO₂: Atmospheric Composition Analysis Group, Washington University in St. Louis (PM2.5 CC BY 4.0). Contains modified Copernicus Atmosphere Monitoring Service information 2025 and modified Copernicus Sentinel data 2023–2025; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains. UK data © Crown copyright, Open Government Licence v3.0. OpenAQ data: licences vary by provider. Sensor.Community data: ODbL. Forecast via Open-Meteo, CC BY 4.0. Population: GHSL (European Commission, JRC) and World Bank, CC BY 4.0. Emissions: CEDS. Map tiles © CARTO, map data © OpenStreetMap contributors (ODbL). Satellite photos: Google Earth Timelapse (Google, Landsat, Copernicus), CC BY 4.0. Natural Earth: public domain. Estimates are provided as they are, without warranty; see the method notes for known errors.</p>
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
@@ -449,23 +456,28 @@ function backFor(y){if(y==null||!TL.look)return null;const tier=playing?0:1,c=TL
  const o={cv:cv2,lid:TL.lid,shown,tier};if(done){TL.back.set(y,o);while(TL.back.size>(L.sc>1?3:5))TL.back.delete(TL.back.keys().next().value)}return o}
 function nearestLoaded(y){let best=null;for(const k of Object.keys(TL.img))if(best==null||Math.abs(k-y)<Math.abs(best-y))best=+k;return best}
 /* Never fall back to the flat land fill once any photo is loaded; crossfade year A into year B during playback. */
-function paintBack(pa){const [ya,yb,t]=tlPair();if(!TL.img[ya])tlLoad(ya,false);else if(!playing&&TL.q[ya]!=='f')tlLoad(ya,true);if(yb!=null&&!TL.img[yb])tlLoad(yb,false);
+function paintBack(pa){if(BG==='map'){ctx.fillStyle=cssc('--land');ctx.fill(look.landP);const B=baseMapLayer();if(B)ctx.drawImage(B,0,0,W,H);return}
+ const [ya,yb,t]=tlPair();if(!TL.img[ya])tlLoad(ya,false);else if(!playing&&TL.q[ya]!=='f')tlLoad(ya,true);if(yb!=null&&!TL.img[yb])tlLoad(yb,false);
  let A=backFor(ya);if(!A){TL.miss=(TL.miss||0)+1;A=backFor(nearestLoaded(ya))}const B=yb!=null&&yb!==ya?backFor(yb):null;
  if(A){ctx.drawImage(A.cv,0,0,W,H);if(B&&t>0){ctx.globalAlpha=t;ctx.drawImage(B.cv,0,0,W,H);ctx.globalAlpha=1}if(TL.shown!==A.shown){TL.shown=A.shown;updChip()}return}
  ctx.fillStyle=cssc('--land');ctx.fill(look.landP)}
 /* place and street labels: CARTO Voyager label tiles (needs the hosted site; a sandboxed preview blocks outside images) */
-const CARTO_KEY='cb1_5h9h_1_e4e7efc82f5afd211a128aad',LBL={tile:new Map(),cv:null,key:'',fails:0,loads:0};
-function lblTile(z,x,y){const u=`https://basemaps.cartocdn.com/rastertiles/voyager_only_labels/${z}/${x}/${y}${DPR>1?'@2x':''}.png?key=${CARTO_KEY}`;let t=LBL.tile.get(u);if(t)return t.ok?t.im:null;
- const im=new Image();t={im,ok:false};LBL.tile.set(u,t);im.onload=()=>{t.ok=true;LBL.loads++;LBL.key='';if(!playing)draw()};im.onerror=()=>{LBL.fails++};im.src=u;
- while(LBL.tile.size>160)LBL.tile.delete(LBL.tile.keys().next().value);return null}
-function labelsLayer(){if(zoomT.k<5||playing||!TL.look||(LBL.fails>6&&!LBL.loads))return null;const b=viewBox();if(!b)return null;
+const CARTO_KEY='cb1_5h9h_1_e4e7efc82f5afd211a128aad',LBL={tile:new Map(),cv:null,key:'',fails:0,loads:0},BASEL={cv:null,key:''};
+let BG='sat';try{if(localStorage.getItem('bg')==='map')BG='map'}catch(e){}
+const DARK=matchMedia('(prefers-color-scheme: dark)');
+function lblTile(z,x,y,st){const u=`https://basemaps.cartocdn.com/${st||'rastertiles/voyager_only_labels'}/${z}/${x}/${y}${DPR>1?'@2x':''}.png?key=${CARTO_KEY}`;let t=LBL.tile.get(u);if(t)return t.ok?t.im:null;
+ const im=new Image();t={im,ok:false};LBL.tile.set(u,t);im.onload=()=>{t.ok=true;LBL.loads++;LBL.key='';BASEL.key='';if(!playing||BG==='map')draw()};im.onerror=()=>{LBL.fails++};im.src=u;
+ while(LBL.tile.size>260)LBL.tile.delete(LBL.tile.keys().next().value);return null}
+function labelsLayer(){if(zoomT.k<5||playing)return null;return cartoLayer(BG==='map'&&DARK.matches?'dark_only_labels':'rastertiles/voyager_only_labels',LBL)}
+function baseMapLayer(){return cartoLayer(DARK.matches?'dark_nolabels':'rastertiles/voyager_nolabels',BASEL)}
+function cartoLayer(st,C){if(!TL.look||(LBL.fails>6&&!LBL.loads))return null;const b=viewBox();if(!b)return null;
  const p=curProj(),a=p.invert([W/2-50,H/2]),c=p.invert([W/2+50,H/2]);if(!a||!c)return null;const z=Math.max(4,Math.min(16,Math.round(Math.log2(100/Math.abs(c[0]-a[0])*360/256))));
  const n=2**z,x0=Math.max(0,Math.floor((b[0]+180)/360*n)),x1=Math.min(n-1,Math.floor((b[1]+180)/360*n)),ty=lat=>Math.floor((1-mercY(lat)/Math.PI)/2*n),y0=Math.max(0,ty(b[3])),y1=Math.min(n-1,ty(b[2]));
- if((x1-x0+1)*(y1-y0+1)>48)return null;const key=[TL.lid,z,x0,x1,y0,y1].join();if(LBL.cv&&LBL.key===key)return LBL.cv;
+ if((x1-x0+1)*(y1-y0+1)>48)return null;const key=[st,TL.lid,z,x0,x1,y0,y1].join();if(C.cv&&C.key===key)return C.cv;
  const L=TL.look,cv2=document.createElement('canvas');cv2.width=L.w;cv2.height=L.h;const g=cv2.getContext('2d');let all=true;
  const lat=y=>Math.atan(Math.sinh(Math.PI*(1-2*y/n)))*180/Math.PI;
- for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){const im=lblTile(z,x,y);if(!im){all=false;continue}warp(g,im,{x0:x/n*360-180,x1:(x+1)/n*360-180,y0:lat(y+1),y1:lat(y),sx:0,sy:0,sw:im.naturalWidth,sh:im.naturalHeight,merc:true})}
- LBL.cv=cv2;LBL.key=all?key:'';return cv2}
+ for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){const im=lblTile(z,x,y,st);if(!im){all=false;continue}warp(g,im,{x0:x/n*360-180,x1:(x+1)/n*360-180,y0:lat(y+1),y1:lat(y),sx:0,sy:0,sw:im.naturalWidth,sh:im.naturalHeight,merc:true})}
+ C.cv=cv2;C.key=all?key:'';return cv2}
 function updChip(){const e=$('srcchip');if(!e)return;e.textContent=srcText()+(ind!=='live'?` · photo ${TL.shown||tlPair()[0]}`:'')}
 
 /* ---------- drawing ---------- */
@@ -570,12 +582,12 @@ async function setInd(k,f){stop();ind=k;emSp=null;document.querySelectorAll('.ch
  const fs=framesOf(k);frame=f!=null&&fs.includes(f)?f:(k==='live'?1:(fs.includes(frame)?frame:fs[fs.length-1]));legend();scaleNote();setFrame(frame)}
 function play(){if(playing){stop();return}const fs=framesOf(ind);if(frame>=fs[fs.length-1])frame=fs[0];playing=true;$('play').textContent='❚❚';$('play').setAttribute('aria-label','Pause');
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,dur=ind==='live'?1200:reduce?900:560;let a=frame,t0=0,last=0;
- const ready=y=>ind==='live'||!!TL.img[tlMap(y)];
+ const ready=y=>ind==='live'||BG==='map'||!!TL.img[tlMap(y)];
  const step=now=>{if(!playing)return;if(!t0)t0=last=now;const b=fs[fs.indexOf(a)+1];
   if(b!=null&&!ready(b)){t0+=now-last;last=now;tlLoad(tlMap(b),false);raf=requestAnimationFrame(step);return}last=now;  /* hold until next photo is decoded */
   const t=(now-t0)/dur;if(t>=1){a=b;t0=now;if(a==null||a>=fs[fs.length-1]){setFrame(fs[fs.length-1]);stop();return}setFrame(a,true);tween=null}
   else if(!reduce&&ind!=='live'&&b!=null){tween={a,b,t};draw()}raf=requestAnimationFrame(step)};
- setFrame(a);const go=()=>{if(playing)raf=requestAnimationFrame(step)};if(ind==='live')go();else tlPreloadAll().then(go)}
+ setFrame(a);const go=()=>{if(playing)raf=requestAnimationFrame(step)};if(ind==='live'||BG==='map')go();else tlPreloadAll().then(go)}
 function stop(){playing=false;cancelAnimationFrame(raf);tween=null;$('play').textContent='▶';$('play').setAttribute('aria-label','Play');draw()}
 
 /* ---------- tooltip ---------- */
@@ -615,6 +627,9 @@ async function init(){
  $('play').onclick=play;
  $('list').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){sel=M.cities[+b.dataset.i];setFrame(frame);flyTo(sel);if(innerWidth<900)box.scrollIntoView({behavior:'smooth',block:'center'})}});
  $('hsp').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b){hSp=b.dataset.s;healthAll()}});
+ const syncBg=()=>document.querySelectorAll('#bgsw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bg===BG));syncBg();
+ $('bgsw').addEventListener('click',e=>{const b=e.target.closest('button[data-bg]');if(!b||b.dataset.bg===BG)return;BG=b.dataset.bg;try{localStorage.setItem('bg',BG)}catch(e){}syncBg();BASEL.key='';draw()});
+ DARK.addEventListener&&DARK.addEventListener('change',()=>{BASEL.key='';draw()});
  $('pcard').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;if(b.dataset.d==='x'){closePol();return}const L=polsFor(ind).length?polsFor(ind):POLS,i=L.indexOf(PSEL);openPol(L[i+(+b.dataset.d)])});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&PSEL)closePol()});loadPols();
  $('emsp').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b){emSp=b.dataset.s;emChart()}});$('q').addEventListener('input',readouts);
