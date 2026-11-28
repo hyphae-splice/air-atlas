@@ -12,7 +12,7 @@ Target address: `airmaps.earth/north-america/`. Same page code as Europe, driven
 |---|---|
 | US EPA AQS annual means 1990–2025 → station files (`tools/build/na_stations.py`) | done: PM2.5 2,398 monitors, PM10 2,853, NO₂ 1,074, SO₂ 1,468; near-road and microscale monitors labelled `urban traffic` and kept out of the background correction |
 | Satellite PM2.5 (ACAG V6.GL.03, 0.1°), 1998–2024 | done (cropped from the global files) |
-| Satellite NO₂ (ACAG SatNO₂ V4.GL.01, monthly 0.01°), 2005–2024 (`tools/build/na_no2_extract.py`) | in progress (newest years first) |
+| Satellite NO₂ (ACAG SatNO₂ V4.GL.01, monthly 0.01°), 2005–2024 (`tools/build/na_no2_extract.py`) | done: 240 months, annual means at 0.1° (ppb × 1.88, as for Europe) and 1 km for 2024 |
 
 First check, satellite PM2.5 vs US background monitors (0.1° cell, not yet held out):
 
@@ -25,7 +25,19 @@ First check, satellite PM2.5 vs US background monitors (0.1° cell, not yet held
 | 2020 | 1,020 | 0.56 | +0.00 | 2.00 | 7.8 |
 | 2024 | 1,091 | 0.55 | +0.37 | 1.51 | 6.7 |
 
-ACAG uses many of these monitors in its own calibration, so this is an upper bound on accuracy. The held-out test comes with the station correction (stage 2), using the same spatial block cross-validation as Europe.
+Satellite NO₂ vs US background monitors (0.1° cell):
+
+| Year | Monitors | R² | Bias | RMSE | Monitor mean |
+|---|---|---|---|---|---|
+| 2005 | 352 | 0.70 | −15.1 | 17.8 | 34.8 |
+| 2010 | 317 | 0.67 | −11.8 | 14.5 | 26.2 |
+| 2015 | 336 | 0.71 | −8.8 | 11.8 | 21.6 |
+| 2020 | 338 | 0.70 | −6.9 | 10.0 | 18.7 |
+| 2024 | 311 | 0.65 | −6.8 | 9.9 | 18.5 |
+
+At 1 km (2024) the bias is still −6.1 µg/m³ (R² 0.73), against −1.9 for Europe's raw satellite map and background stations in 2019. US NO₂ monitors sit closer to traffic than EEA background stations, even outside the near-road network, so the satellite map reads low against them; the station correction is essential here, and the area-type split (urban / rural) matters more than in Europe.
+
+ACAG uses many of these monitors in its own calibration, so these are upper bounds on accuracy. The held-out test comes with the station correction (stage 2), using the same spatial block cross-validation as Europe.
 
 ## Stage 2: complete the maps
 - Canada: NAPS annual station data (about 260 stations).
