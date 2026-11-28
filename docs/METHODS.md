@@ -168,6 +168,8 @@ Source script: `tools/build/policies.py`. It embeds the result in `site/index.ht
 
 **Side-panel health line.** For the selected city, the panel showed early deaths a year linked to PM2.5 above the WHO guideline among people within 15 km, with the uncertainty range, e.g. "Health: about 2.9k early deaths a year (range 2.3k–3.3k) linked to PM2.5 above the WHO guideline, among the 2.4 million people within 15 km, 2024." The numbers are still in `site/health.json` (`cities`), and the code (`healthCity`) is still in the page; restoring `<p class="hline" id="cityhealth"></p>` in the city card brings it back.
 
+**Timeline note** (removed Nov 2026). Under the year bars: "Bars: average of 88 cities. Striped years come from a model rather than satellites. Drag along the bars or use the ← → keys. ◆ marks a law or decision that changed the air: click it." On the Today tab: "Bars: average of 88 cities for each day. Refreshed every morning." Restoring `<span id="scalenote"></span>` under the timeline brings it back (`scaleNote`).
+
 **Map source chip.** A label at the top-left of the map named the source of the year on screen and the photo year, e.g. "Satellite-based estimates · photo 2022", or "CAMS forecast · updated …" on the Today tab. Restoring `<div class="srcchip" id="srcchip"></div>` in the map box brings it back (`updChip`).
 
 ## 11. Data sources
