@@ -1,0 +1,126 @@
+"""More sharp satellite photos, resumable.
+  tlw: ~30 m windows (28 km square, 834 px) around towns of 100,000+ (GeoNames), every year 1990-2025.
+       1990-2022 Google Earth Timelapse; 2023-2025 Sentinel-2 summer median, colour-matched to the town's 2022 window.
+  tlh: 10 m tiles for the 88 city windows, 2017-2025: each window split 3 x 3 into 834 px tiles (Sentinel-2),
+       colour-matched to the same year's 30 m window, so zooming in keeps the colours.
+Output: /home/claude/dl/tlw/<year>/<k>.avif and /home/claude/dl/tlh/<year>/<k>_<row><col>.avif
+Usage: python photos_more.py [max_minutes]"""
+import ee, json, io, os, sys, time, math, threading
+import numpy as np
+from PIL import Image
+from concurrent.futures import ThreadPoolExecutor
+
+k = json.load(open('/home/claude/secrets/ee.json'))
+ee.Initialize(ee.ServiceAccountCredentials(k['client_email'], '/home/claude/secrets/ee.json'), project=k['project_id'])
+TL = ee.ImageCollection('projects/ee-earth-timelapse/assets/annual')
+DL = '/home/claude/dl'
+SKIP_CC = {'DZ', 'MA', 'TN', 'LY', 'EG', 'SY', 'IQ', 'IR', 'LB', 'IL', 'PS', 'JO', 'SA', 'KW'}
+SPAN = 0.249734
+towns = [t for t in json.load(open(f'{DL}/places/new_windows.json')) if t['cc'] not in SKIP_CC]
+WIN = []
+for t in towns:
+    lo_span = SPAN / math.cos(math.radians(t['lat']))
+    WIN.append(dict(n=t['n'], cc=t['cc'], lat0=round(t['lat'] - SPAN / 2, 5), lat1=round(t['lat'] + SPAN / 2, 5),
+                    lon0=round(t['lon'] - lo_span / 2, 5), lon1=round(t['lon'] + lo_span / 2, 5), nx=834, ny=834))
+json.dump(WIN, open(f'{DL}/tlw_windows.json', 'w'), ensure_ascii=False)
+C88 = json.load(open('/home/claude/europe-air-map/site/europe/meta.json'))['tlc']['cities']
+
+_vis = {}; _lock = threading.Lock()
+def vis(kind, y):
+    with _lock:
+        if (kind, y) not in _vis:
+            if kind == 'tl':
+                _vis[(kind, y)] = TL.filter(ee.Filter.eq('year', y)).first().visualize(bands=['red', 'green', 'blue'], min=0, max=200, gamma=1.1)
+            else:
+                s2 = ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED').filterDate(f'{y}-05-01', f'{y}-09-15').filter(ee.Filter.lt('CLOUDY_PIXEL_PERCENTAGE', 20))
+                cs = ee.ImageCollection('GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED')
+                s2 = s2.linkCollection(cs, ['cs_cdf']).map(lambda i: i.updateMask(i.select('cs_cdf').gte(0.6)))
+                _vis[(kind, y)] = s2.select(['B4', 'B3', 'B2']).median().visualize(min=0, max=2600, gamma=1.25)
+        return _vis[(kind, y)]
+
+def pixels(im, lon0, lat1, dx, dy, nx, ny):
+    for t in range(5):
+        try:
+            b = ee.data.computePixels({'expression': im, 'fileFormat': 'PNG', 'grid': {'dimensions': {'width': nx, 'height': ny},
+                'affineTransform': {'scaleX': dx, 'shearX': 0, 'translateX': lon0, 'shearY': 0, 'scaleY': -dy, 'translateY': lat1}, 'crsCode': 'EPSG:4326'}})
+            return np.asarray(Image.open(io.BytesIO(b)).convert('RGBA')).astype(float)
+        except Exception as e:
+            err = e; time.sleep(4 * (t + 1))
+    raise err
+
+def match(src, ref, m):
+    out = src.copy(); q = np.linspace(0, 100, 201)
+    if m.sum() < 500: return src
+    for c in range(3):
+        out[..., c] = np.interp(src[..., c], np.percentile(src[..., c][m], q), np.percentile(ref[..., c][m], q))
+    return out
+
+def save(a, f):
+    os.makedirs(os.path.dirname(f), exist_ok=True)
+    Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(f + '.tmp', 'AVIF', quality=50, speed=6); os.replace(f + '.tmp', f)
+
+def do_tlw(y, i):
+    f = f'{DL}/tlw/{y}/{i}.avif'
+    if os.path.exists(f): return 0
+    w = WIN[i]; dx = (w['lon1'] - w['lon0']) / 834; dy = (w['lat1'] - w['lat0']) / 834
+    if y <= 2022:
+        a = pixels(vis('tl', y), w['lon0'], w['lat1'], dx, dy, 834, 834)[..., :3]
+    else:
+        rf = f'{DL}/tlw/2022/{i}.avif'
+        if not os.path.exists(rf): do_tlw(2022, i)
+        ref = np.asarray(Image.open(rf).convert('RGB')).astype(float)
+        a4 = pixels(vis('s2', y), w['lon0'], w['lat1'], dx, dy, 834, 834)
+        val = (a4[..., 3] > 0) & (a4[..., :3].sum(-1) > 30)
+        a = ref.copy(); a[val] = match(a4[..., :3], ref, val)[val]
+    save(a, f); return 1
+
+def ref30(y, c):
+    if y == 2022: return np.asarray(Image.open(f'{DL}/tlc/{c}.webp').convert('RGB')).astype(float)
+    return np.asarray(Image.open(f'{DL}/tlc_y/{y}/{c}.avif').convert('RGB')).astype(float)
+
+def do_tlh(y, c):
+    fs = [f'{DL}/tlh/{y}/{c}_{r}{s}.avif' for r in range(3) for s in range(3)]
+    if all(os.path.exists(f) for f in fs): return 0
+    q = C88[c]; ref = ref30(y, c); n = 0
+    DX = (q['lon1'] - q['lon0']) / q['nx']; DY = (q['lat1'] - q['lat0']) / q['ny']
+    tw, th = q['nx'] / 3, q['ny'] / 3            # tile size in 30 m pixels
+    for r in range(3):
+        for s in range(3):
+            f = f'{DL}/tlh/{y}/{c}_{r}{s}.avif'
+            if os.path.exists(f): continue
+            lon0 = q['lon0'] + s * tw * DX; lat1 = q['lat1'] - r * th * DY
+            a4 = pixels(vis('s2', y), lon0, lat1, DX * tw / 834, DY * th / 834, 834, 834)
+            rc = ref[int(r * th):int((r + 1) * th), int(s * tw):int((s + 1) * tw)]
+            rcu = np.asarray(Image.fromarray(rc.astype(np.uint8)).resize((834, 834), Image.BICUBIC)).astype(float)
+            val = (a4[..., 3] > 0) & (a4[..., :3].sum(-1) > 30)
+            a = rcu.copy(); a[val] = match(a4[..., :3], rcu, val)[val]
+            save(a, f); n += 1
+    return n
+
+def tasks():
+    T = []
+    for y in (2025, 2024):                       # most-viewed years first
+        T += [('tlh', y, c) for c in sorted(C88, key=int)]
+    T += [('tlw', 2022, i) for i in range(len(WIN))]
+    for y in (2025, 2024, 2023): T += [('tlw', y, i) for i in range(len(WIN))]
+    for y in (2023, 2022, 2021, 2020, 2019, 2018, 2017): T += [('tlh', y, c) for c in sorted(C88, key=int)]
+    for y in range(2021, 1989, -1): T += [('tlw', y, i) for i in range(len(WIN))]
+    return T
+
+if __name__ == '__main__':
+    stop = time.time() + 60 * float(sys.argv[1]) if len(sys.argv) > 1 else 1e18
+    print('town windows', len(WIN), flush=True)
+    done = 0; t0 = time.time()
+    def run(t):
+        if time.time() > stop: return 0
+        kind, y, i = t
+        try: return do_tlw(y, i) if kind == 'tlw' else do_tlh(y, i)
+        except Exception as e: print('FAILED', t, str(e)[:160], flush=True); return 0
+    last = None
+    with ThreadPoolExecutor(8) as ex:
+        for t, n in zip(tasks(), ex.map(run, tasks())):
+            done += n
+            if (t[0], t[1]) != last:
+                if last: print(f'{last[0]} {last[1]} finished, {done} files so far, {(time.time()-t0)/60:.0f} min', flush=True)
+                last = (t[0], t[1])
+    print('stopped' if time.time() > stop else 'all done', done, flush=True)

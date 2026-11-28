@@ -39,7 +39,15 @@ At 1 km (2024) the bias is still −6.1 µg/m³ (R² 0.73), against −1.9 for E
 
 ACAG uses many of these monitors in its own calibration, so these are upper bounds on accuracy. The held-out test comes with the station correction (stage 2), using the same spatial block cross-validation as Europe.
 
-## Stage 2: complete the maps
+## Stage 2: complete the maps (started 28 Nov 2026)
+| Item | Status |
+|---|---|
+| Canada NAPS annual means 2005–2024 (`tools/build/na_naps.py`) | done: PM2.5 322 stations, NO₂ 258, SO₂ 234, PM10 124; NAPS site types mapped to traffic / industrial / urban / suburban / rural background. 1990–2004 needs the hourly files. |
+| US ozone, WHO peak season, 1990–2025 (`tools/build/na_o3.py`) | done: 2,414 monitors, about 1,150–1,200 a year; median about 88 µg/m³ |
+| PM2.5 1990–1997 from Meng et al. 2019 (CC BY 4.0) | downloaded and averaged to 0.1°. 1990→1998 change at 353 PM10 sites: Meng PM2.5 −22%, PM10 monitors −20% (MERRA-2: −7%). Meng reads about 14% below ACAG V6 in 1998 (R² 0.69 across cells), so early years will be scaled to join at 1998. |
+
+Still to do in stage 2:
+
 - Canada: NAPS annual station data (about 260 stations).
 - Ozone, WHO peak-season metric: from AQS daily files (`daily_44201_YYYY.zip`), six-month running mean of the daily maximum 8-hour average.
 - Early years: PM2.5 1990–1997 from the ACAG North American history file (Meng et al. 2019, 1981–2016, Zenodo 10.5281/zenodo.2616769); NO₂ 1990–2004 from the 2005 satellite pattern carried back with the station trend. MERRA-2 is not used for trends (it shows +4% for US PM2.5 2000–2020 where monitors show −45%).
