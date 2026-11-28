@@ -211,13 +211,13 @@ document.querySelectorAll('link[media=print]').forEach(l=>{if(l.sheet)l.media='a
    <h3>How much is too much</h3>
    <p>The WHO's 2021 guidelines say yearly averages should stay below <b>5 µg/m³</b> for PM2.5 and <b>10 µg/m³</b> for NO₂. There's no level known to be completely safe; those are the points where clear harm shows up in studies.</p>
    <p>The EU's own limits are looser: 25 for PM2.5 and 40 for NO₂ today, tightening to 10 and 20 in 2030. On this map, green means a place meets the WHO guideline.</p>
-   <p>The <b>IT‑1 to IT‑4</b> marks on the legend are the WHO's interim targets: steps towards the guideline for places still far above it. IT‑1 is the loosest (35 µg/m³ for PM2.5, 40 for NO₂) and each step after it is stricter.</p>
+   <p>The marks on the legend's colour bar come from the same WHO guidelines. <b>AQG</b> is the guideline itself. <b>IT‑1 to IT‑4</b> are interim targets: steps towards the guideline for places still far above it. IT‑1 is the loosest (35 µg/m³ for PM2.5, 40 for NO₂) and each step after it is stricter. PM10 and peak-season ozone have their own WHO levels, marked the same way. SO₂ has no yearly WHO level.</p>
   </div>
   <div>
    <h3>Reading the map</h3>
    <p><b>Colours</b> show pollution levels: green meets the WHO guideline, then yellow, orange, red and purple as pollution rises. <b>Squares</b> are official monitoring stations. <b>Dots</b> are 88 major cities.</p>
    <p><b>Zooming in</b> sharpens the map from 20 km squares to 5–10 km, to 1 km for 2024, and to 100 m street-level NO₂ around the 88 cities. The label in the corner shows the current detail.</p>
-   <p><b>The background</b> is a satellite photo of that year: Google Earth Timelapse up to 2022, then cloud-free Sentinel-2 summer composites for 2023–25.</p>
+   <p><b>The background</b> is a satellite photo of that year: Google Earth Timelapse up to 2022, then cloud-free Sentinel-2 summer composites for 2023–25. It sharpens as you zoom, down to individual streets (10 m) around the 88 cities for 2017–2025.</p>
    <p><b>Under the timeline</b>, the dark markers are laws and decisions that changed the air. Click one to see what it did and how much pollution changed nearby.</p>
   </div>
  </div>
@@ -524,7 +524,7 @@ function legend(){const P=IND[ind],el=$('lbar'),mn=P.min||0,mx=P.max,stops=[];fo
  const tv=(P.who.length?P.who.map(t=>t.v):[]).sort((a,b)=>a-b),gap=tv.length>1?Math.min(...tv.slice(1).map((v,i)=>v-tv[i])):99,cat=P.aqi||P.live,narrow=cat?el.clientWidth<520:el.clientWidth*gap/(mx-mn)<56,pos=v=>(v-mn)/(mx-mn)*100;
  if(cat){const step=P.aqi?50:20;el.innerHTML=[1,2,3,4,5].map(i=>`<i style="left:${pos(i*step)}%"></i>`).join('')+AQC.map((n,i)=>`<em style="left:${Math.min(95,pos(i*step+step/2))}%">${esc(narrow?['Good','Fair','Mod.','Poor','V. poor','Ext.'][i]:n)}</em>`).join('')}
  else{const ticks=P.who.length?P.who:(P.marks||[]);el.innerHTML=ticks.filter(t=>t.v>=mn&&t.v<=mx).map(t=>`<i style="left:${pos(t.v)}%"></i><em style="left:${Math.min(94,Math.max(5,pos(t.v)))}%">${esc(narrow?String(t.v):t.l)}</em>`).join('')}
- const sml=innerWidth<=600;$('lgt').textContent=cat?(sml?P.name:P.long):`${sml?P.name:P.long}, ${P.unit}`;$('lgs').textContent=P.live?'EEA scale, daily':P.aqi?'Based on WHO 2021 guidelines':P.who.length?(narrow?'WHO 2021: '+[...P.who].sort((a,b)=>a.v-b.v).map(t=>t.l.split(' ')[0]).join(' · '):'WHO 2021 bands'):'No yearly WHO level'}
+ const sml=innerWidth<=600;$('lgt').textContent=cat?(sml?P.name:P.long):`${sml?P.name:P.long}, ${P.unit}`;$('lgs').textContent=P.live?'EEA scale, daily':P.aqi?'Based on WHO 2021 guidelines':P.who.length?'':'No yearly WHO level'}
 function euMean(k,f){if(k==='live'){let s=0,n=0;for(const c of M.cities){const v=c.live&&c.live.eaqi[f];if(v!=null){s+=v;n++}}return s/n}return M.eu[k][M.years.indexOf(f)]}
 function shareMeeting(k,f){const P=IND[k];if(k==='live'){const g=LIVE.G[f].data;let a=0,n=0;for(let i=0;i<g.length;i++)if(g[i]){n++;if(g[i]-1<=40)a++}return a/n}if(!P.who.length)return null;const lim=Math.min(...P.who.map(t=>t.v)),g=BASE[k][f].data;let a=0,n=0;for(let i=0;i<g.length;i++)if(g[i]){n++;if(qval(k,g[i])<=lim)a++}return a/n}
 const euCache={};function euSeries(k){return k==='live'?framesOf(k).map(f=>euMean(k,f)):euCache[k]||(euCache[k]=framesOf(k).map(f=>euMean(k,f)))}
