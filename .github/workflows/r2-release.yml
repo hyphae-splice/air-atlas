@@ -1,0 +1,57 @@
+name: Upload a photo batch from a release to R2 (run by hand)
+
+# Photo batches made outside GitHub (Earth Engine exports) are attached as .zip files to a release.
+# This copies every image in them to the R2 bucket, keeping the paths inside the zip as keys
+# (e.g. tlh/2025/0_11.avif). The release can be deleted afterwards.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag holding the zip files"
+        required: true
+      bucket:
+        description: "R2 bucket"
+        default: "airmaps-imagery"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g wrangler@4
+      - name: Download batch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p batch && cd batch
+          gh release download "${{ inputs.tag }}" --repo "${{ github.repository }}" --pattern '*.zip'
+          for z in *.zip; do unzip -q -o "$z"; rm "$z"; done
+          find . -type f -name '*.avif' | sed 's|^\./||' > /tmp/files.txt
+          echo "$(wc -l < /tmp/files.txt) images"
+      - name: Upload
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          BUCKET: ${{ inputs.bucket }}
+        run: |
+          set -euo pipefail
+          cd batch
+          put() {
+            f="$1"
+            for t in 1 2 3 4; do
+              if wrangler r2 object put "$BUCKET/$f" --file "$f" --remote --ct image/avif --cc "public, max-age=604800" > /dev/null 2>/tmp/err.$$; then return 0; fi
+              sleep $((t * 5))
+            done
+            echo "FAILED $f: $(tail -2 /tmp/err.$$)"; return 1
+          }
+          export -f put
+          put "$(head -1 /tmp/files.txt)"
+          xargs -a /tmp/files.txt -P 16 -I{} bash -c 'put "$@"' _ {} | tee /tmp/failed.txt
+          n=$(grep -c FAILED /tmp/failed.txt || true); echo "Failed: $n"; [ "$n" = 0 ]
