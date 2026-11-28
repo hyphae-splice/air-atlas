@@ -1,0 +1,53 @@
+name: Upload imagery to R2 (run by hand)
+
+# Copies large photo folders from site/ into the Cloudflare R2 bucket, so the page can load them
+# from the image domain instead of GitHub Pages. Uses the same CLOUDFLARE_API_TOKEN as the deploy;
+# that token needs "Workers R2 Storage: Edit".
+on:
+  workflow_dispatch:
+    inputs:
+      folders:
+        description: "Folders under site/ to upload, space-separated"
+        default: "tlc tlx"
+        required: true
+      bucket:
+        description: "R2 bucket"
+        default: "airmaps-imagery"
+        required: true
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install wrangler
+        run: npm install -g wrangler@4
+      - name: Upload
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          BUCKET: ${{ inputs.bucket }}
+        run: |
+          set -euo pipefail
+          cd site
+          : > ../files.txt
+          for d in ${{ inputs.folders }}; do find "$d" -type f \( -name '*.avif' -o -name '*.webp' -o -name '*.png' -o -name '*.jpg' \) >> ../files.txt; done
+          echo "Uploading $(wc -l < ../files.txt) files to $BUCKET"
+          put() {
+            f="$1"
+            case "$f" in *.avif) ct=image/avif;; *.webp) ct=image/webp;; *.png) ct=image/png;; *) ct=image/jpeg;; esac
+            for t in 1 2 3 4; do
+              if wrangler r2 object put "$BUCKET/$f" --file "$f" --remote --ct "$ct" --cc "public, max-age=604800" > /dev/null 2>../err.$$; then return 0; fi
+              sleep $((t * 5))
+            done
+            echo "FAILED $f: $(tail -2 ../err.$$)"; return 1
+          }
+          export -f put
+          # stop at the first permission error rather than retrying thousands of files
+          put "$(head -1 ../files.txt)"
+          xargs -a ../files.txt -P 12 -I{} bash -c 'put "$@"' _ {} | tee ../failed.txt
+          n=$(grep -c FAILED ../failed.txt || true); echo "Failed: $n"; [ "$n" = 0 ]
