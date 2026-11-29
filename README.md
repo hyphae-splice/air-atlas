@@ -1,6 +1,6 @@
 # Europe's air quality since 1990
 
-**Interactive map of Europe's air pollution: PM2.5, NO₂, PM10, ozone, SO₂ and a WHO-based index, built from satellites, models and 5,000+ monitoring stations, with held-out validation, 100 m street-level NO₂ for 88 cities and a daily forecast.**
+**Interactive map of Europe's air pollution: PM2.5, NO₂, PM10, ozone and SO₂. Information gathered from satellites, models and 5,000+ monitoring stations, with held-out validation, 100 m street-level NO₂ for 88 cities and a daily forecast.**
 
 Live site: https://airmaps.earth · Method and validation: [docs/METHODS.md](docs/METHODS.md)
 
