@@ -96,6 +96,12 @@ Gradient-boosted land-use regression on log NO₂ at 20 m, averaged to 100 m (cf
 
 Yearly means for reference monitors (OpenAQ v3 `isMonitor`) in Türkiye, Ukraine, the Western Balkans, Moldova, Georgia and western Russia; PM2.5, PM10, NO₂, SO₂; station-years with ≥ 75% coverage. OpenAQ does not report station type, so a monitor is added only where no EEA/DEFRA background station lies within 50 km that year, and it is treated as urban. Result: of 663 qualifying station-years most duplicate stations already in the EEA set; 68 fill real gaps (Kosovo, Bosnia and Herzegovina, Serbia, Türkiye). Ukraine had no OpenAQ reference monitor with enough coverage.
 
+**Second round (29 Nov 2026, `tools/build/fetch_openaq2.py`, `tools/build/add_openaq2.py`).** The 2024–25 EEA station files turned out to be incomplete for several EU/EEA countries (Austria almost empty, Spain about a third, the Nordics, Ireland, the Baltics, Croatia, Bulgaria, Hungary, Romania; Italy had no PM in 2023). OpenAQ carries many of the same official monitors (mostly via the EEA's up-to-date feed, so unverified values). 5,680 sensors in 18 countries still reporting in 2023 or later were fetched (PM2.5, PM10, NO₂; 2023–25). Merge rules:
+- **Same monitor as an existing station** (within 300 m, same pollutant): the OpenAQ yearly mean fills the missing year under that station, so it keeps its official type and only background stations enter the correction. Rejected if more than 2.5× from the station's own 2019–23 median.
+- **New monitor**: added as 'OpenAQ, type not reported' (treated as urban background) only where no EEA background station lies within 50 km that year, as before.
+
+Result: NO₂ 798 station-years continue EEA stations and 27 come from new monitors (Spain 295, Austria 137, Italy 133, Romania 55, Norway 39 …); PM2.5 335 + 116; PM10 741 + 170; 19 rejected by the sanity check. Cross-validated accuracy is unchanged (NO₂ held-out MAE 4.24 µg/m³, PM2.5 1.74). The biggest change is in Spanish cities for 2024–25, e.g. Barcelona NO₂ 2025 from 20 to 26 µg/m³. Still missing: Türkiye 2023–25 (OpenAQ has nothing after 2023) and most of Ireland.
+
 ## 7. Health toll
 
 EEA method (natural-cause mortality above the WHO 2021 guideline levels), at 1 km:
@@ -182,7 +188,7 @@ Source script: `tools/build/policies.py`. It embeds the result in `site/index.ht
 
 **Model years:** before that, and for PM10, ozone and SO₂, the EMEP model (the official European air pollution model), adjusted to match the satellites and monitors.
 
-**Stations:** European Environment Agency measurements, 1990–2025, OpenAQ reference monitors where the EEA has none within 50 km (parts of Kosovo, Bosnia and Herzegovina, Serbia and Türkiye), the EMEP rural network, and UK DEFRA (AURN) sites, which the EEA set lacks after 2020. Stations that closed before 2015 are shown only where their location could be found (about half).
+**Stations:** European Environment Agency measurements, 1990–2025, OpenAQ reference monitors where the EEA files lack them (2023–25 for 18 EU/EEA countries; Kosovo, Bosnia and Herzegovina, Serbia and Türkiye before), the EMEP rural network, and UK DEFRA (AURN) sites, which the EEA set lacks after 2020. Stations that closed before 2015 are shown only where their location could be found (about half).
 
 **Today & forecast:** Copernicus Atmosphere Monitoring Service (CAMS) European forecast via Open-Meteo, and Sensor.Community citizen sensors. Updated daily.
 
@@ -215,3 +221,6 @@ The third headline figure was "land meeting the WHO guideline", the share of map
 
 ### Text moved or reworded on 29 Nov 2026
 "Reading the map" moved from "What's in the air" to directly under the map and was rewritten as four short notes (colours, zoom, timeline, background). Its previous text: "Colours show pollution levels: green meets the WHO guideline, then yellow, orange, red and purple as pollution rises. Squares are official monitoring stations. Dots are 88 major cities. Zooming in sharpens the map from 20 km squares to 5–10 km, to 1 km for 2024, and to 100 m street-level NO₂ around the 88 cities. The label in the corner shows the current detail. The background is a satellite photo of that year … Under the timeline, the dark markers are laws and decisions that changed the air. Click one to see what it did and how much pollution changed nearby." A new block explains PM10, ozone (peak-season measure), SO₂ (EU ecosystem limit) and the air quality index. Health toll numbers are written in full (323,000 rather than 323k).
+
+### Station hover (29 Nov 2026)
+Hovering a station now shows its type as a coloured icon and title (traffic orange, industrial purple, urban background blue, suburban background teal, rural background green, type not reported grey) and the measured value. Removed from the map hover: "Map shows … here" on stations, and "Typical error here ±…% · nearest monitor … km" on the map (the error table in section 2 is unchanged).
