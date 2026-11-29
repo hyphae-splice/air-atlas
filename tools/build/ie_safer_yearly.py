@@ -8,6 +8,9 @@ the EPA station list (airquality.ie), or for closed stations from the EEA statio
 Source: Environmental Protection Agency (Ireland), SAFER-Data. Conditions: cite the EPA; tell the original
 authors of any published use.
 
+SAFER asks for a picture code (CAPTCHA) before downloads, to keep bots from copying its datasets, so the
+files are downloaded by hand in a browser (one code per 30-minute session) and then read here.
+
 python3 ie_safer_yearly.py SAFER_DIR  ->  dl/ie_safer_yearly.csv
 """
 import glob
