@@ -154,10 +154,25 @@ a{color:inherit;text-underline-offset:3px}
 {const b=new URLSearchParams(location.search).get('banner');if(/^[1-4]$/.test(b||''))document.addEventListener('DOMContentLoaded',()=>{const m=document.getElementById('mast');m.className='mast v'+b})}
 document.querySelectorAll('link[media=print]').forEach(l=>{if(l.sheet)l.media='all';else l.addEventListener('load',()=>l.media='all')});new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <style>.zoom .bgb{display:grid;place-items:center;margin-top:4px}.zoom .bgb .lt{fill:currentColor;fill-opacity:.18}.zoom .bgb[data-bg=std] .lt{fill-opacity:.85}.zoom button:focus-visible{outline:2px solid #ff4f00;outline-offset:1px}</style>
+<style>
+.mast .intro{margin:8px 0 0;max-width:62ch;color:var(--mute);font-size:15px;line-height:1.45}
+.howto{margin-top:18px}.howto h3{font-size:15px;margin:0 0 6px}.howto .cols p{margin:0;font-size:14px;line-height:1.5;color:var(--ink)}
+@media(min-width:1061px){.mapbox{height:clamp(420px,calc(100vh - 140px),1000px)}}
+.zoom .bgb+.bgb{margin-top:0}.zoom #fsb{margin-top:4px}.zoom .fs-out{display:none}.main.fs .zoom .fs-in{display:none}.main.fs .zoom .fs-out{display:inline}
+.zoom .fsonly{display:none}.main.fs .zoom .fsonly{display:grid}.main.fs.side-off #sidetog{color:var(--mute)}
+html.fs-lock,html.fs-lock body{overflow:hidden}
+.main.fs{position:fixed;inset:0;z-index:1000;display:block;margin:0;background:var(--bg);width:100%;height:100vh;height:100dvh}
+.main.fs>div:first-child{height:100%;display:flex;flex-direction:column}
+.main.fs .mapbox{flex:1;height:auto;min-height:0;border-radius:0}.main.fs .dock{border-radius:0}
+.main.fs .side{position:absolute;top:10px;right:62px;width:330px;height:auto;min-height:0;max-height:calc(100% - var(--dockh,120px) - 20px);overflow:auto;z-index:6;border-radius:6px;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.main.fs .side>*{flex-shrink:0}.main.fs .side .list{max-height:260px}.main.fs.side-off .side{display:none}
+@media(max-width:700px){.main.fs .side{left:8px;right:56px;width:auto;top:auto;bottom:calc(var(--dockh,90px) + 8px);max-height:50%}}
+</style>
 </head>
 <body>
 <header class="mast v3" id="mast"><div class="mwrap">
  <h1 class="brand"><a href="./" aria-label="Europe's Air: back to the start"><span class="ttl">Europe’s Air</span><span class="yrs">1990–2025</span></a></h1>
+ <p class="intro">How the air people breathe across Europe has changed since 1990, mapped from satellites, a chemistry model and official monitoring stations.</p>
 </div></header>
 <section class="band"><div class="wrap">
  
@@ -169,7 +184,7 @@ document.querySelectorAll('link[media=print]').forEach(l=>{if(l.sheet)l.media='a
     <img class="ph" id="ph" src="placeholder.jpg" alt="" aria-hidden="true">
     <canvas id="map" aria-label="Heat map of air pollution in Europe"></canvas>
     <div class="yearbig" id="yearbig" aria-live="polite">2024</div>
-                <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset" aria-label="Reset view">⟲</button><button id="bgsw" class="bgb"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 15.6 3 11.4l2.6-1.2M18.4 10.2l2.6 1.2-9 4.2" opacity=".85"/><path d="M12 19.6 3 15.4l2.6-1.2M18.4 14.2l2.6 1.2-9 4.2" opacity=".6"/><path class="lt" d="M12 3.4 21 7.6 12 11.8 3 7.6Z"/></svg></button></div>
+                <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset" aria-label="Reset view">⟲</button><button id="fsb" class="bgb" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="fs-in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fs-out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button><button id="sidetog" class="bgb fsonly" aria-label="Hide city panel" title="Hide city panel"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M14 4.5v15"/><path d="M16.3 8.5h2M16.3 11h2M16.3 13.5h2" stroke-linecap="round"/></svg></button><button id="bgsw" class="bgb"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 15.6 3 11.4l2.6-1.2M18.4 10.2l2.6 1.2-9 4.2" opacity=".85"/><path d="M12 19.6 3 15.4l2.6-1.2M18.4 14.2l2.6 1.2-9 4.2" opacity=".6"/><path class="lt" d="M12 3.4 21 7.6 12 11.8 3 7.6Z"/></svg></button></div>
     <div class="legend"><div class="t"><span id="lgt"></span><span id="lgs"></span></div><div class="lbar" id="lbar"></div></div>
     <div class="res" id="res">20 km</div>
     <div class="tip" id="tip"></div>
@@ -187,9 +202,18 @@ document.querySelectorAll('link[media=print]').forEach(l=>{if(l.sheet)l.media='a
   <div class="side">
    <div class="card"><h3 id="cityname">London</h3><div class="sub" id="citysub"></div><div id="cityfig"><svg id="citysvg"></svg></div><div class="days" id="days" hidden></div>
     <div class="emis" id="emis"><div class="emh"><span id="emtitle">What the country emits</span><div class="seg" id="emsp" role="group" aria-label="Pollutant emitted">
-      <button data-s="nox">NOₓ</button><button data-s="so2">SO₂</button><button data-s="nh3">NH₃</button><button data-s="bc">Soot</button></div></div>
+      <button data-s="nox">NOₓ</button><button data-s="so2">SO₂</button><button data-s="nh3" title="Ammonia (NH₃), mostly from farming">NH₃</button><button data-s="bc">Soot</button></div></div>
      <div id="emfig"><svg id="emsvg" aria-label="Emissions by sector"></svg></div><div class="emleg" id="emleg"></div><p class="note" id="emnote"></p></div></div>
    <div class="card rank"><h3 id="ranktitle">Cities ranked</h3><input id="q" type="search" placeholder="Find a city or place" aria-label="Find a city or place" autocomplete="off"><ul class="list places" id="places" hidden></ul><ul class="list" id="list"></ul></div>
+  </div>
+ </div>
+ <div class="howto" id="howto">
+  <h3>Reading the map</h3>
+  <div class="cols c4">
+   <p><b>Colours</b> show the yearly average: green meets the WHO guideline, then yellow, orange, red and purple as pollution rises. <b>Squares</b> are official monitoring stations and <b>dots</b> are 88 major cities. Hover or tap anywhere to see the value.</p>
+   <p><b>Zoom in</b> for more detail: from 20 km squares down to 5–10 km. For 2024 the map goes down to 1 km, and NO₂ around the 88 cities to 100 m, street by street. The label at the bottom right shows the current detail.</p>
+   <p><b>The timeline</b>: press ▶ to play the years, or pick a year. Striped bars are years estimated from a model rather than satellites. The ◆ markers below it are laws and decisions that changed the air: click one to see what it did.</p>
+   <p><b>The background</b> is a satellite photo of the year on screen: Google Earth Timelapse up to 2022, then Sentinel-2. It sharpens to individual streets around the 88 cities for 2017–2025. The <svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px" aria-label="layers" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.4 21 7.6 12 11.8 3 7.6Z"/><path d="M5.6 10.2 3 11.4l9 4.2 9-4.2-2.6-1.2"/></svg> button switches to a plain map, and ⛶ opens the map full screen.</p>
   </div>
  </div>
 </div></section>
@@ -208,24 +232,24 @@ document.querySelectorAll('link[media=print]').forEach(l=>{if(l.sheet)l.media='a
    <p><b>Why it's harmful:</b> it irritates and inflames the airways, makes asthma worse and is linked to children developing asthma. It also helps form fine particles and ozone. Because it drops off quickly away from roads, it varies street by street.</p>
   </div>
   <div>
-   <h3>How much is too much</h3>
-   <p>The WHO's 2021 guidelines say yearly averages should stay below <b>5 µg/m³</b> for PM2.5 and <b>10 µg/m³</b> for NO₂. There's no level known to be completely safe; those are the points where clear harm shows up in studies.</p>
-   <p>The EU's own limits are looser: 25 for PM2.5 and 40 for NO₂ today, tightening to 10 and 20 in 2030. On this map, green means a place meets the WHO guideline.</p>
-   <p>The marks on the legend's colour bar come from the same WHO guidelines. <b>AQG</b> is the guideline itself. <b>IT‑1 to IT‑4</b> are interim targets: steps towards the guideline for places still far above it. IT‑1 is the loosest (35 µg/m³ for PM2.5, 40 for NO₂) and each step after it is stricter. PM10 and peak-season ozone have their own WHO levels, marked the same way. SO₂ has no yearly WHO level.</p>
+   <h3>PM10, ozone, SO₂ and the index</h3>
+   <p><b>PM10</b> is PM2.5 plus coarser dust, pollen, sea salt and wear from brakes, tyres and roads, up to 10 thousandths of a millimetre.</p>
+   <p><b>Ozone</b> isn't released directly: sunlight turns traffic and industry gases into it, so it peaks in summer and often downwind of cities, in the countryside. The map shows the WHO's peak-season measure, the average of each day's highest 8 hours over the six worst months.</p>
+   <p><b>SO₂</b> comes from burning coal and oil that contain sulphur. It was Europe's biggest air problem in 1990 and has fallen by about 85% in the cities since. The WHO sets only a daily level for it, so the map uses the EU's limit for protecting nature (20 µg/m³).</p>
+   <p>The <b>air quality index</b> sums up PM2.5, PM10 and NO₂ in one number, set by whichever is worst: 0–50 means all three meet the WHO guideline, and every 50 points above that is one more step down the WHO's interim targets.</p>
   </div>
   <div>
-   <h3>Reading the map</h3>
-   <p><b>Colours</b> show pollution levels: green meets the WHO guideline, then yellow, orange, red and purple as pollution rises. <b>Squares</b> are official monitoring stations. <b>Dots</b> are 88 major cities.</p>
-   <p><b>Zooming in</b> sharpens the map from 20 km squares to 5–10 km, to 1 km for 2024, and to 100 m street-level NO₂ around the 88 cities. The label in the corner shows the current detail.</p>
-   <p><b>The background</b> is a satellite photo of that year: Google Earth Timelapse up to 2022, then cloud-free Sentinel-2 summer composites for 2023–25. It sharpens as you zoom, down to individual streets (10 m) around the 88 cities for 2017–2025.</p>
-   <p><b>Under the timeline</b>, the dark markers are laws and decisions that changed the air. Click one to see what it did and how much pollution changed nearby.</p>
+   <h3>How much is too much</h3>
+   <p>The WHO's 2021 guidelines say yearly averages should stay below <b>5 µg/m³</b> for PM2.5 and <b>10 µg/m³</b> for NO₂ (µg/m³: micrograms, or millionths of a gram, in each cubic metre of air). There's no level known to be completely safe; those are the points where clear harm shows up in studies.</p>
+   <p>The EU's own limits are looser: 25 for PM2.5 and 40 for NO₂ today, tightening to 10 and 20 in 2030. On this map, green means a place meets the WHO guideline.</p>
+   <p>The marks on the legend's colour bar come from the same WHO guidelines. <b>AQG</b> is the guideline itself. <b>IT‑1 to IT‑4</b> are interim targets: steps towards the guideline for places still far above it. IT‑1 is the loosest (35 µg/m³ for PM2.5, 40 for NO₂) and each step after it is stricter. PM10 and ozone are marked the same way.</p>
   </div>
  </div>
 </div></section>
 
 <section class="band" style="border-top:1px solid var(--rule)" id="health"><div class="wrap">
  <h2>Health toll</h2>
- <p class="lede">Estimated early deaths each year from long-term exposure above the WHO guideline levels, using the same method as the European Environment Agency. Bands show the range from the uncertainty in the risk estimates. PM2.5 and NO₂ overlap, so the two shouldn't be added.</p>
+ <p class="lede">Estimated early deaths each year from long-term exposure above the WHO guideline levels, using the same method as the European Environment Agency. Bands show the range from the uncertainty in the risk estimates. PM2.5 and NO₂ overlap, so the two shouldn't be added. These are statistical estimates of deaths brought forward by pollution, not deaths recorded as caused by it.</p>
  <div class="ctrl"><div class="seg" id="hsp" role="group" aria-label="Pollutant"><button data-s="pm" aria-pressed="true">PM2.5 above 5 µg/m³</button><button data-s="no2">NO₂ above 10 µg/m³</button></div></div>
  <div class="hgrid">
   <div><h3 id="htitle">Europe</h3><div id="hfig"><svg id="hsvg"></svg></div><p class="note" id="hnote"></p></div>
@@ -333,14 +357,17 @@ function viewBox(){const p=curProj(),pts=[];for(let i=0;i<=6;i++)for(let j=0;j<=
 function d3Visible(){const c=M.d3,b=viewBox();if(!c||!b)return [];return Object.entries(c.cities).filter(([i,g])=>g.lon0<b[1]&&g.lon0+g.dlon*g.nx>b[0]&&g.lat0<b[3]&&g.lat0+g.dlat*g.ny>b[2])}
 let OFFI=null,flyTo=()=>{},CEDS=null,emSp=null,HEALTH=null,hSp='pm';
 const CN2={AD:'Andorra',LI:'Liechtenstein',MC:'Monaco',SM:'San Marino',XK:'Kosovo'};
-const fmtK=n=>n>=10000?Math.round(n/1000).toLocaleString('en-GB')+'k':n>=1000?(n/1000).toFixed(1)+'k':Math.round(n).toLocaleString('en-GB');
+const fmtK=n=>(n>=10000?Math.round(n/1000)*1000:n>=1000?Math.round(n/100)*100:Math.round(n)).toLocaleString('en-GB');
+const fmtAx=t=>t>=1e6?(t/1e6)+'M':t>=1000?(t/1000)+'k':String(t);
+const sgn=n=>(n>0?'+':n<0?'−':'')+Math.abs(n);
+const pplMeet=(k,f)=>M.popshare&&M.popshare[k]&&M.popshare[k][f]!=null?M.popshare[k][f]:null,pctS=v=>v<0.005?'<1%':Math.round(v*100)+'%';
 function loadHealth(){if(HEALTH!==null)return;HEALTH=false;fetch('health.json').then(r=>r.json()).then(j=>{HEALTH=j;healthAll()}).catch(()=>{})}
 function healthCity(){const el=$('cityhealth');if(!el)return;if(!HEALTH||!sel||ind==='live'){el.textContent='';return}const h=HEALTH.cities[sel.n],j=HEALTH.years.indexOf(frame);if(!h||j<0){el.textContent='';return}
  const d=h.pm[j],p=h.pop[j];el.textContent=d[0]>0?`Health: about ${fmtK(d[0])} early deaths a year (range ${fmtK(d[1])}–${fmtK(d[2])}) linked to PM2.5 above the WHO guideline, among the ${(p/1e6).toFixed(1)} million people within 15 km, ${frame}.`:`Health: PM2.5 within 15 km met the WHO guideline in ${frame}.`}
 function healthAll(){healthCity();if(!HEALTH)return;const H=HEALTH,Y=H.years,sp=hSp,E=H.europe[sp],svg=d3.select('#hsvg'),w=$('hsvg').clientWidth,h=$('hsvg').clientHeight;if(!w)return;svg.selectAll('*').remove();
  document.querySelectorAll('#hsp button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===sp));
  const x=d3.scaleLinear().domain([Y[0],Y[Y.length-1]]).range([44,w-8]),y=d3.scaleLinear().domain([0,d3.max(E,d=>d[2])*1.05]).range([h-20,6]).nice();
- y.ticks(4).forEach(t=>{svg.append('line').attr('x1',44).attr('x2',w-8).attr('y1',y(t)).attr('y2',y(t)).attr('stroke',cssc('--rule'));svg.append('text').attr('x',38).attr('y',y(t)+4).attr('text-anchor','end').attr('font-size',11).attr('fill',cssc('--mute')).text(fmtK(t))});
+ y.ticks(4).forEach(t=>{svg.append('line').attr('x1',44).attr('x2',w-8).attr('y1',y(t)).attr('y2',y(t)).attr('stroke',cssc('--rule'));svg.append('text').attr('x',38).attr('y',y(t)+4).attr('text-anchor','end').attr('font-size',11).attr('fill',cssc('--mute')).text(fmtAx(t))});
  [1990,2000,2010,2020,Y[Y.length-1]].forEach(t=>svg.append('text').attr('x',x(t)).attr('y',h-4).attr('text-anchor','middle').attr('font-size',11).attr('fill',cssc('--mute')).text(t));
  svg.append('path').attr('d',d3.area().x((_,i)=>x(Y[i])).y0(d=>y(d[1])).y1(d=>y(d[2]))(E)).attr('fill','#ff4f00').attr('opacity',.18);
  svg.append('path').attr('d',d3.line().x((_,i)=>x(Y[i])).y(d=>y(d[0]))(E)).attr('fill','none').attr('stroke','#ff4f00').attr('stroke-width',2);
@@ -531,8 +558,8 @@ const euCache={};function euSeries(k){return k==='live'?framesOf(k).map(f=>euMea
 function srcText(){const sm=innerWidth<600;if(ind==='live')return sm?'CAMS forecast':`CAMS forecast · updated ${LIVE.fetched.slice(0,10)}`;const y=frame;if(ind!=='aqi'){const t=M.lsrc[ind][M.years.indexOf(y)];return sm?(t==='sat'?'Satellite-based':'Model estimate'):srcLabel(t,y)}return (y<1998||y>2024)?(sm?'Model estimate':'Model estimates (EMEP, calibrated)'):y<2005?(sm?'Satellite + model':'Satellite PM2.5 · model NO₂ and PM10'):(sm?'Satellite + model':'Satellite PM2.5 and NO₂ · model PM10')}
 function readouts(){const P=IND[ind],f=frame,v=euMean(ind,f),ranked=M.cities.map(c=>[c,cityVal(c,ind,f)]).filter(d=>d[1]!=null).sort((a,b)=>b[1]-a[1]),sh=shareMeeting(ind,f);let r;
  if(ind==='live'){const tdy=euMean('live',1);r=[[`${fmt(v,'live')} <small style="font-size:.5em">${eaCat(v)}</small>`,`Average of 88 cities, ${frameLabel('live',f).toLowerCase()==='today'?'today':frameLabel('live',f)}`],[`${Math.round(sh*100)}%`,`Land rated Good or Fair (index ≤ 40)`],[esc(ranked[0]?ranked[0][0].n:'–'),`Worst city: ${fmt(ranked[0]&&ranked[0][1],'live')} (${eaCat(ranked[0]&&ranked[0][1])})`],[`${LIVE.sensors.length.toLocaleString()}`,'Citizen sensors reporting']]}
- else if(P.aqi){const v0=euMean(ind,1990);r=[[`${fmt(v,ind)} <small style="font-size:.5em">${aqCat(v)}</small>`,`Average of 88 cities, ${f}`],[`${v-v0>0?'+':''}${Math.round(v-v0)}`,`Change in index since 1990`],[`${Math.round(sh*100)}%`,`Land rated Good (index 50 or less)`],[esc(ranked[0]?ranked[0][0].n:'–'),`Worst city: ${fmt(ranked[0]&&ranked[0][1],ind)} (${aqCat(ranked[0]&&ranked[0][1])})`]]}
- else{const v0=euMean(ind,1990),ch=(v/v0-1)*100;r=[[`${fmt(v,ind)} <small style="font-size:.5em">${P.unit}</small>`,`Average of 88 cities, ${f}`],[`${ch>0?'+':''}${Math.round(ch)}%`,`Change since 1990`],sh==null?['–','No yearly WHO guideline for SO₂']:[`${Math.round(sh*100)}%`,`Land meeting the WHO guideline (${Math.min(...P.who.map(t=>t.v))} ${P.unit})`],[esc(ranked[0]?ranked[0][0].n:'–'),`Worst city: ${fmt(ranked[0]&&ranked[0][1],ind)} ${P.unit}`]]}
+ else if(P.aqi){const v0=euMean(ind,1990);r=[[`${fmt(v,ind)} <small style="font-size:.5em">${aqCat(v)}</small>`,`Average of 88 cities, ${f}`],[sgn(Math.round(v-v0)),`Change in the city average index since 1990`],pplMeet(ind,f)!=null?[pctS(pplMeet(ind,f)),`People living where the index is Good (50 or less)`]:[`${Math.round(sh*100)}%`,`Land rated Good (index 50 or less)`],[esc(ranked[0]?ranked[0][0].n:'–'),`Worst city: ${fmt(ranked[0]&&ranked[0][1],ind)} (${aqCat(ranked[0]&&ranked[0][1])})`]]}
+ else{const v0=euMean(ind,1990),ch=(v/v0-1)*100;r=[[`${fmt(v,ind)} <small style="font-size:.5em">${P.unit}</small>`,`Average of 88 cities, ${f}`],[`${sgn(Math.round(ch))}%`,`Change in the city average since 1990`],sh==null?['–','No yearly WHO guideline for SO₂']:pplMeet(ind,f)!=null?[pctS(pplMeet(ind,f)),`People living where the air meets the WHO guideline (${Math.min(...P.who.map(t=>t.v))} ${P.unit})`]:[`${Math.round(sh*100)}%`,`Land meeting the WHO guideline (${Math.min(...P.who.map(t=>t.v))} ${P.unit})`],[esc(ranked[0]?ranked[0][0].n:'–'),`Worst city: ${fmt(ranked[0]&&ranked[0][1],ind)} ${P.unit}`]]}
  $('reads').innerHTML=r.map(([b,s])=>`<div class="read"><b>${b}</b><span>${s}</span></div>`).join('');
  TL.shown=null;updChip();$('yearbig').textContent=frameLabel(ind,f);
  $('ranktitle').textContent=ind==='live'?`Cities ranked, ${frameLabel('live',f).toLowerCase()}`:`Cities ranked by ${P.aqi?'air quality index':P.name}, ${f}`;
@@ -552,7 +579,7 @@ function scale(){const s=$('scalesvg'),Wd=s.clientWidth,Hd=s.clientHeight,fs=fra
  if(ind==='live')fs.forEach(f=>{h+=`<text x="${x(f)+x.bandwidth()/2}" y="${bot+18}" text-anchor="middle" font-size="12" fill="var(--ink)">${esc(frameLabel('live',f,Wd<520))}</text>`});
  else{const step=Wd<520?10:5;fs.forEach(f=>{if(f%step===0)h+=`<line x1="${x(f)+x.bandwidth()/2}" x2="${x(f)+x.bandwidth()/2}" y1="${bot}" y2="${bot+5}" stroke="var(--ink)"/><text x="${x(f)+x.bandwidth()/2}" y="${bot+18}" text-anchor="middle" font-size="12" fill="var(--ink)">${f}</text>`})}
  h+=`<line x1="0" x2="${Wd}" y1="${bot}" y2="${bot}" stroke="var(--ink)"/>`;const px=x(frame)+x.bandwidth()/2,ev=euMean(ind,frame);
- h+=`<line x1="${px}" x2="${px}" y1="2" y2="${bot+4}" stroke="#ff4f00" stroke-width="2"/><circle cx="${px}" cy="${yS(ev)}" r="4.5" fill="#ff4f00"/><text x="${Math.min(Wd-50,Math.max(50,px))}" y="12" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ff4f00">${esc(frameLabel(ind,frame))} · ${fmt(ev,ind)}</text>`;
+ h+=`<line x1="${px}" x2="${px}" y1="2" y2="${bot+4}" stroke="#ff4f00" stroke-width="2"/><circle cx="${px}" cy="${yS(ev)}" r="4.5" fill="#ff4f00"/><text x="${px>Wd-90?px-7:px<90?px+7:px}" y="12" text-anchor="${px>Wd-90?'end':px<90?'start':'middle'}" font-size="12.5" font-weight="600" fill="#ff4f00">${esc(frameLabel(ind,frame))}: ${fmt(ev,ind)}${IND[ind].unit?' '+IND[ind].unit:''}</text>`;
  if(pols.length){const yy=bot+33,cnt={};pols.forEach(p=>{const k=p.y,o=(cnt[k]=(cnt[k]||0)+1)-1,tot=pols.filter(q=>q.y===k).length,cx=x(k)+x.bandwidth()/2+(o-(tot-1)/2)*13,on=PSEL===p;h+=`<g class="pk" data-p="${POLS.indexOf(p)}" tabindex="0" role="button" aria-label="${esc(p.y+': '+p.t)}"><title>${esc(p.y+': '+p.t)}</title><circle cx="${cx}" cy="${yy}" r="12" fill="transparent"/><path d="M${cx} ${yy-6.5}L${cx+6.5} ${yy}L${cx} ${yy+6.5}L${cx-6.5} ${yy}Z" fill="${on?'#ff4f00':'var(--ink)'}" stroke="var(--panel)" stroke-width="1.5"/></g>`})}
  s.innerHTML=h;s._fs=fs;const sc=$('scale');sc.setAttribute('aria-label',ind==='live'?'Day':'Year');sc.setAttribute('aria-valuemin',0);sc.setAttribute('aria-valuemax',fs.length-1);sc.setAttribute('aria-valuenow',fs.indexOf(frame));sc.setAttribute('aria-valuetext',frameLabel(ind,frame))}
 function cityChart(){const c=sel;if(!c)return;emChart();healthAll();const P=IND[ind],s=$('citysvg');$('cityname').textContent=`${c.n}, ${c.c}`;
@@ -569,7 +596,7 @@ function cityChart(){const c=sel;if(!c)return;emChart();healthAll();const P=IND[
  fs.filter(y=>y%10===0).forEach(y=>{h+=`<text x="${xS(y)}" y="${Hd-5}" font-size="11" text-anchor="middle" fill="var(--mute)">${y}</text>`});
  const vi=vals[fs.indexOf(frame)];h+=`<line x1="${xS(frame)}" x2="${xS(frame)}" y1="${T}" y2="${Hd-B}" stroke="#ff4f00" stroke-width="1.5"/>`;if(vi!=null)h+=`<circle cx="${xS(frame)}" cy="${yS(vi)}" r="4.5" fill="#ff4f00"/>`;s.innerHTML=h;
  let sub;if(P.aqi){const d=c.dom[fs.indexOf(frame)];sub=`${frame}: index ${fmt(vi,ind)}, ${aqCat(vi)}${d?`, driven mainly by ${POLN[d]}`:''}`}else{sub=`${frame}: ${fmt(vi,ind)} ${P.unit}`;if(P.who.length&&vi!=null)sub+=` · ${(vi/Math.min(...P.who.map(t=>t.v))).toFixed(1)}× the WHO guideline`}
- const first=vals.findIndex(v=>v!=null),last=vals[vals.length-1];if(first>=0&&last!=null)sub+=P.aqi?`. Since ${fs[first]}: ${Math.round(last-vals[first])} points`:`. ${fs[first]}–${fs[fs.length-1]}: ${Math.round((last/vals[first]-1)*100)}%`;$('citysub').textContent=sub+'. Dashed line: model years.'}
+ const first=vals.findIndex(v=>v!=null),last=vals[vals.length-1];if(first>=0&&last!=null)sub+=P.aqi?`. Since ${fs[first]}: ${sgn(Math.round(last-vals[first]))} points`:`. ${fs[first]}–${fs[fs.length-1]}: ${sgn(Math.round((last/vals[first]-1)*100))}%`;const src=M.lsrc[ind==='aqi'?'pm':ind]||[],allM=src.length&&src.every(x=>x==='emep');$('citysub').textContent=sub+(allM?'. Every year is estimated from a chemistry model and monitors (no satellite data for this pollutant).':'. Dashed line: years estimated from a model, before satellite data.')}
 function aqiTable(){const t=$('aqitable');if(!t)return;t.innerHTML=AQC.map((n,i)=>{const c=colorFor('aqi',i*50+25);return `<tr><td style="white-space:nowrap">${i*50+(i?1:0)}–${i<5?(i+1)*50:'300+'}</td><td><span style="background:${c};color:${txtOn(c)};padding:2px 8px;border-radius:4px;white-space:nowrap">${n}</span></td><td style="white-space:normal;text-align:left">${AQM[i]}</td></tr>`}).join('')}
 function scaleNote(){const e=$('scalenote');if(!e)return;e.textContent=ind==='live'?'Bars: average of 88 cities for each day. Refreshed every morning.':'Bars: average of 88 cities. Striped years come from a model rather than satellites. Drag along the bars or use the ← → keys. ◆ marks a law or decision that changed the air: click it.'}
 
@@ -659,6 +686,14 @@ async function init(){
  $('list').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){sel=M.cities[+b.dataset.i];setFrame(frame);flyTo(sel);if(innerWidth<900)box.scrollIntoView({behavior:'smooth',block:'center'})}});
  $('hsp').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b){hSp=b.dataset.s;healthAll()}});
  const syncBg=()=>{const b=$('bgsw'),t=BG==='sat'?'Switch to standard map':'Switch to satellite photo';b.dataset.bg=BG;b.title=t;b.setAttribute('aria-label',t);box.classList.toggle('bg-dark',BGD());box.classList.toggle('bg-light',BG==='std'&&!BGD())};syncBg();
+ /* full screen: the browser's full-screen mode where it exists for page elements; on iPhones, which only allow it for video, the map fills the window instead */
+ const MAIN=document.querySelector('.main'),fsOn=()=>MAIN.classList.contains('fs');
+ function fsLabel(){const dk=document.querySelector('.dock');if(dk)MAIN.style.setProperty('--dockh',dk.offsetHeight+'px');const on=fsOn(),b=$('fsb'),t=on?'Exit full screen':'Full screen';b.title=t;b.setAttribute('aria-label',t);const off=MAIN.classList.contains('side-off'),u=off?'Show city panel':'Hide city panel';$('sidetog').title=u;$('sidetog').setAttribute('aria-label',u)}
+ function setFs(on){if(on===fsOn())return;if(on){const rq=MAIN.requestFullscreen||MAIN.webkitRequestFullscreen;if(rq){try{const r=rq.call(MAIN);r&&r.catch&&r.catch(()=>{})}catch(e){}}MAIN.classList.add('fs');MAIN.classList.toggle('side-off',innerWidth<900);document.documentElement.classList.add('fs-lock')}
+  else{const fe=document.fullscreenElement||document.webkitFullscreenElement;if(fe){const ex=document.exitFullscreen||document.webkitExitFullscreen;try{const r=ex.call(document);r&&r.catch&&r.catch(()=>{})}catch(e){}}MAIN.classList.remove('fs','side-off');document.documentElement.classList.remove('fs-lock');box.scrollIntoView({block:'nearest'})}fsLabel()}
+ $('fsb').addEventListener('click',()=>setFs(!fsOn()));$('sidetog').addEventListener('click',()=>{MAIN.classList.toggle('side-off');fsLabel()});
+ const fsch=()=>{if(!(document.fullscreenElement||document.webkitFullscreenElement)&&fsOn())setFs(false)};document.addEventListener('fullscreenchange',fsch);document.addEventListener('webkitfullscreenchange',fsch);
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&fsOn())setFs(false)});fsLabel();
  $('bgsw').addEventListener('click',()=>{BG=BG==='sat'?'std':'sat';try{localStorage.setItem('bg',BG)}catch(e){}syncBg();BASEL.key='';draw()});
  DARK.addEventListener&&DARK.addEventListener('change',()=>{BASEL.key='';LBL.key='';syncBg();draw()});
  $('pcard').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;if(b.dataset.d==='x'){closePol();return}const L=polsFor(ind).length?polsFor(ind):POLS,i=L.indexOf(PSEL);openPol(L[i+(+b.dataset.d)])});
@@ -670,7 +705,7 @@ async function init(){
  sc.addEventListener('keydown',e=>{const pk=e.target.closest&&e.target.closest('.pk');if(pk&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPol(POLS[+pk.dataset.p]);return}const fs=framesOf(ind),i=fs.indexOf(frame);if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();stop();setFrame(fs[Math.max(0,i-1)])}if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();stop();setFrame(fs[Math.min(fs.length-1,i+1)])}if(e.key==='Home'){stop();setFrame(fs[0])}if(e.key==='End'){stop();setFrame(fs[fs.length-1])}});
  window.addEventListener('hashchange',()=>{if(hashLock)return;const h=readHash();if(!h)return;if(h.c)sel=h.c;if(h.k!==ind)setInd(h.k,h.f);else setFrame(h.f)});
  const k0=hs?hs.k:'pm';if(k0==='live')await loadLive();else await loadBase(k0);ind=k0;ready=true;
- const ro=new ResizeObserver(()=>{resize();scale();cityChart();legend()});ro.observe(box);ro.observe($('scale'));ro.observe($('cityfig'));ro.observe($('emfig'));ro.observe($('hfig'));
+ const ro=new ResizeObserver(()=>{resize();scale();cityChart();legend();if(typeof fsLabel==='function'&&document.querySelector('.main.fs'))fsLabel()});ro.observe(box);ro.observe($('scale'));ro.observe($('cityfig'));ro.observe($('emfig'));ro.observe($('hfig'));
  new MutationObserver(()=>draw()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>draw());
  await setInd(k0,hs?hs.f:null);
  setTimeout(()=>{loadOfficial();loadHealth()},900);

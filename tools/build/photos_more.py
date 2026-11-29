@@ -104,7 +104,7 @@ def tasks():
     T += [('tlw', 2022, i) for i in range(len(WIN))]
     for y in (2025, 2024, 2023): T += [('tlw', y, i) for i in range(len(WIN))]
     for y in (2023, 2022, 2021, 2020, 2019, 2018, 2017): T += [('tlh', y, c) for c in sorted(C88, key=int)]
-    for y in range(2021, 1989, -1): T += [('tlw', y, i) for i in range(len(WIN))]
+    for y in (2015, 2010, 2005, 2000, 1995, 1990): T += [('tlw', y, i) for i in range(len(WIN))]   # anchor years only; the page shows the nearest one
     return T
 
 if __name__ == '__main__':

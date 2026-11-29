@@ -209,3 +209,9 @@ PM2.5: ACAG SatPM2.5 V6.GL.03 (1998–2024, 0.01°). NO₂: ACAG SatNO₂ V4.GL.
 - Hoesly R, Smith SJ et al. (2024). CEDS v_2024_07_08. Zenodo. doi:10.5281/zenodo.12803197
 - Schiavina M et al. GHS-POP R2023A, JRC; World Bank World Development Indicators (SP.POP.TOTL, SP.DYN.CDRT.IN).
 - World Health Organization (2021). WHO global air quality guidelines.
+
+### Headline figure: people meeting the WHO guideline (from 29 Nov 2026)
+The third headline figure was "land meeting the WHO guideline", the share of map cells at or below the guideline. It now shows the share of **people** in the 44 countries who live where the yearly mean meets the WHO guideline (AQG), from `tools/build/popshare.py`: PM2.5 and NO₂ on the same station-corrected 1 km maps as the health toll, PM10, ozone and the index on the corrected 0.1° maps, weighted by GHSL 2020 population at 1 km for every year. 2025: PM2.5 2%, NO₂ 34%, PM10 41%, ozone (peak season) under 1%. The land share stays as a fallback in the page code.
+
+### Text moved or reworded on 29 Nov 2026
+"Reading the map" moved from "What's in the air" to directly under the map and was rewritten as four short notes (colours, zoom, timeline, background). Its previous text: "Colours show pollution levels: green meets the WHO guideline, then yellow, orange, red and purple as pollution rises. Squares are official monitoring stations. Dots are 88 major cities. Zooming in sharpens the map from 20 km squares to 5–10 km, to 1 km for 2024, and to 100 m street-level NO₂ around the 88 cities. The label in the corner shows the current detail. The background is a satellite photo of that year … Under the timeline, the dark markers are laws and decisions that changed the air. Click one to see what it did and how much pollution changed nearby." A new block explains PM10, ozone (peak-season measure), SO₂ (EU ecosystem limit) and the air quality index. Health toll numbers are written in full (323,000 rather than 323k).
