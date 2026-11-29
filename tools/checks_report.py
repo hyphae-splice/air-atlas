@@ -64,8 +64,12 @@ def pa11y(d):
         return
     by = {}
     for i in j:
-        by.setdefault(i.get("type"), []).append(i)
-    print(", ".join(f"{len(v)} {k}s" for k, v in by.items()) or "no issues")
+        # axe "incomplete" results (it could not work out the background, e.g. text over the map canvas
+        # or a chart) come through pa11y as errors; list them apart from definite failures
+        review = (i.get("runnerExtras") or {}).get("needsFurtherReview")
+        by.setdefault("to check by eye" if review else i.get("type"), []).append(i)
+    print(", ".join(f"{len(v)} {k}" + ("" if k == "to check by eye" else "s") for k, v in by.items()) or "no issues")
+    print(f"\n**Definite failures: {len(by.get('error', []))}**\n")
     for i in by.get("error", [])[:30]:
         print(f"- `{i.get('code')}` {i.get('message')} ({i.get('selector')})")
     print()
