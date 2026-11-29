@@ -21,3 +21,7 @@
   Cache-Control: public, max-age=1800
 /europe/lib/*
   Cache-Control: public, max-age=2592000
+/europe/fires/*
+  Cache-Control: public, max-age=604800
+/europe/sw.js
+  Cache-Control: no-cache

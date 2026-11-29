@@ -18,10 +18,10 @@ async def run():
         kb = sum(s for _, s in tr if "cdnjs" not in _ and "jsdelivr" not in _ and "lib/" not in _ and "fonts" not in _) / 1024
         check("first-view data under 2.5 MB", kb < 2500, f"{kb:.0f} KB: " + ", ".join(f"{n} {s//1024}KB" for n, s in tr if s > 50000))
         chips = await pg.eval_on_selector_all(".chip", "e=>e.map(x=>x.textContent)")
-        check("seven tabs incl. Today & forecast", chips[-1] == "Today & forecast" and len(chips) == 7, str(chips))
-        # PNG decode fidelity: compare browser-decoded AQI 2024 base values with Python
-        js = await pg.evaluate("(async()=>{const b=await fetch('b/aqi.png').then(r=>r.blob());const bm=await createImageBitmap(b,{colorSpaceConversion:'none',premultiplyAlpha:'none'});const c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;const x=c.getContext('2d');x.drawImage(bm,0,0);const d=x.getImageData(0,0,bm.width,bm.height).data;const o=[];for(let i=0;i<d.length;i+=4*997)o.push(d[i]);return o})()")
-        py = np.array(Image.open("/home/claude/site5/b/aqi.png")).ravel()[::997].tolist()
+        check("six tabs incl. Today & forecast, no air quality index", chips[-1] == "Today & forecast" and len(chips) == 6 and "Air quality index" not in chips, str(chips))
+        # PNG decode fidelity: compare browser-decoded per-year PM2.5 2025 base values with Python
+        js = await pg.evaluate("(async()=>{const b=await fetch('b/pm/2025.png').then(r=>r.blob());const bm=await createImageBitmap(b,{colorSpaceConversion:'none',premultiplyAlpha:'none'});const c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;const x=c.getContext('2d');x.drawImage(bm,0,0);const d=x.getImageData(0,0,bm.width,bm.height).data;const o=[];for(let i=0;i<d.length;i+=4*997)o.push(d[i]);return o})()")
+        py = np.array(Image.open("/home/claude/site5/b/pm/2025.png")).ravel()[::997].tolist()
         check("image-packed data decodes exactly in the browser", js == py, f"{len(js)} samples, {sum(a!=b for a,b in zip(js,py))} differ")
         # hash written
         await pg.fill("#q", "krak"); await pg.locator("#list li button").first.click(); await pg.fill("#q", "")
@@ -34,7 +34,7 @@ async def run():
         await pg.evaluate("""(()=>{const cv=document.getElementById('map');const r=cv.getBoundingClientRect();window.__zoomTo=(k,lon,lat)=>{const s=d3.select(cv),zb=d3.zoom().scaleExtent([1,48]);const p0=d3.geoAzimuthalEqualArea().rotate([-12,-53]);return true};})()""")
         yb0 = (await pg.text_content('#yearbig')).strip(); check('default year is the latest (2025)', yb0 == '2025', yb0)
         await pg.click('#zreset'); await pg.wait_for_timeout(900)
-        await pg.focus('#scale'); await pg.keyboard.press('End'); await pg.keyboard.press('ArrowLeft'); await pg.wait_for_timeout(800)  # 2024: the year with 1 km and street detail
+        await pg.focus('#yr'); await pg.keyboard.press('End'); await pg.keyboard.press('ArrowLeft'); await pg.wait_for_timeout(800)  # 2024: the year with 1 km and street detail
         for _ in range(2): await pg.click("#zin"); await pg.wait_for_timeout(400)
         await pg.wait_for_timeout(2500); res = await pg.text_content("#res"); check("zoom ×4 loads 5 km detail", "5 km" in res, res)
         for _ in range(2): await pg.click("#zin"); await pg.wait_for_timeout(400)
@@ -42,12 +42,12 @@ async def run():
         await pg.screenshot(path="/home/claude/work/t5_zoom16.png")
         await pg.click(".chip[data-k=no2]"); await pg.wait_for_timeout(3500); res = await pg.text_content("#res"); check("1 km or 100 m street detail on NO₂ tab", "1 km" in res or "100 m" in res, res)
         await pg.screenshot(path="/home/claude/work/t5_zoom16_no2.png")
-        await pg.focus("#scale"); await pg.keyboard.press("ArrowLeft"); await pg.wait_for_timeout(2500); res = await pg.text_content("#res")
+        await pg.focus("#yr"); await pg.keyboard.press("ArrowLeft"); await pg.wait_for_timeout(2500); res = await pg.text_content("#res")
         check("2023 at high zoom falls back to 5 km", "5 km" in res, res)
         await pg.click(".chip[data-k=o3]"); await pg.wait_for_timeout(2500); res = await pg.text_content("#res"); check("ozone detail is 10 km", "10 km" in res, res)
         await pg.click("#zreset"); await pg.wait_for_timeout(800)
         # each historic tab
-        for k in ["pm", "pm10", "so2", "aqi"]:
+        for k in ["pm", "pm10", "so2", "o3", "no2"]:
             await pg.click(f".chip[data-k={k}]"); await ready(pg); rt = await pg.text_content("#ranktitle"); check(f"tab {k} loads", "ranked" in rt, rt)
         # live tab
         await pg.click(".chip[data-k=live]"); await ready(pg); await pg.wait_for_timeout(800)
@@ -55,7 +55,7 @@ async def run():
         reads = await pg.inner_text("#reads"); check("live readouts show sensors", "sensors" in reads, reads.replace("\n", " | ")[:140])
         nd = await pg.locator("#days div").count(); check("city shows 5 forecast days", nd == 5, str(nd))
         await pg.screenshot(path="/home/claude/work/t5_live.png")
-        await pg.focus("#scale"); await pg.keyboard.press("End"); yb2 = (await pg.text_content("#yearbig")).strip(); h = await pg.evaluate("location.hash")
+        await pg.focus("#yr"); await pg.keyboard.press("End"); yb2 = (await pg.text_content("#yearbig")).strip(); h = await pg.evaluate("location.hash")
         check("last forecast day selectable + linked", yb2 not in ("Today", "Yesterday") and h.startswith("#live-plus3"), f"{yb2} {h}")
         await pg.locator("#map").scroll_into_view_if_needed(); box = await pg.locator("#map").bounding_box(); await pg.mouse.move(box["x"] + box["width"] * .45, box["y"] + box["height"] * .62); await pg.wait_for_timeout(300)
         tip = await pg.text_content("#tip") if await pg.is_visible("#tip") else ""; check("live tooltip shows pollutants", "PM2.5" in tip or "sensor" in tip or "Today" in tip or "AQI" in tip, tip[:90])
@@ -71,11 +71,11 @@ async def run():
         check("ranked city click zooms the map to it", "zoom in" not in res and h.endswith("madrid"), f"{res} {h}")
         await pg.fill("#q", ""); 
         check("title banner links to the start page", (await pg.get_attribute("h1.brand a", "href")) == "./")
-        check("copy button and share note removed", await pg.locator("#copydata").count() == 0 and "Share" not in (await pg.content()))
+        check("old copy button gone; share button present", await pg.locator("#copydata").count() == 0 and await pg.locator("#sharebtn").count() == 1)
         check("accuracy section removed", await pg.locator("#valtable").count() == 0)
         check("footer links always visible", await pg.is_visible("footer .links a"))
         # play
-        await pg.focus("#scale"); await pg.keyboard.press("Home"); await pg.click("#play")
+        await pg.focus("#yr"); await pg.keyboard.press("Home"); await pg.click("#play")
         await pg.wait_for_function("document.getElementById('yearbig').textContent.trim()==='2024'", timeout=45000)
         await pg.wait_for_timeout(700); check("play runs to 2024 and stops", await pg.get_attribute("#play", "aria-label") == "Play")
         check("no failed requests", not bad, "; ".join(bad[:3])); check("no script errors (desktop)", not errs, "; ".join(errs[:3]))

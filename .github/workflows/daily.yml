@@ -23,6 +23,8 @@ jobs:
         run: python tools/refresh_live_eu.py site/europe || echo "forecast refresh failed, keeping previous"
       - name: Official stations, last 24 h (EEA)
         run: python tools/live_stations.py site/europe tools/st_lookup.json || echo "station refresh failed, keeping previous"
+      - name: Active fires, last 7 days (NASA FIRMS)
+        run: python tools/fires_now.py site/europe || echo "fires refresh failed, keeping previous"
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
       - name: Also deploy to Cloudflare (Worker europe-air-map; only if a token is set)

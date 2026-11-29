@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       first: { description: 'First year (EAC4 starts 2003)', default: '2003' }
-      last: { description: 'Last year', default: '2024' }
+      last: { description: 'Last year (EAC4 now runs to December 2025)', default: '2025' }
 permissions: { contents: write }
 jobs:
   fetch:

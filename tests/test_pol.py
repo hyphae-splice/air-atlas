@@ -13,7 +13,7 @@ with sync_playwright() as p:
     chk('side-panel health line gone', pg.locator('#cityhealth').count()==0)
     chk('AQI/Today text gone', pg.get_by_text('Today & forecast',exact=True).count()==0 or pg.locator('h3:has-text("Today")').count()==0)
     chk('How the map is built gone', pg.locator('h3:has-text("How the map is built")').count()==0)
-    chk('Reading the map sits under the map', pg.locator('#howto h3:has-text("Reading the map")').count()==1)
+    chk('Reading the map sits under the map', pg.locator('#howto h2:has-text("Reading the map")').count()==1)
     # click the Krakow marker
     idx=pg.evaluate("__dbg.pols().findIndex(p=>p.id==='krakow')")
     pg.locator(f'#scalesvg .pk[data-p="{idx}"]').click(); pg.wait_for_timeout(1800)

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <link rel="preload" href="meta.json" as="fetch" crossorigin>
 <link rel="preload" href="borders.topo.json" as="fetch" crossorigin>
-<script>(()=>{const k=(location.hash.slice(1).toLowerCase().split('-')[0])||'pm';if(/^(pm|no2|pm10|o3|so2|aqi)$/.test(k)){const l=document.createElement('link');l.rel='preload';l.as='fetch';l.crossOrigin='anonymous';l.href='b/'+k+'.png';document.head.appendChild(l)}})()</script>
+<script>(()=>{const h=location.hash.slice(1).toLowerCase().split('~')[0].split('-');let k=h[0]||'pm';if(k==='aqi')k='pm';const y=/^\d{4}$/.test(h[1]||'')?h[1]:'2025';/* latest year on the page */if(/^(pm|no2|pm10|o3|so2)$/.test(k)){const l=document.createElement('link');l.rel='preload';l.as='fetch';l.crossOrigin='anonymous';l.href='b/'+k+'/'+y+'.png';document.head.appendChild(l)}})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Europe's Air since 1990</title>
-<meta name="description" content="Interactive map of air pollution in Europe, 1990–2025: an air quality index, PM2.5, NO₂, PM10, ozone and SO₂, with monitoring stations and satellite photos.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23ec6b33'/%3E%3C/svg%3E">
+<meta name="description" content="Interactive map of air pollution in Europe, 1990–2025: PM2.5, NO₂, PM10, ozone and SO₂, with monitoring stations and satellite photos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%3E%3Ccircle%20cx='8'%20cy='8'%20r='7'%20fill='%23ec6b33'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -48,7 +48,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ptr);outline-of
 .main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px}
 .mapbox{position:relative;background:var(--sea);border-radius:6px 6px 0 0;overflow:hidden;height:min(76vh,760px);min-height:400px;touch-action:none}
 .mapbox canvas{position:absolute;inset:0;width:100%;height:100%}
-.yearbig{position:absolute;left:16px;top:10px;font-size:clamp(38px,4.8vw,66px);font-weight:500;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink);text-shadow:0 1px 0 color-mix(in srgb,var(--bg) 70%,transparent);pointer-events:none}
+.yearbig{position:absolute;left:16px;top:10px;font-size:clamp(32px,3.8vw,52px);font-weight:500;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink);text-shadow:0 1px 0 color-mix(in srgb,var(--bg) 70%,transparent);pointer-events:none}
 .srcchip{position:absolute;left:18px;top:clamp(58px,7vw,98px);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--panel) 90%,transparent);color:var(--mute);pointer-events:none;max-width:calc(100% - 90px)}
 .zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
 .zoom button{width:40px;height:40px;border-radius:6px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);font:500 18px Geist,sans-serif;cursor:pointer}
@@ -85,7 +85,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ptr);outline-of
 @media(min-width:601px){.mapbox .res{bottom:24px}}@media(max-width:600px){.mapbox .legend{bottom:22px}}
 .attr{position:absolute;right:0;bottom:0;z-index:3;font-size:10.5px;line-height:1;padding:3px 6px;background:color-mix(in srgb,var(--panel) 80%,transparent);color:var(--mute);border-top-left-radius:4px}.attr a{color:inherit;text-decoration:none}.attr a:hover{text-decoration:underline}
 .mapbox.bg-dark .yearbig{color:#f3f3f1;text-shadow:0 1px 2px rgba(0,0,0,.6)}.mapbox.bg-light .yearbig{color:#141414;text-shadow:0 1px 0 rgba(255,255,255,.7)}
-@media(max-width:600px){.mapbox .res{display:none}.mapbox .yearbig{font-size:32px}#lgs{display:none}}
+@media(max-width:600px){.mapbox .res{display:none}.mapbox .yearbig{font-size:28px}#lgs{display:none}}
 
 
 
@@ -103,7 +103,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ptr);outline-of
 details summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center}
 .side{display:flex;flex-direction:column;gap:12px}
 .card{background:var(--panel);border-radius:6px;padding:14px}
-.card h3{font-size:17px;line-height:1.25}
+.card h3,.card h2{font-size:17px;line-height:1.25;margin:0}
 .card .sub{font-size:13px;color:var(--mute)}
 #cityfig{position:relative;height:150px;margin-top:8px}
 #cityfig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -151,7 +151,6 @@ a{color:inherit;text-underline-offset:3px}
 @media(max-width:600px){.res{bottom:auto;top:calc(clamp(58px,7vw,98px) + 30px);left:18px;right:auto}}
 </style>
 <link rel="preload" href="meta.json" as="fetch" crossorigin>
-<link rel="preload" href="b/pm.png" as="fetch" crossorigin>
 <link rel="preload" href="borders.topo.json" as="fetch" crossorigin>
 <script>
 {const b=new URLSearchParams(location.search).get('banner');if(/^[1-4]$/.test(b||''))document.addEventListener('DOMContentLoaded',()=>{const m=document.getElementById('mast');m.className='mast v'+b})}
@@ -159,7 +158,7 @@ document.querySelectorAll('link[media=print]').forEach(l=>{if(l.sheet)l.media='a
 <style>.zoom .bgb{display:grid;place-items:center;margin-top:4px}.zoom .bgb .lt{fill:currentColor;fill-opacity:.18}.zoom .bgb[data-bg=std] .lt{fill-opacity:.85}.zoom button:focus-visible{outline:2px solid #ff4f00;outline-offset:1px}</style>
 <style>
 .mast .intro{margin:8px 0 0;max-width:62ch;color:var(--mute);font-size:15px;line-height:1.45}
-.howto{margin-top:18px}.howto h3{font-size:15px;margin:0 0 6px}.howto .cols p{margin:0;font-size:14px;line-height:1.5;color:var(--ink)}
+.howto{margin-top:18px}.howto h2{font-size:15px;margin:0 0 6px}.howto .cols p{margin:0;font-size:14px;line-height:1.5;color:var(--ink)}
 @media(min-width:1061px){.mapbox{height:clamp(420px,calc(100vh - 140px),1000px)}}
 .zoom .bgb+.bgb{margin-top:0}.zoom #fsb{margin-top:4px}.zoom .fs-out{display:none}.main.fs .zoom .fs-in{display:none}.main.fs .zoom .fs-out{display:inline}
 .zoom .fsonly{display:none}.main.fs .zoom .fsonly{display:grid}.main.fs.side-off #sidetog{color:var(--mute)}
@@ -172,24 +171,30 @@ html.fs-lock,html.fs-lock body{overflow:hidden}
 @media(max-width:700px){.main.fs .side{left:8px;right:56px;width:auto;top:auto;bottom:calc(var(--dockh,90px) + 8px);max-height:50%}}
 </style>
 <style>@media(min-width:900px){#method .refs{columns:2;column-gap:40px}#method .refs li{break-inside:avoid}}</style>
+<style>.foot .own{margin-top:14px;font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.badges{display:inline-flex;gap:8px}.badge{display:inline-flex;border-radius:4px;overflow:hidden;font-size:11px;line-height:1;text-decoration:none;font-weight:500}.badge span{padding:4px 6px}.badge span:first-child{background:#555;color:#fff}.badge span:last-child{background:#2f7d32;color:#fff}.badge:hover span:last-child,.badge:focus-visible span:last-child{background:#256428}</style>
+<style>.zoom #firebtn[aria-pressed=true]{color:#ff5a00}.zoom #firebtn[aria-pressed=true] .fl{fill:#ff5a00;fill-opacity:.25}.firenote{margin-top:6px;font-size:12px;color:var(--mute);display:flex;align-items:center;gap:6px}.firenote i{display:inline-block;width:11px;height:11px;flex:none}.firenote i.scar{background:rgba(38,14,4,.8)}.firenote i.dot{border-radius:50%;background:radial-gradient(circle,#ffd000 0 30%,#ff3c00 31%);outline:1px solid #6a0f00}</style>
+<style>.dockbtns{flex:none;display:flex;flex-direction:column;gap:6px;justify-content:center;position:relative}.dbtn{width:32px;height:32px;border-radius:50%;border:1px solid var(--rule);background:var(--panel);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}.dbtn[aria-pressed=true]{background:var(--ink);color:var(--panel)}.dbtn:focus-visible,.sharemenu button:focus-visible{outline:2px solid #ff4f00;outline-offset:1px}.sharemenu{position:absolute;right:0;bottom:calc(100% + 8px);background:var(--panel);border:1px solid var(--rule);border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.18);padding:4px;z-index:20;min-width:210px}.sharemenu button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:9px 10px;font:inherit;font-size:14px;cursor:pointer;border-radius:4px}.sharemenu button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}.cmpbar{position:absolute;top:0;bottom:0;width:0;z-index:4;pointer-events:none}.cmpbar:before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#fff;box-shadow:0 0 4px rgba(0,0,0,.6)}.cmph{position:absolute;top:50%;left:-18px;width:36px;height:36px;margin-top:-18px;border-radius:50%;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.45);cursor:ew-resize;pointer-events:auto;touch-action:none;display:grid;place-items:center}.cmph:after{content:"⇆";font-size:17px;color:#222}.cmptag{position:absolute;top:58px;z-index:5;background:var(--panel);color:var(--ink);border-radius:4px;font-size:14px;font-weight:600;padding:3px 8px;box-shadow:0 1px 4px rgba(0,0,0,.25)}.cmptag select{font:inherit;border:0;background:none;color:inherit;padding:0}.toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:7px 12px;border-radius:6px;font-size:14px;z-index:9;opacity:0;transition:opacity .25s;pointer-events:none}.toast.on{opacity:1}</style>
+<script type="application/json" id="region">{"id":"europe","name":"Europe","lat0":34,"lon0":-25,"rotate":[-12,-53],"fit":[[-24,64],[-11,37],[5,35.5],[38,36],[44,45],[42,62],[28,70.5],[-10,58]],"search":[-25,34,45,71.5],"tl0":[-25,74]}</script>
+<style>.yr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.dock{position:relative}.dock:has(.yr:focus-visible) .scale{outline:2px solid #ff4f00;outline-offset:2px;border-radius:4px}</style>
 </head>
 <body>
 <header class="mast v3" id="mast"><div class="mwrap">
  <h1 class="brand"><a href="./" aria-label="Europe's Air: back to the start"><span class="ttl">Europe’s Air</span><span class="yrs">1990–2025</span></a></h1>
- <p class="intro">How the air people breathe across Europe has changed since 1990, mapped from satellites, a chemistry model and official monitoring stations.</p>
+ <p class="intro">35 years of the air Europe breathes, mapped from space and more than 5,000 monitoring stations.</p>
 </div></header>
+<main id="main">
 <section class="band"><div class="wrap">
  
  <div class="reads" id="reads"></div>
  <div class="ctrl"><div class="chips" role="group" aria-label="Indicator" id="chips"></div></div>
  <div class="main">
   <div>
-   <div class="mapbox" id="mapbox">
+   <div class="mapbox" id="mapbox"><div class="cmpbar" id="cmpbar" hidden><div class="cmph" role="separator" aria-label="Drag to compare" tabindex="0"></div></div><div class="cmptag l" id="cmpl" hidden><select id="cmpsel" aria-label="Year on the left"></select></div><div class="cmptag r" id="cmpr" hidden></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
     <img class="ph" id="ph" src="placeholder.jpg" alt="" aria-hidden="true">
     <canvas id="map" aria-label="Heat map of air pollution in Europe"></canvas>
     <div class="yearbig" id="yearbig" aria-live="polite">2024</div>
-                <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset" aria-label="Reset view">⟲</button><button id="fsb" class="bgb" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="fs-in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fs-out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button><button id="sidetog" class="bgb fsonly" aria-label="Hide city panel" title="Hide city panel"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M14 4.5v15"/><path d="M16.3 8.5h2M16.3 11h2M16.3 13.5h2" stroke-linecap="round"/></svg></button><button id="bgsw" class="bgb"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 15.6 3 11.4l2.6-1.2M18.4 10.2l2.6 1.2-9 4.2" opacity=".85"/><path d="M12 19.6 3 15.4l2.6-1.2M18.4 14.2l2.6 1.2-9 4.2" opacity=".6"/><path class="lt" d="M12 3.4 21 7.6 12 11.8 3 7.6Z"/></svg></button></div>
-    <div class="legend"><div class="t"><span id="lgt"></span><span id="lgs"></span></div><div class="lbar" id="lbar"></div></div>
+                <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset" aria-label="Reset view">⟲</button><button id="fsb" class="bgb" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="fs-in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fs-out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button><button id="sidetog" class="bgb fsonly" aria-label="Hide city panel" title="Hide city panel"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M14 4.5v15"/><path d="M16.3 8.5h2M16.3 11h2M16.3 13.5h2" stroke-linecap="round"/></svg></button><button id="firebtn" class="bgb" aria-pressed="false" aria-label="Show wildfires" title="Show wildfires"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path class="fl" d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.4 2.4-5.4 3.9-8.3.4 1.9 1.5 3 2.6 3.4-.2-2.6.9-4.9 3-6.9.3 3.3 4.5 5.7 4.5 10.6 0 4.3-3.1 7.4-7.5 7.4Z"/><path d="M12 21c-1.7 0-2.9-1.2-2.9-2.9 0-1.6 1.2-2.6 2.1-3.9.5 1.2 1.5 1.6 1.5 1.6s.4-1.2 1-2c.8 1.1 1.4 2.4 1.4 3.9 0 2-1.4 3.3-3.1 3.3Z"/></svg></button><button id="bgsw" class="bgb"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 15.6 3 11.4l2.6-1.2M18.4 10.2l2.6 1.2-9 4.2" opacity=".85"/><path d="M12 19.6 3 15.4l2.6-1.2M18.4 14.2l2.6 1.2-9 4.2" opacity=".6"/><path class="lt" d="M12 3.4 21 7.6 12 11.8 3 7.6Z"/></svg></button></div>
+    <div class="legend"><div class="t"><span id="lgt"></span><span id="lgs"></span></div><div class="lbar" id="lbar"></div><div class="firenote" id="firenote" hidden></div></div>
     <div class="res" id="res">20 km</div>
     <div class="tip" id="tip"></div>
     <div class="attr">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a></div>
@@ -199,20 +204,21 @@ html.fs-lock,html.fs-lock body{overflow:hidden}
    </div>
    <div class="dock">
     <button class="play" id="play" aria-label="Play">▶</button>
-    <div class="scale" id="scale" role="slider" tabindex="0" aria-label="Year"><svg id="scalesvg"></svg></div>
+    <div class="yr" id="yr" role="slider" tabindex="0" aria-label="Year" aria-valuemin="0" aria-valuemax="35" aria-valuenow="35" aria-controls="map"></div><div class="scale" id="scale" role="group" aria-label="Timeline: years and policy markers"><svg id="scalesvg"></svg></div>
+    <div class="dockbtns"><button id="cmpbtn" class="dbtn" aria-pressed="false" title="Compare two years" aria-label="Compare two years"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M12 3v18"/><path d="M8 10l-2 2 2 2M16 10l2 2-2 2"/></svg></button><button id="sharebtn" class="dbtn" aria-haspopup="true" aria-expanded="false" title="Share this view" aria-label="Share this view"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><div class="sharemenu" id="sharemenu" hidden><button data-a="copy">Copy link to this view</button><button data-a="png">Download image (PNG)</button><button data-a="native" hidden>Share…</button></div></div>
    </div>
 
   </div>
   <div class="side">
-   <div class="card"><h3 id="cityname">London</h3><div class="sub" id="citysub"></div><div id="cityfig"><svg id="citysvg"></svg></div><div class="days" id="days" hidden></div>
+   <div class="card"><h2 id="cityname">London</h2><div class="sub" id="citysub"></div><div id="cityfig"><svg id="citysvg"></svg></div><div class="days" id="days" hidden></div>
     <div class="emis" id="emis"><div class="emh"><span id="emtitle">What the country emits</span><div class="seg" id="emsp" role="group" aria-label="Pollutant emitted">
       <button data-s="nox">NOₓ</button><button data-s="so2">SO₂</button><button data-s="nh3" title="Ammonia (NH₃), mostly from farming">NH₃</button><button data-s="bc">Soot</button></div></div>
      <div id="emfig"><svg id="emsvg" aria-label="Emissions by sector"></svg></div><div class="emleg" id="emleg"></div><p class="note" id="emnote"></p></div></div>
-   <div class="card rank"><h3 id="ranktitle">Cities ranked</h3><input id="q" type="search" placeholder="Find a city or place" aria-label="Find a city or place" autocomplete="off"><ul class="list places" id="places" hidden></ul><ul class="list" id="list"></ul></div>
+   <div class="card rank"><h2 id="ranktitle">Cities ranked</h2><input id="q" type="search" placeholder="Find a city or place" aria-label="Find a city or place" autocomplete="off"><ul class="list places" id="places" hidden></ul><ul class="list" id="list"></ul></div>
   </div>
  </div>
  <div class="howto" id="howto">
-  <h3>Reading the map</h3>
+  <h2>Reading the map</h2>
   <div class="cols c4">
    <p><b>Colours</b> show the yearly average: green meets the WHO guideline, then yellow, orange, red and purple as pollution rises. <b>Squares</b> are official monitoring stations and <b>dots</b> are 88 major cities. Hover or tap anywhere to see the value.</p>
    <p><b>Zoom in</b> for more detail: from 20 km squares down to 5–10 km. For 2024 the map goes down to 1 km, and NO₂ around the 88 cities to 100 m, street by street. The label at the bottom right shows the current detail.</p>
@@ -236,12 +242,11 @@ html.fs-lock,html.fs-lock body{overflow:hidden}
    <p><b>Why it's harmful:</b> it irritates and inflames the airways, makes asthma worse and is linked to children developing asthma. It also helps form fine particles and ozone. Because it drops off quickly away from roads, it varies street by street.</p>
   </div>
   <div>
-   <h3>PM10, ozone, SO₂ and the index</h3>
+   <h3>PM10, ozone and SO₂</h3>
    <p><b>PM10</b> is PM2.5 plus coarser dust, pollen, sea salt and wear from brakes, tyres and roads, up to 10 thousandths of a millimetre.</p>
    <p><b>Ozone</b> isn't released directly: sunlight turns traffic and industry gases into it, so it peaks in summer and often downwind of cities, in the countryside. The map shows the WHO's peak-season measure, the average of each day's highest 8 hours over the six worst months.</p>
    <p><b>SO₂</b> comes from burning coal and oil that contain sulphur. It was Europe's biggest air problem in 1990 and has fallen by about 85% in the cities since. The WHO sets only a daily level for it, so the map uses the EU's limit for protecting nature (20 µg/m³).</p>
-   <p>The <b>air quality index</b> sums up PM2.5, PM10 and NO₂ in one number, set by whichever is worst: 0–50 means all three meet the WHO guideline, and every 50 points above that is one more step down the WHO's interim targets.</p>
-  </div>
+     </div>
   <div>
    <h3>How much is too much</h3>
    <p>The WHO's 2021 guidelines say yearly averages should stay below <b>5 µg/m³</b> for PM2.5 and <b>10 µg/m³</b> for NO₂ (µg/m³: micrograms, or millionths of a gram, in each cubic metre of air). There's no level known to be completely safe; those are the points where clear harm shows up in studies.</p>
@@ -283,9 +288,11 @@ html.fs-lock,html.fs-lock body{overflow:hidden}
  </div>
 </div></section>
 
+</main>
 <footer class="band foot"><div class="wrap"><h2>Data, sources and code</h2>
- <p class="links"><a href="https://sites.wustl.edu/acag/datasets/surface-pm2-5/">ACAG</a> · <a href="https://emep.int/mscw/mscw_ydata.html">EMEP</a> · <a href="https://atmosphere.copernicus.eu/">CAMS</a> · <a href="https://open-meteo.com/en/docs/air-quality-api">Open-Meteo</a> · <a href="https://sensor.community/">Sensor.Community</a> · <a href="https://eeadmz1-downloads-webapp.azurewebsites.net/">EEA download service</a> · <a href="https://zenodo.org/records/17085064">EEA stations 2015–2023</a> · <a href="https://www.who.int/publications/i/item/9789240034228">WHO guidelines 2021</a> · <a href="https://earthengine.google.com/timelapse/">Earth Timelapse</a> · <a href="https://overturemaps.org/">Overture Maps</a> / <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://esa-worldcover.org/">ESA WorldCover</a> · Natural Earth · <a href="https://uk-air.defra.gov.uk/">UK-AIR (DEFRA)</a> · <a href="https://openaq.org/">OpenAQ</a> · <a href="https://data.worldbank.org/">World Bank population and death rates</a> · <a href="https://ec.europa.eu/eurostat/databrowser/view/demo_r_gind3/default/table">Eurostat regional death rates</a> · <a href="https://www.eea.europa.eu/en/analysis/publications/harm-to-human-health-from-air-pollution-burden-of-disease-status-2025">EEA burden of disease</a> · <a href="https://dataspace.copernicus.eu/">Sentinel-2 (Copernicus)</a> · <a href="https://www.ceds-community.org/">CEDS emissions</a> · <a href="https://human-settlement.emergency.copernicus.eu/">GHSL population (JRC)</a> · <a href="https://github.com/hyphae-splice/europe-air-map">GitHub</a></p>
- <p class="lic"><b>Licences.</b> Air quality data © European Environment Agency, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Model data based on data from MET Norway (EMEP MSC-W), CC BY 4.0. Satellite PM2.5 and NO₂: Atmospheric Composition Analysis Group, Washington University in St. Louis (PM2.5 CC BY 4.0). Contains modified Copernicus Atmosphere Monitoring Service information 2025 and modified Copernicus Sentinel data 2023–2025; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains. UK data © Crown copyright, Open Government Licence v3.0. OpenAQ data: licences vary by provider. Sensor.Community data: ODbL. Forecast via Open-Meteo, CC BY 4.0. Population: GHSL (European Commission, JRC) and World Bank, CC BY 4.0. Regional death rates and boundaries: Eurostat / GISCO, © EuroGeographics, CC BY 4.0. Emissions: CEDS. Map and labels © <a href="https://carto.com/attributions">CARTO</a>, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL). Satellite photos: Google Earth Timelapse (Google, Landsat, Copernicus), CC BY 4.0; 2023–25 photos contain modified Copernicus Sentinel data. Natural Earth: public domain. Place search: Photon by komoot, data © OpenStreetMap contributors (ODbL).</p>
+ <p class="links"><a href="https://sites.wustl.edu/acag/datasets/surface-pm2-5/">ACAG</a> · <a href="https://emep.int/mscw/mscw_ydata.html">EMEP</a> · <a href="https://atmosphere.copernicus.eu/">CAMS</a> · <a href="https://open-meteo.com/en/docs/air-quality-api">Open-Meteo</a> · <a href="https://sensor.community/">Sensor.Community</a> · <a href="https://eeadmz1-downloads-webapp.azurewebsites.net/">EEA download service</a> · <a href="https://zenodo.org/records/17085064">EEA stations 2015–2023</a> · <a href="https://www.who.int/publications/i/item/9789240034228">WHO guidelines 2021</a> · <a href="https://earthengine.google.com/timelapse/">Earth Timelapse</a> · <a href="https://overturemaps.org/">Overture Maps</a> / <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://esa-worldcover.org/">ESA WorldCover</a> · Natural Earth · <a href="https://uk-air.defra.gov.uk/">UK-AIR (DEFRA)</a> · <a href="https://openaq.org/">OpenAQ</a> · <a href="https://data.worldbank.org/">World Bank population and death rates</a> · <a href="https://ec.europa.eu/eurostat/databrowser/view/demo_r_gind3/default/table">Eurostat regional death rates</a> · <a href="https://www.eea.europa.eu/en/analysis/publications/harm-to-human-health-from-air-pollution-burden-of-disease-status-2025">EEA burden of disease</a> · <a href="https://dataspace.copernicus.eu/">Sentinel-2 (Copernicus)</a> · <a href="https://www.ceds-community.org/">CEDS emissions</a> · <a href="https://human-settlement.emergency.copernicus.eu/">GHSL population (JRC)</a> · <a href="https://firms.modaps.eosdis.nasa.gov/">NASA FIRMS</a> · <a href="https://lpdaac.usgs.gov/products/mcd64a1v061/">MODIS burned area (MCD64A1)</a> · <a href="https://airquality.ie/">EPA Ireland</a> · <a href="https://github.com/hyphae-splice/europe-air-map">GitHub</a></p>
+ <p class="lic"><b>Licences.</b> Air quality data © European Environment Agency, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Model data based on data from MET Norway (EMEP MSC-W), CC BY 4.0. Satellite PM2.5 and NO₂: Atmospheric Composition Analysis Group, Washington University in St. Louis (PM2.5 CC BY 4.0). Contains modified Copernicus Atmosphere Monitoring Service information 2025 and modified Copernicus Sentinel data 2023–2025; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains. UK data © Crown copyright, Open Government Licence v3.0. OpenAQ data: licences vary by provider. Sensor.Community data: ODbL. Forecast via Open-Meteo, CC BY 4.0. Population: GHSL (European Commission, JRC) and World Bank, CC BY 4.0. Regional death rates and boundaries: Eurostat / GISCO, © EuroGeographics, CC BY 4.0. Emissions: CEDS. Map and labels © <a href="https://carto.com/attributions">CARTO</a>, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL). Satellite photos: Google Earth Timelapse (Google, Landsat, Copernicus), CC BY 4.0; 2023–25 photos contain modified Copernicus Sentinel data. Natural Earth: public domain. Place search: Photon by komoot, data © OpenStreetMap contributors (ODbL). Fire data: NASA FIRMS (VIIRS active fires) and MODIS MCD64A1 burned area (NASA LP DAAC), NASA open data. Irish station data: Environmental Protection Agency, Ireland (airquality.ie).</p>
+ <p class="own">© 2026 Air Maps Earth. Code: <a href="https://github.com/hyphae-splice/europe-air-map/blob/main/LICENSE">MIT licence</a>. Maps and data made for this site: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, credit “Air Maps Earth (airmaps.earth)” (<a href="https://github.com/hyphae-splice/europe-air-map/blob/main/LICENSE-DATA.md">details</a>).<span class="badges"><a class="badge" href="https://validator.w3.org/nu/?doc=https%3A%2F%2Fairmaps.earth%2Feurope%2F" title="Checked with the W3C Nu HTML Checker: no errors"><span>W3C</span><span>HTML ✓</span></a><a class="badge" href="https://validator.w3.org/nu/?doc=https%3A%2F%2Fairmaps.earth%2Feurope%2F&amp;css=yes" title="Inline CSS checked with the W3C Nu checker: no errors"><span>W3C</span><span>CSS ✓</span></a></span></p>
 </div></footer>
 <script src="lib/d3.min.js"></script>
 <script src="lib/topojson-client.min.js"></script>
@@ -305,7 +312,7 @@ const IND={
  so2:{name:'SO₂',long:'SO₂ annual mean',unit:'µg/m³',who:[],marks:[{v:20,l:'EU ecosystem limit 20'}],stops:[[0,0],[3,1],[8,2],[14,3],[20,4],[35,5],[60,6],[100,7]],max:60},
  live:{name:'Today & forecast',long:'European Air Quality Index, worst hour of the day',unit:'',who:[{v:20,l:'20'},{v:40,l:'40'},{v:60,l:'60'},{v:80,l:'80'},{v:100,l:'100'}],stops:[[0,1],[20,1],[40,2],[60,3],[80,4],[100,5],[130,6]],max:120,live:true}
 };
-const ORDER=['pm','no2','pm10','o3','so2','aqi','live'];
+const ORDER=['pm','no2','pm10','o3','so2','live'];
 const SRCL={sat:'Satellite-based estimate',emep:'Model estimate (EMEP, calibrated)'};const srcLabel=(t,y)=>y>2024&&(ind==='pm'||ind==='no2')?'Model + 2024 satellite pattern, station-corrected':SRCL[t];
 const POLN={pm:'PM2.5',pm10:'PM10',no2:'NO₂'};
 let M,LIVE=null,BASE={},D1={},D2={},ST={},land,border,proj,zoomT=d3.zoomIdentity,ind='pm',frame=2025,tween=null,sel=null,lut={},playing=false,raf=0,ready=false;
@@ -326,7 +333,7 @@ function buildLut(k){const a=new Uint8ClampedArray(256*4),P=IND[k],mn=P.min||0;f
 const aqCat=v=>v==null?'':AQC[Math.min(5,Math.max(0,Math.ceil(v/50)-1))];
 const eaCat=v=>v==null?'':AQC[Math.min(5,Math.max(0,Math.ceil(v/20)-1))];
 function bandName(k,v){if(k==='aqi')return aqCat(v);if(k==='live')return eaCat(v);const w=IND[k].who;if(!w.length||v==null)return '';const s=[...w].sort((a,b)=>a.v-b.v);if(v<=s[0].v)return 'Meets WHO guideline';const top=s[s.length-1];if(v>top.v)return `Above ${top.l.split(' ')[0]}`;let last=s[0].l;for(const t of s)if(v>t.v)last=t.l;return `Above ${last.split(' ')[0]}`}
-function txtOn(c){const r=d3.rgb(c);return (r.r*299+r.g*587+r.b*114)/1000>150?'#111':'#fff'}
+function txtOn(c){const r=d3.rgb(c),f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4},L=.2126*f(r.r)+.7152*f(r.g)+.0722*f(r.b);return (L+.05)/.0556>1.05/(L+.05)?'#111':'#fff'}
 function fmt(v,k){if(v==null||!isFinite(v))return '–';if(k==='aqi')return v>=299.5?'300+':Math.round(v);if(k==='live')return Math.round(v);return Math.abs(v)>=10?Math.round(v):v.toFixed(1)}
 const framesOf=k=>k==='live'?[0,1,2,3,4]:M.years;
 function frameLabel(k,f,short){if(k!=='live')return String(f);const d=new Date(LIVE.days[f]+'T12:00:00Z');if(f===1)return 'Today';if(f===0)return short?'Yest.':'Yesterday';return d.toLocaleDateString('en-GB',{weekday:short?'short':'long',timeZone:'UTC'})}
@@ -337,15 +344,19 @@ async function pngBytes(url){const b=await fetch(url).then(r=>{if(!r.ok)throw ne
  const bm=await createImageBitmap(b,{colorSpaceConversion:'none',premultiplyAlpha:'none'});const c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;
  const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(bm,0,0);const d=x.getImageData(0,0,bm.width,bm.height).data,o=new Uint8Array(bm.width*bm.height);for(let i=0;i<o.length;i++)o[i]=d[i*4];return {w:bm.width,h:bm.height,d:o}}
 function grid(lat0,lon0,d,nx,ny,data){return {lat0,lon0,d,nx,ny,data}}
-async function loadBase(k){if(BASE[k]||k==='live')return;showLoad(`Loading ${IND[k].name}…`);const p=await pngBytes(`b/${k}.png`),b=M.base,n=b.nx*b.ny;
- BASE[k]={};M.years.forEach((y,j)=>BASE[k][y]=grid(b.lat0,b.lon0,b.d,b.nx,b.ny,p.d.subarray(j*n,(j+1)*n)));buildLut(k);showLoad(null)}
+const BY={};function baseYear(k,y){const key=k+y;if(BY[key])return BY[key];const b=M.base;return BY[key]=pngBytes(`b/${k}/${y}.png`).then(p=>{(BASE[k]=BASE[k]||{})[y]=grid(b.lat0,b.lon0,b.d,b.nx,b.ny,p.d);if(k===ind&&(y===frame||(tween&&(y===tween.a||y===tween.b))))draw()}).catch(e=>{delete BY[key];throw e})}
+function baseRest(k){const ys=M.years.slice().sort((a,b)=>Math.abs(a-frame)-Math.abs(b-frame)).filter(y=>!(BASE[k]&&BASE[k][y]));let i=0;const next=()=>{if(i>=ys.length)return;const y=ys[i++];baseYear(k,y).finally(()=>(window.requestIdleCallback||setTimeout)(next,{timeout:800}))};(window.requestIdleCallback||setTimeout)(next,{timeout:1500})}
+function baseAll(k){return Promise.all(M.years.map(y=>baseYear(k,y)))}
+async function loadBase(k,y0){if(k==='live')return;if(!M.bsplit){if(BASE[k])return;showLoad(`Loading ${IND[k].name}…`);const p=await pngBytes(`b/${k}.png`),b=M.base,n=b.nx*b.ny;
+ BASE[k]={};M.years.forEach((y,j)=>BASE[k][y]=grid(b.lat0,b.lon0,b.d,b.nx,b.ny,p.d.subarray(j*n,(j+1)*n)));buildLut(k);showLoad(null);return}
+ const y=M.years.includes(y0)?y0:M.years.includes(frame)?frame:M.years[M.years.length-1];if(!(BASE[k]&&BASE[k][y])){showLoad(`Loading ${IND[k].name}…`);await baseYear(k,y);showLoad(null)}if(!lut[k])buildLut(k);baseRest(k)}
 function showLoad(t){const l=$('loading');if(t){l.textContent=t;l.style.display='grid'}else l.style.display='none'}
 const d1Busy={},D1S={};function getD1(k,y){const c=M.d1[k];return c&&c.stack?(D1S[k]&&D1S[k][y]):D1[k+y]}
-function needD1(k,y){const c0=M.d1[k];if(c0&&c0.stack){if(D1S[k]||d1Busy[k])return;d1Busy[k]=1;pngBytes(`d1/${k}.png`).then(p=>{const n=c0.nx*c0.ny;D1S[k]={};M.years.forEach((yy,j)=>D1S[k][yy]=grid(34+c0.d/2,-25+c0.d/2,c0.d,c0.nx,c0.ny,p.d.subarray(j*n,(j+1)*n)));draw()}).catch(()=>{}).finally(()=>delete d1Busy[k]);return}
+function needD1(k,y){const c0=M.d1[k];if(c0&&c0.stack){if(D1S[k]||d1Busy[k])return;d1Busy[k]=1;pngBytes(`d1/${k}.png`).then(p=>{const n=c0.nx*c0.ny;D1S[k]={};M.years.forEach((yy,j)=>D1S[k][yy]=grid(RG.lat0+c0.d/2,RG.lon0+c0.d/2,c0.d,c0.nx,c0.ny,p.d.subarray(j*n,(j+1)*n)));draw()}).catch(()=>{}).finally(()=>delete d1Busy[k]);return}
  const key=k+y;if(D1[key]||d1Busy[key]||!M.d1[k])return;d1Busy[key]=1;const c=M.d1[k];
- pngBytes(`d1/${k}_${y}.png`).then(p=>{D1[key]=grid(34+c.d/2,-25+c.d/2,c.d,c.nx,c.ny,p.d);const ks=Object.keys(D1);if(ks.length>14)delete D1[ks[0]];draw()}).catch(()=>{}).finally(()=>delete d1Busy[key])}
+ pngBytes(`d1/${k}_${y}.png`).then(p=>{D1[key]=grid(RG.lat0+c.d/2,RG.lon0+c.d/2,c.d,c.nx,c.ny,p.d);const ks=Object.keys(D1);if(ks.length>14)delete D1[ks[0]];draw()}).catch(()=>{}).finally(()=>delete d1Busy[key])}
 const d2Busy={};function needD2(k,tid){const key=k+'_'+tid;if(D2[key]||d2Busy[key])return;d2Busy[key]=1;const [i,j]=tid.split('_').map(Number),c=M.d2;
- pngBytes(`d2/${k}_${tid}.png`).then(p=>{D2[key]=grid(34+i*c.tile+c.d/2,-25+j*c.tile+c.d/2,c.d,c.n,c.n,p.d);const ks=Object.keys(D2);if(ks.length>48)delete D2[ks[0]];draw()}).catch(()=>{}).finally(()=>delete d2Busy[key])}
+ pngBytes(`d2/${k}_${tid}.png`).then(p=>{D2[key]=grid(RG.lat0+i*c.tile+c.d/2,RG.lon0+j*c.tile+c.d/2,c.d,c.n,c.n,p.d);const ks=Object.keys(D2);if(ks.length>48)delete D2[ks[0]];draw()}).catch(()=>{}).finally(()=>delete d2Busy[key])}
 /* street-level NO2: 100 m city grids packed into atlas PNGs */
 const D3={},d3Busy={};
 function needD3(a){if(d3Busy[a]||D3['a'+a])return;d3Busy[a]=1;pngBytes(`d3/no2_${a}.png`).then(p=>{D3['a'+a]=1;
@@ -354,8 +365,9 @@ function needD3(a){if(d3Busy[a]||D3['a'+a])return;d3Busy[a]=1;pngBytes(`d3/no2_$
 function viewBox(){const p=curProj(),pts=[];for(let i=0;i<=6;i++)for(let j=0;j<=6;j++){const ll=p.invert([W*j/6,H*i/6]);if(ll)pts.push(ll)}if(!pts.length)return null;
  const la=pts.map(x=>x[1]),lo=pts.map(x=>x[0]);return [Math.min(...lo),Math.max(...lo),Math.min(...la),Math.max(...la)]}
 function d3Visible(){const c=M.d3,b=viewBox();if(!c||!b)return [];return Object.entries(c.cities).filter(([i,g])=>g.lon0<b[1]&&g.lon0+g.dlon*g.nx>b[0]&&g.lat0<b[3]&&g.lat0+g.dlat*g.ny>b[2])}
-let OFFI=null,flyTo=()=>{},CEDS=null,emSp=null,HEALTH=null,hSp='pm';
+let OFFI=null,flyTo=()=>{},viewTo=()=>{},CEDS=null,emSp=null,HEALTH=null,hSp='pm';
 const CN2={AD:'Andorra',LI:'Liechtenstein',MC:'Monaco',SM:'San Marino',XK:'Kosovo'};
+const RG=JSON.parse(document.getElementById('region').textContent);
 const fmtK=n=>(n>=10000?Math.round(n/1000)*1000:n>=1000?Math.round(n/100)*100:Math.round(n)).toLocaleString('en-GB');
 const fmtAx=t=>t>=1e6?(t/1e6)+'M':t>=1000?(t/1000)+'k':String(t);
 const sgn=n=>(n>0?'+':n<0?'−':'')+Math.abs(n);
@@ -371,7 +383,7 @@ function healthAll(){healthCity();if(!HEALTH)return;const H=HEALTH,Y=H.years,sp=
  svg.append('path').attr('d',d3.area().x((_,i)=>x(Y[i])).y0(d=>y(d[1])).y1(d=>y(d[2]))(E)).attr('fill','#ff4f00').attr('opacity',.18);
  svg.append('path').attr('d',d3.line().x((_,i)=>x(Y[i])).y(d=>y(d[0]))(E)).attr('fill','none').attr('stroke','#ff4f00').attr('stroke-width',2);
  const j=Math.max(0,Y.indexOf(ind==='live'?Y[Y.length-1]:frame)),fy=Y[j];svg.append('circle').attr('cx',x(fy)).attr('cy',y(E[j][0])).attr('r',4.5).attr('fill','#ff4f00');
- const nm=sp==='pm'?'PM2.5':'NO₂';$('htitle').textContent=`Europe: early deaths linked to ${nm}, ${Y[0]}–${Y[Y.length-1]}`;
+ const nm=sp==='pm'?'PM2.5':'NO₂';$('htitle').textContent=`${RG.name}: early deaths linked to ${nm}, ${Y[0]}–${Y[Y.length-1]}`;
  const e27=H.eu27[sp][Y.indexOf(2023)];$('hnote').textContent=`${fy}: about ${fmtK(E[j][0])} (range ${fmtK(E[j][1])}–${fmtK(E[j][2])}) across ${Object.keys(H.countries).length} countries, down from ${fmtK(E[0][0])} in ${Y[0]}. For the EU-27 in 2023 this method gives ${fmtK(e27[0])}; the EEA's official estimate is ${sp==='pm'?'182,000':'34,000'}.`;
  const rows=Object.entries(H.countries).map(([c,r])=>[c,r[sp][j][0]/Math.max(r.pop[j],1)*1e5,r[sp][j][0]]).sort((a,b)=>b[1]-a[1]),mx=rows[0]?rows[0][1]:1;
  $('hbtitle').textContent=`Early deaths per 100,000 people, ${fy}`;
@@ -414,15 +426,15 @@ function sampleQ(G,lon,lat){const gx=(lon-G.lon0)/(G.dx||G.d),gy=(lat-G.lat0)/G.
  if(r>=0&&c>=0){const q=D[r*nx+c];if(q){const t=(1-a)*(1-b);s+=q*t;w+=t}}if(r>=0&&c+1<nx){const q=D[r*nx+c+1];if(q){const t=a*(1-b);s+=q*t;w+=t}}
  if(r+1<G.ny&&c>=0){const q=D[(r+1)*nx+c];if(q){const t=(1-a)*b;s+=q*t;w+=t}}if(r+1<G.ny&&c+1<nx){const q=D[(r+1)*nx+c+1];if(q){const t=a*b;s+=q*t;w+=t}}return w>0.3?s/w:0}
 function level(){if(ind==='live'||playing)return 0;const k=zoomT.k;if(k>=10&&M.d3&&ind===M.d3.ind&&frame===M.d3.year&&d3Visible().length)return 3;return k>=7&&M.d2.tiles[ind]&&frame===M.d2.year?2:k>=2.2&&M.d1[ind]?1:0}
-function sourcesFor(f){if(ind==='live')return [LIVE.G[f]];const out=[],L=level();if(L>=1){const g=getD1(ind,f);if(g)out.push(g);else needD1(ind,f)}out.push(BASE[ind][f]);return out}
+function sourcesFor(f){if(ind==='live')return [LIVE.G[f]];const out=[],L=level();if(L>=1){const g=getD1(ind,f);if(g)out.push(g);else needD1(ind,f)}if(BASE[ind]&&BASE[ind][f])out.push(BASE[ind][f]);else if(M.bsplit&&ind!=='live')baseYear(ind,f).catch(()=>{});return out}
 function visibleTiles(){const p=curProj(),c=M.d2,pts=[];for(let i=0;i<=8;i++)for(let j=0;j<=8;j++){const ll=p.invert([W*j/8,H*i/8]);if(ll)pts.push(ll)}if(!pts.length)return [];
- const la=pts.map(x=>x[1]),lo=pts.map(x=>x[0]),i0=Math.floor((Math.min(...la)-34)/c.tile),i1=Math.floor((Math.max(...la)-34)/c.tile),j0=Math.floor((Math.min(...lo)+25)/c.tile),j1=Math.floor((Math.max(...lo)+25)/c.tile),out=[];
+ const la=pts.map(x=>x[1]),lo=pts.map(x=>x[0]),i0=Math.floor((Math.min(...la)-RG.lat0)/c.tile),i1=Math.floor((Math.max(...la)-RG.lat0)/c.tile),j0=Math.floor((Math.min(...lo)-RG.lon0)/c.tile),j1=Math.floor((Math.max(...lo)-RG.lon0)/c.tile),out=[];
  for(let i=Math.max(0,i0);i<=Math.min(7,i1);i++)for(let j=Math.max(0,j0);j<=Math.min(13,j1);j++)out.push(i+'_'+j);return out.filter(t=>M.d2.tiles[ind].includes(t))}
 
 /* ---------- projection + raster ---------- */
 function resize(){UK='';const r=box.getBoundingClientRect();W=r.width;H=r.height;DPR=Math.min(2,devicePixelRatio||1);cv.width=W*DPR;cv.height=H*DPR;
  const sm=W<600,lg=document.querySelector('.legend'),tp=sm?(($('res').offsetHeight?$('res').offsetTop+$('res').offsetHeight:$('yearbig').offsetTop+$('yearbig').offsetHeight)+4):10,bt=sm?lg.offsetHeight+18:10;
- proj=d3.geoAzimuthalEqualArea().rotate([-12,-53]).fitExtent([[sm?6:10,tp],[W-(sm?52:10),H-bt]],{type:'MultiPoint',coordinates:[[-24,64],[-11,37],[5,35.5],[38,36],[44,45],[42,62],[28,70.5],[-10,58]]});gesturing=false;cv.style.transform='';rz={k:zoomT.k,x:zoomT.x,y:zoomT.y};buildLook();draw()}
+ proj=d3.geoAzimuthalEqualArea().rotate(RG.rotate).fitExtent([[sm?6:10,tp],[W-(sm?52:10),H-bt]],{type:'MultiPoint',coordinates:RG.fit});gesturing=false;cv.style.transform='';rz={k:zoomT.k,x:zoomT.x,y:zoomT.y};buildLook();draw()}
 function renderUnder(){if(playing||gesturing||!ready||!look||ind==='live')return;const key=[ind,frame,BG,W,H,DPR,DARK.matches].join();if(key===UK)return;
  const z=zoomT;try{zoomT=d3.zoomIdentity;buildLook();UC.width=cv.width;UC.height=cv.height;ctx=UCTX;UNDER=true;draw();UK=key}catch(e){}finally{UNDER=false;ctx=MCTX;zoomT=z;buildLook()}}
 function underT(){if(!UK)return;UC.style.transformOrigin='0 0';UC.style.transform=`translate(${zoomT.x}px,${zoomT.y}px) scale(${zoomT.k})`;UC.style.visibility='visible'}
@@ -438,12 +450,12 @@ function buildLook(){RS=zoomT.k>=10?1:0.5;const w=Math.ceil(W*RS),h=Math.ceil(H*
  for(let i=0,n=w*h;i<n;i++){const x=lo[i];if(x!==x)continue;const y=la[i];fd[i]=cl((44.9-x)/1.6)*cl((69.9-y)/1.2)*cl((y-34.1)/0.8)*cl((x+24.9)/1.2)}
  const gp=d3.geoPath(p);look={w,h,lo,la,fd,borderP:new Path2D(gp(border)||''),landP:new Path2D(gp(land)||'')};buildBack()}
 function raster(){const {w,h,lo,la,fd}=look,d=img.data,L=lut[ind];if(!L)return;
- let A,B=null,t=0;if(tween&&ind!=='live'){A=[BASE[ind][tween.a]];B=BASE[ind][tween.b];t=tween.t}else A=sourcesFor(frame);
+ let A,B=null,t=0;if(tween&&ind!=='live'&&BASE[ind][tween.a]&&BASE[ind][tween.b]){A=[BASE[ind][tween.a]];B=BASE[ind][tween.b];t=tween.t}else A=sourcesFor(tween?(tween.t<.5?tween.a:tween.b):frame);
  const LV=level(),L2=LV>=2,tiles={},cg=[];if(LV===3){for(const [i,g] of d3Visible()){if(D3[i])cg.push(D3[i]);else needD3(g.a)}}if(L2){for(const tid of visibleTiles()){const g=D2[ind+'_'+tid];if(g)tiles[tid]=g;else needD2(ind,tid)}}
  const tsz=M.d2.tile,AF=zoomT.k<=3?1:Math.max(.62,1-(zoomT.k-3)*.042);  /* let streets show through when zoomed in */
  for(let i=0,n=w*h;i<n;i++){const x=lo[i];if(x!==x){d[i*4+3]=0;continue}const y=la[i];let q=0;
   let q3=0,ew=0;for(let c=0;c<cg.length&&!q3;c++){const G=cg[c],gx=(x-G.lon0)/G.dx,gy=(y-G.lat0)/G.d;if(gx<0||gy<0||gx>G.nx-1||gy>G.ny-1)continue;q3=sampleQ(G,x,y);ew=Math.min(1,Math.min(gx,gy,G.nx-1-gx,G.ny-1-gy)/40);ew=ew*ew*(3-2*ew)}
-  if(L2&&!(q3&&ew>=1)){const g=tiles[Math.floor((y-34)/tsz)+'_'+Math.floor((x+25)/tsz)];if(g)q=sampleQ(g,x,y)}
+  if(L2&&!(q3&&ew>=1)){const g=tiles[Math.floor((y-RG.lat0)/tsz)+'_'+Math.floor((x-RG.lon0)/tsz)];if(g)q=sampleQ(g,x,y)}
   if(q3){q=q?q3*ew+q*(1-ew):q3}
   if(!q){for(let s=0;s<A.length&&!q;s++)q=sampleQ(A[s],x,y);if(q&&B){const qb=sampleQ(B,x,y);if(qb)q=q*(1-t)+qb*t}}
   if(!q){d[i*4+3]=0;continue}const k=Math.round(q)*4;d[i*4]=L[k];d[i*4+1]=L[k+1];d[i*4+2]=L[k+2];d[i*4+3]=L[k+3]*(ind==='live'?1:fd[i])*AF}
@@ -485,7 +497,7 @@ function nearestOf(a,y){let b=a[0];for(const v of a)if(Math.abs(v-y)<Math.abs(b-
 function backFor(y){if(y==null||!TL.look)return null;const tier=playing?0:1,c=TL.back.get(y);if(c&&c.lid===TL.lid&&c.tier===tier){TL.back.delete(y);TL.back.set(y,c);return c}
  const im=TL.img[y];if(!im)return null;const L=TL.look,cv2=document.createElement('canvas');cv2.width=L.w;cv2.height=L.h;const g=cv2.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
  warp(g,im,{x0:-32,x1:62,y0:30,y1:74,sx:0,sy:0,sw:im.naturalWidth,sh:im.naturalHeight});let shown=y,done=true;
- if(zoomT.k>=2.2&&!playing&&M.tlx){const dy=nearestOf(M.tlx.years,y),b=viewBox();if(b){for(const t of M.tlx.tiles){const [r,cc]=t.split('_').map(Number),x0=-25+10*cc,y1=74-10*r;if(x0>b[1]||x0+10<b[0]||y1-10>b[3]||y1<b[2])continue;
+ if(zoomT.k>=2.2&&!playing&&M.tlx){const dy=nearestOf(M.tlx.years,y),b=viewBox();if(b){for(const t of M.tlx.tiles){const [r,cc]=t.split('_').map(Number),x0=RG.tl0[0]+10*cc,y1=RG.tl0[1]-10*r;if(x0>b[1]||x0+10<b[0]||y1-10>b[3]||y1<b[2])continue;
    const ti=tileImg(`tlx/${dy}/${t}.webp`);if(ti){warp(g,ti,{x0,x1:x0+10,y0:y1-10,y1,sx:0,sy:0,sw:ti.naturalWidth,sh:ti.naturalHeight});shown=dy}else done=false}}}
  if(zoomT.k>=8&&!playing&&M.tlc){const b=viewBox();if(b)for(const k in M.tlc.cities){const q=M.tlc.cities[k];if(q.lon0>b[1]||q.lon1<b[0]||q.lat0>b[3]||q.lat1<b[2])continue;
    const cy=nearestOf(M.tlc.years||[M.tlc.year],y);let u=cy===M.tlc.year?`tlc/${q.f}`:`${IMG}tlc/${cy}/${k}.avif`,uy=cy;if(IMG&&TL.tile.get(u)?.err)u=`tlc/${cy}/${k}.avif`;if(TL.tile.get(u)?.err){u=`tlc/${q.f}`;uy=M.tlc.year}
@@ -526,12 +538,12 @@ function updChip(){const e=$('srcchip');if(!e)return;e.textContent=srcText()+(in
 /* ---------- drawing ---------- */
 function stationsNow(){if(ind==='live')return [...(LIVE&&LIVE.sensors||[]).map(s=>[s[0],s[1],s[2],'sensor']),...(frame<=1&&OFFI?OFFI:[])];const s=ST[ind];if(!s)return [];const f=tween?(tween.t<.5?tween.a:tween.b):frame;return (s.v[f]||[]).map(([i,v])=>[s.s[i][0],s.s[i][1],v,s.s[i][3],s.s[i][2]])}
 function cityVal(c,k,f){if(k==='live')return c.live?c.live.eaqi[f]:null;const v=c.v[k][M.years.indexOf(f)];return v==null?null:v}
-function draw(){if(!ready||!look||gesturing)return;if(!UNDER){clearTimeout(UTm);UTm=setTimeout(()=>window.requestIdleCallback?requestIdleCallback(renderUnder,{timeout:2500}):renderUnder(),900)}if(ind!=='live'&&!BASE[ind])return;raster();const p=curProj(),pa=d3.geoPath(p,ctx);
+function draw(){if(!ready||!look||gesturing)return;if(!UNDER){clearTimeout(UTm);UTm=setTimeout(()=>window.requestIdleCallback?requestIdleCallback(renderUnder,{timeout:2500}):renderUnder(),900)}if(ind!=='live'&&!(BASE[ind]&&(BASE[ind][frame]||M.bsplit)))return;raster();const p=curProj(),pa=d3.geoPath(p,ctx);
  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
  paintBack(pa);
- ctx.drawImage(off,0,0,W,H);if(UNDER)return;ctx.strokeStyle=cssc('--border');ctx.lineWidth=zoomT.k>4?1:.7;ctx.stroke(look.borderP);
- const k=zoomT.k,isLive=ind==='live',SM=W<600;
- let si=0;if(!(SM&&!isLive&&k<4))for(const [la,lo,v,typ] of stationsNow()){si++;if(SM&&isLive&&typ!=='official'&&k<3)continue;const xy=p([lo,la]);if(!xy||xy[0]<-5||xy[1]<-5||xy[0]>W+5||xy[1]>H+5)continue;
+ const C2=UNDER?null:cmpLayer();if(C2){const dx=CMPX*W;ctx.save();ctx.beginPath();ctx.rect(0,0,dx,H);ctx.clip();ctx.drawImage(C2,0,0,W,H);ctx.restore();ctx.save();ctx.beginPath();ctx.rect(dx,0,W-dx,H);ctx.clip();ctx.drawImage(off,0,0,W,H);ctx.restore()}else ctx.drawImage(off,0,0,W,H);if(UNDER)return;ctx.strokeStyle=cssc('--border');ctx.lineWidth=zoomT.k>4?1:.7;ctx.stroke(look.borderP);
+ const k=zoomT.k,isLive=ind==='live',SM=W<600;drawFires(p,k,isLive);fireNote();cmpUI();
+ let si=0;if(!(SM&&!isLive&&k<4)&&CMP==null)for(const [la,lo,v,typ] of stationsNow()){si++;if(SM&&isLive&&typ!=='official'&&k<3)continue;const xy=p([lo,la]);if(!xy||xy[0]<-5||xy[1]<-5||xy[0]>W+5||xy[1]>H+5)continue;
   if(isLive&&typ==='official'){const sz=k>6?9:k>2.5?7:k>1.5?5:4;ctx.fillStyle=colorFor('live',v);ctx.fillRect(xy[0]-sz/2,xy[1]-sz/2,sz,sz);ctx.lineWidth=.8;ctx.strokeStyle='rgba(0,0,0,.65)';ctx.strokeRect(xy[0]-sz/2,xy[1]-sz/2,sz,sz)}
   else if(isLive){if(k<1.6&&si%5>1)continue;ctx.beginPath();ctx.arc(xy[0],xy[1],k>3?3:1.8,0,7);ctx.fillStyle=colorFor('live',sensorEAQI(v));ctx.fill()}
   else{const sz=SM?(k>6?8:6):k>6?9:k>2.5?7:5;ctx.fillStyle=colorFor(ind,v);ctx.fillRect(xy[0]-sz/2,xy[1]-sz/2,sz,sz);ctx.lineWidth=.8;ctx.strokeStyle='rgba(0,0,0,.65)';ctx.strokeRect(xy[0]-sz/2,xy[1]-sz/2,sz,sz)}}
@@ -552,7 +564,7 @@ function legend(){const P=IND[ind],el=$('lbar'),mn=P.min||0,mx=P.max,stops=[];fo
  else{const ticks=P.who.length?P.who:(P.marks||[]);el.innerHTML=ticks.filter(t=>t.v>=mn&&t.v<=mx).map(t=>`<i style="left:${pos(t.v)}%"></i><em style="left:${Math.min(94,Math.max(5,pos(t.v)))}%">${esc(narrow?String(t.v):t.l)}</em>`).join('')}
  const sml=innerWidth<=600;$('lgt').textContent=cat?(sml?P.name:P.long):`${sml?P.name:P.long}, ${P.unit}`;$('lgs').textContent=P.live?'EEA scale, daily':P.aqi?'Based on WHO 2021 guidelines':P.who.length?'':'No yearly WHO level'}
 function euMean(k,f){if(k==='live'){let s=0,n=0;for(const c of M.cities){const v=c.live&&c.live.eaqi[f];if(v!=null){s+=v;n++}}return s/n}return M.eu[k][M.years.indexOf(f)]}
-function shareMeeting(k,f){const P=IND[k];if(k==='live'){const g=LIVE.G[f].data;let a=0,n=0;for(let i=0;i<g.length;i++)if(g[i]){n++;if(g[i]-1<=40)a++}return a/n}if(!P.who.length)return null;const lim=Math.min(...P.who.map(t=>t.v)),g=BASE[k][f].data;let a=0,n=0;for(let i=0;i<g.length;i++)if(g[i]){n++;if(qval(k,g[i])<=lim)a++}return a/n}
+function shareMeeting(k,f){const P=IND[k];if(k==='live'){const g=LIVE.G[f].data;let a=0,n=0;for(let i=0;i<g.length;i++)if(g[i]){n++;if(g[i]-1<=40)a++}return a/n}if(!P.who.length)return null;const lim=Math.min(...P.who.map(t=>t.v));if(!(BASE[k]&&BASE[k][f]))return null;const g=BASE[k][f].data;let a=0,n=0;for(let i=0;i<g.length;i++)if(g[i]){n++;if(qval(k,g[i])<=lim)a++}return a/n}
 const euCache={};function euSeries(k){return k==='live'?framesOf(k).map(f=>euMean(k,f)):euCache[k]||(euCache[k]=framesOf(k).map(f=>euMean(k,f)))}
 function srcText(){const sm=innerWidth<600;if(ind==='live')return sm?'CAMS forecast':`CAMS forecast · updated ${LIVE.fetched.slice(0,10)}`;const y=frame;if(ind!=='aqi'){const t=M.lsrc[ind][M.years.indexOf(y)];return sm?(t==='sat'?'Satellite-based':'Model estimate'):srcLabel(t,y)}return (y<1998||y>2024)?(sm?'Model estimate':'Model estimates (EMEP, calibrated)'):y<2005?(sm?'Satellite + model':'Satellite PM2.5 · model NO₂ and PM10'):(sm?'Satellite + model':'Satellite PM2.5 and NO₂ · model PM10')}
 function readouts(){const P=IND[ind],f=frame,v=euMean(ind,f),ranked=M.cities.map(c=>[c,cityVal(c,ind,f)]).filter(d=>d[1]!=null).sort((a,b)=>b[1]-a[1]),sh=shareMeeting(ind,f);let r;
@@ -565,7 +577,7 @@ function readouts(){const P=IND[ind],f=frame,v=euMean(ind,f),ranked=M.cities.map
  const q=$('q').value.trim().toLowerCase();
  $('list').innerHTML=ranked.map((d,i)=>[d,i]).filter(([d])=>!q||d[0].n.toLowerCase().includes(q)||d[0].c.toLowerCase()===q).map(([d,i])=>{const c=colorFor(ind,d[1]);return `<li><button data-i="${M.cities.indexOf(d[0])}" aria-current="${sel===d[0]}"><span class="n">${i+1}</span><span>${esc(d[0].n)} <span class="n">${esc(d[0].c)}</span></span><span class="v" style="background:${c};color:${txtOn(c)}">${fmt(d[1],ind)}</span></button></li>`}).join('')||'<li class="note">No city matches.</li>'}
 async function findPlaces(){const q=$('q').value.trim(),el=$('places');if(q.length<3){el.hidden=true;return}
- try{const r=await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=6&lang=en&osm_tag=place&bbox=-25,34,45,71.5`);const j=await r.json();if($('q').value.trim()!==q)return;
+ try{const r=await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=6&lang=en&osm_tag=place&bbox=${RG.search.join(',')}`);const j=await r.json();if($('q').value.trim()!==q)return;
   PLACES=(j.features||[]).map(f=>({n:f.properties.name,sub:[f.properties.state,f.properties.country].filter(Boolean).join(', '),lon:f.geometry.coordinates[0],lat:f.geometry.coordinates[1]})).filter(x=>x.n);
   if(!PLACES.length){el.hidden=true;return}
   el.innerHTML='<li class="note">Places</li>'+PLACES.map((x,i)=>{const v=pointVal(x.lat,x.lon),c=v==null?'#888':colorFor(ind,v);return `<li><button data-pl="${i}"><span class="n">◉</span><span>${esc(x.n)} <span class="n">${esc(x.sub)}</span></span><span class="v" style="background:${c};color:${txtOn(c)}">${v==null?'–':fmt(v,ind)}</span></button></li>`}).join('');el.hidden=false}catch(e){el.hidden=true}}
@@ -580,7 +592,7 @@ function scale(){const s=$('scalesvg'),Wd=s.clientWidth,Hd=s.clientHeight,fs=fra
  h+=`<line x1="0" x2="${Wd}" y1="${bot}" y2="${bot}" stroke="var(--ink)"/>`;const px=x(frame)+x.bandwidth()/2,ev=euMean(ind,frame);
  h+=`<line x1="${px}" x2="${px}" y1="2" y2="${bot+4}" stroke="#ff4f00" stroke-width="2"/><circle cx="${px}" cy="${yS(ev)}" r="4.5" fill="#ff4f00"/><text x="${px>Wd-90?px-7:px<90?px+7:px}" y="12" text-anchor="${px>Wd-90?'end':px<90?'start':'middle'}" font-size="12.5" font-weight="600" fill="#ff4f00">${esc(frameLabel(ind,frame))}: ${fmt(ev,ind)}${IND[ind].unit?' '+IND[ind].unit:''}</text>`;
  if(pols.length){const yy=bot+33,cnt={};pols.forEach(p=>{const k=p.y,o=(cnt[k]=(cnt[k]||0)+1)-1,tot=pols.filter(q=>q.y===k).length,cx=x(k)+x.bandwidth()/2+(o-(tot-1)/2)*13,on=PSEL===p;h+=`<g class="pk" data-p="${POLS.indexOf(p)}" tabindex="0" role="button" aria-label="${esc(p.y+': '+p.t)}"><title>${esc(p.y+': '+p.t)}</title><circle cx="${cx}" cy="${yy}" r="12" fill="transparent"/><path d="M${cx} ${yy-6.5}L${cx+6.5} ${yy}L${cx} ${yy+6.5}L${cx-6.5} ${yy}Z" fill="${on?'#ff4f00':'var(--ink)'}" stroke="var(--panel)" stroke-width="1.5"/></g>`})}
- s.innerHTML=h;s._fs=fs;const sc=$('scale');sc.setAttribute('aria-label',ind==='live'?'Day':'Year');sc.setAttribute('aria-valuemin',0);sc.setAttribute('aria-valuemax',fs.length-1);sc.setAttribute('aria-valuenow',fs.indexOf(frame));sc.setAttribute('aria-valuetext',frameLabel(ind,frame))}
+ s.innerHTML=h;s._fs=fs;const sc=$('yr');sc.setAttribute('aria-label',ind==='live'?'Day':'Year');sc.setAttribute('aria-valuemin',0);sc.setAttribute('aria-valuemax',fs.length-1);sc.setAttribute('aria-valuenow',fs.indexOf(frame));sc.setAttribute('aria-valuetext',frameLabel(ind,frame))}
 function cityChart(){const c=sel;if(!c)return;emChart();healthAll();const P=IND[ind],s=$('citysvg');$('cityname').textContent=`${c.n}, ${c.c}`;
  if(ind==='live'){$('cityfig').hidden=true;const dd=$('days');dd.hidden=false;const f=frame;
   dd.innerHTML=[0,1,2,3,4].map(i=>{const v=c.live.eaqi[i],col=colorFor('live',v);return `<div style="background:${col};color:${txtOn(col)};outline:${i===f?'2px solid #ff4f00':'none'}">${esc(frameLabel('live',i,true))}<b>${fmt(v,'live')}</b>${esc(eaCat(v))}</div>`}).join('');
@@ -622,14 +634,14 @@ function openPol(p,nofly){if(!p)return;PSEL=p;const L=polsFor(ind).length?polsFo
  const rel=(PIND[ind]||[]).some(q=>p.pol.includes(q)),tgt=p.x?want:(rel?ind:want);if(tgt!==ind)setInd(tgt).then(go);else go()}
 function closePol(){PSEL=null;$('pcard').hidden=true;scale()}
 /* ---------- state, links, copy ---------- */
-let hashLock=false;function writeHash(){const f=ind==='live'?LIVEF[frame]:frame,h=`${ind}-${f}-${sel?slug(sel.n):''}`.replace(/-$/,'');if(location.hash.slice(1)!==h){hashLock=true;location.replace('#'+h);setTimeout(()=>hashLock=false,0)}}
-function readHash(){const h=location.hash.slice(1).toLowerCase();if(!h)return null;const [k,f,...rest]=h.split('-');if(!IND[k])return null;const c=rest.length?M.cities.find(x=>slug(x.n)===rest.join('')):null;
+let hashLock=false;function writeHash(){const f=ind==='live'?LIVEF[frame]:frame,h=`${ind}-${f}-${sel?slug(sel.n):''}`.replace(/-$/,'')+(FIRE?'~fire':'')+(CMP!=null&&ind!=='live'?'~cmp='+CMP:'');if(location.hash.slice(1)!==h){hashLock=true;location.replace('#'+h);setTimeout(()=>hashLock=false,0)}}
+function readHash(){const [h,...fl]=location.hash.slice(1).toLowerCase().replace(/^aqi(?=-|$)/,'pm').split('~');HASHFLAGS=fl;if(!h)return null;const [k,f,...rest]=h.split('-');if(!IND[k])return null;const c=rest.length?M.cities.find(x=>slug(x.n)===rest.join('')):null;
  let fr=k==='live'?Math.max(0,LIVEF.indexOf(f)):parseInt(f,10);if(k!=='live'&&!M.years.includes(fr))fr=2024;return {k,f:k==='live'&&fr<0?1:fr,c}}
 function setFrame(f,keep){const fs=framesOf(ind);if(!fs.includes(f))f=fs[Math.max(0,Math.min(fs.length-1,f))]??fs[fs.length-1];if(!keep)tween=null;frame=f;draw();readouts();scale();cityChart();writeHash()}
 async function setInd(k,f){stop();ind=k;emSp=null;document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
- try{if(k==='live')await loadLive();else{await loadBase(k);loadStations(k)}}catch(e){showLoad('Could not load this layer: '+e.message);return}
+ try{if(k==='live')await loadLive();else{await loadBase(k,f);loadStations(k)}}catch(e){showLoad('Could not load this layer: '+e.message);return}
  const fs=framesOf(k);frame=f!=null&&fs.includes(f)?f:(k==='live'?1:(fs.includes(frame)?frame:fs[fs.length-1]));legend();scaleNote();setFrame(frame)}
-function play(){if(playing){stop();return}const fs=framesOf(ind);if(frame>=fs[fs.length-1])frame=fs[0];playing=true;$('play').textContent='❚❚';$('play').setAttribute('aria-label','Pause');
+function play(){if(playing){stop();return}if(M.bsplit&&ind!=='live'&&M.years.some(y=>!(BASE[ind]&&BASE[ind][y]))){showLoad('Loading all years…');baseAll(ind).then(()=>{showLoad(null);play()}).catch(()=>showLoad(null));return}const fs=framesOf(ind);if(frame>=fs[fs.length-1])frame=fs[0];playing=true;$('play').textContent='❚❚';$('play').setAttribute('aria-label','Pause');
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,dur=ind==='live'?1200:reduce?900:560;let a=frame,t0=0,last=0;
  const ready=y=>ind==='live'||BG!=='sat'||!!TL.img[tlMap(y)];
  const step=now=>{if(!playing)return;if(!t0)t0=last=now;const b=fs[fs.indexOf(a)+1];
@@ -645,13 +657,59 @@ function nearest(mx,my){const p=curProj();let best=null,bd=14*14,bs=null,bsd=8*8
 function errHere(lat,lon){const u=M.unc&&M.unc[ind],s=ST[ind];if(!u||!s||ind==='live'||ind==='aqi')return '';const v=s.v[frame]||[];let d=1e9;const cl=Math.cos(lat*Math.PI/180);
  for(const [i] of v){const q=s.s[i];if(!q[3].endsWith('background'))continue;const dy=(q[0]-lat)*111.2,dx=(q[1]-lon)*111.2*cl,e=dx*dx+dy*dy;if(e<d)d=e}d=Math.sqrt(d);
  if(d>=1e4)return '<br><span style="opacity:.75">No monitors that year: satellite or model estimate only</span>';if(d>300)return `<br><span style="opacity:.75">Nearest monitor ${Math.round(d)} km away: error not measured this far out</span>`;let pct=null;for(const [d0,p] of u)if(d>=d0&&p!=null)pct=p;if(pct==null)return '';return `<br><span style="opacity:.75">Typical error here ±${pct}% · nearest monitor ${Math.round(d)} km</span>`}
-function pointVal(lat,lon){if(ind==='live'){const q=sampleQ(LIVE.G[frame],lon,lat);return q?q-1:null}let q=0;if(level()===3){for(const [i] of d3Visible()){if(D3[i]){q=sampleQ(D3[i],lon,lat);if(q)break}}if(q)return qval(ind,q)}if(level()===2){const t=Math.floor((lat-34)/M.d2.tile)+'_'+Math.floor((lon+25)/M.d2.tile),g=D2[ind+'_'+t];if(g)q=sampleQ(g,lon,lat)}
+function pointVal(lat,lon){if(ind==='live'){const q=sampleQ(LIVE.G[frame],lon,lat);return q?q-1:null}let q=0;if(level()===3){for(const [i] of d3Visible()){if(D3[i]){q=sampleQ(D3[i],lon,lat);if(q)break}}if(q)return qval(ind,q)}if(level()===2){const t=Math.floor((lat-RG.lat0)/M.d2.tile)+'_'+Math.floor((lon-RG.lon0)/M.d2.tile),g=D2[ind+'_'+t];if(g)q=sampleQ(g,lon,lat)}
  if(!q)for(const g of sourcesFor(frame)){q=sampleQ(g,lon,lat);if(q)break}return q?qval(ind,q):null}
-const STY={traffic:['#e8590c','Traffic'],industrial:['#9c36b5','Industrial'],urban:['#1c7ed6','Urban background'],suburban:['#0c8599','Suburban background'],rural:['#2f9e44','Rural background'],other:['#868e96','']};
+const STY={traffic:['#e8590c','Traffic station'],industrial:['#9c36b5','Industrial station'],urban:['#1c7ed6','Urban station'],suburban:['#0c8599','Suburban station'],rural:['#2f9e44','Rural station'],other:['#868e96','Station']};
 const STI={traffic:'<path d="M5 15.5h14v-3l-2-4.5H7l-2 4.5z"/><circle cx="8" cy="16.5" r="1.6"/><circle cx="16" cy="16.5" r="1.6"/>',industrial:'<path d="M3.5 20V10l5 3v-3l5 3V5h3v15z"/><path d="M3.5 20h17"/>',urban:'<path d="M4 20V8h7v12M11 20V4h9v16M4 20h16"/><path d="M14 8h3M14 11.5h3M14 15h3M6.5 11.5h2M6.5 15h2"/>',suburban:'<path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>',rural:'<path d="M12 3.5 6.5 12h3L6 17h12l-3.5-5h3z"/><path d="M12 17v3.5"/>',other:'<circle cx="12" cy="12" r="6.5"/>'};
 function stKind(t){t=String(t||'').toLowerCase();return /traffic/.test(t)?'traffic':/industrial/.test(t)?'industrial':/^rural/.test(t)?'rural':/^suburban/.test(t)?'suburban':/^urban/.test(t)?'urban':'other'}
 function stHead(t,src){const k=src==='openaq'?'other':stKind(t),[c,l]=STY[k];const ic=`<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="${c}" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" style="vertical-align:-3px;margin-right:5px" aria-hidden="true">${STI[k]}</svg>`;
- return `${ic}<b style="color:${c}">${l?l+' monitoring station':'Monitoring station'}</b>`+(k==='other'?`<br><span style="opacity:.75">${src==='openaq'?'Via OpenAQ, station type not reported':'Station type not reported'}</span>`:'')}
+ return `${ic}<b>${l}</b>`+(k==='other'?`<span style="opacity:.75"> · ${src==='openaq'?'via OpenAQ, type not reported':'type not reported'}</span>`:'')}
+
+
+/* ---------- compare two years (swipe) ---------- */
+let CMP=null,CMPX=.5,CMPK='';const off2=document.createElement('canvas'),o2x=off2.getContext('2d');
+function cmpUI(){const on=CMP!=null&&ind!=='live',yb=document.querySelector('.yearbig');if(yb)yb.style.visibility=on?'hidden':'';$('cmpbar').hidden=$('cmpl').hidden=$('cmpr').hidden=!on;const b=$('cmpbtn');b.hidden=ind==='live';b.setAttribute('aria-pressed',on);
+ if(!on)return;const x=CMPX*W;$('cmpbar').style.left=x+'px';const sel=$('cmpsel'),fs=framesOf(ind);if(sel._k!==ind){sel.innerHTML=fs.map(f=>`<option value="${f}">${f}</option>`).join('');sel._k=ind}sel.value=CMP;
+ const L=$('cmpl'),R=$('cmpr');L.style.left=Math.max(8,x-L.offsetWidth-12)+'px';R.textContent=frameLabel(ind,frame);R.style.left=Math.min(W-R.offsetWidth-58,x+12)+'px'}
+function setCmp(y){CMP=y;CMPK='';cmpUI();draw();writeHash()}
+function cmpLayer(){if(CMP==null||ind==='live'||tween)return null;const key=[ind,CMP,zoomT.k,zoomT.x,zoomT.y,W,H,level()].join();
+ if(key!==CMPK){const f0=frame;frame=CMP;raster();off2.width=off.width;off2.height=off.height;o2x.clearRect(0,0,off2.width,off2.height);o2x.drawImage(off,0,0);frame=f0;raster();CMPK=key}return off2}
+/* ---------- share ---------- */
+function viewLink(){const c=curProj().invert([W/2,H/2]),u=new URL(location.href);u.hash=location.hash.slice(1).split('~v=')[0].replace(/~v=[^~]*/,'')+(c?`~v=${c[1].toFixed(3)},${c[0].toFixed(3)},${zoomT.k.toFixed(2)}`:'');return u.toString()}
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('on'),2200)}
+async function copyLink(){const l=viewLink();try{await navigator.clipboard.writeText(l);toast('Link copied')}catch(e){prompt('Copy this link:',l)}}
+function mapPNG(){const P=IND[ind],s=DPR,top=44*s,bot=64*s,c=document.createElement('canvas');c.width=cv.width;c.height=cv.height+top+bot;const x=c.getContext('2d'),dark=matchMedia('(prefers-color-scheme: dark)').matches;
+ x.fillStyle=cssc('--panel');x.fillRect(0,0,c.width,c.height);x.drawImage(cv,0,top);x.fillStyle=cssc('--ink');x.font=`600 ${18*s}px Geist,sans-serif`;
+ x.fillText(`${P.long}${P.unit?', '+P.unit:''} · ${CMP!=null&&ind!=='live'?CMP+' vs '+frameLabel(ind,frame):frameLabel(ind,frame)}`,12*s,28*s);
+ if(CMP!=null&&ind!=='live'){const dx=CMPX*cv.width;x.fillStyle='#fff';x.fillRect(dx-1*s,top,2*s,cv.height);x.font=`600 ${14*s}px Geist,sans-serif`;const tag=(t,xx,al)=>{const w=x.measureText(t).width+12*s,X=al?xx-w:xx;x.fillStyle='rgba(255,255,255,.92)';x.fillRect(X,top+10*s,w,22*s);x.fillStyle='#111';x.fillText(t,X+6*s,top+26*s)};tag(String(CMP),dx-8*s,true);tag(frameLabel(ind,frame),dx+8*s,false)}
+ const bw=Math.min(360*s,c.width-24*s),by=c.height-bot+12*s,mx=P.max||100;for(let i=0;i<bw;i++){x.fillStyle=colorFor(ind,i/bw*mx);x.fillRect(12*s+i,by,1,10*s)}
+ x.font=`${11*s}px Geist,sans-serif`;x.fillStyle=cssc('--mute');x.fillText('0',12*s,by+24*s);x.fillText(String(mx),12*s+bw-x.measureText(String(mx)).width,by+24*s);
+ x.fillText('airmaps.earth · Air Maps Earth (CC BY 4.0) · data: EEA, ACAG, EMEP MSC-W, Copernicus, NASA · map © CARTO, © OpenStreetMap',12*s,c.height-10*s);
+ c.toBlob(b=>{if(!b){toast('Could not make the image');return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`airmaps-${ind}-${frameLabel(ind,frame).toLowerCase().replace(/\s+/g,'-')}.png`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)},'image/png')}
+/* ---------- wildfires ---------- */
+let HASHFLAGS=[],FNK='';let FIRE=false,FIREH=null,FIREN=null;const FIREIX={};
+const FIREY={};function fireLoadYear(y){if(!FIREH||!FIREH.years.includes(y)||FIREY[y]!==undefined)return;FIREY[y]=null;fetch(`fires/${y}.json`).then(r=>r.json()).then(a=>{const rows=[];for(let i=0;i<a.length;i+=3)rows.push([a[i],a[i+1],a[i+2]]);FIREY[y]=rows;FNK='';draw()}).catch(()=>{delete FIREY[y]})}
+function loadFires(){if(FIREH===null){FIREH=false;fetch('fires/index.json').then(r=>r.json()).then(j=>{FIREH=j;fireLoadYear(frame);FNK='';draw()}).catch(()=>{})}
+ if(FIREN===null){FIREN=false;fetch('fires_now.json').then(r=>r.json()).then(j=>{FIREN=j;fireNote();draw()}).catch(()=>{})}}
+function fireYear(y){const rows=FIREY[y];if(!rows)return null;if(!FIREIX[y]){const m=new Map();for(const [r,c,v] of rows)m.set(r*1000+c,v);FIREIX[y]=m}return FIREIX[y]}
+function fireNote(){const el=$('firenote');if(!el)return;const key=[FIRE,ind,frame,!!FIREH,!!FIREN,!!FIREY[frame]].join();if(key===FNK)return;FNK=key;if(!FIRE){el.hidden=true;return}el.hidden=false;
+ if(ind==='live'){const n=FIREN&&FIREN.fires?FIREN.fires.length:null;el.innerHTML=`<i class="dot"></i>${n==null?'Loading fires…':`${n.toLocaleString('en-GB')} fire detections in the last 7 days (NASA FIRMS)`}`}
+ else{const y=frame,ok=FIREH&&FIREH.years.includes(y);if(ok&&!FIREY[y]){fireLoadYear(y);el.innerHTML='Loading fires…';return}el.innerHTML=ok?`<i class="scar"></i>Burned land in ${y}, share of each 10 km square (NASA MODIS)`:FIREH===false||FIREH===null?'Loading fires…':`Burned-area records start in 2001`}}
+function setFire(on){FIRE=on;const b=$('firebtn');b.setAttribute('aria-pressed',on);const t=on?'Hide wildfires':'Show wildfires';b.title=t;b.setAttribute('aria-label',t);if(on)loadFires();fireNote();draw();if(typeof writeHash==='function')writeHash()}
+function drawFires(p,k,isLive){if(!FIRE)return;
+ if(isLive){if(!FIREN||!FIREN.fires)return;const sc=k>4?1.4:k>2?1.15:1;
+  for(const [la,lo,frp,ago] of FIREN.fires){const xy=p([lo,la]);if(!xy||xy[0]<-8||xy[1]<-8||xy[0]>W+8||xy[1]>H+8)continue;const r=Math.min(7,1.8+Math.sqrt(frp)/3)*sc,a=ago<=1?1:ago<=3?.8:.55;
+   const g=ctx.createRadialGradient(xy[0],xy[1],0,xy[0],xy[1],r);g.addColorStop(0,`rgba(255,215,0,${a})`);g.addColorStop(.45,`rgba(255,80,0,${a})`);g.addColorStop(1,`rgba(160,20,0,${a*.9})`);
+   ctx.beginPath();ctx.arc(xy[0],xy[1],r,0,7);ctx.fillStyle=g;ctx.fill();ctx.lineWidth=.6;ctx.strokeStyle=`rgba(70,10,0,${a})`;ctx.stroke()}return}
+ if(FIREH&&FIREH.years.includes(frame)&&FIREY[frame]===undefined)fireLoadYear(frame);const Y=FIREY[frame];if(!Y)return;const g=FIREH.grid,d=g.d;ctx.lineWidth=k>6?1.2:.8;
+ for(const [r,c,pm] of Y){const la0=g.lat0+r*d,lo0=g.lon0+c*d,q1=p([lo0,la0+d]),q2=p([lo0+d,la0+d]),q3=p([lo0+d,la0]),q4=p([lo0,la0]);if(!q1||!q2||!q3||!q4)continue;
+  if(Math.max(q1[0],q2[0],q3[0],q4[0])<0||Math.max(q1[1],q2[1],q3[1],q4[1])<0||Math.min(q1[0],q2[0],q3[0],q4[0])>W||Math.min(q1[1],q2[1],q3[1],q4[1])>H)continue;
+  const al=Math.min(.9,.25+Math.sqrt(pm/1000)*1.6);ctx.beginPath();ctx.moveTo(q1[0],q1[1]);ctx.lineTo(q2[0],q2[1]);ctx.lineTo(q3[0],q3[1]);ctx.lineTo(q4[0],q4[1]);ctx.closePath();ctx.fillStyle=`rgba(38,14,4,${al})`;ctx.fill();ctx.lineWidth=.5;ctx.strokeStyle=ctx.fillStyle;ctx.stroke()}}
+function fireHere(ll,mx,my,p){if(!FIRE)return '';
+ if(ind==='live'){if(!FIREN||!FIREN.fires)return '';let best=null,bd=144;for(const f of FIREN.fires){const xy=p([f[1],f[0]]);if(!xy)continue;const dd=(xy[0]-mx)**2+(xy[1]-my)**2;if(dd<bd){bd=dd;best=f}}
+  return best?`<br><span style="color:#ff5a00">●</span> Fire detected ${best[3]===0?'today':best[3]===1?'yesterday':best[3]+' days ago'} by satellite (${Math.round(best[2])} MW)`:''}
+ const m=fireYear(frame);if(!m)return '';const g=FIREH.grid,r=Math.floor((ll[1]-g.lat0)/g.d),c=Math.floor((ll[0]-g.lon0)/g.d),v=m.get(r*1000+c);
+ return v?`<br><span style="color:#4a1a06">■</span> Burned in ${frame}: ${v>=100?Math.round(v/10):(v/10).toFixed(1)}% of this 10 km square`:''}
 function hover(e){if(!ready)return;const r=box.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,p=curProj(),ll=p.invert([mx,my]);if(!ll){tip.style.display='none';return}
  const {city,st}=nearest(mx,my),P=IND[ind];let h;
  if(city){const v=cityVal(city,ind,frame);h=`<b>${esc(city.n)}</b>, ${esc(city.c)}<br>${P.name} ${esc(frameLabel(ind,frame))}: <b>${fmt(v,ind)}</b> ${P.unit}`;if(v!=null&&(P.who.length))h+=`<br>${esc(bandName(ind,v))}`;if(P.aqi){const d=city.dom[M.years.indexOf(frame)];if(d)h+=` · mainly ${POLN[d]}`}}
@@ -659,7 +717,7 @@ function hover(e){if(!ready)return;const r=box.getBoundingClientRect(),mx=e.clie
  else if(st){h=st[3]==='sensor'?`<b>Citizen sensor: PM2.5 ${fmt(st[2],'pm')}</b> µg/m³<br>average over the last 24 hours`:`${stHead(st[3],st[4])}<br>Measured <b>${fmt(st[2],ind)}</b> ${P.unit} in ${esc(frameLabel(ind,frame))}`}
  else{const v=pointVal(ll[1],ll[0]);if(v==null){tip.style.display='none';return}h=`${P.name} ${esc(frameLabel(ind,frame))}: <b>${fmt(v,ind)}</b> ${P.unit}`;if(P.who.length)h+=`<br>${esc(bandName(ind,v))}`;
   if(ind==='live'){const g=LIVE.V,lv=k=>{const x=liveAt(g[k][frame],ll[1],ll[0]);return x==null?'–':Math.round(x)};h+=`<br>PM2.5 ${lv('pm')} · NO₂ ${lv('no2')} · PM10 ${lv('pm10')} µg/m³`}}
- tip.innerHTML=h;tip.style.display='block';const tw=tip.offsetWidth,th=tip.offsetHeight;tip.style.left=Math.min(W-tw-6,mx+14)+'px';tip.style.top=Math.max(6,my-th-10)+'px'}
+ h+=fireHere(ll,mx,my,p);tip.innerHTML=h;tip.style.display='block';const tw=tip.offsetWidth,th=tip.offsetHeight;tip.style.left=Math.min(W-tw-6,mx+14)+'px';tip.style.top=Math.max(6,my-th-10)+'px'}
 
 /* ---------- init ---------- */
 async function init(){
@@ -682,6 +740,7 @@ async function init(){
   GL=requestAnimationFrame(step);return true}
  function settle(){gesturing=false;buildLook();draw();cv.style.transform='';UC.style.visibility='hidden';rz={k:zoomT.k,x:zoomT.x,y:zoomT.y}}box.insertBefore(UC,cv);const zs=d3.select(box).call(zb);
  flyTo=(c,kk)=>{const k=kk||Math.max(zoomT.k,5),q=proj([c.lon,c.lat]),fy=innerWidth<=700&&!$('pcard').hidden?.22:.5;zs.transition().duration(900).call(zb.transform,d3.zoomIdentity.translate(W/2-q[0]*k,H*fy-q[1]*k).scale(k))};
+ viewTo=(lat,lon,k)=>{const q=proj([lon,lat]);if(q)zs.call(zb.transform,d3.zoomIdentity.translate(W/2-q[0]*k,H/2-q[1]*k).scale(k))};
  if(window.__dbg)Object.assign(window.__dbg,{zoomTo:(k,lon,lat)=>{const q=proj([lon,lat]);zs.call(zb.transform,d3.zoomIdentity.translate(W/2-q[0]*k,H/2-q[1]*k).scale(k))},setInd,res:()=>$('res').textContent,lvl:()=>level()});
  $('zin').onclick=()=>zs.transition().duration(250).call(zb.scaleBy,2);$('zout').onclick=()=>zs.transition().duration(250).call(zb.scaleBy,.5);$('zreset').onclick=()=>zs.transition().duration(300).call(zb.transform,d3.zoomIdentity);
  cv.addEventListener('pointermove',hover);cv.addEventListener('pointerleave',()=>tip.style.display='none');
@@ -698,6 +757,17 @@ async function init(){
  $('fsb').addEventListener('click',()=>setFs(!fsOn()));$('sidetog').addEventListener('click',()=>{MAIN.classList.toggle('side-off');fsLabel()});
  const fsch=()=>{if(!(document.fullscreenElement||document.webkitFullscreenElement)&&fsOn())setFs(false)};document.addEventListener('fullscreenchange',fsch);document.addEventListener('webkitfullscreenchange',fsch);
  addEventListener('keydown',e=>{if(e.key==='Escape'&&fsOn())setFs(false)});fsLabel();
+ $('firebtn').addEventListener('click',()=>setFire(!FIRE));
+ $('cmpbtn').addEventListener('click',()=>{if(CMP!=null){setCmp(null);return}const fs=framesOf(ind);setCmp(fs[0]!==frame?fs[0]:fs[fs.length-1])});
+ $('cmpsel').addEventListener('change',e=>setCmp(+e.target.value));
+ {const h=document.querySelector('.cmph');let drag=false;const mv=e=>{if(!drag)return;const r=box.getBoundingClientRect();CMPX=Math.max(.04,Math.min(.96,(e.clientX-r.left)/r.width));cmpUI();if(!mv._r)mv._r=requestAnimationFrame(()=>{mv._r=0;draw()})};
+  h.addEventListener('pointerdown',e=>{drag=true;h.setPointerCapture(e.pointerId);e.stopPropagation()});h.addEventListener('pointermove',mv);h.addEventListener('pointerup',()=>drag=false);h.addEventListener('pointercancel',()=>drag=false);
+  h.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){CMPX=Math.max(.04,Math.min(.96,CMPX+(e.key==='ArrowLeft'?-.05:.05)));cmpUI();draw();e.preventDefault()}})}
+ {const b=$('sharebtn'),m=$('sharemenu');if(navigator.share)m.querySelector('[data-a=native]').hidden=false;const close=()=>{m.hidden=true;b.setAttribute('aria-expanded','false')};
+  b.addEventListener('click',e=>{e.stopPropagation();m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden));if(!m.hidden)m.querySelector('button').focus()});
+  m.addEventListener('click',e=>{const a=e.target.closest('button[data-a]');if(!a)return;close();if(a.dataset.a==='copy')copyLink();else if(a.dataset.a==='png')mapPNG();else navigator.share({title:document.title,url:viewLink()}).catch(()=>{})});
+  document.addEventListener('click',e=>{if(!m.hidden&&!m.contains(e.target))close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){close();b.focus()}})}
+
  $('bgsw').addEventListener('click',()=>{BG=BG==='sat'?'std':'sat';try{localStorage.setItem('bg',BG)}catch(e){}syncBg();BASEL.key='';draw()});
  DARK.addEventListener&&DARK.addEventListener('change',()=>{BASEL.key='';LBL.key='';syncBg();draw()});
  $('pcard').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;if(b.dataset.d==='x'){closePol();return}const L=polsFor(ind).length?polsFor(ind):POLS,i=L.indexOf(PSEL);openPol(L[i+(+b.dataset.d)])});
@@ -706,18 +776,22 @@ async function init(){
  $('places').addEventListener('click',e=>{const b=e.target.closest('button[data-pl]');if(!b)return;PLACE=PLACES[+b.dataset.pl];$('places').hidden=true;flyTo({lat:PLACE.lat,lon:PLACE.lon},10);draw();if(innerWidth<900)box.scrollIntoView({behavior:'smooth',block:'center'})});
  const sc=$('scale'),pick=e=>{const s=$('scalesvg'),r=s.getBoundingClientRect(),fs=s._fs,bw=r.width/fs.length;setFrame(fs[Math.max(0,Math.min(fs.length-1,Math.floor((e.clientX-r.left)/bw)))])};
  sc.addEventListener('pointerdown',e=>{const pk=e.target.closest('.pk');if(pk){e.preventDefault();openPol(POLS[+pk.dataset.p]);return}stop();sc.setPointerCapture(e.pointerId);pick(e);sc.onpointermove=pick});sc.addEventListener('pointerup',()=>sc.onpointermove=null);
- sc.addEventListener('keydown',e=>{const pk=e.target.closest&&e.target.closest('.pk');if(pk&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPol(POLS[+pk.dataset.p]);return}const fs=framesOf(ind),i=fs.indexOf(frame);if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();stop();setFrame(fs[Math.max(0,i-1)])}if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();stop();setFrame(fs[Math.min(fs.length-1,i+1)])}if(e.key==='Home'){stop();setFrame(fs[0])}if(e.key==='End'){stop();setFrame(fs[fs.length-1])}});
+ const kd=e=>{const pk=e.target.closest&&e.target.closest('.pk');if(pk&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPol(POLS[+pk.dataset.p]);return}const fs=framesOf(ind),i=fs.indexOf(frame);if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();stop();setFrame(fs[Math.max(0,i-1)])}if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();stop();setFrame(fs[Math.min(fs.length-1,i+1)])}if(e.key==='Home'){stop();setFrame(fs[0])}if(e.key==='End'){stop();setFrame(fs[fs.length-1])}};sc.addEventListener('keydown',kd);$('yr').addEventListener('keydown',kd);
  window.addEventListener('hashchange',()=>{if(hashLock)return;const h=readHash();if(!h)return;if(h.c)sel=h.c;if(h.k!==ind)setInd(h.k,h.f);else setFrame(h.f)});
- const k0=hs?hs.k:'pm';if(k0==='live')await loadLive();else await loadBase(k0);ind=k0;ready=true;
+ const k0=hs?hs.k:'pm';if(k0==='live')await loadLive();else await loadBase(k0,hs?hs.f:null);ind=k0;ready=true;
  const ro=new ResizeObserver(()=>{resize();scale();cityChart();legend();if(typeof fsLabel==='function'&&document.querySelector('.main.fs'))fsLabel()});ro.observe(box);ro.observe($('scale'));ro.observe($('cityfig'));ro.observe($('emfig'));ro.observe($('hfig'));
  new MutationObserver(()=>draw()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>draw());
  await setInd(k0,hs?hs.f:null);
+ if(HASHFLAGS.includes('fire'))setFire(true);
+ const cf=HASHFLAGS.find(f=>f.startsWith('cmp='));if(cf&&framesOf(ind).includes(+cf.slice(4)))setCmp(+cf.slice(4));
+ const vf=HASHFLAGS.find(f=>f.startsWith('v='));if(vf){const [a,b,c]=vf.slice(2).split(',').map(Number);if([a,b,c].every(isFinite))viewTo(a,b,Math.max(1,Math.min(400,c)))}
  const idle=(f,t)=>window.requestIdleCallback?requestIdleCallback(f,{timeout:t}):setTimeout(f,t);
  idle(()=>loadOfficial(),4000);idle(()=>loadLive().then(()=>{if(ind!=='live')readouts()}).catch(()=>{}),6000);
  const hsec=$('health');if(hsec&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();loadHealth()}},{rootMargin:'800px 0px'});io.observe(hsec)}else idle(()=>loadHealth(),5000);
 }
-if(/[?&]debug/.test(location.search))window.__dbg={st:()=>({ready,look:!!look,k:zoomT.k,playing,miss:TL.miss||0,tf:cv.style.transform,ind,frame}),buildLook,draw,play,setFrame,pols:()=>POLS,openPol};
+if(/[?&]debug/.test(location.search))window.__dbg={st:()=>({ready,look:!!look,k:zoomT.k,playing,miss:TL.miss||0,tf:cv.style.transform,ind,frame}),buildLook,draw,play,setFrame,pols:()=>POLS,openPol,fires:()=>({FIREY,FIREH,FIREN})};
 init().catch(err=>showLoad('Could not load the data files: '+err.message));
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
 </body>
