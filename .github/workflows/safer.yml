@@ -1,0 +1,39 @@
+name: EPA Ireland PM2.5 archive (SAFER, run by hand)
+# Downloads the EPA Ireland PM2.5 archive (2003-2019, 110 files) from SAFER-Data.
+# Every file is behind EPA "Conditions of Download and Access". Starting this workflow
+# with accept_conditions ticked is your acceptance of them: cite the EPA as the source,
+# tell the original authors of any published use, and use the data as provided.
+# https://eparesearch.epa.ie/safer/iso19115/displayAllAttachments.jsp?isoID=77
+# The files are kept as a workflow artifact for 30 days (not committed to the repo).
+on:
+  workflow_dispatch:
+    inputs:
+      accept_conditions:
+        description: "I accept the EPA SAFER Conditions of Download and Access"
+        type: boolean
+        required: true
+        default: false
+      iso_id:
+        description: "SAFER dataset number (77 = PM2.5)"
+        default: "77"
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Conditions
+        if: ${{ !inputs.accept_conditions }}
+        run: |
+          echo "::error::Tick 'I accept the EPA SAFER Conditions of Download and Access' to run this workflow."
+          exit 1
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - name: Download
+        env: { SAFER_ISO: "${{ inputs.iso_id }}" }
+        run: python tools/build/fetch_safer.py safer
+      - uses: actions/upload-artifact@v4
+        with: { name: "safer-${{ inputs.iso_id }}", path: safer/, retention-days: 30 }
