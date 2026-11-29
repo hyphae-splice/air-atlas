@@ -45,7 +45,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ptr);outline-of
 .main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px}
 .mapbox{position:relative;background:var(--sea);border-radius:6px 6px 0 0;overflow:hidden;height:min(76vh,760px);min-height:400px;touch-action:none}
 .mapbox canvas{position:absolute;inset:0;width:100%;height:100%}
-.yearbig{position:absolute;left:16px;top:10px;font-size:clamp(44px,6vw,84px);font-weight:500;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink);text-shadow:0 1px 0 color-mix(in srgb,var(--bg) 70%,transparent);pointer-events:none}
+.yearbig{position:absolute;left:16px;top:10px;font-size:clamp(38px,4.8vw,66px);font-weight:500;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink);text-shadow:0 1px 0 color-mix(in srgb,var(--bg) 70%,transparent);pointer-events:none}
 .srcchip{position:absolute;left:18px;top:clamp(58px,7vw,98px);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--panel) 90%,transparent);color:var(--mute);pointer-events:none;max-width:calc(100% - 90px)}
 .zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
 .zoom button{width:40px;height:40px;border-radius:6px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);font:500 18px Geist,sans-serif;cursor:pointer}
@@ -82,7 +82,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ptr);outline-of
 @media(min-width:601px){.mapbox .res{bottom:24px}}@media(max-width:600px){.mapbox .legend{bottom:22px}}
 .attr{position:absolute;right:0;bottom:0;z-index:3;font-size:10.5px;line-height:1;padding:3px 6px;background:color-mix(in srgb,var(--panel) 80%,transparent);color:var(--mute);border-top-left-radius:4px}.attr a{color:inherit;text-decoration:none}.attr a:hover{text-decoration:underline}
 .mapbox.bg-dark .yearbig{color:#f3f3f1;text-shadow:0 1px 2px rgba(0,0,0,.6)}.mapbox.bg-light .yearbig{color:#141414;text-shadow:0 1px 0 rgba(255,255,255,.7)}
-@media(max-width:600px){.mapbox .res{display:none}.mapbox .yearbig{font-size:38px}#lgs{display:none}}
+@media(max-width:600px){.mapbox .res{display:none}.mapbox .yearbig{font-size:32px}#lgs{display:none}}
 
 
 
@@ -525,7 +525,7 @@ function cartoLayer(st,C){if(!TL.look||(LBL.fails>6&&!LBL.loads))return null;con
 function updChip(){const e=$('srcchip');if(!e)return;e.textContent=srcText()+(ind!=='live'?` · photo ${TL.shown||tlPair()[0]}`:'')}
 
 /* ---------- drawing ---------- */
-function stationsNow(){if(ind==='live')return [...(LIVE&&LIVE.sensors||[]).map(s=>[s[0],s[1],s[2],'sensor']),...(frame<=1&&OFFI?OFFI:[])];const s=ST[ind];if(!s)return [];const f=tween?(tween.t<.5?tween.a:tween.b):frame;return (s.v[f]||[]).map(([i,v])=>[s.s[i][0],s.s[i][1],v,s.s[i][2]==='openaq'?'OpenAQ monitor, type not reported':s.s[i][3]])}
+function stationsNow(){if(ind==='live')return [...(LIVE&&LIVE.sensors||[]).map(s=>[s[0],s[1],s[2],'sensor']),...(frame<=1&&OFFI?OFFI:[])];const s=ST[ind];if(!s)return [];const f=tween?(tween.t<.5?tween.a:tween.b):frame;return (s.v[f]||[]).map(([i,v])=>[s.s[i][0],s.s[i][1],v,s.s[i][3],s.s[i][2]])}
 function cityVal(c,k,f){if(k==='live')return c.live?c.live.eaqi[f]:null;const v=c.v[k][M.years.indexOf(f)];return v==null?null:v}
 function draw(){if(!ready||!look||gesturing)return;if(!UNDER){clearTimeout(UTm);UTm=setTimeout(renderUnder,900)}if(ind!=='live'&&!BASE[ind])return;raster();const p=curProj(),pa=d3.geoPath(p,ctx);
  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
@@ -648,12 +648,17 @@ function errHere(lat,lon){const u=M.unc&&M.unc[ind],s=ST[ind];if(!u||!s||ind==='
  if(d>=1e4)return '<br><span style="opacity:.75">No monitors that year: satellite or model estimate only</span>';if(d>300)return `<br><span style="opacity:.75">Nearest monitor ${Math.round(d)} km away: error not measured this far out</span>`;let pct=null;for(const [d0,p] of u)if(d>=d0&&p!=null)pct=p;if(pct==null)return '';return `<br><span style="opacity:.75">Typical error here ±${pct}% · nearest monitor ${Math.round(d)} km</span>`}
 function pointVal(lat,lon){if(ind==='live'){const q=sampleQ(LIVE.G[frame],lon,lat);return q?q-1:null}let q=0;if(level()===3){for(const [i] of d3Visible()){if(D3[i]){q=sampleQ(D3[i],lon,lat);if(q)break}}if(q)return qval(ind,q)}if(level()===2){const t=Math.floor((lat-34)/M.d2.tile)+'_'+Math.floor((lon+25)/M.d2.tile),g=D2[ind+'_'+t];if(g)q=sampleQ(g,lon,lat)}
  if(!q)for(const g of sourcesFor(frame)){q=sampleQ(g,lon,lat);if(q)break}return q?qval(ind,q):null}
+const STY={traffic:['#e8590c','Traffic'],industrial:['#9c36b5','Industrial'],urban:['#1c7ed6','Urban background'],suburban:['#0c8599','Suburban background'],rural:['#2f9e44','Rural background'],other:['#868e96','']};
+const STI={traffic:'<path d="M5 15.5h14v-3l-2-4.5H7l-2 4.5z"/><circle cx="8" cy="16.5" r="1.6"/><circle cx="16" cy="16.5" r="1.6"/>',industrial:'<path d="M3.5 20V10l5 3v-3l5 3V5h3v15z"/><path d="M3.5 20h17"/>',urban:'<path d="M4 20V8h7v12M11 20V4h9v16M4 20h16"/><path d="M14 8h3M14 11.5h3M14 15h3M6.5 11.5h2M6.5 15h2"/>',suburban:'<path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>',rural:'<path d="M12 3.5 6.5 12h3L6 17h12l-3.5-5h3z"/><path d="M12 17v3.5"/>',other:'<circle cx="12" cy="12" r="6.5"/>'};
+function stKind(t){t=String(t||'').toLowerCase();return /traffic/.test(t)?'traffic':/industrial/.test(t)?'industrial':/^rural/.test(t)?'rural':/^suburban/.test(t)?'suburban':/^urban/.test(t)?'urban':'other'}
+function stHead(t,src){const k=src==='openaq'?'other':stKind(t),[c,l]=STY[k];const ic=`<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="${c}" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" style="vertical-align:-3px;margin-right:5px" aria-hidden="true">${STI[k]}</svg>`;
+ return `${ic}<b style="color:${c}">${l?l+' monitoring station':'Monitoring station'}</b>`+(k==='other'?`<br><span style="opacity:.75">${src==='openaq'?'Via OpenAQ, station type not reported':'Station type not reported'}</span>`:'')}
 function hover(e){if(!ready)return;const r=box.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,p=curProj(),ll=p.invert([mx,my]);if(!ll){tip.style.display='none';return}
  const {city,st}=nearest(mx,my),P=IND[ind];let h;
  if(city){const v=cityVal(city,ind,frame);h=`<b>${esc(city.n)}</b>, ${esc(city.c)}<br>${P.name} ${esc(frameLabel(ind,frame))}: <b>${fmt(v,ind)}</b> ${P.unit}`;if(v!=null&&(P.who.length))h+=`<br>${esc(bandName(ind,v))}`;if(P.aqi){const d=city.dom[M.years.indexOf(frame)];if(d)h+=` · mainly ${POLN[d]}`}}
  else if(st&&st[3]==='official'){const r=st[4],f=x=>x==null?'–':Math.round(x);h=`<b>Official station: ${esc(eaCat(st[2]))}</b><br>${esc(r.typ)} · 24-hour average to ${esc(r.t.slice(11,16))} UTC<br>PM2.5 ${f(r.pm)} · PM10 ${f(r.pm10)} · NO₂ ${f(r.no2)} · O₃ ${f(r.o3)} µg/m³`}
- else if(st){h=st[3]==='sensor'?`<b>Citizen sensor: PM2.5 ${fmt(st[2],'pm')}</b> µg/m³<br>average over the last 24 hours`:`<b>Station measured ${fmt(st[2],ind)}</b> ${P.unit}<br>${esc(st[3])}${st[3].startsWith('OpenAQ')?'':' site'}<br>Map shows ${fmt(pointVal(st[0],st[1]),ind)} ${P.unit} here`}
- else{const v=pointVal(ll[1],ll[0]);if(v==null){tip.style.display='none';return}h=`${P.name} ${esc(frameLabel(ind,frame))}: <b>${fmt(v,ind)}</b> ${P.unit}`;if(P.who.length)h+=`<br>${esc(bandName(ind,v))}`;h+=errHere(ll[1],ll[0]);
+ else if(st){h=st[3]==='sensor'?`<b>Citizen sensor: PM2.5 ${fmt(st[2],'pm')}</b> µg/m³<br>average over the last 24 hours`:`${stHead(st[3],st[4])}<br>Measured <b>${fmt(st[2],ind)}</b> ${P.unit} in ${esc(frameLabel(ind,frame))}`}
+ else{const v=pointVal(ll[1],ll[0]);if(v==null){tip.style.display='none';return}h=`${P.name} ${esc(frameLabel(ind,frame))}: <b>${fmt(v,ind)}</b> ${P.unit}`;if(P.who.length)h+=`<br>${esc(bandName(ind,v))}`;
   if(ind==='live'){const g=LIVE.V,lv=k=>{const x=liveAt(g[k][frame],ll[1],ll[0]);return x==null?'–':Math.round(x)};h+=`<br>PM2.5 ${lv('pm')} · NO₂ ${lv('no2')} · PM10 ${lv('pm10')} µg/m³`}}
  tip.innerHTML=h;tip.style.display='block';const tw=tip.offsetWidth,th=tip.offsetHeight;tip.style.left=Math.min(W-tw-6,mx+14)+'px';tip.style.top=Math.max(6,my-th-10)+'px'}
 
