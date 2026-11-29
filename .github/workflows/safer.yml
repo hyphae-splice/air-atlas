@@ -36,4 +36,5 @@ jobs:
         env: { SAFER_ISO: "${{ inputs.iso_id }}" }
         run: python tools/build/fetch_safer.py safer
       - uses: actions/upload-artifact@v4
+        if: ${{ always() && inputs.accept_conditions }}
         with: { name: "safer-${{ inputs.iso_id }}", path: safer/, retention-days: 30 }

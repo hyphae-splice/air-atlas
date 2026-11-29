@@ -38,6 +38,31 @@ def is_html(b):
     return head.startswith(b"<!doctype") or head.startswith(b"<html") or b"<head" in head
 
 
+SKIP = ("mostPopular", "dataAndResources", "iso19115/display", "information/", "Logon", "search", "javascript:", "mailto:", ".css", ".js", "#")
+
+
+def candidates(page, f):
+    """Links on the page after the form, most likely to be the file first."""
+    found = []
+    for pat in (r'href\s*=\s*["\']([^"\']+)["\']', r'src\s*=\s*["\']([^"\']+)["\']',
+                r'url\s*=\s*([^"\'>\s;]+)', r'location(?:\.href)?\s*=\s*["\']([^"\']+)["\']',
+                r'window\.open\(\s*["\']([^"\']+)["\']', r'action\s*=\s*["\']([^"\']+)["\']'):
+        found += re.findall(pat, page, re.I)
+    name = f["name"]
+    scored = []
+    for u in dict.fromkeys(html.unescape(x) for x in found):
+        if any(k.lower() in u.lower() for k in SKIP) and f["atID"] not in u:
+            continue
+        sc = 0
+        sc += 10 * (f["atID"] in u)
+        sc += 8 * (name in requests.utils.unquote(u))
+        sc += 5 * bool(re.search(r"\.(xlsx?|txt|csv|zip)(\?|$)", u, re.I))
+        sc += 3 * bool(re.search(r"attach|getfile|download|servlet|file", u, re.I))
+        if sc:
+            scored.append((-sc, u))
+    return [u for _, u in sorted(scored)]
+
+
 def fetch(iso, f, outdir):
     path = os.path.join(outdir, re.sub(r"[^A-Za-z0-9._'-]", "_", f["name"]))
     if os.path.exists(path) and os.path.getsize(path) > 200:
@@ -54,18 +79,20 @@ def fetch(iso, f, outdir):
                        timeout=120)
             body = r.content
             if is_html(body):
-                # some files come back on a page with a link or a refresh to the file itself
-                t = r.text
-                m = (re.findall(r'url\s*=\s*([^"\'>\s]+)', t, re.I)
-                     + re.findall(r'href\s*=\s*["\']([^"\']*(?:download|attach|getFile|DownloadServlet)[^"\']*)["\']', t, re.I))
-                m = [u for u in m if "downloadCheck" not in u and "display" not in u]
-                if not m:
-                    raise RuntimeError("got a page instead of the file, no link on it")
-                u = requests.compat.urljoin(r.url, html.unescape(m[0]))
-                r = s.get(u, timeout=120)
-                body = r.content
-                if is_html(body):
-                    raise RuntimeError("followed " + u + " but still got a page")
+                # the file usually comes from a link, refresh or script on the page after the form
+                cands = candidates(r.text, f)
+                got = False
+                for u in cands[:6]:
+                    r2 = s.get(requests.compat.urljoin(r.url, u), timeout=120)
+                    if not is_html(r2.content):
+                        body, got = r2.content, True
+                        break
+                if not got:
+                    dbg = os.path.join(outdir, "_debug_after_agree.html")
+                    if not os.path.exists(dbg):
+                        with open(dbg, "w", encoding="utf8") as fh:
+                            fh.write(r.text)
+                    raise RuntimeError(f"no file link found on the page after the form (tried {len(cands)})")
             with open(path, "wb") as fh:
                 fh.write(body)
             return f["name"], f"ok {len(body)} bytes"
