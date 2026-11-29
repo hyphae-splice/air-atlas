@@ -28,6 +28,8 @@ jobs:
         run: python tools/fires_now.py site/europe || echo "fires refresh failed, keeping previous"
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
+      - name: Content security policy (hashes of inline scripts)
+        run: python tools/csp.py site
       - name: Also deploy to Cloudflare (Worker europe-air-map; only if a token is set)
         if: ${{ env.CF_TOKEN != '' }}
         env:

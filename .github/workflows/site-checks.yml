@@ -25,11 +25,15 @@ jobs:
         with: { node-version: "20" }
       - name: PageSpeed Insights (mobile and desktop)
         continue-on-error: true
+        env:
+          # optional: a free Google Cloud API key with the PageSpeed Insights API enabled;
+          # without one the shared daily quota is often used up
+          PSI_KEY: ${{ secrets.PSI_API_KEY }}
         run: |
           mkdir -p out
           for s in mobile desktop; do
             for i in 1 2 3; do
-              curl -s --max-time 120 "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=${URL}&strategy=${s}&category=performance&category=accessibility&category=best-practices&category=seo" -o out/psi_$s.json
+              curl -s --max-time 120 "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=${URL}&strategy=${s}&category=performance&category=accessibility&category=best-practices&category=seo${PSI_KEY:+&key=$PSI_KEY}" -o out/psi_$s.json
               grep -q '"lighthouseResult"' out/psi_$s.json && break
               sleep 30
             done
@@ -45,7 +49,9 @@ jobs:
       - name: Accessibility (pa11y, HTML_CodeSniffer and axe)
         continue-on-error: true
         run: |
-          npx --yes pa11y@8 --standard WCAG2AA --runner htmlcs --runner axe --reporter json --wait 4000 "$URL" > out/pa11y.json || true
+          # Ubuntu's AppArmor blocks Chrome's sandbox on the runners, so pa11y starts Chrome without it
+          echo '{"chromeLaunchConfig":{"args":["--no-sandbox","--disable-setuid-sandbox"]},"timeout":90000}' > /tmp/pa11y.json
+          npx --yes pa11y@9 --config /tmp/pa11y.json --standard WCAG2AA --runner htmlcs --runner axe --reporter json --wait 5000 "$URL" > out/pa11y.json || true
           python3 tools/checks_report.py pa11y out >> "$GITHUB_STEP_SUMMARY"
       - name: Broken links (lychee)
         continue-on-error: true
@@ -54,10 +60,10 @@ jobs:
           args: >-
             --no-progress --max-concurrency 8 --timeout 30 --max-retries 2
             --accept 200..=299,403,429
-            --format json --output out/lychee.json
             ${{ env.URL }}
-          fail: false
+          format: json
           output: out/lychee.json
+          fail: false
       - name: Link report
         continue-on-error: true
         run: python3 tools/checks_report.py lychee out >> "$GITHUB_STEP_SUMMARY"
