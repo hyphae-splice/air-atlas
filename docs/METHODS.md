@@ -224,3 +224,20 @@ The third headline figure was "land meeting the WHO guideline", the share of map
 
 ### Station hover (29 Nov 2026)
 Hovering a station now shows its type as a coloured icon and title (traffic orange, industrial purple, urban background blue, suburban background teal, rural background green, type not reported grey) and the measured value. Removed from the map hover: "Map shows … here" on stations, and "Typical error here ±…% · nearest monitor … km" on the map (the error table in section 2 is unchanged).
+
+### "What is measured and what is estimated" (removed from the page 29 Nov 2026)
+- **Measured:** the squares, which are individual monitoring stations.
+- **Estimated from satellites and monitors:** PM2.5 from 1998 and NO₂ from 2005, at 1 km.
+- **Estimated from a model and monitors:** PM2.5 before 1998, NO₂ before 2005, and PM10, ozone and SO₂ in every year. These are the striped years on the timeline for PM2.5 and NO₂.
+- **Statistical estimate:** the 100 m NO₂ street map, and the health toll. **Forecast:** the Today tab.
+
+The page's last section is now just the references (in two columns on wide screens).
+
+### EEA verified data for Türkiye, Austria, Ireland and Spain (29 Nov 2026, `tools/build/fetch_e1a_fill.py`, `add_e1a_fill.py`)
+The first 2024–25 fetch could only use files whose names contained a known station code, which missed Austria and Ireland entirely, part of Spain, and Türkiye's 2023–25 files. Each EEA file holds the sampling point's whole record (2013 on), so unnamed files are now assigned to stations by **fingerprint**: their yearly means for 2013–2022 are compared with every station of that pollutant in the country, accepted when the median difference over ≥ 3 years is under 2% and the next-best station is ≥ 3× worse. Where both sources already had a value, they agree to a median 0.5% (92% within 5%). Added (official, verified): NO₂ 935 station-years (Türkiye 400, Austria 261, Spain 229, Ireland 45), PM2.5 346, PM10 748, SO₂ 603. OpenAQ is applied afterwards and now only fills what is still missing. Held-out accuracy unchanged (NO₂ MAE 4.29 µg/m³, PM2.5 1.77). Biggest effect: Turkish cities 2023–25, which had been left uncorrected (e.g. Ankara NO₂ 2025 50 → 88 µg/m³, back in line with its 2015–22 level of 69–78).
+
+### Page speed (29 Nov 2026)
+d3 and topojson-client are served from the site (`lib/`, ISC licences) instead of two CDNs; meta.json, borders and the first map layer are preloaded; the Today data loads when the browser is idle; the health data loads when its section comes within 800 px; the drag underlay is built at idle. Local test, desktop: figures shown after 1.2 s instead of 2.4 s, main thread blocked 0.44 s instead of 1.8 s, longest freeze 0.18 s instead of 0.75 s.
+
+### CAMS European reanalysis vs the current model base (2019–22, background stations)
+Ozone (peak season): CAMS R² 0.53–0.57, MAE 6.1–6.8 µg/m³; current base R² 0.29–0.34, MAE 7.5–8.0. PM10: CAMS R² 0.64–0.70, MAE 3.4–3.9 (bias −13 to −18%); current base R² 0.31–0.51, MAE 4.0–5.3. The validated reanalysis assimilates these same stations, so this flatters CAMS; a fair test is the spatial block cross-validation after correction, once CAMS covers more years.

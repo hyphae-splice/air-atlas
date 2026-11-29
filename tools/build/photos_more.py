@@ -4,26 +4,34 @@
   tlh: 10 m tiles for the 88 city windows, 2017-2025: each window split 3 x 3 into 834 px tiles (Sentinel-2),
        colour-matched to the same year's 30 m window, so zooming in keeps the colours.
 Output: /home/claude/dl/tlw/<year>/<k>.avif and /home/claude/dl/tlh/<year>/<k>_<row><col>.avif
-Usage: python photos_more.py [max_minutes]"""
+Usage: python photos_more.py [max_minutes] [--only tlw:1990,1995 tlh:2018]
+Environment (for GitHub Actions; defaults are this workspace): EE_KEY_FILE, PHOTO_OUT (output folder),
+PHOTO_WINDOWS (town window list, skips GeoNames), PHOTO_META (meta.json with tlc.cities), PHOTO_TLC (folder with the
+city windows: <c>.webp for 2022, <year>/<c>.avif otherwise), PHOTO_EXISTING (text file of keys already on R2 to skip)."""
 import ee, json, io, os, sys, time, math, threading
 import numpy as np
 from PIL import Image
 from concurrent.futures import ThreadPoolExecutor
 
-k = json.load(open('/home/claude/secrets/ee.json'))
-ee.Initialize(ee.ServiceAccountCredentials(k['client_email'], '/home/claude/secrets/ee.json'), project=k['project_id'])
+KEYF = os.environ.get('EE_KEY_FILE', '/home/claude/secrets/ee.json'); k = json.load(open(KEYF))
+ee.Initialize(ee.ServiceAccountCredentials(k['client_email'], KEYF), project=k['project_id'])
 TL = ee.ImageCollection('projects/ee-earth-timelapse/assets/annual')
-DL = '/home/claude/dl'
+DL = os.environ.get('PHOTO_OUT', '/home/claude/dl'); TLC = os.environ.get('PHOTO_TLC')
+EXIST = set(open(os.environ['PHOTO_EXISTING']).read().split()) if os.environ.get('PHOTO_EXISTING') else set()
+def have(f): return os.path.exists(f) or os.path.relpath(f, DL) in EXIST
 SKIP_CC = {'DZ', 'MA', 'TN', 'LY', 'EG', 'SY', 'IQ', 'IR', 'LB', 'IL', 'PS', 'JO', 'SA', 'KW'}
 SPAN = 0.249734
-towns = [t for t in json.load(open(f'{DL}/places/new_windows.json')) if t['cc'] not in SKIP_CC]
-WIN = []
-for t in towns:
-    lo_span = SPAN / math.cos(math.radians(t['lat']))
-    WIN.append(dict(n=t['n'], cc=t['cc'], lat0=round(t['lat'] - SPAN / 2, 5), lat1=round(t['lat'] + SPAN / 2, 5),
-                    lon0=round(t['lon'] - lo_span / 2, 5), lon1=round(t['lon'] + lo_span / 2, 5), nx=834, ny=834))
-json.dump(WIN, open(f'{DL}/tlw_windows.json', 'w'), ensure_ascii=False)
-C88 = json.load(open('/home/claude/europe-air-map/site/europe/meta.json'))['tlc']['cities']
+if os.environ.get('PHOTO_WINDOWS'):
+    WIN = json.load(open(os.environ['PHOTO_WINDOWS']))
+else:
+    towns = [t for t in json.load(open(f'{DL}/places/new_windows.json')) if t['cc'] not in SKIP_CC]
+    WIN = []
+    for t in towns:
+        lo_span = SPAN / math.cos(math.radians(t['lat']))
+        WIN.append(dict(n=t['n'], cc=t['cc'], lat0=round(t['lat'] - SPAN / 2, 5), lat1=round(t['lat'] + SPAN / 2, 5),
+                        lon0=round(t['lon'] - lo_span / 2, 5), lon1=round(t['lon'] + lo_span / 2, 5), nx=834, ny=834))
+    json.dump(WIN, open(f'{DL}/tlw_windows.json', 'w'), ensure_ascii=False)
+C88 = json.load(open(os.environ.get('PHOTO_META', '/home/claude/europe-air-map/site/europe/meta.json')))['tlc']['cities']
 
 _vis = {}; _lock = threading.Lock()
 def vis(kind, y):
@@ -61,7 +69,7 @@ def save(a, f):
 
 def do_tlw(y, i):
     f = f'{DL}/tlw/{y}/{i}.avif'
-    if os.path.exists(f): return 0
+    if have(f): return 0
     w = WIN[i]; dx = (w['lon1'] - w['lon0']) / 834; dy = (w['lat1'] - w['lat0']) / 834
     if y <= 2022:
         a = pixels(vis('tl', y), w['lon0'], w['lat1'], dx, dy, 834, 834)[..., :3]
@@ -75,19 +83,19 @@ def do_tlw(y, i):
     save(a, f); return 1
 
 def ref30(y, c):
-    if y == 2022: return np.asarray(Image.open(f'{DL}/tlc/{c}.webp').convert('RGB')).astype(float)
-    return np.asarray(Image.open(f'{DL}/tlc_y/{y}/{c}.avif').convert('RGB')).astype(float)
+    if y == 2022: return np.asarray(Image.open(f'{TLC or DL + "/tlc"}/{c}.webp').convert('RGB')).astype(float)
+    return np.asarray(Image.open(f'{TLC or DL + "/tlc_y"}/{y}/{c}.avif').convert('RGB')).astype(float)
 
 def do_tlh(y, c):
     fs = [f'{DL}/tlh/{y}/{c}_{r}{s}.avif' for r in range(3) for s in range(3)]
-    if all(os.path.exists(f) for f in fs): return 0
+    if all(have(f) for f in fs): return 0
     q = C88[c]; ref = ref30(y, c); n = 0
     DX = (q['lon1'] - q['lon0']) / q['nx']; DY = (q['lat1'] - q['lat0']) / q['ny']
     tw, th = q['nx'] / 3, q['ny'] / 3            # tile size in 30 m pixels
     for r in range(3):
         for s in range(3):
             f = f'{DL}/tlh/{y}/{c}_{r}{s}.avif'
-            if os.path.exists(f): continue
+            if have(f): continue
             lon0 = q['lon0'] + s * tw * DX; lat1 = q['lat1'] - r * th * DY
             a4 = pixels(vis('s2', y), lon0, lat1, DX * tw / 834, DY * th / 834, 834, 834)
             rc = ref[int(r * th):int((r + 1) * th), int(s * tw):int((s + 1) * tw)]
@@ -108,7 +116,14 @@ def tasks():
     return T
 
 if __name__ == '__main__':
-    stop = time.time() + 60 * float(sys.argv[1]) if len(sys.argv) > 1 else 1e18
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]; only = None
+    if '--only' in sys.argv:
+        only = set()
+        for spec in sys.argv[sys.argv.index('--only') + 1:]:
+            kind, ys = spec.split(':'); only |= {(kind, int(y)) for y in ys.split(',')}
+        args = [a for a in sys.argv[1:sys.argv.index('--only')] if not a.startswith('--')]
+    stop = time.time() + 60 * float(args[0]) if args else 1e18
+    TT = [t for t in tasks() if only is None or (t[0], t[1]) in only]
     print('town windows', len(WIN), flush=True)
     done = 0; t0 = time.time()
     def run(t):
@@ -118,7 +133,7 @@ if __name__ == '__main__':
         except Exception as e: print('FAILED', t, str(e)[:160], flush=True); return 0
     last = None
     with ThreadPoolExecutor(8) as ex:
-        for t, n in zip(tasks(), ex.map(run, tasks())):
+        for t, n in zip(TT, ex.map(run, TT)):
             done += n
             if (t[0], t[1]) != last:
                 if last: print(f'{last[0]} {last[1]} finished, {done} files so far, {(time.time()-t0)/60:.0f} min', flush=True)

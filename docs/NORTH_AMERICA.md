@@ -46,6 +46,10 @@ ACAG uses many of these monitors in its own calibration, so these are upper boun
 | US ozone, WHO peak season, 1990–2025 (`tools/build/na_o3.py`) | done: 2,414 monitors, about 1,150–1,200 a year; median about 88 µg/m³ |
 | PM2.5 1990–1997 from Meng et al. 2019 (CC BY 4.0) | downloaded and averaged to 0.1°. 1990→1998 change at 353 PM10 sites: Meng PM2.5 −22%, PM10 monitors −20% (MERRA-2: −7%). Meng reads about 14% below ACAG V6 in 1998 (R² 0.69 across cells), so early years are scaled to join at 1998 (`tools/build/na_pm25_early.py`: 1998 ratio smoothed over ~50 km, median ×1.11). After the join, 1998 matches the satellite map (mean 7.49 vs 7.46 µg/m³, R² 0.93). Land mean: 1990 8.9, 1997 7.0, 1998 7.5 (1998 was a heavy fire-smoke year). |
 
+| NO₂ 1990–2004 (`tools/build/na_no2_early.py`) | done: 2005 satellite map × the local change at monitors since 2005 (kernel 300 km, shrunk to the continental median). 1990 is 40% above 2005 at the median monitor; leave-one-out error of that ratio 6–15%. Canada has no monitor data before 2005 here, so it follows nearby US monitors. |
+| PM10 base maps 1990–2024 (`tools/build/na_pm10.py`) | done: PM2.5 map × the local PM10/PM2.5 ratio at ~300–400 co-located sites (median ratio 1.7 in 1999 rising to 2.5 in 2024 as PM2.5 fell faster). Leave-one-out PM10 error 10–15% at those sites; against all ~600–800 PM10 monitors R² 0.16–0.46 before station correction (Europe's model base: 0.31–0.51). |
+| Ozone and SO₂ base maps | workflow ready: `cams-global.yml` fetches CAMS EAC4 monthly means for 2003–2024 (lowest model level, 0.75°). Run it after the European CAMS run finishes (the data store queues requests per user); the EAC4 licence must be accepted once on the ADS dataset page. Ozone before 2003 and the fine detail will come from the ~1,100 US ozone monitors. |
+
 Still to do in stage 2:
 
 - Early NO₂ 1990–2004 from the 2005 satellite pattern carried back with the station trend. MERRA-2 is not used for trends (it shows +4% for US PM2.5 2000–2020 where monitors show −45%).
