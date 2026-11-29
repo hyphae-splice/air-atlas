@@ -27,6 +27,15 @@ def xyz(la, lo):
 
 
 G = xyz(LA, LO).reshape(-1, 3)
+# the correction is smooth (kernel length 40 km or more), so it is computed on a 0.2 deg grid and interpolated
+lat2 = LA0 + 0.05 + 0.2 * np.arange(NY // 2); lon2 = LO0 + 0.05 + 0.2 * np.arange(NX // 2)
+LA2, LO2 = np.meshgrid(lat2, lon2, indexing='ij'); GC = xyz(LA2, LO2).reshape(-1, 3)
+_r = (lat - lat2[0]) / 0.2; _c = (lon - lon2[0]) / 0.2; UPS = np.meshgrid(_r, _c, indexing='ij')
+
+
+def up(a):
+    return map_coordinates(a.reshape(NY // 2, NX // 2).astype(np.float64), UPS, order=1, mode='nearest').reshape(-1).astype(np.float32)
+
 P = np.load(f'{D}/popdens.npz')['p001']
 U = np.clip((P.reshape(NY, 10, NX, 10).mean((1, 3)) - 100) / 400, 0, 1).reshape(-1)   # cell mean density
 M = np.load(f'{D}/base_all.npz'); F = np.load(f'{D}/base_flat.npz')
@@ -38,14 +47,19 @@ def at(a, la, lo):
     v = np.where(v > 0, v, n); return np.where(v > 0, v, np.nan)
 
 
-def field(Xs, r, L, lam, g, chunk=40000):
+G2 = (GC ** 2).sum(1)
+
+
+def field(Xs, r, L, lam, g, chunk=60000):
+    """Kernel-weighted correction on the grid; squared distances as |g|^2 + |x|^2 - 2 g.x (one matrix product)."""
     b0 = np.median(r) * len(r) / (len(r) + 20) if g else 0.0
-    out = np.empty(len(G), np.float32)
-    for i in range(0, len(G), chunk):
-        d2 = ((G[i:i + chunk, None, :] - Xs[None]) ** 2).sum(-1)
+    rr = (r - b0).astype(np.float64); X2 = (Xs ** 2).sum(1)
+    out = np.empty(len(GC), np.float32)
+    for i in range(0, len(GC), chunk):
+        d2 = np.maximum(G2[i:i + chunk, None] + X2[None] - 2.0 * (GC[i:i + chunk] @ Xs.T), 0)
         w = np.exp(-d2 / (2 * L * L))
-        out[i:i + chunk] = b0 + (w @ (r - b0)) / (w.sum(1) + lam)
-    return out
+        out[i:i + chunk] = b0 + (w @ rr) / (w.sum(1) + lam)
+    return up(out)
 
 
 fin, near, summary = {}, {}, {}

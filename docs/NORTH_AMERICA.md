@@ -53,8 +53,40 @@ ACAG uses many of these monitors in its own calibration, so these are upper boun
 Still to do in stage 2:
 
 - Early NO₂ 1990–2004 from the 2005 satellite pattern carried back with the station trend. MERRA-2 is not used for trends (it shows +4% for US PM2.5 2000–2020 where monitors show −45%).
-- PM10, ozone, SO₂ base maps: MERRA-2 GMI vs CAMS global reanalysis, chosen by held-out error after station correction.
-- Station correction and spatial block cross-validation exactly as in Europe; published errors per period and area type.
+- ~~PM10, ozone, SO₂ base maps~~ done: CAMS tested and rejected for ozone and SO₂ (below).
+- ~~Station correction and spatial block cross-validation~~ done, see the stage 2 result below.
+
+## Stage 2 result: station correction and held-out errors (29 Nov 2026)
+Same method as Europe (`tools/build/na_resid_cv.py`): base map × a smooth correction from log(monitor / base) at background monitors, either one field or separate rural and urban fields blended by population density (GHSL 2020 at 1 km via Earth Engine, `na_popdens.py`). Every monitor is predicted with its whole 2 × 2° block left out (5 folds, 1990–2025, US EPA AQS and Canada NAPS). Settings (kernel length, damping, median shrink, split) are chosen by the lowest held-out RMSE. Base maps: `na_base.py`; final maps: `na_build.py` (`dl/na/fin.npz`, plus distance to the nearest monitor in `near.npz`).
+
+| Pollutant | Base map | Monitor-years | R² before → after | MAE µg/m³ | Bias | Chosen |
+|---|---|---|---|---|---|---|
+| PM2.5 | satellite (ACAG V6) / Meng 1990–97 | 30,273 | 0.76 → **0.79** | 1.2 → **1.1** | -2% → -2% | rural/urban split, L 150 km |
+| NO₂ | satellite (ACAG SatNO₂) / carried back 1990–2004 | 14,026 | 0.30 → **0.80** | 12.3 → **6.6** | -42% → -6% | one field, L 40 km |
+| PM10 | PM2.5 × PM10/PM2.5 ratio | 26,973 | 0.27 → **0.40** | 5.3 → **5.0** | -11% → -5% | one field, L 80 km |
+| Ozone (peak season) | monitors only | 40,408 | 0.07 → **0.46** | 10.8 → **7.6** | -1% → -0% | one field, L 80 km |
+| SO₂ | monitors only | 16,871 | 0.33 → **0.55** | 7.0 → **5.5** | -13% → -6% | one field, L 80 km |
+
+Held-out R² / MAE (µg/m³) by period and by area type:
+
+| Pollutant | 1990–99 | 2000–09 | 2010–19 | 2020–25 | Rural | Suburban | Urban |
+|---|---|---|---|---|---|---|---|
+| PM2.5 | 0.83 / 1.3 | 0.83 / 1.1 | 0.67 / 1.1 | 0.62 / 1.1 | 0.76 / 1.1 | 0.79 / 1.1 | 0.75 / 1.1 |
+| NO₂ | 0.73 / 8.9 | 0.71 / 7.3 | 0.68 / 5.3 | 0.64 / 4.9 | 0.59 / 5.0 | 0.77 / 6.9 | 0.75 / 7.5 |
+| PM10 | 0.36 / 5.0 | 0.32 / 5.3 | 0.45 / 4.5 | 0.48 / 4.9 | 0.33 / 5.5 | 0.42 / 4.8 | 0.38 / 4.8 |
+| Ozone (peak season) | 0.33 / 10.6 | 0.43 / 7.7 | 0.52 / 6.2 | 0.59 / 5.7 | 0.51 / 6.9 | 0.45 / 7.7 | 0.38 / 9.2 |
+| SO₂ | 0.40 / 9.2 | 0.46 / 5.8 | 0.10 / 2.6 | -0.01 / 2.2 | 0.36 / 6.3 | 0.65 / 5.5 | 0.65 / 4.7 |
+
+What this shows:
+- **PM2.5** is the strongest map: the satellite base already fits (R² 0.76) and the correction mainly removes the rural/urban bias (rural +6% → +1%, urban −5% → −3%).
+- **NO₂** needs the correction most: the satellite map reads about 40% low against US monitors (they sit closer to traffic than EEA background stations). After correction the bias is −6% and R² 0.80. A short kernel (40 km) wins: NO₂ varies city by city.
+- **PM10** stays weak (R² 0.40), as in Europe: coarse dust is local and monitors are noisy.
+- **Ozone and SO₂: the CAMS reanalysis makes things worse.** With EAC4 as the base, held-out R² is 0.34 for ozone and 0.40 for SO₂; with a flat base (monitors only) it is 0.46 and 0.55. EAC4's 0.75° cells and its ozone bias (about −23% against the WHO peak-season measure, which uses daily 8-hour maxima) don't help at monitor scale. So both maps are interpolated from monitors, and the page should fade them where the nearest monitor is far (`near.npz`), especially in Mexico and northern Canada.
+- **SO₂ after 2010** can't be mapped between monitors (R² about 0): levels are low (2–3 µg/m³, far below the 20 µg/m³ level) and dominated by single plants. The map is a broad picture; the monitors themselves are the reliable part. Its bias (−26 to −42%) comes from a few very high monitors next to plants.
+- Final maps checked against all background monitors (in-sample, 2024): R² PM2.5 0.63, NO₂ 0.81, PM10 0.63, ozone 0.77, SO₂ 0.18. The correction is computed on a 0.2° grid and interpolated to 0.1° (it varies over 40 km or more).
+- Caveat for PM10: in the 2023–24 Canadian smoke the PM10 base takes the US PM10/PM2.5 ratio (about 2.5), which overstates smoke PM10 (smoke is mostly fine particles); there are few Canadian PM10 monitors to correct it. To revisit before the page shows PM10 for Canada.
+- Ozone and SO₂ are only shown within about 250 km of a monitor (see `near.npz`); elsewhere the page will show no colour rather than an extrapolation.
+- Mexico has no monitor data in this set (SINAICA is the next source); its PM2.5 and NO₂ come from the satellite maps alone.
 
 ## Stage 3: the page
 - Region settings: projection (Albers equal-area), borders, the largest ~80 metro areas, the satellite photo windows.
