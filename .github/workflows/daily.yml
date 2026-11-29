@@ -4,6 +4,7 @@ on:
     - cron: "17 5 * * *"   # every day 05:17 UTC
   push:
     branches: [main]
+    paths-ignore: ["docs/**", "tests/**", "README.md", ".github/workflows/site-checks.yml", "tools/checks_report.py"]
   workflow_dispatch:
 permissions:
   contents: read

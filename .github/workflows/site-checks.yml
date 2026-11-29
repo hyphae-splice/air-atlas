@@ -1,0 +1,66 @@
+name: Site checks
+# Checks the live site: PageSpeed Insights (Lighthouse on Google's servers, real
+# compression and caching), Mozilla HTTP Observatory (security headers), pa11y
+# (WCAG 2.1 AA with HTML_CodeSniffer and axe, the engines behind tools like WAVE)
+# and lychee (broken links). Results are in the run summary and the "site-checks" artifact.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Page to check"
+        default: "https://airmaps.earth/europe/"
+  schedule:
+    - cron: "41 6 * * 1"   # Mondays 06:41 UTC
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      URL: ${{ inputs.url || 'https://airmaps.earth/europe/' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: PageSpeed Insights (mobile and desktop)
+        continue-on-error: true
+        run: |
+          mkdir -p out
+          for s in mobile desktop; do
+            for i in 1 2 3; do
+              curl -s --max-time 120 "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=${URL}&strategy=${s}&category=performance&category=accessibility&category=best-practices&category=seo" -o out/psi_$s.json
+              grep -q '"lighthouseResult"' out/psi_$s.json && break
+              sleep 30
+            done
+          done
+          python3 tools/checks_report.py psi out >> "$GITHUB_STEP_SUMMARY"
+      - name: Mozilla HTTP Observatory
+        continue-on-error: true
+        run: |
+          host=$(python3 -c "import urllib.parse,os;print(urllib.parse.urlparse(os.environ['URL']).hostname)")
+          curl -s -X POST "https://observatory-api.mdn.mozilla.net/api/v2/scan?host=$host" -o out/observatory_scan.json
+          curl -s "https://observatory-api.mdn.mozilla.net/api/v2/analyze?host=$host" -o out/observatory.json
+          python3 tools/checks_report.py observatory out >> "$GITHUB_STEP_SUMMARY"
+      - name: Accessibility (pa11y, HTML_CodeSniffer and axe)
+        continue-on-error: true
+        run: |
+          npx --yes pa11y@8 --standard WCAG2AA --runner htmlcs --runner axe --reporter json --wait 4000 "$URL" > out/pa11y.json || true
+          python3 tools/checks_report.py pa11y out >> "$GITHUB_STEP_SUMMARY"
+      - name: Broken links (lychee)
+        continue-on-error: true
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress --max-concurrency 8 --timeout 30 --max-retries 2
+            --accept 200..=299,403,429
+            --format json --output out/lychee.json
+            ${{ env.URL }}
+          fail: false
+          output: out/lychee.json
+      - name: Link report
+        continue-on-error: true
+        run: python3 tools/checks_report.py lychee out >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: site-checks, path: out/, retention-days: 30 }
