@@ -72,7 +72,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ptr);outline-of
 .loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px;background:color-mix(in srgb,var(--sea) 60%,transparent)}
 .dock{display:flex;gap:12px;align-items:stretch;background:var(--panel);border-radius:0 0 6px 6px;padding:8px 12px 6px}
 .play{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:18px;cursor:pointer;align-self:center}
-.scale{position:relative;flex:1;height:150px;cursor:pointer;touch-action:none;user-select:none}
+.scale{position:relative;flex:1;height:150px;cursor:pointer;touch-action:pan-y;user-select:none}
 .cols.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.cols.c2{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
 @media(max-width:1180px){.cols.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.cols.c4,.cols.c2{grid-template-columns:minmax(0,1fr)}}
@@ -146,28 +146,34 @@ a{color:inherit;text-underline-offset:3px}
 @media(max-width:600px){.res{bottom:auto;top:calc(clamp(58px,7vw,98px) + 30px);left:18px;right:auto}}
 
 /* site bar: brand, section menu and regions; stays at the top while scrolling */
-.sitebar{position:sticky;top:0;z-index:30;padding:0 max(3vw,14px);background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:saturate(1.3) blur(10px);backdrop-filter:saturate(1.3) blur(10px);border-bottom:1px solid var(--rule)}
-.sbw{max-width:1440px;margin:0 auto;display:flex;align-items:center;gap:18px;height:50px}
+.sitebar{padding:0 max(3vw,14px);border-bottom:1px solid var(--rule)}
+.sbw{max-width:1440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px;height:50px}
 .logo{display:flex;align-items:center;gap:8px;flex:none;font-weight:600;font-size:16px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
 .logo .dot{width:13px;height:13px;border-radius:50%;background:conic-gradient(from 200deg,#1f7a55,#5dbb6c,#d4d64a,#f6b93b,#ec6b33,#c92f3f,#8c2b7c,#1f7a55)}
 .logo:hover{text-decoration:underline;text-underline-offset:4px}
-.secnav{display:flex;gap:2px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;font-size:14px}.secnav::-webkit-scrollbar{display:none}
-.secnav a{flex:none;color:var(--mute);text-decoration:none;padding:5px 11px;border-radius:999px;white-space:nowrap;line-height:1.4}
-.secnav a:hover{color:var(--ink)}.secnav a[aria-current=location]{color:var(--ink);background:var(--panel);box-shadow:inset 0 0 0 1px var(--rule)}
 .regions{display:flex;gap:6px;flex:none;font-size:13.5px}
 .regions a,.regions .soon{padding:4px 12px;border-radius:999px;border:1px solid var(--rule);color:var(--mute);text-decoration:none;white-space:nowrap;line-height:1.4}
 .regions a[aria-current=page]{background:var(--ink);border-color:var(--ink);color:var(--bg)}.regions .soon small{font-size:11.5px}
 .sitebar a:focus-visible{outline:2px solid var(--ptr);outline-offset:2px}
-html{scroll-padding-top:62px}
+
 .v3 .ttl{font-size:clamp(34px,4.4vw,58px);font-weight:500;letter-spacing:-.04em}
 .mast.v3{padding-top:22px}
 @media(max-width:1000px){.regions .soon{display:none}}
-@media(max-width:700px){.secnav{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}.regions{display:none}}
-@media(max-width:600px){.sbw{gap:8px;height:46px}.logo{font-size:15px}.secnav{font-size:13.5px}.secnav a{padding:5px 9px}
+@media(max-width:600px){.regions .soon{display:none}}
+@media(max-width:600px){.sbw{gap:8px;height:46px}.logo{font-size:15px}
  .mast.v3{padding-top:14px}.v3 .ttl{font-size:31px}.v3 .mwrap{padding-bottom:10px}.mast .intro{font-size:14px;margin-top:6px}
  .read b{font-size:21px}.read span{font-size:12.5px;line-height:1.35;min-height:2.7em}.read{padding-top:8px}
  .ctrl{margin:12px 0 8px}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * max(3vw,14px));padding:0 max(3vw,14px);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent)}.chips::-webkit-scrollbar{display:none}.chip{flex:none}
- .mapbox{height:70vh;height:70svh;min-height:380px}}
+ .mapbox{height:66vh;height:66svh;min-height:360px}}
+
+/* What's in the air: two columns of cards */
+.cols.wia{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 22px;margin-top:14px}
+.cols.wia>div{background:var(--panel);border-radius:8px;padding:18px 22px}
+.cols.wia h3{font-size:19px;margin:0 0 8px}.cols.wia p{font-size:15px;line-height:1.6;max-width:68ch}.cols.wia>div>p:last-child{margin-bottom:0}
+.cols.wia p.why{border-left:3px solid var(--ptr);padding:2px 0 2px 12px;margin-left:1px}
+#pollutants .lede2{color:var(--mute);max-width:70ch;margin:6px 0 0;font-size:15px}
+@media(max-width:860px){.cols.wia{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cols.wia>div{padding:14px 16px}}
 /* year over the map: lighter, white with a soft shadow on photos; dark ink on the light map */
 .yearbig{font-weight:400;font-size:clamp(28px,3.2vw,44px);letter-spacing:-.02em;color:#fff;text-shadow:0 0 2px rgba(0,0,0,.75),0 1px 3px rgba(0,0,0,.6),0 0 16px rgba(0,0,0,.35)}
 .mapbox.bg-dark .yearbig{color:#f3f3f1;text-shadow:0 1px 2px rgba(0,0,0,.6)}.mapbox.bg-light .yearbig{color:#141414;text-shadow:0 1px 0 rgba(255,255,255,.7)}
@@ -204,7 +210,6 @@ html.fs-lock,html.fs-lock body{overflow:hidden}
 <body>
 <header class="sitebar" id="sitebar"><div class="sbw">
  <a class="logo" href="/"><span class="dot" aria-hidden="true"></span>airmaps.earth</a>
- <nav class="secnav" id="secnav" aria-label="On this page"><a href="#explore">Map</a><a href="#pollutants">What’s in the air</a><a href="#health">Health toll</a><a href="#method">References</a><a href="#sources">Sources</a></nav>
  <nav class="regions" aria-label="Regions"><a href="/europe/" aria-current="page">Europe</a><span class="soon">North America <small>soon</small></span></nav>
 </div></header>
 <main id="main">
@@ -259,16 +264,17 @@ html.fs-lock,html.fs-lock body{overflow:hidden}
 
 <section class="band" style="border-top:1px solid var(--rule)" id="pollutants"><div class="wrap">
  <h2>What's in the air</h2>
- <div class="cols c4">
+ <p class="lede2">Five pollutants are mapped. Here is what each one is, where it comes from and why it matters for health.</p>
+ <div class="cols c4 wia">
   <div>
    <h3>PM2.5: fine particles</h3>
    <p>Specks of soot, dust and droplets smaller than 2.5 thousandths of a millimetre, about thirty times thinner than a hair. In Europe they come mostly from wood and coal stoves, traffic, industry and farming (ammonia from manure and fertiliser turns into particles in the air).</p>
-   <p><b>Why it's harmful:</b> they're small enough to get deep into the lungs and into the blood. Breathing them for years raises the risk of heart attacks, strokes, lung cancer and lung disease. It's the air pollutant that causes the most early deaths in Europe.</p>
+   <p class="why"><b>Why it's harmful:</b> they're small enough to get deep into the lungs and into the blood. Breathing them for years raises the risk of heart attacks, strokes, lung cancer and lung disease. It's the air pollutant that causes the most early deaths in Europe.</p>
   </div>
   <div>
    <h3>NO₂: nitrogen dioxide</h3>
    <p>A gas made when fuel burns hot, above all in diesel engines, so it's highest along busy roads and in city centres. Power plants and industry add more.</p>
-   <p><b>Why it's harmful:</b> it irritates and inflames the airways, makes asthma worse and is linked to children developing asthma. It also helps form fine particles and ozone. Because it drops off quickly away from roads, it varies street by street.</p>
+   <p class="why"><b>Why it's harmful:</b> it irritates and inflames the airways, makes asthma worse and is linked to children developing asthma. It also helps form fine particles and ozone. Because it drops off quickly away from roads, it varies street by street.</p>
   </div>
   <div>
    <h3>PM10, ozone and SO₂</h3>
@@ -775,8 +781,6 @@ async function init(){
  cv.addEventListener('click',e=>{const r=box.getBoundingClientRect(),{city}=nearest(e.clientX-r.left,e.clientY-r.top);if(city){sel=city;setFrame(frame)}});
  $('play').onclick=play;
  if(document.fonts)document.fonts.load('500 12px Geist').then(()=>{if(ready)draw()}).catch(()=>{});
- {const links=[...document.querySelectorAll('#secnav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
-  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const id='#'+e.target.id;for(const a of links){if(a.getAttribute('href')===id){a.setAttribute('aria-current','location');a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')}}},{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>io.observe(s))}}
  $('list').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){sel=M.cities[+b.dataset.i];setFrame(frame);flyTo(sel);if(innerWidth<900)box.scrollIntoView({behavior:'smooth',block:'center'})}});
  $('hsp').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b){hSp=b.dataset.s;healthAll()}});
  const syncBg=()=>{const b=$('bgsw'),t=BG==='sat'?'Switch to standard map':'Switch to satellite photo';b.dataset.bg=BG;b.title=t;b.setAttribute('aria-label',t);box.classList.toggle('bg-dark',BGD());box.classList.toggle('bg-light',BG==='std'&&!BGD())};syncBg();
@@ -806,7 +810,12 @@ async function init(){
  $('emsp').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b){emSp=b.dataset.s;emChart()}});$('q').addEventListener('input',()=>{readouts();clearTimeout(PQ);PQ=setTimeout(findPlaces,350)});
  $('places').addEventListener('click',e=>{const b=e.target.closest('button[data-pl]');if(!b)return;PLACE=PLACES[+b.dataset.pl];$('places').hidden=true;flyTo({lat:PLACE.lat,lon:PLACE.lon},10);draw();if(innerWidth<900)box.scrollIntoView({behavior:'smooth',block:'center'})});
  const sc=$('scale'),pick=e=>{const s=$('scalesvg'),r=s.getBoundingClientRect(),fs=s._fs,bw=r.width/fs.length;setFrame(fs[Math.max(0,Math.min(fs.length-1,Math.floor((e.clientX-r.left)/bw)))])};
- sc.addEventListener('pointerdown',e=>{const pk=e.target.closest('.pk');if(pk){e.preventDefault();openPol(POLS[+pk.dataset.p]);return}stop();sc.setPointerCapture(e.pointerId);pick(e);sc.onpointermove=pick});sc.addEventListener('pointerup',()=>sc.onpointermove=null);
+ /* mouse: press and drag. touch: a tap or a sideways slide picks years; an up-or-down swipe scrolls the page (touch-action: pan-y) */
+ sc.addEventListener('pointerdown',e=>{const pk=e.target.closest('.pk');if(pk){e.preventDefault();openPol(POLS[+pk.dataset.p]);return}
+  if(e.pointerType==='touch'){const x0=e.clientX,y0=e.clientY;let on=false;sc._tap=e;sc.onpointermove=m=>{if(!on&&Math.abs(m.clientX-x0)>8&&Math.abs(m.clientX-x0)>Math.abs(m.clientY-y0)){on=true;stop();try{sc.setPointerCapture(e.pointerId)}catch(_){}}if(on)pick(m)};sc._on=()=>on;return}
+  stop();sc.setPointerCapture(e.pointerId);pick(e);sc.onpointermove=pick});
+ sc.addEventListener('pointerup',e=>{if(e.pointerType==='touch'&&sc._tap&&!(sc._on&&sc._on())){stop();pick(e)}sc._tap=null;sc._on=null;sc.onpointermove=null});
+ sc.addEventListener('pointercancel',()=>{sc._tap=null;sc._on=null;sc.onpointermove=null});
  const kd=e=>{const pk=e.target.closest&&e.target.closest('.pk');if(pk&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPol(POLS[+pk.dataset.p]);return}const fs=framesOf(ind),i=fs.indexOf(frame);if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();stop();setFrame(fs[Math.max(0,i-1)])}if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();stop();setFrame(fs[Math.min(fs.length-1,i+1)])}if(e.key==='Home'){stop();setFrame(fs[0])}if(e.key==='End'){stop();setFrame(fs[fs.length-1])}};sc.addEventListener('keydown',kd);$('yr').addEventListener('keydown',kd);
  window.addEventListener('hashchange',()=>{if(hashLock)return;const h=readHash();if(!h)return;if(h.c)sel=h.c;if(h.k!==ind)setInd(h.k,h.f);else setFrame(h.f)});
  const k0=hs?hs.k:'pm';if(k0==='live')await loadLive();else await loadBase(k0,hs?hs.f:null);ind=k0;ready=true;
