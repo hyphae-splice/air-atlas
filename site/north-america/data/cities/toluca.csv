@@ -25,13 +25,13 @@ Toluca,Mexico,19.283,-99.656,2012,24.6,satellite-based,47.3,satellite-based,56.7
 Toluca,Mexico,19.283,-99.656,2013,24.9,satellite-based,45.7,satellite-based,55.4,derived from pm2.5,,,,,1.95,1511356,1083,834,1203,438,224,844
 Toluca,Mexico,19.283,-99.656,2014,24.4,satellite-based,40.0,satellite-based,55.7,derived from pm2.5,,,,,1.9,1529754,1077,829,1196,383,195,741
 Toluca,Mexico,19.283,-99.656,2015,24.5,satellite-based,38.5,satellite-based,55.4,derived from pm2.5,,,,,1.91,1546204,1102,848,1224,375,191,726
-Toluca,Mexico,19.283,-99.656,2016,24.7,satellite-based,37.2,satellite-based,58.7,derived from pm2.5,,,,,1.93,1561261,1144,881,1270,368,187,713
+Toluca,Mexico,19.283,-99.656,2016,22.9,satellite-based,31.3,satellite-based,41.9,derived from pm2.5,,,7.2,from monitors,1.75,1561261,1054,811,1171,286,145,558
 Toluca,Mexico,19.283,-99.656,2017,26.9,satellite-based,39.4,satellite-based,58.1,derived from pm2.5,,,,,2.15,1575931,1318,1017,1463,410,209,793
 Toluca,Mexico,19.283,-99.656,2018,25.9,satellite-based,33.6,satellite-based,56.9,derived from pm2.5,,,,,2.05,1590920,1247,961,1385,340,172,660
-Toluca,Mexico,19.283,-99.656,2019,26.9,satellite-based,30.5,satellite-based,63.9,derived from pm2.5,,,,,2.15,1606108,1322,1019,1467,278,141,541
-Toluca,Mexico,19.283,-99.656,2020,24.6,satellite-based,29.6,satellite-based,58.9,derived from pm2.5,,,,,1.92,1619340,1690,1301,1877,387,196,754
-Toluca,Mexico,19.283,-99.656,2021,25.0,satellite-based,27.3,satellite-based,57.7,derived from pm2.5,,,,,1.96,1630183,1902,1466,2112,387,196,755
-Toluca,Mexico,19.283,-99.656,2022,25.5,satellite-based,30.9,satellite-based,66.3,derived from pm2.5,,,,,2.01,1642507,1382,1065,1534,332,168,646
-Toluca,Mexico,19.283,-99.656,2023,25.1,satellite-based,30.4,satellite-based,54.4,derived from pm2.5,,,,,1.97,1656895,1294,997,1437,288,146,561
-Toluca,Mexico,19.283,-99.656,2024,26.3,satellite-based,26.7,satellite-based,61.7,derived from pm2.5,,,,,2.09,1671214,1387,1070,1540,242,122,473
-Toluca,Mexico,19.283,-99.656,2025,26.3,satellite-based,29.1,satellite-based,61.7,derived from pm2.5,,,,,2.09,1685082,1399,1079,1553,283,143,551
+Toluca,Mexico,19.283,-99.656,2019,27.4,satellite-based,30.5,satellite-based,71.9,derived from pm2.5,,,2.8,from monitors,2.2,1606108,1351,1042,1498,278,141,542
+Toluca,Mexico,19.283,-99.656,2020,24.9,satellite-based,29.6,satellite-based,63.0,derived from pm2.5,,,2.6,from monitors,1.95,1619340,1716,1321,1905,387,196,754
+Toluca,Mexico,19.283,-99.656,2021,25.3,satellite-based,27.3,satellite-based,65.5,derived from pm2.5,,,2.9,from monitors,1.99,1630183,1932,1489,2145,387,196,755
+Toluca,Mexico,19.283,-99.656,2022,24.3,satellite-based,26.4,satellite-based,44.6,derived from pm2.5,,,6.1,from monitors,1.89,1642507,1310,1008,1455,257,130,502
+Toluca,Mexico,19.283,-99.656,2023,25.2,satellite-based,30.4,satellite-based,69.1,derived from pm2.5,,,2.7,from monitors,1.98,1656895,1299,1000,1442,287,146,560
+Toluca,Mexico,19.283,-99.656,2024,28.5,satellite-based,26.7,satellite-based,67.1,derived from pm2.5,,,2.4,from monitors,2.3,1671214,1519,1173,1684,242,122,473
+Toluca,Mexico,19.283,-99.656,2025,21.5,satellite-based,27.8,satellite-based,42.0,derived from pm2.5,,,6.4,from monitors,1.62,1685082,1115,856,1240,263,133,514

@@ -20,7 +20,8 @@ REGION = {
     # Ozone (4th-highest daily 8-hour maximum) and PM10 (24-hour) have no comparable yearly standard.
     "std": {"pm": {"v": 9, "l": "US standard 9", "s": "US 9"}, "no2": {"v": 101, "l": "US yearly standard: 101", "s": "US 101"},
             "so2": {"v": 27, "l": "US standard 27", "s": "US 27"}},
-    "feat": {"live": False, "fires": False, "health": True, "photos": False, "emis": False},
+    "feat": {"live": True, "fires": False, "health": True, "photos": True, "emis": False},
+    "aqi": "us", "liveSt": False, "imgp": "north-america/",
     "hnote": " Baseline death rates: by state in the US (CDC), national in Canada and Mexico.",
     "cn": {"US": "the US", "CA": "Canada", "MX": "Mexico", "PR": "Puerto Rico"},
     "est": ["meng", "back"],
@@ -50,20 +51,21 @@ HEAD = ('<title>North America’s air since 1990 · Air Maps</title>\n'
 
 MAST = ('<h1 class="brand"><span class="ttl">North America’s air since 1990</span></h1>\n'
         ' <p class="intro">35 years of air quality in the US, Canada and Mexico, mapped from space and 6,000+ monitoring stations.'
-        + (' <b>Preview</b>: maps and health toll are done; photos and the forecast are still to come.' if PREVIEW else ''))   # the page closes the </p>
+        + (' <b>Preview</b>: being checked before launch.' if PREVIEW else ''))   # the page closes the </p>
 
 ICON = '<svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px" role="img" aria-label="{l}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">{p}</svg>'
 I_FS = ICON.format(l='full screen', p='<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')
 I_CMP = ICON.format(l='compare', p='<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M12 3v18"/><path d="M8 10l-2 2 2 2M16 10l2 2-2 2"/>')
+I_BG = ICON.format(l='background', p='<path d="M12 3.4 21 7.6 12 11.8 3 7.6Z"/><path d="M5.6 10.2 3 11.4l9 4.2 9-4.2-2.6-1.2"/>')
 I_SH = ICON.format(l='share', p='<path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>')
 
 HOWTO = f'''<div class="howto" id="howto">
   <h2>Reading the map</h2>
   <div class="cols c4">
-   <p><b>Colours</b> show the yearly average: green meets the WHO guideline, then yellow, orange, red and purple as pollution rises. <b>Squares</b> are monitoring stations (US EPA and Environment Canada) and <b>dots</b> are 80 large metro areas. Hover or tap anywhere to see the value.</p>
+   <p><b>Colours</b> show the yearly average: green meets the WHO guideline, then yellow, orange, red and purple as pollution rises. <b>Squares</b> are monitoring stations (US EPA, Environment Canada and, from 2016, Mexico's national network) and <b>dots</b> are 80 large metro areas. Hover or tap anywhere to see the value.</p>
    <p><b>Detail</b>: the map is drawn in 10 km squares. Ozone and SO₂ come from monitors alone, so they are left blank more than 250 km from the nearest monitor, which leaves most of Mexico and the far north empty for those two. Canadian ozone monitors are included from 2005; before that, only areas near US monitors have ozone colour.</p>
    <p><b>The timeline</b>: press ▶ to play the years, or pick a year. Striped bars are years reconstructed before satellite data (PM2.5 before 1998, NO₂ before 2005).</p>
-   <p>On the map: {I_FS} full screen. Next to the timeline: {I_CMP} compare two years and {I_SH} share this view. Mexico has no monitor data here yet, so its PM2.5 and NO₂ come from satellites alone.</p>
+   <p><b>The background</b> is a satellite photo of the year on screen; zoom in for sharper photos around the 80 metro areas. <b>Today &amp; forecast</b> shows the US Air Quality Index (EPA scale) from the CAMS global forecast. On the map: {I_FS} full screen, {I_BG} plain map. Next to the timeline: {I_CMP} compare two years and {I_SH} share this view.</p>
   </div>
  </div>
 </div>'''

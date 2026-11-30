@@ -38,6 +38,23 @@ REGIONS = {
 }
 
 
+# Official street-level maps published by the city or its air-quality agency (checked Nov 2026). Linked, not merged:
+# they exist for a few cities only and for recent years, so drawing them on the map would make cities look unevenly polluted.
+LOCAL = {
+    'london': ('London Atmospheric Emissions Inventory (LAEI) 2022', 'https://data.london.gov.uk/dataset/london-atmospheric-emissions-inventory-laei-2022-2lg5g', 'Greater London Authority and TfL · NO₂, PM10 and PM2.5 at 20 m, 2022'),
+    'paris': ('Airparif annual pollution maps', 'https://www.airparif.fr/surveiller-la-pollution/bilans-et-cartes-annuels-de-pollution', 'Airparif · NO₂, PM10 and PM2.5 across Île-de-France at high resolution, every year'),
+    'brussels': ('IRCEL-CELINE high-resolution NO₂ maps', 'https://irceline.be/en/air-quality/measurements/nitrogen-dioxide/history/no2_anmean_rioifdm', 'Belgian Interregional Environment Agency (ATMO-Street model) · street-level NO₂ every year from 2017'),
+    'antwerp': ('IRCEL-CELINE high-resolution NO₂ maps', 'https://irceline.be/en/air-quality/measurements/nitrogen-dioxide/history/no2_anmean_rioifdm', 'Belgian Interregional Environment Agency (ATMO-Street model) · street-level NO₂ every year from 2017'),
+    'copenhagen': ('Luften på din vej (Air Quality at Your Street)', 'https://luftenpaadinvej.au.dk', 'Aarhus University · NO₂, PM2.5 and other pollutants for every address in Denmark'),
+    'berlin': ('Umweltatlas Berlin: air pollution', 'https://www.berlin.de/umweltatlas/luft/immissionen/2025/kartenbeschreibung/', 'Berlin Senate · detailed city-wide map of several pollutants, 2025'),
+    'helsinki': ('HSY annual air quality map', 'https://www.hsy.fi/en/air-quality-and-climate/information-for-urban-planning/annualairqualitymap/', 'Helsinki Region Environmental Services · NO₂, PM2.5 and PM10 at breathing height'),
+    'oslo': ('Norwegian Environment Agency: NO₂ in Oslo', 'https://www.miljodirektoratet.no/ansvarsomrader/forurensning/luftkvalitet/lokal-luftkvalitet/nox/', 'Miljødirektoratet · modelled NO₂ maps for Oslo, 2018–2022'),
+    'barcelona': ('Barcelona air quality maps', 'https://ajuntament.barcelona.cat/mapes-dades-ambientals/qualitataire/en/', 'Barcelona City Council and Public Health Agency · street-by-street NO₂, PM10 and PM2.5, yearly'),
+    'vienna': ('Vienna NO₂ pollution maps', 'https://www.wien.gv.at/umwelt/luft-immissionsbelastung-karten', 'City of Vienna · modelled annual NO₂ maps'),
+    'zurich': ('Canton of Zürich air pollution maps', 'https://www.zh.ch/de/umwelt-tiere/luft-strahlung/daten-karten.html', 'Canton of Zürich · measurements and modelled pollution maps'),
+}
+
+
 def slug(s):
     return re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFD', s.lower()))
 
@@ -285,7 +302,7 @@ def build(region):
 <div class="stats">{''.join(f'<div class="stat"><b>{a}</b><span>{esc(b)}</span></div>' for a, b in stats)}</div>
 <h2>Every pollutant since {years[0]}</h2><div class="grid">{''.join(cards)}</div>
 <p class="note">{' '.join(notes)} Values are for the area around the city centre, from the same station-corrected maps as the main page. Green dashed line: WHO 2021 guideline.{" Grey dotted line: US national standard (annual)." if R["std"] else ""}</p>
-<h2>Year by year</h2><details><summary>Show all {len(years)} years</summary><div class="tw"><table><thead><tr><th>Year</th>{th}</tr></thead><tbody>{''.join(trs)}</tbody></table></div></details>
+{local_html(s, cname)}<h2>Year by year</h2><details><summary>Show all {len(years)} years</summary><div class="tw"><table><thead><tr><th>Year</th>{th}</tr></thead><tbody>{''.join(trs)}</tbody></table></div></details>
 <p class="note">µg/m³. Ozone is the summer peak-season mean of the daily 8-hour maximum. Life expectancy lost: 0.098 years per µg/m³ of PM2.5 above 5 (Air Quality Life Index, Ebenstein et al. 2017).</p>"""
         desc = f'Air pollution in {cname}, {country}, every year {years[0]}–{last}: PM2.5, NO₂, PM10, ozone and SO₂ against WHO guidelines, life expectancy lost, free CSV.'
         ld = ld_dataset(f'Air quality in {cname}, {years[0]}–{last}', desc, canon, f'{ORIGIN}{rel}data/cities/{s}.csv', (cname, c['lat'], c['lon']))
@@ -343,6 +360,14 @@ document.querySelectorAll('table.sortable').forEach(t => {
   });
 });
 """
+
+
+def local_html(s, cname):
+    if s not in LOCAL: return ''
+    name, url, what = LOCAL[s]
+    return (f'<h2>Street by street</h2><p class="note">This page and the map show {esc(cname)} at 1–10 km (and NO₂ at 100 m for 2024), '
+            f'the same way for every city. For detail down to individual streets, see the city\'s own official map: '
+            f'<a href="{esc(url)}" rel="noopener">{esc(name)}</a>. {esc(what)}.</p>')
 
 
 def ordinal(n):

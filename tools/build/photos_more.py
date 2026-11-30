@@ -7,7 +7,8 @@ Output: /home/claude/dl/tlw/<year>/<k>.avif and /home/claude/dl/tlh/<year>/<k>_<
 Usage: python photos_more.py [max_minutes] [--only tlw:1990,1995 tlh:2018]
 Environment (for GitHub Actions; defaults are this workspace): EE_KEY_FILE, PHOTO_OUT (output folder),
 PHOTO_WINDOWS (town window list, skips GeoNames), PHOTO_META (meta.json with tlc.cities), PHOTO_TLC (folder with the
-city windows: <c>.webp for 2022, <year>/<c>.avif otherwise), PHOTO_EXISTING (text file of keys already on R2 to skip)."""
+city windows: <c>.webp for 2022, <year>/<c>.avif otherwise), PHOTO_EXISTING (text file of keys already on R2 to skip),
+PHOTO_URL (public URL of this region's folder on R2, for fetching 2022 colour references already uploaded)."""
 import ee, json, io, os, sys, time, math, threading
 import numpy as np
 from PIL import Image
@@ -31,7 +32,7 @@ else:
         WIN.append(dict(n=t['n'], cc=t['cc'], lat0=round(t['lat'] - SPAN / 2, 5), lat1=round(t['lat'] + SPAN / 2, 5),
                         lon0=round(t['lon'] - lo_span / 2, 5), lon1=round(t['lon'] + lo_span / 2, 5), nx=834, ny=834))
     json.dump(WIN, open(f'{DL}/tlw_windows.json', 'w'), ensure_ascii=False)
-C88 = json.load(open(os.environ.get('PHOTO_META', '/home/claude/europe-air-map/site/europe/meta.json')))['tlc']['cities']
+C88 = json.load(open(os.environ.get('PHOTO_META', '/home/claude/europe-air-map/site/europe/meta.json'))).get('tlc', {}).get('cities', {})
 
 _vis = {}; _lock = threading.Lock()
 def vis(kind, y):
@@ -75,7 +76,10 @@ def do_tlw(y, i):
         a = pixels(vis('tl', y), w['lon0'], w['lat1'], dx, dy, 834, 834)[..., :3]
     else:
         rf = f'{DL}/tlw/2022/{i}.avif'
-        if not os.path.exists(rf): do_tlw(2022, i)
+        if not os.path.exists(rf) and have(rf) and os.environ.get('PHOTO_URL'):   # 2022 already on R2: fetch it as the colour reference
+            import urllib.request; os.makedirs(os.path.dirname(rf), exist_ok=True)
+            urllib.request.urlretrieve(f"{os.environ['PHOTO_URL']}tlw/2022/{i}.avif", rf)
+        if not os.path.exists(rf): EXIST.discard(os.path.relpath(rf, DL)); do_tlw(2022, i)
         ref = np.asarray(Image.open(rf).convert('RGB')).astype(float)
         a4 = pixels(vis('s2', y), w['lon0'], w['lat1'], dx, dy, 834, 834)
         val = (a4[..., 3] > 0) & (a4[..., :3].sum(-1) > 30)

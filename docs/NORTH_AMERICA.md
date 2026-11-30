@@ -134,3 +134,15 @@ Still to do for the page:
 Same method as the Europe page (EEA approach): PM2.5 RR 1.08 (1.06–1.09) per 10 µg/m³ above 5; NO₂ RR 1.02 (1.01–1.04) per 10 µg/m³ above 10. Exposure is the station-corrected 10 km map taken to 1 km (bilinear; coastal cells use the nearest land value) and weighted by GHSL 2020 population at 1 km, scaled over time by World Bank population. Baseline deaths: World Bank crude death rate × 0.95; in the US the rate is spread over the states in proportion to each state's crude death rate (CDC all-cause deaths 2015–2017 over GHSL population), keeping the national mean; Canada and Mexico use one national rate.
 
 Results, 2019 (PM2.5 central, range): US 46,700 (35,500–52,200), Canada 2,300 (1,700–2,600), Mexico 58,400 (44,800–65,000). Mexico's figure rests on satellite-only PM2.5 until Mexican monitors are added. 2020–21 rise with the COVID-19 jump in baseline deaths; 2023 with the Canadian wildfire smoke.
+
+## Mexican monitors (`fetch_openaq_mx.py`, `na_mx.py`)
+
+INECC's SINAICA network and AirNow sites in Mexico via OpenAQ, yearly means 2016–2025 for PM2.5, PM10, NO₂ and SO₂ (the ozone measure can't be made from yearly means). OpenAQ's SINAICA feed has gaps, so station-years need ≥ 60% time coverage (75% would leave almost nothing before 2025). Added: 69 PM2.5, 93 PM10, 83 NO₂ and 83 SO₂ stations. Held-out R² after adding them: PM2.5 0.78, NO₂ 0.79, PM10 0.41, SO₂ 0.53 (unchanged within noise). Mexico City PM2.5 2023: 20.6 µg/m³.
+
+## Photos (`na_photos.py`, `photos_more.py` via the photos-ee workflow)
+
+Region-wide photo per year 1984–2022 (Google Earth Timelapse, ~3 km), 10° tiles at ~1 km for 2022 (AVIF, in the repo), and 30 m windows around the 80 metros on R2 (`north-america/tlw/<year>/<k>.avif`, made by running the photos-ee workflow with region `north-america`). 2023–2025 show the 2022 region-wide photo: a continental Sentinel-2 median doesn't blend with Timelapse at that scale.
+
+## Forecast (`tools/refresh_live_na.py`, daily)
+
+CAMS global forecast via Open-Meteo on a 1° land grid (2,208 points), yesterday to +3 days, shown as the US AQI (EPA categories) instead of the European index.

@@ -22,6 +22,8 @@ jobs:
       - run: pip install pandas pyarrow requests
       - name: Forecast (CAMS via Open-Meteo)
         run: python tools/refresh_live_eu.py site/europe || echo "forecast refresh failed, keeping previous"
+      - name: Forecast for North America (CAMS global via Open-Meteo, US AQI)
+        run: python tools/refresh_live_na.py site/north-america || echo "North America forecast refresh failed, keeping previous"
       - name: Official stations, last 24 h (EEA)
         run: python tools/live_stations.py site/europe tools/st_lookup.json || echo "station refresh failed, keeping previous"
       - name: Active fires, last 7 days (NASA FIRMS)

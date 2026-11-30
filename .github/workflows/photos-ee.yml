@@ -11,6 +11,10 @@ on:
         description: "Batches, e.g. 'tlw:1990,1995,2000,2005,2010,2015 tlh:2017,2018'"
         default: "tlh:2018,2017 tlw:2015,2010,2005,2000,1995,1990"
         required: true
+      region:
+        description: "Region: europe or north-america (North America has city windows only: tlw)"
+        default: "europe"
+        required: true
       minutes:
         description: "Stop exporting after this many minutes (the job limit is 6 h)"
         default: "300"
@@ -33,6 +37,7 @@ jobs:
           sparse-checkout: |
             tools/build/photos_more.py
             data/tlw_windows.json
+            data/na_windows.json
             site/europe/meta.json
             site/europe/tlc
       - uses: actions/setup-python@v5
@@ -51,15 +56,16 @@ jobs:
           python - <<'EOF'
           import os, json, urllib.request, urllib.parse
           acct, tok = os.environ['CLOUDFLARE_ACCOUNT_ID'], os.environ['CLOUDFLARE_API_TOKEN']; keys = []
+          pre = '' if "${{ inputs.region }}" == 'europe' else "${{ inputs.region }}/"
           for spec in "${{ inputs.only }}".split():
               kind, ys = spec.split(':')
               for y in ys.split(','):
                   cursor = None
                   while True:
-                      q = {'prefix': f'{kind}/{y}/', 'per_page': 1000}
+                      q = {'prefix': f'{pre}{kind}/{y}/', 'per_page': 1000}
                       if cursor: q['cursor'] = cursor
                       req = urllib.request.Request(f'https://api.cloudflare.com/client/v4/accounts/{acct}/r2/buckets/airmaps-imagery/objects?' + urllib.parse.urlencode(q), headers={'Authorization': f'Bearer {tok}'})
-                      r = json.load(urllib.request.urlopen(req)); keys += [o['key'] for o in r['result']]
+                      r = json.load(urllib.request.urlopen(req)); keys += [o['key'][len(pre):] for o in r['result']]
                       info = r.get('result_info') or {}
                       if not info.get('is_truncated'): break
                       cursor = info.get('cursor')
@@ -70,7 +76,9 @@ jobs:
           EE_KEY: ${{ secrets.EE_SERVICE_ACCOUNT_KEY }}
         run: |
           printf '%s' "$EE_KEY" > /tmp/ee.json
-          EE_KEY_FILE=/tmp/ee.json PHOTO_OUT=$PWD/out PHOTO_WINDOWS=data/tlw_windows.json PHOTO_META=site/europe/meta.json \
+          if [ "${{ inputs.region }}" = europe ]; then OUT=$PWD/out; WINS=data/tlw_windows.json; URL=https://img.airmaps.earth/
+          else OUT=$PWD/out/${{ inputs.region }}; WINS=data/na_windows.json; URL=https://img.airmaps.earth/${{ inputs.region }}/; fi
+          EE_KEY_FILE=/tmp/ee.json PHOTO_OUT=$OUT PHOTO_WINDOWS=$WINS PHOTO_META=site/europe/meta.json PHOTO_URL=$URL \
           PHOTO_TLC=site/europe/tlc PHOTO_EXISTING=/tmp/existing.txt \
             python tools/build/photos_more.py "${{ inputs.minutes }}" --only ${{ inputs.only }} 2>&1 | grep -v -i warn
           rm -f /tmp/ee.json

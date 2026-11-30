@@ -1,5 +1,5 @@
 """North America page: built from the Europe page by tools/make_region.py and in step with it; loads without
-errors; five pollutant tabs; 80 cities; features without data (forecast, fires, photos) are hidden; the health toll is shown."""
+errors; five pollutant tabs; 80 cities; forecast in US AQI, photos and health toll shown; no wildfire layer."""
 import asyncio, os, subprocess, sys, tempfile, shutil
 from playwright.async_api import async_playwright
 ROOT = os.path.join(os.path.dirname(__file__), '..'); URL = "http://localhost:8770/north-america/index.html"; R = []
@@ -22,15 +22,20 @@ async def main():
               health:document.getElementById('health').hidden,rank:document.querySelectorAll('#list li').length,h1:document.querySelector('h1').textContent})""")
             check(f"{w}px: no script errors", not errs)
             check(f"{w}px: no missing files", not bad)
-            check(f"{w}px: five pollutant tabs, no forecast tab", s['chips'] == 'pm,no2,pm10,o3,so2')
+            check(f"{w}px: five pollutant tabs and the forecast tab", s['chips'] == 'pm,no2,pm10,o3,so2,live')
             check(f"{w}px: New York selected, 80 cities ranked", s['city'].startswith('New York') and s['rank'] == 80)
             check(f"{w}px: city count in the stats", s['read'].startswith('80-city'))
-            check(f"{w}px: wildfire and photo buttons hidden, health section shown", s['hidden'] == 'none,none' and not s['health'])
+            hid = s['hidden'].split(',')
+            check(f"{w}px: wildfire button hidden, photo button and health section shown", hid[0] == 'none' and hid[1] != 'none' and not s['health'])
             check(f"{w}px: region title", s['h1'].startswith('North America'))
             await pg.click('.chip[data-k="pm"]'); await pg.wait_for_timeout(600)
             check(f"{w}px: US PM2.5 standard marked on the legend", await pg.evaluate("(document.querySelector('.lbar em.std')||{}).textContent||''") in ('US standard 9', 'US 9'))
             for k in ('no2', 'o3', 'so2', 'pm10'):
                 await pg.click(f'.chip[data-k="{k}"]'); await pg.wait_for_timeout(900)
+            await pg.click('.chip[data-k="live"]'); await pg.wait_for_timeout(2500)
+            lv = await pg.evaluate("[document.getElementById('lgt').textContent,[...document.querySelectorAll('#lbar em')].map(e=>e.textContent).join('|'),document.querySelectorAll('.days div').length]")
+            check(f"{w}px: forecast uses the US AQI (EPA categories), 5 days", lv[0].startswith('US Air Quality Index') or lv[0] == 'Today & forecast')
+            check(f"{w}px: forecast legend has the six EPA categories", lv[1].split('|')[0] == 'Good' and len(lv[1].split('|')) == 6 and lv[2] == 5)
             check(f"{w}px: every tab loads", not errs and not bad)
             await pg.close()
         await b.close()
