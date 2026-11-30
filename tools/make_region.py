@@ -1,0 +1,58 @@
+"""Build another region's page from the Europe page, so all regions share one page code.
+
+The Europe page marks its region-specific blocks with <!--r:NAME--> ... <!--/r:NAME--> (head, mast, howto,
+pollutants, refs, foot). This script swaps those blocks, the region settings (<script id="region">), the policy
+markers (<script id="poldata">), the map's label and the region switcher, then writes SITE/<slug>/index.html.
+It stops with an error if any expected block is missing, so a change to the Europe page can't silently
+break another region.
+
+python3 tools/make_region.py north_america [site_dir]
+"""
+import importlib
+import json
+import os
+import re
+import sys
+
+here = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(here, 'regions'))
+R = importlib.import_module(sys.argv[1])
+site = sys.argv[2] if len(sys.argv) > 2 else os.path.join(here, '..', 'site')
+t = open(os.path.join(site, 'europe', 'index.html'), encoding='utf8').read()
+
+
+def block(name, new):
+    global t
+    pat = re.compile(r'<!--r:%s-->.*?<!--/r:%s-->' % (name, name), re.S)
+    if len(pat.findall(t)) != 1:
+        sys.exit(f'block {name} not found exactly once in the Europe page')
+    t = pat.sub(lambda _: f'<!--r:{name}-->{new}<!--/r:{name}-->', t)
+
+
+def swap(old, new):
+    global t
+    if t.count(old) != 1:
+        sys.exit(f'expected exactly one {old[:60]!r} in the Europe page')
+    t = t.replace(old, new)
+
+
+for name in ('head', 'mast', 'howto', 'pollutants', 'refs', 'foot'):
+    block(name, getattr(R, name.upper()))
+t, n = re.subn(r'(<script type="application/json" id="region">).*?(</script>)',
+               lambda m: m.group(1) + json.dumps(R.REGION, ensure_ascii=False, separators=(',', ':')) + m.group(2), t, count=1, flags=re.S)
+if n != 1:
+    sys.exit('region settings not found')
+t, n = re.subn(r'(<script type="application/json" id="poldata">).*?(</script>)', lambda m: m.group(1) + json.dumps(getattr(R, 'POLICIES', [])) + m.group(2), t, count=1, flags=re.S)
+if n != 1:
+    sys.exit('policy markers not found')
+swap('aria-label="Heat map of air pollution in Europe"', f'aria-label="Heat map of air pollution in {R.NAME}"')
+# region switcher: the current region gets aria-current
+swap('<nav class="regions" aria-label="Regions"><a href="/europe/" aria-current="page">Europe</a><span class="soon">North America <small>soon</small></span></nav>',
+     '<nav class="regions" aria-label="Regions"><a href="/europe/">Europe</a><a href="/north-america/" aria-current="page">North America</a></nav>')
+# the Europe placeholder picture is replaced by the region's own (or nothing)
+if not os.path.exists(os.path.join(site, R.SLUG, 'placeholder.jpg')):
+    swap('<img class="ph" id="ph" src="placeholder.jpg" alt="" aria-hidden="true">', '<div class="ph" id="ph" aria-hidden="true"></div>')
+os.makedirs(os.path.join(site, R.SLUG), exist_ok=True)
+out = os.path.join(site, R.SLUG, 'index.html')
+open(out, 'w', encoding='utf8').write(t)
+print('wrote', out, len(t), 'bytes')

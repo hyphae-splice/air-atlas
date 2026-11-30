@@ -88,6 +88,22 @@ What this shows:
 - Ozone and SO₂ are only shown within about 250 km of a monitor (see `near.npz`); elsewhere the page will show no colour rather than an extrapolation.
 - Mexico has no monitor data in this set (SINAICA is the next source); its PM2.5 and NO₂ come from the satellite maps alone.
 
+## Stage 3 progress: the page (preview, 30 Nov 2026)
+Live but unlisted at `airmaps.earth/north-america/` (noindex, not linked from the Europe page yet; the Europe page's switcher still says "soon").
+
+- **One page code for every region.** `tools/make_region.py north_america` builds `site/north-america/index.html` from the Europe page: it swaps the blocks marked `<!--r:…-->` (title and description, header, Reading the map, What's in the air, References, footer), the region settings and the policy markers, and fails if a block is missing. The deploy workflow runs it before every deploy, and `tests/test_na.py` checks the committed page matches a fresh build.
+- **Region settings** (`tools/regions/north_america.py`): azimuthal equal-area projection centred on 97° W, 40° N; data box for the edge fade; default city; country names; source labels; which features exist (`feat`: forecast, fires, photos, health, emissions all off for now); which sources count as estimates (striped bars: Meng PM2.5 before 1998, carried-back NO₂ before 2005).
+- **Data** (`tools/build/na_export.py`): 8-bit maps per pollutant and year at 0.1° (12 MB), monitor files, 80 metro areas (`na_cities.py`: 60 US, 9 Canada, 10 Mexico, San Juan) sampled from the final maps, the 80-city averages, the share of people within the WHO level (GHSL population), and the held-out errors. Ozone and SO₂ are blank more than 250 km from a monitor.
+- **Borders**: Natural Earth 1:50m countries, US states and Canadian provinces (`tools/build/na_borders/make_topo.js`, 128 kB).
+
+Still to do for the page:
+- Ozone for Canada: NAPS hourly ozone to compute the WHO peak-season measure (the map now covers the US only).
+- Mexico monitors (SINAICA) for all pollutants; until then Mexico's PM2.5 and NO₂ are satellite-only, and its early NO₂ (before 2005) follows US monitor trends.
+- PM10 in wildfire smoke (see above).
+- Health toll (CDC WONDER, Statistics Canada, INEGI death rates), policy markers, satellite photos, the Today tab (AirNow), wildfires (FIRMS for the region), emissions (CEDS for US, CA, MX).
+- Finer detail (1 km) around cities, as for Europe.
+- Then link it from the Europe page and remove noindex.
+
 ## Stage 3: the page
 - Region settings: projection (Albers equal-area), borders, the largest ~80 metro areas, the satellite photo windows.
 - Health toll: county death rates (CDC WONDER), Statistics Canada and INEGI for Mexico, GHSL population.

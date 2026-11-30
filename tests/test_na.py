@@ -1,0 +1,36 @@
+"""North America page: built from the Europe page by tools/make_region.py and in step with it; loads without
+errors; five pollutant tabs; 80 cities; features without data (forecast, fires, photos, health) are hidden."""
+import asyncio, os, subprocess, sys, tempfile, shutil
+from playwright.async_api import async_playwright
+ROOT = os.path.join(os.path.dirname(__file__), '..'); URL = "http://localhost:8770/north-america/index.html"; R = []
+def check(name, ok): R.append((name, ok)); print(("PASS " if ok else "FAIL ") + name)
+# the committed page must equal a fresh build from the Europe page
+tmp = tempfile.mkdtemp(); shutil.copytree(os.path.join(ROOT, 'site', 'europe'), os.path.join(tmp, 'europe'), ignore=shutil.ignore_patterns('b', 'd1', 'd2', 'd3', 'tl*', 'st', 'fires'))
+subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'make_region.py'), 'north_america', tmp], check=True, capture_output=True)
+check("page is in step with the Europe page (run tools/make_region.py north_america)",
+      open(os.path.join(tmp, 'north-america', 'index.html'), encoding='utf8').read() == open(os.path.join(ROOT, 'site', 'north-america', 'index.html'), encoding='utf8').read())
+shutil.rmtree(tmp)
+async def main():
+    async with async_playwright() as p:
+        b = await p.chromium.launch()
+        for w, h in ((1280, 860), (390, 844)):
+            pg = await b.new_page(viewport={'width': w, 'height': h}); errs = []; bad = []
+            pg.on('pageerror', lambda e: errs.append(str(e)[:150])); pg.on('response', lambda r: bad.append(r.url) if r.status >= 400 and 'localhost' in r.url else None)
+            await pg.goto(URL); await pg.wait_for_timeout(4000)
+            s = await pg.evaluate("""({chips:[...document.querySelectorAll('.chip')].map(c=>c.dataset.k).join(),city:document.getElementById('cityname').textContent,
+              read:document.querySelector('.read span').textContent,hidden:['firebtn','bgsw'].map(i=>getComputedStyle(document.getElementById(i)).display).join(),
+              health:document.getElementById('health').hidden,rank:document.querySelectorAll('#list li').length,h1:document.querySelector('h1').textContent})""")
+            check(f"{w}px: no script errors", not errs)
+            check(f"{w}px: no missing files", not bad)
+            check(f"{w}px: five pollutant tabs, no forecast tab", s['chips'] == 'pm,no2,pm10,o3,so2')
+            check(f"{w}px: New York selected, 80 cities ranked", s['city'].startswith('New York') and s['rank'] == 80)
+            check(f"{w}px: city count in the stats", s['read'].startswith('80-city'))
+            check(f"{w}px: wildfire and photo buttons and health section hidden", s['hidden'] == 'none,none' and s['health'])
+            check(f"{w}px: region title", s['h1'].startswith('North America'))
+            for k in ('no2', 'o3', 'so2', 'pm10'):
+                await pg.click(f'.chip[data-k="{k}"]'); await pg.wait_for_timeout(900)
+            check(f"{w}px: every tab loads", not errs and not bad)
+            await pg.close()
+        await b.close()
+    print(f"{sum(ok for _, ok in R)}/{len(R)} checks passed")
+asyncio.run(main())

@@ -1,0 +1,105 @@
+"""North America page: region settings and the text blocks that differ from Europe.
+Used by tools/make_region.py, which builds site/north-america/index.html from site/europe/index.html."""
+
+SLUG = 'north-america'
+NAME = 'North America'
+PREVIEW = True          # noindex and a preview note until the page is finished
+
+REGION = {
+    "id": "north-america", "name": "North America", "lat0": 15, "lon0": -130,
+    "rotate": [97, -40],
+    "fit": [[-125, 49], [-124.5, 40], [-117, 32.5], [-110, 23], [-97, 16.5], [-87, 21.5], [-80.5, 25], [-70, 41.5],
+            [-64, 46], [-74, 50], [-95, 54], [-123, 54]],
+    "search": [-130, 15, -60, 60], "tl0": [-130, 60],
+    "box": [-129.9, 15.1, -60.1, 59.9],
+    "city": "New York",
+    "res": "10 km",
+    "marks": {"so2": [{"v": 20, "l": "Yearly level 20"}]},
+    "feat": {"live": False, "fires": False, "health": False, "photos": False, "emis": False},
+    "cn": {"US": "the US", "CA": "Canada", "MX": "Mexico", "PR": "Puerto Rico"},
+    "est": ["meng", "back"],
+    "src": {
+        "meng": "Reconstruction (Meng et al. 2019) joined to satellite data, station-corrected",
+        "sat": "Satellite-based estimate, station-corrected",
+        "sat25": "2024 satellite pattern, station-corrected",
+        "back": "2005 satellite pattern carried back with monitor trends, station-corrected",
+        "ratio": "PM2.5 map × PM10/PM2.5 ratio at monitors, station-corrected",
+        "mon": "Interpolated between monitors (blank far from any monitor)",
+    },
+    "srcs": {"meng": "Reconstruction", "sat": "Satellite-based", "sat25": "Satellite-based", "back": "Estimated",
+             "ratio": "Derived from PM2.5", "mon": "From monitors"},
+    "noteSome": ". Dashed line: years reconstructed before satellite data.",
+    "noteAll": "",
+    "noteNone": "",
+}
+
+HEAD = ('<title>North America’s air since 1990 · Air Maps</title>\n'
+        '<meta name="description" content="Interactive map of air pollution in the US, Canada and Mexico, 1990–2025: '
+        'PM2.5, NO₂, PM10, ozone and SO₂, from satellites and 6,000+ monitoring stations.">'
+        + ('\n<meta name="robots" content="noindex">' if PREVIEW else ''))
+
+MAST = ('<h1 class="brand"><a href="./" title="Back to the start"><span class="ttl">North America’s air since 1990</span></a></h1>\n'
+        ' <p class="intro">35 years of air quality in the US, Canada and Mexico, mapped from space and 6,000+ monitoring stations.'
+        + (' <b>Preview</b>: the maps are done; health toll, photos and the forecast are still to come.' if PREVIEW else ''))   # the page closes the </p>
+
+ICON = '<svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px" role="img" aria-label="{l}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">{p}</svg>'
+I_FS = ICON.format(l='full screen', p='<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')
+I_CMP = ICON.format(l='compare', p='<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M12 3v18"/><path d="M8 10l-2 2 2 2M16 10l2 2-2 2"/>')
+I_SH = ICON.format(l='share', p='<path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>')
+
+HOWTO = f'''<div class="howto" id="howto">
+  <h2>Reading the map</h2>
+  <div class="cols c4">
+   <p><b>Colours</b> show the yearly average: green meets the WHO guideline, then yellow, orange, red and purple as pollution rises. <b>Squares</b> are monitoring stations (US EPA and Environment Canada) and <b>dots</b> are 80 large metro areas. Hover or tap anywhere to see the value.</p>
+   <p><b>Detail</b>: the map is drawn in 10 km squares. Ozone and SO₂ come from monitors alone, so they are left blank more than 250 km from the nearest monitor, which leaves most of Mexico and northern Canada empty for those two.</p>
+   <p><b>The timeline</b>: press ▶ to play the years, or pick a year. Striped bars are years reconstructed before satellite data (PM2.5 before 1998, NO₂ before 2005).</p>
+   <p>On the map: {I_FS} full screen. Next to the timeline: {I_CMP} compare two years and {I_SH} share this view. Mexico has no monitor data here yet, so its PM2.5 and NO₂ come from satellites alone.</p>
+  </div>
+ </div>
+</div>'''
+
+POLLUTANTS = '''<h2>What's in the air</h2>
+ <p class="lede2">Five pollutants are mapped. Here is what each one is, where it comes from and why it matters for health.</p>
+ <div class="cols c4 wia">
+  <div>
+   <h3>PM2.5: fine particles</h3>
+   <p>Specks of soot, dust and droplets smaller than 2.5 thousandths of a millimetre, about thirty times thinner than a hair. In North America they come from traffic, power plants, industry, wood burning, farming and, more and more, wildfire smoke, which can push a whole year's average up across large areas (as in 2023).</p>
+   <p class="why"><b>Why it's harmful:</b> they're small enough to get deep into the lungs and into the blood. Breathing them for years raises the risk of heart attacks, strokes, lung cancer and lung disease. It's the air pollutant that causes the most early deaths.</p>
+  </div>
+  <div>
+   <h3>NO₂: nitrogen dioxide</h3>
+   <p>A gas made when fuel burns hot, above all in vehicle engines, so it's highest along busy roads and in city centres. Power plants and industry add more.</p>
+   <p class="why"><b>Why it's harmful:</b> it irritates and inflames the airways, makes asthma worse and is linked to children developing asthma. It also helps form fine particles and ozone. Because it drops off quickly away from roads, it varies street by street.</p>
+  </div>
+  <div>
+   <h3>PM10, ozone and SO₂</h3>
+   <p><b>PM10</b> is PM2.5 plus coarser dust, pollen, sea salt and wear from brakes, tyres and roads, up to 10 thousandths of a millimetre. Dry regions of the West and Mexico get a lot of wind-blown dust.</p>
+   <p><b>Ozone</b> isn't released directly: sunlight turns traffic and industry gases into it, so it peaks in summer, in sunny places and downwind of cities. The map shows the WHO's peak-season measure, the average of each day's highest 8 hours over the six worst months.</p>
+   <p><b>SO₂</b> comes from burning coal and oil that contain sulphur. Coal power plants made it a major problem in the eastern US in 1990 (acid rain); it has fallen by more than 90% since. The WHO sets only a daily level for it, so the map uses 20 µg/m³ as the yearly level, as on the Europe page.</p>
+  </div>
+  <div>
+   <h3>How much is too much</h3>
+   <p>The WHO's 2021 guidelines say yearly averages should stay below <b>5 µg/m³</b> for PM2.5 and <b>10 µg/m³</b> for NO₂ (µg/m³: micrograms, or millionths of a gram, in each cubic metre of air). There's no level known to be completely safe; those are the points where clear harm shows up in studies.</p>
+   <p>The US yearly standard for PM2.5 is 9 µg/m³ (since 2024; 12 before) and 53 ppb for NO₂ (about 100 µg/m³). Canada's 2025 standards are 8.8 µg/m³ for PM2.5 and 17 ppb for NO₂. On this map, green means a place meets the WHO guideline.</p>
+   <p>The marks on the legend's colour bar come from the same WHO guidelines. <b>AQG</b> is the guideline itself. <b>IT‑1 to IT‑4</b> are interim targets: steps towards the guideline for places still far above it. IT‑1 is the loosest (35 µg/m³ for PM2.5, 40 for NO₂) and each step after it is stricter.</p>
+  </div>
+ </div>
+'''
+
+REFS = '''<h2>References</h2>
+ <div>
+  <div>
+   <ol class="refs">
+    <li>Shen S, Li C, van Donkelaar A, Jacobs N, Wang C, Martin RV (2024). Enhancing global estimation of fine particulate matter concentrations by including geophysical a priori information in deep learning. <i>ACS ES&amp;T Air</i>. <a href="https://doi.org/10.1021/acsestair.3c00054">doi:10.1021/acsestair.3c00054</a> (satellite PM2.5, 1998–2024)</li>
+    <li>Cooper MJ, Martin RV, Hammer MS et al. (2022). Global fine-scale changes in ambient NO₂ during COVID-19 lockdowns. <i>Nature</i> 601, 380–387. <a href="https://doi.org/10.1038/s41586-021-04229-0">doi:10.1038/s41586-021-04229-0</a> (satellite NO₂, 2005–2024)</li>
+    <li>Meng J, Li C, Martin RV, van Donkelaar A, Hystad P, Brauer M (2019). Estimated long-term (1981–2016) concentrations of ambient fine particulate matter across North America from chemical transport modeling, satellite remote sensing, and ground-based measurements. <i>Environ. Sci. Technol.</i> 53, 5071–5079. <a href="https://doi.org/10.1021/acs.est.8b06875">doi:10.1021/acs.est.8b06875</a> (PM2.5, 1990–1997)</li>
+    <li>Roberts DR et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. <i>Ecography</i> 40, 913–929. <a href="https://doi.org/10.1111/ecog.02881">doi:10.1111/ecog.02881</a></li>
+    <li>World Health Organization (2021). WHO global air quality guidelines. <a href="https://www.who.int/publications/i/item/9789240034228">who.int</a></li>
+   </ol></div>
+ </div>
+'''
+
+FOOT = '''<h2>Data, sources and code</h2>
+ <p class="links"><a href="https://sites.wustl.edu/acag/datasets/">ACAG</a> · <a href="https://www.epa.gov/aqs">US EPA Air Quality System</a> · <a href="https://www.canada.ca/en/environment-climate-change/services/air-pollution/monitoring-networks-data/national-air-pollution-program.html">Canada NAPS</a> · <a href="https://ads.atmosphere.copernicus.eu/">CAMS reanalysis (tested)</a> · <a href="https://human-settlement.emergency.copernicus.eu/">GHSL population (JRC)</a> · <a href="https://www.naturalearthdata.com/">Natural Earth</a> · <a href="https://www.who.int/publications/i/item/9789240034228">WHO guidelines 2021</a> · <a href="https://github.com/hyphae-splice/europe-air-map">GitHub</a></p>
+ <p class="lic">Satellite PM2.5 and NO₂: Atmospheric Composition Analysis Group, Washington University in St. Louis (PM2.5 CC BY 4.0). PM2.5 1990–1997: Meng et al. 2019, CC BY 4.0. US monitor data: US Environmental Protection Agency, Air Quality System (public domain). Canadian monitor data: Environment and Climate Change Canada, National Air Pollution Surveillance programme, Open Government Licence – Canada. Population: GHSL (European Commission, JRC), CC BY 4.0. Contains modified Copernicus Atmosphere Monitoring Service information 2025 (used to test the ozone and SO₂ maps). Map and labels © <a href="https://carto.com/attributions">CARTO</a>, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL). Natural Earth: public domain. Place search: Photon by komoot, data © OpenStreetMap contributors (ODbL).</p>
+'''
