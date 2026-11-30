@@ -36,6 +36,10 @@ REGION = {
 HEAD = ('<title>North America’s air since 1990 · Air Maps</title>\n'
         '<meta name="description" content="Interactive map of air pollution in the US, Canada and Mexico, 1990–2025: '
         'PM2.5, NO₂, PM10, ozone and SO₂, from satellites and 6,000+ monitoring stations.">'
+        '\n<link rel="canonical" href="https://airmaps.earth/north-america/">'
+        '\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="Air Maps">'
+        '\n<meta property="og:title" content="North America’s air since 1990">'
+        '\n<meta property="og:url" content="https://airmaps.earth/north-america/">'
         + ('\n<meta name="robots" content="noindex">' if PREVIEW else ''))
 
 MAST = ('<h1 class="brand"><a href="./" title="Back to the start"><span class="ttl">North America’s air since 1990</span></a></h1>\n'

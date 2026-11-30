@@ -1,0 +1,2 @@
+# Cloudflare static assets: redirects (GitHub Pages ignores this file; site/index.html stays as a fallback there)
+/ /europe/ 302
