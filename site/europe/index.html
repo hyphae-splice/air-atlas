@@ -66,10 +66,10 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ptr);outline-of
 .foot{border-top:1px solid var(--rule)}.foot h2{font-size:18px}.foot .copy{font-size:12.5px;color:var(--mute);margin-top:14px;padding-top:10px;border-top:1px solid var(--rule)}.foot .copy a{color:inherit}.foot .lic{font-size:12.5px;line-height:1.55;color:var(--mute);max-width:1100px;margin-top:10px}.foot .lic a{color:inherit}.links{font-size:14px;line-height:2;color:var(--mute)}.links a{color:var(--ink)}
 .steps,.refs{padding-left:20px;margin:8px 0}.steps li,.refs li{margin-bottom:8px}.refs{font-size:13.5px;color:var(--mute)}.refs a{color:inherit}
 .mast{padding:0 max(3vw,14px)}.mwrap{max-width:1440px;margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.brand{margin:0;font-size:inherit;max-width:none}.brand a{color:inherit;text-decoration:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}.brand a:hover .ttl{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.brand{margin:0;font-size:inherit;max-width:none}.brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
 .kick,.yrs{font-size:13px;color:var(--mute);letter-spacing:.06em}.ttl{line-height:1}
 .mnav{display:flex;gap:18px;font-size:14px;padding-bottom:4px}.mnav a{color:var(--mute);text-decoration:none}.mnav a:hover{color:var(--ink)}
-.mast.v3{padding-top:26px}.v3 .mwrap{border-bottom:2px solid var(--ink);padding-bottom:12px}.v3 .brand a{flex-direction:column;align-items:flex-start;gap:4px}.v3 .kick{color:var(--ptr);text-transform:uppercase;font-weight:600;font-size:12px;letter-spacing:.14em}.v3 .ttl{font-size:clamp(38px,5vw,64px);font-weight:500;letter-spacing:-.045em}.v3 .yrs{font-size:15px;letter-spacing:0}
+.mast.v3{padding-top:26px}.v3 .mwrap{border-bottom:2px solid var(--ink);padding-bottom:12px}.v3 .brand{flex-direction:column;align-items:flex-start;gap:4px}.v3 .kick{color:var(--ptr);text-transform:uppercase;font-weight:600;font-size:12px;letter-spacing:.14em}.v3 .ttl{font-size:clamp(38px,5vw,64px);font-weight:500;letter-spacing:-.045em}.v3 .yrs{font-size:15px;letter-spacing:0}
 @media(max-width:600px){.mnav{gap:12px;font-size:13px}.v3 .ttl{font-size:40px}}
 .mast+.band{padding-top:12px}.mast+.band .reads{margin-top:0}.mast.v1+.band .reads,.mast.v3+.band .reads{border-top:0}
 /* the side column ends where the map column ends: the ranking list scrolls instead of leaving empty space */
@@ -111,7 +111,7 @@ details summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;alig
 .side{display:flex;flex-direction:column;gap:12px}
 .card{background:var(--panel);border-radius:6px;padding:14px}
 .card h3,.card h2{font-size:17px;line-height:1.25;margin:0}
-#cityname{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 .45em;font-size:19px}#cityname a{color:inherit;text-decoration:underline;text-decoration-color:var(--rule);text-decoration-thickness:1.5px;text-underline-offset:4px}#cityname a:hover,#cityname a:focus-visible{text-decoration-color:var(--ptr)}#cityname a::after{content:'→';display:inline-block;margin-left:.3em;font-size:.8em;color:var(--mute);transition:transform .15s}#cityname a:hover::after{transform:translateX(2px);color:var(--ptr)}#cityname .cc{font-size:13.5px;color:var(--mute);font-weight:400}
+#cityname{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 .45em;font-size:19px}#cityname a{color:inherit;text-decoration:underline;text-decoration-color:var(--rule);text-decoration-thickness:1.5px;text-underline-offset:4px}#cityname a:hover,#cityname a:focus-visible{text-decoration-color:var(--ptr)}#cityname .cc{font-size:13.5px;color:var(--mute);font-weight:400}
 .card .sub{font-size:13px;color:var(--mute)}
 #cityfig{position:relative;height:150px;margin-top:8px}
 #cityfig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -166,7 +166,7 @@ a{color:inherit;text-underline-offset:3px}
 .logo:hover{text-decoration:underline;text-underline-offset:4px}
 .regions{display:flex;gap:6px;flex:none;font-size:13.5px}
 .regions a,.regions .soon{padding:4px 12px;border-radius:999px;border:1px solid var(--rule);color:var(--mute);text-decoration:none;white-space:nowrap;line-height:1.4}
-.regions a[aria-current=page]{background:var(--ink);border-color:var(--ink);color:var(--bg)}.regions .soon{opacity:.45;cursor:default;user-select:none}
+.regions a[aria-current=page]{background:var(--ink);border-color:var(--ink);color:var(--bg)}.regions .soon{opacity:.45;cursor:default;user-select:none}.regions .no:hover{cursor:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"%3E%3Cpath d="M6 6l12 12M18 6L6 18" stroke="%23fff" stroke-width="6" stroke-linecap="round"/%3E%3Cpath d="M6 6l12 12M18 6L6 18" stroke="%23e8312f" stroke-width="3.6" stroke-linecap="round"/%3E%3C/svg%3E') 12 12, not-allowed}
 .sitebar a:focus-visible{outline:2px solid var(--ptr);outline-offset:2px}
 
 .v3 .ttl{font-size:clamp(34px,4.4vw,58px);font-weight:500;letter-spacing:-.04em}
@@ -174,6 +174,9 @@ a{color:inherit;text-underline-offset:3px}
 
 
 @media(max-width:600px){.sbw{gap:8px;height:46px}.logo{font-size:15px}
+ .regions{gap:4px;font-size:12.5px}.regions a,.regions .soon{padding:3px 9px}
+ @media(max-width:420px){.logo{font-size:13.5px;gap:6px}.logo .dot{width:11px;height:11px}.regions{font-size:12px;gap:3px}.regions a,.regions .soon{padding:3px 7px}}
+ @media(max-width:360px){.sitebar{padding:0 10px}.regions a,.regions .soon{padding:3px 6px}}
  .mast.v3{padding-top:14px}.v3 .ttl{font-size:31px}.v3 .mwrap{padding-bottom:10px}.mast .intro{font-size:14px;margin-top:6px}
  .read b{font-size:21px}.read span{font-size:12.5px;line-height:1.35;min-height:2.7em}.read{padding-top:8px}
  .ctrl{margin:12px 0 8px}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * max(3vw,14px));padding:0 max(3vw,14px);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent)}.chips::-webkit-scrollbar{display:none}.chip{flex:none}
@@ -225,11 +228,11 @@ html.fs-lock,html.fs-lock body{overflow:hidden}
 <body>
 <header class="sitebar" id="sitebar"><div class="sbw">
  <a class="logo" href="/"><span class="dot" aria-hidden="true"></span>airmaps.earth</a>
- <nav class="regions" aria-label="Regions"><a href="/europe/" aria-current="page">Europe</a><span class="soon" aria-disabled="true" title="North America is on its way">North America</span></nav>
+ <nav class="regions" aria-label="Regions"><a href="/europe/" aria-current="page">Europe</a><span class="soon" aria-disabled="true" title="North America is on its way">North America</span><span class="soon no" aria-disabled="true" title="Asia isn’t available yet">Asia</span></nav>
 </div></header>
 <main id="main">
 <div class="mast v3" id="mast"><div class="mwrap">
- <!--r:mast--><h1 class="brand"><a href="./" title="Back to the start"><span class="ttl">Europe’s air since 1990</span></a></h1>
+ <!--r:mast--><h1 class="brand"><span class="ttl">Europe’s air since 1990</span></h1>
  <p class="intro">35 years of air quality, mapped from space and 5,000+ monitoring stations.<!--/r:mast--></p>
 </div></div>
 <section class="band" id="explore"><div class="wrap">
@@ -512,10 +515,13 @@ function buildLook(){RS=zoomT.k>=10?1:0.5;const w=Math.ceil(W*RS),h=Math.ceil(H*
  const {lo,la}=gridInvert(p,w,h,RS),fd=new Float32Array(w*h),cl=v=>v<0?0:v>1?1:v;
  for(let i=0,n=w*h;i<n;i++){const x=lo[i];if(x!==x)continue;const y=la[i];fd[i]=cl((BOX[2]-x)/1.6)*cl((BOX[3]-y)/1.2)*cl((y-BOX[1])/0.8)*cl((x-BOX[0])/1.2)}
  const gp=d3.geoPath(p);look={w,h,lo,la,fd,borderP:new Path2D(gp(border)||''),landP:new Path2D(gp(land)||'')};buildBack()}
+const OID=new WeakMap();let OIDN=0,RK='';const oid=o=>{if(!o||typeof o!=='object')return String(o);let v=OID.get(o);if(!v){v=++OIDN;OID.set(o,v)}return v};
 function raster(){const {w,h,lo,la,fd}=look,d=img.data,L=lut[ind];if(!L)return;
  let A,B=null,t=0;if(tween&&ind!=='live'&&BASE[ind][tween.a]&&BASE[ind][tween.b]){A=[BASE[ind][tween.a]];B=BASE[ind][tween.b];t=tween.t}else A=sourcesFor(tween?(tween.t<.5?tween.a:tween.b):frame);
  const LV=level(),L2=LV>=2,tiles={},cg=[];if(LV===3){for(const [i,g] of d3Visible()){if(D3[i])cg.push(D3[i]);else needD3(g.a)}}if(L2){for(const tid of visibleTiles()){const g=D2[ind+'_'+tid];if(g)tiles[tid]=g;else needD2(ind,tid)}}
  const tsz=M.d2.tile,AF=zoomT.k<=3?1:Math.max(.62,1-(zoomT.k-3)*.042);  /* let streets show through when zoomed in */
+ /* same inputs as last time (look, layer, frame, loaded grids): the canvas already holds this picture */
+ const rk=[oid(look),oid(img),ind,frame,tween?`${tween.a}-${tween.b}-${tween.t}`:'',LV,Object.keys(tiles).map(k=>k+':'+oid(tiles[k])).join('.'),cg.map(oid).join('.'),A.map(oid).join('.'),oid(B),AF.toFixed(3),oid(L)].join('|');if(rk===RK)return;RK=rk;
  for(let i=0,n=w*h;i<n;i++){const x=lo[i];if(x!==x){d[i*4+3]=0;continue}const y=la[i];let q=0;
   let q3=0,ew=0;for(let c=0;c<cg.length&&!q3;c++){const G=cg[c],gx=(x-G.lon0)/G.dx,gy=(y-G.lat0)/G.d;if(gx<0||gy<0||gx>G.nx-1||gy>G.ny-1)continue;q3=sampleQ(G,x,y);ew=Math.min(1,Math.min(gx,gy,G.nx-1-gx,G.ny-1-gy)/40);ew=ew*ew*(3-2*ew)}
   if(L2&&!(q3&&ew>=1)){const g=tiles[Math.floor((y-RG.lat0)/tsz)+'_'+Math.floor((x-RG.lon0)/tsz)];if(g)q=sampleQ(g,x,y)}
@@ -537,7 +543,7 @@ function tlLoad(y,full){const key=y+(full?'f':'s');if(TL.busy[key]||TL.q[y]==='f
 function tlPreloadAll(){return Promise.all(M.tl.map(y=>tlLoad(y,false)))}
 /* detail tiles (1 km Europe, ~30 m city windows), loaded on demand */
 function tileImg(url){let t=TL.tile.get(url);if(t){TL.tile.delete(url);TL.tile.set(url,t);return t.ok?t.im:null}
- const im=new Image();im.decoding='async';t={im,ok:false};TL.tile.set(url,t);im.onload=()=>{t.ok=true;TL.back.clear();if(!playing)draw()};im.onerror=()=>{t.err=true;TL.back.clear();if(!playing)draw()};im.src=url;
+ const im=new Image();im.decoding='async';t={im,ok:false};TL.tile.set(url,t);im.onload=()=>{t.ok=true;TL.back.clear();if(!playing)drawSoon()};im.onerror=()=>{t.err=true;TL.back.clear();if(!playing)draw()};im.src=url;
  while(TL.tile.size>36){const k=TL.tile.keys().next().value;TL.tile.delete(k)}return null}
 /* screen mesh: every 48 px, inverse-projected once per view */
 function buildBack(){if(!(W>0&&H>0))return;const S=48,nx=Math.ceil(W/S)+1,ny=Math.ceil(H/S)+1,p=curProj(),lo=new Float64Array(nx*ny),la=new Float64Array(nx*ny),X=new Float32Array(nx),Y=new Float32Array(ny);
@@ -584,9 +590,12 @@ const CARTO_KEY='cb1_5h9h_1_e4e7efc82f5afd211a128aad',LBL={tile:new Map(),cv:nul
 let BG='sat';try{const v=localStorage.getItem('bg');if(v==='std'||v==='light'||v==='dark'||v==='map')BG='std'}catch(e){}if(!FEAT.photos)BG='std';
 const DARK=matchMedia('(prefers-color-scheme: dark)'),BGD=()=>BG==='std'&&DARK.matches;
 function lblTile(z,x,y,st){const u=`https://basemaps.cartocdn.com/${st||'rastertiles/voyager_only_labels'}/${z}/${x}/${y}${DPR>1?'@2x':''}.png?key=${CARTO_KEY}`;let t=LBL.tile.get(u);if(t)return t.ok?t.im:null;
- const im=new Image();t={im,ok:false};LBL.tile.set(u,t);im.onload=()=>{t.ok=true;LBL.loads++;LBL.key='';BASEL.key='';if(!playing||BG!=='sat')draw()};im.onerror=()=>{LBL.fails++};im.src=u;
+ const im=new Image();t={im,ok:false};LBL.tile.set(u,t);im.onload=()=>{t.ok=true;LBL.loads++;LBL.key='';BASEL.key='';if(!playing||BG!=='sat')drawSoon()};im.onerror=()=>{LBL.fails++};im.src=u;
  while(LBL.tile.size>260)LBL.tile.delete(LBL.tile.keys().next().value);return null}
-function labelsLayer(){if(zoomT.k<5||playing)return null;return cartoLayer(BG==='sat'?'rastertiles/voyager_only_labels':BGD()?'dark_only_labels':'light_only_labels',LBL)}
+let DRQ=0;function drawSoon(){if(!DRQ)DRQ=requestAnimationFrame(()=>{DRQ=0;draw()})}
+/* open the connection to the label server while the person is still zooming in, so the first tiles don't wait for it */
+let LPRE=false;function lblPreconnect(){if(LPRE||zoomT.k<3)return;LPRE=true;const l=document.createElement('link');l.rel='preconnect';l.href='https://basemaps.cartocdn.com';document.head.appendChild(l)}
+function labelsLayer(){lblPreconnect();if(zoomT.k<5||playing)return null;return cartoLayer(BG==='sat'?'rastertiles/voyager_only_labels':BGD()?'dark_only_labels':'light_only_labels',LBL)}
 function baseMapLayer(){return cartoLayer(BGD()?'dark_nolabels':'light_nolabels',BASEL)}
 function cartoLayer(st,C){if(!TL.look||(LBL.fails>6&&!LBL.loads))return null;const b=viewBox();if(!b)return null;
  const p=curProj(),a=p.invert([W/2-50,H/2]),c=p.invert([W/2+50,H/2]);if(!a||!c)return null;const z=Math.max(4,Math.min(16,Math.round(Math.log2(100/Math.abs(c[0]-a[0])*360/256))));
@@ -649,12 +658,12 @@ async function findPlaces(){const q=$('q').value.trim(),el=$('places');if(q.leng
 function scale(){const s=$('scalesvg'),Wd=s.clientWidth,Hd=s.clientHeight,fs=framesOf(ind),ser=euSeries(ind),P=IND[ind];if(!Wd)return;
  const pols=polsFor(ind),x=d3.scaleBand().domain(fs).range([0,Wd]).paddingInner(ind==='live'?.3:.18),top=22,bot=Hd-(pols.length?44:24),mx=Math.max(d3.max(ser)*1.08,1),yS=v=>bot-(v/mx)*(bot-top);
  let h=`<defs><pattern id="hat" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="rgba(0,0,0,.35)" stroke-width="2"/></pattern></defs>`;
- for(const t of P.who){if(t.v<mx)h+=`<line x1="0" x2="${Wd}" y1="${yS(t.v)}" y2="${yS(t.v)}" stroke="var(--rule)" stroke-dasharray="2 3"/>`+(Wd<700||P.aqi||P.live?'':`<text x="2" y="${yS(t.v)-3}" font-size="11" fill="var(--mute)">${esc(t.l)}</text>`)}
+ let gl='';for(const t of P.who){if(t.v<mx){h+=`<line x1="0" x2="${Wd}" y1="${yS(t.v)}" y2="${yS(t.v)}" stroke="var(--rule)" stroke-dasharray="2 3"/>`;if(!(Wd<700||P.aqi||P.live))gl+=`<text x="3" y="${yS(t.v)-3}" font-size="11" fill="var(--mute)" stroke="var(--panel)" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${esc(t.l)}</text>`}}
  const isM=f=>ind!=='live'&&(ind==='aqi'?EST.has(M.lsrc.pm[M.years.indexOf(f)]):EST.has(M.lsrc[ind][M.years.indexOf(f)]));
  fs.forEach((f,i)=>{const c=colorFor(ind,ser[i]),bx=x(f),bw=x.bandwidth();h+=`<rect x="${bx}" y="${yS(ser[i])}" width="${bw}" height="${bot-yS(ser[i])}" fill="${c}"/>`;if(isM(f))h+=`<rect x="${bx}" y="${yS(ser[i])}" width="${bw}" height="${bot-yS(ser[i])}" fill="url(#hat)"/>`});
  if(ind==='live')fs.forEach(f=>{h+=`<text x="${x(f)+x.bandwidth()/2}" y="${bot+18}" text-anchor="middle" font-size="12" fill="var(--ink)">${esc(frameLabel('live',f,Wd<520))}</text>`});
  else{const step=Wd<520?10:5;fs.forEach(f=>{if(f%step===0)h+=`<line x1="${x(f)+x.bandwidth()/2}" x2="${x(f)+x.bandwidth()/2}" y1="${bot}" y2="${bot+5}" stroke="var(--ink)"/><text x="${x(f)+x.bandwidth()/2}" y="${bot+18}" text-anchor="middle" font-size="12" fill="var(--ink)">${f}</text>`})}
- h+=`<line x1="0" x2="${Wd}" y1="${bot}" y2="${bot}" stroke="var(--ink)"/>`;const px=x(frame)+x.bandwidth()/2,ev=euMean(ind,frame);
+ h+=gl+`<line x1="0" x2="${Wd}" y1="${bot}" y2="${bot}" stroke="var(--ink)"/>`;const px=x(frame)+x.bandwidth()/2,ev=euMean(ind,frame);
  h+=`<line x1="${px}" x2="${px}" y1="2" y2="${bot+4}" stroke="#ff4f00" stroke-width="2"/><circle cx="${px}" cy="${yS(ev)}" r="4.5" fill="#ff4f00"/><text x="${px>Wd-130?px-7:px+7}" y="12" text-anchor="${px>Wd-130?'end':'start'}" font-size="12.5" font-weight="600" fill="#ff4f00">${esc(frameLabel(ind,frame))}: ${fmt(ev,ind)}${IND[ind].unit?' '+IND[ind].unit:''}</text>`;
  if(pols.length){const yy=bot+33,cnt={};pols.forEach(p=>{const k=p.y,o=(cnt[k]=(cnt[k]||0)+1)-1,tot=pols.filter(q=>q.y===k).length,cx=x(k)+x.bandwidth()/2+(o-(tot-1)/2)*13,on=PSEL===p;h+=`<g class="pk" data-p="${POLS.indexOf(p)}" tabindex="0" role="button" aria-label="${esc(p.y+': '+p.t)}"><title>${esc(p.y+': '+p.t)}</title><circle cx="${cx}" cy="${yy}" r="12" fill="transparent"/><path d="M${cx} ${yy-6.5}L${cx+6.5} ${yy}L${cx} ${yy+6.5}L${cx-6.5} ${yy}Z" fill="${on?'#ff4f00':'var(--ink)'}" stroke="var(--panel)" stroke-width="1.5"/></g>`})}
  s.innerHTML=h;s._fs=fs;const sc=$('yr');sc.setAttribute('aria-label',ind==='live'?'Day':'Year');sc.setAttribute('aria-valuemin',0);sc.setAttribute('aria-valuemax',fs.length-1);sc.setAttribute('aria-valuenow',fs.indexOf(frame));sc.setAttribute('aria-valuetext',frameLabel(ind,frame))}
@@ -812,7 +821,7 @@ async function init(){
  $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setInd(b.dataset.k)});
  aqiTable();
  const hs=readHash();sel=(hs&&hs.c)||M.cities.find(c=>c.n===(RG.city||'London'))||M.cities[0];
- const zb=d3.zoom().scaleExtent([1,400]).filter(e=>(!e.ctrlKey||e.type==='wheel')&&!e.button&&(e.target===cv||e.target===box)).on('start',e=>{const t=e.sourceEvent&&e.sourceEvent.type;if(t){stopGlide();VS.length=0;VS.k=zoomT.k}if(t==='mousedown'||t==='touchstart'||t==='pointerdown')dragging=true}).on('zoom',e=>{zoomT=e.transform;gesturing=true;const se=e.sourceEvent;if(se&&/move/.test(se.type)){VS.push([performance.now(),zoomT.x,zoomT.y,zoomT.k]);if(VS.length>6)VS.shift()}underT();const s=zoomT.k/rz.k;cv.style.transformOrigin='0 0';cv.style.transform=`translate(${zoomT.x-s*rz.x}px,${zoomT.y-s*rz.y}px) scale(${s})`;tip.style.display='none';
+ const zb=d3.zoom().scaleExtent([1,400]).filter(e=>(!e.ctrlKey||e.type==='wheel')&&!e.button&&(e.target===cv||e.target===box)).on('start',e=>{const t=e.sourceEvent&&e.sourceEvent.type;if(t){stopGlide();VS.length=0;VS.k=zoomT.k}if(t==='mousedown'||t==='touchstart'||t==='pointerdown')dragging=true}).on('zoom',e=>{zoomT=e.transform;gesturing=true;lblPreconnect();const se=e.sourceEvent;if(se&&/move/.test(se.type)){VS.push([performance.now(),zoomT.x,zoomT.y,zoomT.k]);if(VS.length>6)VS.shift()}underT();const s=zoomT.k/rz.k;cv.style.transformOrigin='0 0';cv.style.transform=`translate(${zoomT.x-s*rz.x}px,${zoomT.y-s*rz.y}px) scale(${s})`;tip.style.display='none';
   clearTimeout(zb._t);if(!dragging&&!GL)zb._t=setTimeout(settle,e.sourceEvent&&e.sourceEvent.type==='wheel'?160:60)}).on('end',e=>{dragging=false;clearTimeout(zb._t);if(GL)return;if(e.sourceEvent&&startGlide())return;zb._t=setTimeout(settle,30)});
  /* glide: after a quick drag the map keeps moving and eases to a stop (about 1/3 s), as on phones */
  let GL=0;const VS=[];const RM=matchMedia('(prefers-reduced-motion: reduce)');
@@ -879,7 +888,7 @@ async function init(){
  if(FEAT.live){idle(()=>loadOfficial(),4000);idle(()=>loadLive().then(()=>{if(ind!=='live')readouts()}).catch(()=>{}),6000)}
  const hsec=FEAT.health?$('health'):null;if(!FEAT.health){const h=$('health');if(h)h.hidden=true}if(!hsec){}else if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();loadHealth()}},{rootMargin:'800px 0px'});io.observe(hsec)}else idle(()=>loadHealth(),5000);
 }
-if(/[?&]debug/.test(location.search))window.__dbg={stdata:k=>ST[k],st:()=>({ready,look:!!look,k:zoomT.k,playing,miss:TL.miss||0,tf:cv.style.transform,ind,frame}),buildLook,draw,play,setFrame,pols:()=>POLS,openPol,fires:()=>({FIREY,FIREH,FIREN})};
+if(/[?&]debug/.test(location.search))window.__dbg={zk:()=>zoomT.k,stdata:k=>ST[k],lbl:()=>({loads:LBL.loads,fails:LBL.fails,size:LBL.tile.size,key:LBL.key!==""}),lblCost:n=>{const t=performance.now();for(let i=0;i<n;i++){LBL.key="";labelsLayer()}return (performance.now()-t)/n},look:()=>TL.look.w+"x"+TL.look.h,st:()=>({gesturing,lid:TL.lid,under:UNDER,ready,look:!!look,k:zoomT.k,playing,miss:TL.miss||0,tf:cv.style.transform,ind,frame}),buildLook,draw,play,setFrame,pols:()=>POLS,openPol,fires:()=>({FIREY,FIREH,FIREN})};
 init().catch(err=>showLoad('Could not load the data files: '+err.message));
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }

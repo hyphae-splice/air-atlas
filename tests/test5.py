@@ -70,7 +70,7 @@ async def run():
         res = await pg.text_content("#res"); h = await pg.evaluate("location.hash")
         check("ranked city click zooms the map to it", "zoom in" not in res and h.endswith("madrid"), f"{res} {h}")
         await pg.fill("#q", ""); 
-        check("title banner links to the start page", (await pg.get_attribute("h1.brand a", "href")) == "./")
+        check("title is plain text; region buttons do the navigation", await pg.evaluate("!document.querySelector('h1.brand a') && document.querySelectorAll('.regions a, .regions .soon').length===3 && !!document.querySelector('.regions .no')"))
         check("old copy button gone; share button present", await pg.locator("#copydata").count() == 0 and await pg.locator("#sharebtn").count() == 1)
         check("accuracy section removed", await pg.locator("#valtable").count() == 0)
         check("footer links always visible", await pg.is_visible("footer .links a"))

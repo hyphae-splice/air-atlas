@@ -47,7 +47,7 @@ HEAD = ('<title>North America’s air since 1990 · Air Maps</title>\n'
         '\n<meta property="og:url" content="https://airmaps.earth/north-america/">'
         + ('\n<meta name="robots" content="noindex">' if PREVIEW else ''))
 
-MAST = ('<h1 class="brand"><a href="./" title="Back to the start"><span class="ttl">North America’s air since 1990</span></a></h1>\n'
+MAST = ('<h1 class="brand"><span class="ttl">North America’s air since 1990</span></h1>\n'
         ' <p class="intro">35 years of air quality in the US, Canada and Mexico, mapped from space and 6,000+ monitoring stations.'
         + (' <b>Preview</b>: the maps are done; health toll, photos and the forecast are still to come.' if PREVIEW else ''))   # the page closes the </p>
 
@@ -83,12 +83,12 @@ POLLUTANTS = '''<h2>What's in the air</h2>
    <h3>PM10, ozone and SO₂</h3>
    <p><b>PM10</b> is PM2.5 plus coarser dust, pollen, sea salt and wear from brakes, tyres and roads, up to 10 thousandths of a millimetre. Dry regions of the West and Mexico get a lot of wind-blown dust.</p>
    <p><b>Ozone</b> isn't released directly: sunlight turns traffic and industry gases into it, so it peaks in summer, in sunny places and downwind of cities. The map shows the WHO's peak-season measure, the average of each day's highest 8 hours over the six worst months.</p>
-   <p><b>SO₂</b> comes from burning coal and oil that contain sulphur. Coal power plants made it a major problem in the eastern US in 1990 (acid rain); it has fallen by more than 90% since. The WHO sets only a daily level for it, so the map uses 20 µg/m³ as the yearly level, as on the Europe page.</p>
+   <p><b>SO₂</b> comes from burning coal and oil that contain sulphur. Coal power plants made it a major problem in the eastern US in 1990 (acid rain); it has fallen by more than 90% since. The WHO sets only a daily level for it (40 µg/m³), so the map uses 20 µg/m³ as its yearly level, as on the Europe page.</p>
   </div>
   <div>
    <h3>How much is too much</h3>
    <p>The WHO's 2021 guidelines say yearly averages should stay below <b>5 µg/m³</b> for PM2.5 and <b>10 µg/m³</b> for NO₂ (µg/m³: micrograms, or millionths of a gram, in each cubic metre of air). There's no level known to be completely safe; those are the points where clear harm shows up in studies.</p>
-   <p>The US yearly standard for PM2.5 is 9 µg/m³ (since 2024; 12 before) and 53 ppb for NO₂ (about 100 µg/m³). Canada's 2025 standards are 8.8 µg/m³ for PM2.5 and 17 ppb for NO₂. On this map, green means a place meets the WHO guideline.</p>
+   <p>The US yearly standard for PM2.5 is 9 µg/m³ (since 2024; 12 before) and 53 ppb for NO₂ (about 100 µg/m³). Canada's 2025 standards are 8.8 µg/m³ for PM2.5 and 17 ppb for NO₂. On this map, green means a place meets the WHO guideline; the black mark on the legend shows the US standard.</p>
    <p>The marks on the legend's colour bar come from the same WHO guidelines. <b>AQG</b> is the guideline itself. <b>IT‑1 to IT‑4</b> are interim targets: steps towards the guideline for places still far above it. IT‑1 is the loosest (35 µg/m³ for PM2.5, 40 for NO₂) and each step after it is stricter.</p>
   </div>
  </div>
