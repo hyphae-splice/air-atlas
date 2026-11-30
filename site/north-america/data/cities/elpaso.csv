@@ -1,37 +1,37 @@
-city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years
-El Paso,US,31.762,-106.485,1990,10.5,reconstruction,55.3,estimated,37.0,derived from pm2.5,91.0,from monitors,45.4,from monitors,0.54
-El Paso,US,31.762,-106.485,1991,9.7,reconstruction,57.1,estimated,35.3,derived from pm2.5,88.5,from monitors,42.2,from monitors,0.46
-El Paso,US,31.762,-106.485,1992,9.1,reconstruction,56.1,estimated,37.6,derived from pm2.5,84.7,from monitors,38.1,from monitors,0.4
-El Paso,US,31.762,-106.485,1993,8.9,reconstruction,58.8,estimated,29.7,derived from pm2.5,81.9,from monitors,30.7,from monitors,0.38
-El Paso,US,31.762,-106.485,1994,9.2,reconstruction,63.3,estimated,32.9,derived from pm2.5,96.3,from monitors,21.7,from monitors,0.41
-El Paso,US,31.762,-106.485,1995,8.6,reconstruction,48.9,estimated,35.6,derived from pm2.5,102.0,from monitors,12.8,from monitors,0.35
-El Paso,US,31.762,-106.485,1996,9.1,reconstruction,31.3,estimated,42.2,derived from pm2.5,100.5,from monitors,13.3,from monitors,0.4
-El Paso,US,31.762,-106.485,1997,8.5,reconstruction,47.1,estimated,32.1,derived from pm2.5,100.5,from monitors,11.3,from monitors,0.34
-El Paso,US,31.762,-106.485,1998,10.4,satellite-based,52.8,estimated,34.8,derived from pm2.5,102.8,from monitors,12.7,from monitors,0.53
-El Paso,US,31.762,-106.485,1999,10.2,satellite-based,55.5,estimated,41.5,derived from pm2.5,97.4,from monitors,6.3,from monitors,0.51
-El Paso,US,31.762,-106.485,2000,9.5,satellite-based,51.3,estimated,38.2,derived from pm2.5,109.0,from monitors,5.2,from monitors,0.44
-El Paso,US,31.762,-106.485,2001,9.4,satellite-based,43.7,estimated,31.7,derived from pm2.5,105.8,from monitors,4.2,from monitors,0.43
-El Paso,US,31.762,-106.485,2002,10.5,satellite-based,50.2,estimated,45.0,derived from pm2.5,108.0,from monitors,4.0,from monitors,0.54
-El Paso,US,31.762,-106.485,2003,10.8,satellite-based,48.6,estimated,53.0,derived from pm2.5,103.8,from monitors,3.8,from monitors,0.57
-El Paso,US,31.762,-106.485,2004,8.6,satellite-based,36.2,estimated,39.5,derived from pm2.5,96.2,from monitors,3.7,from monitors,0.35
-El Paso,US,31.762,-106.485,2005,9.4,satellite-based,47.4,satellite-based,39.5,derived from pm2.5,100.2,from monitors,3.5,from monitors,0.43
-El Paso,US,31.762,-106.485,2006,9.4,satellite-based,47.8,satellite-based,42.2,derived from pm2.5,101.4,from monitors,3.2,from monitors,0.43
-El Paso,US,31.762,-106.485,2007,8.8,satellite-based,46.4,satellite-based,40.9,derived from pm2.5,99.8,from monitors,2.5,from monitors,0.37
-El Paso,US,31.762,-106.485,2008,9.6,satellite-based,46.1,satellite-based,43.9,derived from pm2.5,97.5,from monitors,2.6,from monitors,0.45
-El Paso,US,31.762,-106.485,2009,8.2,satellite-based,44.5,satellite-based,33.8,derived from pm2.5,94.4,from monitors,1.8,from monitors,0.31
-El Paso,US,31.762,-106.485,2010,7.7,satellite-based,38.8,satellite-based,36.2,derived from pm2.5,96.8,from monitors,1.7,from monitors,0.26
-El Paso,US,31.762,-106.485,2011,9.6,satellite-based,34.2,satellite-based,44.4,derived from pm2.5,100.9,from monitors,1.8,from monitors,0.45
-El Paso,US,31.762,-106.485,2012,9.4,satellite-based,41.6,satellite-based,40.5,derived from pm2.5,101.7,from monitors,1.6,from monitors,0.43
-El Paso,US,31.762,-106.485,2013,9.6,satellite-based,37.3,satellite-based,59.3,derived from pm2.5,95.2,from monitors,1.5,from monitors,0.45
-El Paso,US,31.762,-106.485,2014,8.4,satellite-based,33.4,satellite-based,39.7,derived from pm2.5,96.2,from monitors,1.6,from monitors,0.33
-El Paso,US,31.762,-106.485,2015,7.9,satellite-based,36.5,satellite-based,32.0,derived from pm2.5,101.2,from monitors,1.6,from monitors,0.28
-El Paso,US,31.762,-106.485,2016,8.3,satellite-based,31.4,satellite-based,33.6,derived from pm2.5,100.8,from monitors,1.5,from monitors,0.32
-El Paso,US,31.762,-106.485,2017,8.9,satellite-based,36.2,satellite-based,32.9,derived from pm2.5,103.6,from monitors,1.5,from monitors,0.38
-El Paso,US,31.762,-106.485,2018,8.3,satellite-based,37.9,satellite-based,32.4,derived from pm2.5,108.3,from monitors,,,0.32
-El Paso,US,31.762,-106.485,2019,8.4,satellite-based,26.2,satellite-based,34.8,derived from pm2.5,104.3,from monitors,,,0.33
-El Paso,US,31.762,-106.485,2020,8.6,satellite-based,33.0,satellite-based,38.0,derived from pm2.5,105.9,from monitors,1.2,from monitors,0.35
-El Paso,US,31.762,-106.485,2021,9.4,satellite-based,37.6,satellite-based,42.3,derived from pm2.5,102.9,from monitors,,,0.43
-El Paso,US,31.762,-106.485,2022,8.5,satellite-based,33.8,satellite-based,37.3,derived from pm2.5,101.9,from monitors,1.2,from monitors,0.34
-El Paso,US,31.762,-106.485,2023,9.0,satellite-based,36.2,satellite-based,36.5,derived from pm2.5,103.0,from monitors,1.5,from monitors,0.39
-El Paso,US,31.762,-106.485,2024,10.3,satellite-based,32.7,satellite-based,55.2,derived from pm2.5,105.6,from monitors,1.2,from monitors,0.52
-El Paso,US,31.762,-106.485,2025,12.9,satellite-based,31.8,satellite-based,81.4,derived from pm2.5,99.7,from monitors,1.3,from monitors,0.77
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
+El Paso,US,31.762,-106.485,1990,10.5,reconstruction,55.3,estimated,37.0,derived from pm2.5,91.0,from monitors,45.4,from monitors,0.54,884507,197,150,220,464,238,885
+El Paso,US,31.762,-106.485,1991,9.7,reconstruction,57.1,estimated,35.3,derived from pm2.5,88.5,from monitors,42.2,from monitors,0.46,896406,163,124,182,489,251,932
+El Paso,US,31.762,-106.485,1992,9.1,reconstruction,56.1,estimated,37.6,derived from pm2.5,84.7,from monitors,38.1,from monitors,0.4,908924,136,103,152,479,246,914
+El Paso,US,31.762,-106.485,1993,8.9,reconstruction,58.8,estimated,29.7,derived from pm2.5,81.9,from monitors,30.7,from monitors,0.38,920990,133,101,149,533,273,1014
+El Paso,US,31.762,-106.485,1994,9.2,reconstruction,63.3,estimated,32.9,derived from pm2.5,96.3,from monitors,21.7,from monitors,0.41,932353,161,123,181,588,302,1115
+El Paso,US,31.762,-106.485,1995,8.6,reconstruction,48.9,estimated,35.6,derived from pm2.5,102.0,from monitors,12.8,from monitors,0.35,943522,127,96,142,434,222,833
+El Paso,US,31.762,-106.485,1996,9.1,reconstruction,31.3,estimated,42.2,derived from pm2.5,100.5,from monitors,13.3,from monitors,0.4,954563,177,135,198,237,120,462
+El Paso,US,31.762,-106.485,1997,8.5,reconstruction,47.1,estimated,32.1,derived from pm2.5,100.5,from monitors,11.3,from monitors,0.34,966125,140,106,157,418,213,803
+El Paso,US,31.762,-106.485,1998,10.4,satellite-based,52.8,estimated,34.8,derived from pm2.5,102.8,from monitors,12.7,from monitors,0.53,977453,224,170,251,485,248,928
+El Paso,US,31.762,-106.485,1999,10.2,satellite-based,55.5,estimated,41.5,derived from pm2.5,97.4,from monitors,6.3,from monitors,0.51,988742,276,210,308,520,267,993
+El Paso,US,31.762,-106.485,2000,9.5,satellite-based,51.3,estimated,38.2,derived from pm2.5,109.0,from monitors,5.2,from monitors,0.44,999806,220,167,246,471,241,902
+El Paso,US,31.762,-106.485,2001,9.4,satellite-based,43.7,estimated,31.7,derived from pm2.5,105.8,from monitors,4.2,from monitors,0.43,1009751,215,163,240,386,197,744
+El Paso,US,31.762,-106.485,2002,10.5,satellite-based,50.2,estimated,45.0,derived from pm2.5,108.0,from monitors,4.0,from monitors,0.54,1019163,249,190,279,469,240,899
+El Paso,US,31.762,-106.485,2003,10.8,satellite-based,48.6,estimated,53.0,derived from pm2.5,103.8,from monitors,3.8,from monitors,0.57,1027960,271,206,302,447,228,857
+El Paso,US,31.762,-106.485,2004,8.6,satellite-based,36.2,estimated,39.5,derived from pm2.5,96.2,from monitors,3.7,from monitors,0.35,1037518,160,121,179,296,150,573
+El Paso,US,31.762,-106.485,2005,9.4,satellite-based,47.4,satellite-based,39.5,derived from pm2.5,100.2,from monitors,3.5,from monitors,0.43,1047125,185,141,207,436,222,837
+El Paso,US,31.762,-106.485,2006,9.4,satellite-based,47.8,satellite-based,42.2,derived from pm2.5,101.4,from monitors,3.2,from monitors,0.43,1057271,192,146,214,435,222,834
+El Paso,US,31.762,-106.485,2007,8.8,satellite-based,46.4,satellite-based,40.9,derived from pm2.5,99.8,from monitors,2.5,from monitors,0.37,1067374,154,117,172,412,210,792
+El Paso,US,31.762,-106.485,2008,9.6,satellite-based,46.1,satellite-based,43.9,derived from pm2.5,97.5,from monitors,2.6,from monitors,0.45,1077518,203,154,227,429,219,825
+El Paso,US,31.762,-106.485,2009,8.2,satellite-based,44.5,satellite-based,33.8,derived from pm2.5,94.4,from monitors,1.8,from monitors,0.31,1087006,132,100,147,388,198,748
+El Paso,US,31.762,-106.485,2010,7.7,satellite-based,38.8,satellite-based,36.2,derived from pm2.5,96.8,from monitors,1.7,from monitors,0.26,1096242,98,74,110,337,171,651
+El Paso,US,31.762,-106.485,2011,9.6,satellite-based,34.2,satellite-based,44.4,derived from pm2.5,100.9,from monitors,1.8,from monitors,0.45,1104963,222,168,248,290,147,564
+El Paso,US,31.762,-106.485,2012,9.4,satellite-based,41.6,satellite-based,40.5,derived from pm2.5,101.7,from monitors,1.6,from monitors,0.43,1113820,230,175,257,380,193,733
+El Paso,US,31.762,-106.485,2013,9.6,satellite-based,37.3,satellite-based,59.3,derived from pm2.5,95.2,from monitors,1.5,from monitors,0.45,1122279,221,168,247,343,174,663
+El Paso,US,31.762,-106.485,2014,8.4,satellite-based,33.4,satellite-based,39.7,derived from pm2.5,96.2,from monitors,1.6,from monitors,0.33,1131248,166,126,186,296,150,576
+El Paso,US,31.762,-106.485,2015,7.9,satellite-based,36.5,satellite-based,32.0,derived from pm2.5,101.2,from monitors,1.6,from monitors,0.28,1140311,127,97,143,346,176,670
+El Paso,US,31.762,-106.485,2016,8.3,satellite-based,31.4,satellite-based,33.6,derived from pm2.5,100.8,from monitors,1.5,from monitors,0.32,1149304,162,123,181,277,140,539
+El Paso,US,31.762,-106.485,2017,8.9,satellite-based,36.2,satellite-based,32.9,derived from pm2.5,103.6,from monitors,1.5,from monitors,0.38,1157296,202,154,226,343,174,666
+El Paso,US,31.762,-106.485,2018,8.3,satellite-based,37.9,satellite-based,32.4,derived from pm2.5,108.3,from monitors,,,0.32,1164102,180,137,202,391,199,757
+El Paso,US,31.762,-106.485,2019,8.4,satellite-based,26.2,satellite-based,34.8,derived from pm2.5,104.3,from monitors,,,0.33,1170114,171,129,191,221,112,431
+El Paso,US,31.762,-106.485,2020,8.6,satellite-based,33.0,satellite-based,38.0,derived from pm2.5,105.9,from monitors,1.2,from monitors,0.35,1174904,234,178,262,386,196,751
+El Paso,US,31.762,-106.485,2021,9.4,satellite-based,37.6,satellite-based,42.3,derived from pm2.5,102.9,from monitors,,,0.43,1176754,298,227,333,491,250,950
+El Paso,US,31.762,-106.485,2022,8.5,satellite-based,33.8,satellite-based,37.3,derived from pm2.5,101.9,from monitors,1.2,from monitors,0.34,1183473,217,165,243,409,208,793
+El Paso,US,31.762,-106.485,2023,9.0,satellite-based,36.2,satellite-based,36.5,derived from pm2.5,103.0,from monitors,1.5,from monitors,0.39,1193248,209,159,234,414,210,801
+El Paso,US,31.762,-106.485,2024,10.3,satellite-based,32.7,satellite-based,55.2,derived from pm2.5,105.6,from monitors,1.2,from monitors,0.52,1204760,325,247,363,357,181,693
+El Paso,US,31.762,-106.485,2025,12.9,satellite-based,31.8,satellite-based,81.4,derived from pm2.5,99.7,from monitors,1.3,from monitors,0.77,1211071,523,399,584,345,175,670

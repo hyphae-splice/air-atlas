@@ -128,3 +128,9 @@ Still to do for the page:
 - Policy markers: Clean Air Act Amendments (1990) and the Acid Rain Program (1995), the NOx SIP Call (2003–04), Tier 2 vehicles and ultra-low-sulphur diesel (2004–07), the Mercury and Air Toxics Standards (2015–16), Ontario's coal phase-out (2014).
 - Today tab: CAMS global forecast via Open-Meteo, EPA AirNow for current station readings (free key).
 - Satellite photos: Timelapse covers the region; Sentinel-2 windows for the metro areas as for Europe.
+
+## Health toll (`tools/build/na_health.py`)
+
+Same method as the Europe page (EEA approach): PM2.5 RR 1.08 (1.06–1.09) per 10 µg/m³ above 5; NO₂ RR 1.02 (1.01–1.04) per 10 µg/m³ above 10. Exposure is the station-corrected 10 km map taken to 1 km (bilinear; coastal cells use the nearest land value) and weighted by GHSL 2020 population at 1 km, scaled over time by World Bank population. Baseline deaths: World Bank crude death rate × 0.95; in the US the rate is spread over the states in proportion to each state's crude death rate (CDC all-cause deaths 2015–2017 over GHSL population), keeping the national mean; Canada and Mexico use one national rate.
+
+Results, 2019 (PM2.5 central, range): US 46,700 (35,500–52,200), Canada 2,300 (1,700–2,600), Mexico 58,400 (44,800–65,000). Mexico's figure rests on satellite-only PM2.5 until Mexican monitors are added. 2020–21 rise with the COVID-19 jump in baseline deaths; 2023 with the Canadian wildfire smoke.

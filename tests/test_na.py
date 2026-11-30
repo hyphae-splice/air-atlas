@@ -1,5 +1,5 @@
 """North America page: built from the Europe page by tools/make_region.py and in step with it; loads without
-errors; five pollutant tabs; 80 cities; features without data (forecast, fires, photos, health) are hidden."""
+errors; five pollutant tabs; 80 cities; features without data (forecast, fires, photos) are hidden; the health toll is shown."""
 import asyncio, os, subprocess, sys, tempfile, shutil
 from playwright.async_api import async_playwright
 ROOT = os.path.join(os.path.dirname(__file__), '..'); URL = "http://localhost:8770/north-america/index.html"; R = []
@@ -25,7 +25,7 @@ async def main():
             check(f"{w}px: five pollutant tabs, no forecast tab", s['chips'] == 'pm,no2,pm10,o3,so2')
             check(f"{w}px: New York selected, 80 cities ranked", s['city'].startswith('New York') and s['rank'] == 80)
             check(f"{w}px: city count in the stats", s['read'].startswith('80-city'))
-            check(f"{w}px: wildfire and photo buttons and health section hidden", s['hidden'] == 'none,none' and s['health'])
+            check(f"{w}px: wildfire and photo buttons hidden, health section shown", s['hidden'] == 'none,none' and not s['health'])
             check(f"{w}px: region title", s['h1'].startswith('North America'))
             await pg.click('.chip[data-k="pm"]'); await pg.wait_for_timeout(600)
             check(f"{w}px: US PM2.5 standard marked on the legend", await pg.evaluate("(document.querySelector('.lbar em.std')||{}).textContent||''") in ('US standard 9', 'US 9'))

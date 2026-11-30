@@ -20,7 +20,8 @@ REGION = {
     # Ozone (4th-highest daily 8-hour maximum) and PM10 (24-hour) have no comparable yearly standard.
     "std": {"pm": {"v": 9, "l": "US standard 9", "s": "US 9"}, "no2": {"v": 101, "l": "US yearly standard: 101", "s": "US 101"},
             "so2": {"v": 27, "l": "US standard 27", "s": "US 27"}},
-    "feat": {"live": False, "fires": False, "health": False, "photos": False, "emis": False},
+    "feat": {"live": False, "fires": False, "health": True, "photos": False, "emis": False},
+    "hnote": " Baseline death rates: by state in the US (CDC), national in Canada and Mexico.",
     "cn": {"US": "the US", "CA": "Canada", "MX": "Mexico", "PR": "Puerto Rico"},
     "est": ["meng", "back"],
     "src": {
@@ -49,7 +50,7 @@ HEAD = ('<title>North America’s air since 1990 · Air Maps</title>\n'
 
 MAST = ('<h1 class="brand"><span class="ttl">North America’s air since 1990</span></h1>\n'
         ' <p class="intro">35 years of air quality in the US, Canada and Mexico, mapped from space and 6,000+ monitoring stations.'
-        + (' <b>Preview</b>: the maps are done; health toll, photos and the forecast are still to come.' if PREVIEW else ''))   # the page closes the </p>
+        + (' <b>Preview</b>: maps and health toll are done; photos and the forecast are still to come.' if PREVIEW else ''))   # the page closes the </p>
 
 ICON = '<svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px" role="img" aria-label="{l}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">{p}</svg>'
 I_FS = ICON.format(l='full screen', p='<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')
