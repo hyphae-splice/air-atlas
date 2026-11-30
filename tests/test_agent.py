@@ -11,7 +11,7 @@ rb = open(f'{S}/robots.txt').read()
 check("robots.txt allows crawling and names the sitemap", 'Allow: /' in rb and 'Sitemap: https://airmaps.earth/sitemap.xml' in rb)
 sm = xml.dom.minidom.parse(f'{S}/sitemap.xml'); locs = [e.firstChild.data for e in sm.getElementsByTagName('loc')]
 check("sitemap is valid XML in the sitemaps.org namespace with lastmod", sm.documentElement.getAttribute('xmlns') == 'http://www.sitemaps.org/schemas/sitemap/0.9' and len(sm.getElementsByTagName('lastmod')) == len(locs))
-check("sitemap lists the Europe page and no noindex page", 'https://airmaps.earth/europe/' in locs and all('north-america' not in l for l in locs))
+check("sitemap lists both region pages", 'https://airmaps.earth/europe/' in locs and 'https://airmaps.earth/north-america/' in locs)
 lt = open(f'{S}/llms.txt', encoding='utf8').read().split('\n')
 check("llms.txt: H1 title, then a blockquote summary (llmstxt.org)", lt[0].startswith('# ') and next(l for l in lt[1:] if l.strip()).startswith('> '))
 check("llms.txt has 'When to use' guidance", any(l.startswith('## When to use') for l in lt))
@@ -25,7 +25,8 @@ ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',
 ds = next(x for x in ld['@graph'] if x['@type'] == 'Dataset')
 check("europe: JSON-LD Dataset with name, description, licence, coverage and variables",
       all(ds.get(k) for k in ('name', 'description', 'license', 'temporalCoverage', 'spatialCoverage', 'variableMeasured', 'distribution')) and 50 <= len(ds['description']) <= 5000)
-check("north-america (preview): noindex and no structured data", 'content="noindex"' in open(f'{S}/north-america/index.html', encoding='utf8').read() and 'ld+json' not in open(f'{S}/north-america/index.html', encoding='utf8').read())
+na = open(f'{S}/north-america/index.html', encoding='utf8').read()
+check("north-america: indexable, with a Dataset in structured data and a share image", 'content="noindex"' not in na and '"@type":"Dataset"' in na and 'north-america/og.jpg' in na)
 if '--live' in sys.argv:
     UA = {'User-Agent': 'airmaps-site-check/1.0 (+https://github.com/hyphae-splice/europe-air-map)'}   # Cloudflare blocks the default Python-urllib agent
     _open = urllib.request.urlopen

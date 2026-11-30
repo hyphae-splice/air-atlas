@@ -1,6 +1,6 @@
 # Air Maps (airmaps.earth)
 
-> Interactive maps of yearly outdoor air pollution since 1990: PM2.5, NO₂, PM10, ozone and SO₂. The Europe page covers 1990–2025 and 44 countries, built from satellite data and chemistry-model estimates corrected with 5,000+ official monitoring stations, with held-out accuracy figures, values for 88 cities, the estimated health toll and today's forecast. A North America page (US, Canada, Mexico) is in preview. Maps and data are CC BY 4.0; code is MIT.
+> Interactive maps of yearly outdoor air pollution since 1990: PM2.5, NO₂, PM10, ozone and SO₂. The Europe page covers 1990–2025 and 44 countries, built from satellite data and chemistry-model estimates corrected with 5,000+ official monitoring stations, with held-out accuracy figures, values for 88 cities, the estimated health toll and today's forecast. The North America page covers the US, Canada and Mexico the same way (6,000+ stations, 80 metro areas, health toll, forecast in US AQI). Maps and data are CC BY 4.0; code is MIT.
 
 The site is static: every number on the page comes from plain JSON and PNG files you can fetch directly (see "Data files"). Values are yearly averages in µg/m³ on a 20 km grid (finer near cities for recent years). Ozone uses the WHO peak-season measure (average of daily 8-hour maxima over the six highest months).
 
@@ -21,7 +21,8 @@ The site is static: every number on the page comes from plain JSON and PNG files
 ## Pages
 
 - [Europe's air since 1990](https://airmaps.earth/europe/): the interactive map, city rankings, health toll, references and sources
-- [North America (preview)](https://airmaps.earth/north-america/): US, Canada and Mexico, 1990–2025, maps only so far
+- [North America](https://airmaps.earth/north-america/): US, Canada and Mexico, 1990–2025: maps, 80 metro areas, health toll, forecast (US AQI)
+- [80 North American metro areas](https://airmaps.earth/north-america/cities/): one plain page and CSV per metro area
 - [88 European cities](https://airmaps.earth/europe/cities/): one plain page per city (no JavaScript) with every pollutant and year, life expectancy lost to PM2.5 and the health estimate, e.g. [Milan](https://airmaps.earth/europe/cities/milan/)
 
 ## Data files (Europe; North America has the same layout under /north-america/)

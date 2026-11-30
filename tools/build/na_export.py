@@ -97,5 +97,13 @@ for k in KS:
 meta = dict(grid=dict(lat0=LA0, lon0=LO0, d=DD, ny=NY, nx=NX, nland=int(land.sum())), years=Y, layers=layers, cities=cities,
             eu=means, val=val, tl=[], base=dict(d=DD, lat0=LA0, lon0=LO0, nx=NX, ny=NY), d1={},
             d2=dict(year=0, d=0.01, tile=5, n=500, tiles={}), popshare=popshare, bsplit=True)
+if os.path.exists(f'{OUT}/meta.json'):   # keep the photo settings written by na_photos.py
+    old = json.load(open(f'{OUT}/meta.json'))
+    for k in ('tl', 'tlbox', 'tlx', 'tlw'):
+        if old.get(k) and not meta.get(k): meta[k] = old[k]
 json.dump(meta, open(f'{OUT}/meta.json', 'w'), separators=(',', ':'))
 print('wrote', OUT, round(os.path.getsize(f'{OUT}/meta.json') / 1024), 'kB meta,', len(cities), 'cities')
+# The 1990-1997 PM2.5 reconstruction (and PM10 made from it) also covers the sea; the satellite years don't. Cut the early
+# years to the satellite years' area so the sea doesn't switch off in 1998 (see sea_mask.py).
+import subprocess
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sea_mask.py'), OUT, 'pm,pm10', '1990', '1997', 'pm', '1998,1999,2000'], check=True)

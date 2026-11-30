@@ -32,7 +32,7 @@ REGIONS = {
         so2_mark=(20, 'EU limit for ecosystems'), std={},
         est_note='years estimated from a chemistry model and monitors: before satellite data, and the latest year for PM2.5 and NO₂ (the 2024 satellite pattern carried forward)'),
     'north-america': dict(
-        name='North America', index=False, est={'meng', 'back'}, src=None,   # short labels read from the page (RG.srcs)
+        name='North America', index=True, est={'meng', 'back'}, src=None,   # short labels read from the page (RG.srcs)
         so2_mark=None, std={'pm': (9, 'US standard'), 'no2': (101, 'US standard'), 'so2': (27, 'US secondary standard')},
         est_note='years reconstructed before satellite data (PM2.5 from Meng et al. 2019; NO₂ from the 2005 satellite pattern and monitor trends)'),
 }

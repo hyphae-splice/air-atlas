@@ -1,9 +1,11 @@
 """North America page: region settings and the text blocks that differ from Europe.
 Used by tools/make_region.py, which builds site/north-america/index.html from site/europe/index.html."""
 
+import json
+
 SLUG = 'north-america'
 NAME = 'North America'
-PREVIEW = True          # noindex and a preview note until the page is finished
+PREVIEW = False         # True: noindex and a preview note (used before launch)
 
 REGION = {
     "id": "north-america", "name": "North America", "lat0": 15, "lon0": -130,
@@ -40,6 +42,8 @@ REGION = {
     "noteNone": "",
 }
 
+LD = {"@context": "https://schema.org", "@graph": [{"@type": "Dataset", "@id": "https://airmaps.earth/north-america/#dataset", "name": "North America's air since 1990: yearly air pollution maps", "description": "Yearly average maps of fine particles (PM2.5), nitrogen dioxide (NO2), PM10, ozone (WHO peak-season measure) and sulphur dioxide (SO2) across the US, Canada and Mexico from 1990 to 2025, built from satellite data corrected with 6,000+ monitoring stations (US EPA, Environment and Climate Change Canada, Mexico's INECC), with held-out accuracy, the estimated health toll, a daily forecast and values for 80 metro areas.", "url": "https://airmaps.earth/north-america/", "keywords": ["air quality", "air pollution", "PM2.5", "NO2", "PM10", "ozone", "SO2", "United States", "Canada", "Mexico", "air quality map", "AQI"], "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": True, "creator": {"@id": "https://airmaps.earth/#org"}, "publisher": {"@id": "https://airmaps.earth/#org"}, "temporalCoverage": "1990/2025", "spatialCoverage": {"@type": "Place", "name": "North America (US, Canada, Mexico)", "geo": {"@type": "GeoShape", "box": "15 -130 60 -60"}}, "variableMeasured": ["PM2.5 annual mean (µg/m³)", "NO2 annual mean (µg/m³)", "PM10 annual mean (µg/m³)", "Ozone peak-season mean of daily 8-hour maxima (µg/m³)", "SO2 annual mean (µg/m³)"], "measurementTechnique": "Satellite-derived maps corrected with monitoring-station data; accuracy checked by spatial block cross-validation", "citation": "Air Maps Earth (airmaps.earth), CC BY 4.0", "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://airmaps.earth/north-america/data/cities.csv", "name": "Every metro area and year, all pollutants, life expectancy and health estimates (CSV)"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://airmaps.earth/north-america/meta.json", "name": "City values, regional averages and accuracy (JSON)"}]}]}
+
 HEAD = ('<title>North America’s air since 1990 · Air Maps</title>\n'
         '<meta name="description" content="Interactive map of air pollution in the US, Canada and Mexico, 1990–2025: '
         'PM2.5, NO₂, PM10, ozone and SO₂, from satellites and 6,000+ monitoring stations.">'
@@ -47,7 +51,11 @@ HEAD = ('<title>North America’s air since 1990 · Air Maps</title>\n'
         '\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="Air Maps">'
         '\n<meta property="og:title" content="North America’s air since 1990">'
         '\n<meta property="og:url" content="https://airmaps.earth/north-america/">'
-        + ('\n<meta name="robots" content="noindex">' if PREVIEW else ''))
+        '\n<meta property="og:description" content="35 years of air quality in the US, Canada and Mexico, mapped from space and 6,000+ monitoring stations.">'
+        '\n<meta property="og:image" content="https://airmaps.earth/north-america/og.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">'
+        '\n<meta name="twitter:card" content="summary_large_image">'
+        + ('\n<meta name="robots" content="noindex">' if PREVIEW else
+           '\n<script type="application/ld+json">' + json.dumps(LD, ensure_ascii=False, separators=(',', ':')) + '</script>'))
 
 MAST = ('<h1 class="brand"><span class="ttl">North America’s air since 1990</span></h1>\n'
         ' <p class="intro">35 years of air quality in the US, Canada and Mexico, mapped from space and 6,000+ monitoring stations.'

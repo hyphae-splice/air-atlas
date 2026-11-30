@@ -146,3 +146,7 @@ Region-wide photo per year 1984–2022 (Google Earth Timelapse, ~3 km), 10° til
 ## Forecast (`tools/refresh_live_na.py`, daily)
 
 CAMS global forecast via Open-Meteo on a 1° land grid (2,208 points), yesterday to +3 days, shown as the US AQI (EPA categories) instead of the European index.
+
+## Sea in 1990–1997 (`sea_mask.py`, run by `na_export.py`)
+
+The Meng et al. reconstruction used for PM2.5 before 1998 also covers the sea; the satellite PM2.5 from 1998 covers land only. PM2.5 and PM10 (made from it) for 1990–1997 are cut to the area the 1998–2000 maps cover, so the ocean doesn't switch off in 1998. Same fix as Europe's NO₂ before 2005.
