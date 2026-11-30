@@ -27,10 +27,13 @@ check("europe: JSON-LD Dataset with name, description, licence, coverage and var
       all(ds.get(k) for k in ('name', 'description', 'license', 'temporalCoverage', 'spatialCoverage', 'variableMeasured', 'distribution')) and 50 <= len(ds['description']) <= 5000)
 check("north-america (preview): noindex and no structured data", 'content="noindex"' in open(f'{S}/north-america/index.html', encoding='utf8').read() and 'ld+json' not in open(f'{S}/north-america/index.html', encoding='utf8').read())
 if '--live' in sys.argv:
+    UA = {'User-Agent': 'airmaps-site-check/1.0 (+https://github.com/hyphae-splice/europe-air-map)'}   # Cloudflare blocks the default Python-urllib agent
+    _open = urllib.request.urlopen
+    urllib.request.urlopen = lambda u, *a, **k: _open(urllib.request.Request(u, headers=UA) if isinstance(u, str) else u, *a, **k)
     class NoRedir(urllib.request.HTTPRedirectHandler):
         def redirect_request(self, *a, **k): return None
     op = urllib.request.build_opener(NoRedir)
-    try: op.open('https://airmaps.earth/'); st, loc = 200, ''
+    try: op.open(urllib.request.Request('https://airmaps.earth/', headers=UA)); st, loc = 200, ''
     except urllib.error.HTTPError as e: st, loc = e.code, e.headers.get('Location', '')
     check("live: / answers with a 30x redirect to /europe/", st in (301, 302, 307, 308) and loc.rstrip('/').endswith('/europe'))
     for u, ct in (('llms.txt', 'text/plain'), ('sitemap.xml', 'xml'), ('robots.txt', 'text/plain')):

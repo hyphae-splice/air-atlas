@@ -104,6 +104,24 @@ Still to do for the page:
 - Finer detail (1 km) around cities, as for Europe.
 - Then link it from the Europe page and remove noindex.
 
+## Data sources for the gaps (researched 30 Nov 2026)
+| Gap | Source | Notes |
+|---|---|---|
+| Canada ozone 2005–2024 | NAPS annual summary files already downloaded (`dl/naps/<year>/…AnnualO3`) | The DMax8hr sheet has monthly means of the daily maximum 8-hour average per station: exactly what the WHO peak-season measure needs (highest 6-month running mean). No new download. |
+| Canada, all pollutants 1990–2004 | NAPS hourly continuous data, Open Government Portal / ECCC data catalogue (Open Government Licence – Canada) | Hourly files by year and pollutant; the community toolbox `napsdataanalysis` (GitHub) automates download. |
+| Mexico, all pollutants | SINAICA (INECC national system, 100+ stations; validated data at sinaica.inecc.gob.mx/data.php?tipo=V; R package `rsinaica`) | Coverage varies by station and year; check the licence before publishing (Mexican open data normally uses the Libre Uso MX terms). |
+| Mexico City 1986– | SIMAT / RAMA hourly database, aire.cdmx.gob.mx and datos.cdmx.gob.mx (R package `aire.zmvm`) | The longest record in the region: ozone, NO₂, SO₂, PM10 since 1986, PM2.5 since 2003. Licence to confirm. |
+| Guadalajara | Jalisco open data, historical air quality CSVs (datos.jalisco.gob.mx) | Licence not stated on the portal: ask before use. |
+| Any gaps left | OpenAQ archive on AWS (`openaq-data-archive`, anonymous access) | Licences vary by provider. |
+| PM10 in smoke | Method change, no new data: take the PM10/PM2.5 ratio from co-located NAPS sites in Canada and cap it where PM2.5 is unusually high (smoke is mostly fine particles) | |
+| Health toll, US | CDC WONDER, deaths and population by county 1999– | Use restricted to statistical reporting; never show counts or rates based on 9 or fewer deaths. County totals are fine for the EEA-style method. |
+| Health toll, Canada | Statistics Canada tables 13-10-0709 (deaths by province), 17-10-0153 (population change by census division) | Statistics Canada Open Licence. |
+| Health toll, Mexico | INEGI registered deaths 1990–2024 by state and municipality (microdata and open data) | INEGI open terms. |
+| Satellite photos | Google Earth Timelapse annual mosaics 1984–2022 on Earth Engine, global, CC BY 4.0 (same as Europe); Sentinel-2 for 2023– and city windows | Same scripts as Europe with a North America box. |
+| Today tab | Open-Meteo air quality API: CAMS global forecast, 0.4°, 5 days, free, CC BY 4.0 (same as Europe, coarser); current readings from the AirNow API (free key, data marked preliminary; credit the agencies) | Canada's AQHI feed from the MSC Datamart is an option. |
+| Wildfires | NASA FIRMS VIIRS active fires and MODIS MCD64A1 burned area (both global; same scripts as Europe) | |
+| Emissions | CEDS v_2025_03_18 by country and sector, 1750–2023, CC BY 4.0 (covers US, CA, MX) | Same chart as Europe. |
+
 ## Stage 3: the page
 - Region settings: projection (Albers equal-area), borders, the largest ~80 metro areas, the satellite photo windows.
 - Health toll: county death rates (CDC WONDER), Statistics Canada and INEGI for Mexico, GHSL population.
