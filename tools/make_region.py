@@ -47,8 +47,8 @@ if n != 1:
     sys.exit('policy markers not found')
 swap('aria-label="Heat map of air pollution in Europe"', f'aria-label="Heat map of air pollution in {R.NAME}"')
 # region switcher: the current region gets aria-current
-swap('<nav class="regions" aria-label="Regions"><a href="/europe/" aria-current="page">Europe</a><a href="/north-america/">North America</a><span class="soon no" aria-disabled="true" title="Asia isn’t available yet">Asia</span></nav>',
-     '<nav class="regions" aria-label="Regions"><a href="/europe/">Europe</a><a href="/north-america/" aria-current="page">North America</a><span class="soon no" aria-disabled="true" title="Asia isn’t available yet">Asia</span></nav>')
+swap('<nav class="regions" aria-label="Regions"><a href="/europe/" aria-current="page">Europe</a><a href="/north-america/">North America</a></nav>',
+     '<nav class="regions" aria-label="Regions"><a href="/europe/">Europe</a><a href="/north-america/" aria-current="page">North America</a></nav>')
 # the Europe placeholder picture is replaced by the region's own (or nothing)
 if not os.path.exists(os.path.join(site, R.SLUG, 'placeholder.jpg')):
     swap('<img class="ph" id="ph" src="placeholder.jpg" alt="" aria-hidden="true">', '<div class="ph" id="ph" aria-hidden="true"></div>')
