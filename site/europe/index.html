@@ -111,6 +111,7 @@ details summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;alig
 .side{display:flex;flex-direction:column;gap:12px}
 .card{background:var(--panel);border-radius:6px;padding:14px}
 .card h3,.card h2{font-size:17px;line-height:1.25;margin:0}
+#cityname{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 .45em;font-size:19px}#cityname a{color:inherit;text-decoration:underline;text-decoration-color:var(--rule);text-decoration-thickness:1.5px;text-underline-offset:4px}#cityname a:hover,#cityname a:focus-visible{text-decoration-color:var(--ptr)}#cityname a::after{content:'→';display:inline-block;margin-left:.3em;font-size:.8em;color:var(--mute);transition:transform .15s}#cityname a:hover::after{transform:translateX(2px);color:var(--ptr)}#cityname .cc{font-size:13.5px;color:var(--mute);font-weight:400}
 .card .sub{font-size:13px;color:var(--mute)}
 #cityfig{position:relative;height:150px;margin-top:8px}
 #cityfig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -153,7 +154,7 @@ a{color:inherit;text-underline-offset:3px}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .acts button{font:inherit;font-size:14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
 .days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
-.days div{border-radius:6px;padding:8px 4px;text-align:center;font-size:12.5px;line-height:1.3}
+.days div{border-radius:6px;padding:8px 2px;text-align:center;font-size:clamp(10.5px,2.6vw,12px);line-height:1.3;overflow:hidden;overflow-wrap:anywhere;hyphens:auto}
 .days b{display:block;font-size:20px;font-weight:500}
 @media(max-width:600px){.res{bottom:auto;top:calc(clamp(58px,7vw,98px) + 30px);left:18px;right:auto}}
 
@@ -165,8 +166,6 @@ a{color:inherit;text-underline-offset:3px}
 .logo:hover{text-decoration:underline;text-underline-offset:4px}
 .regions{display:flex;gap:6px;flex:none;font-size:13.5px}
 .regions a,.regions .soon{padding:4px 12px;border-radius:999px;border:1px solid var(--rule);color:var(--mute);text-decoration:none;white-space:nowrap;line-height:1.4}
-.cpl{margin:.3rem 0 0;font-size:.84rem}.cpl a{color:var(--mute);text-underline-offset:3px}
-.le{margin:.35rem 0 0;font-size:.86rem;line-height:1.4;color:var(--ink)}.le b{font-weight:600}.le a{color:inherit}.le details{margin-top:.2rem;color:var(--mute);font-size:.82rem}.le summary{cursor:pointer;width:max-content}
 .regions a[aria-current=page]{background:var(--ink);border-color:var(--ink);color:var(--bg)}.regions .soon{opacity:.45;cursor:default;user-select:none}
 .sitebar a:focus-visible{outline:2px solid var(--ptr);outline-offset:2px}
 
@@ -260,11 +259,11 @@ html.fs-lock,html.fs-lock body{overflow:hidden}
 
   </div>
   <div class="side">
-   <div class="card"><h2 id="cityname">London</h2><div class="sub" id="citysub"></div><p class="le" id="cityle" hidden></p><p class="cpl"><a id="citypage" href="cities/">Full record and CSV for this city →</a></p><div id="cityfig"><svg id="citysvg"></svg></div><div class="days" id="days" hidden></div>
+   <div class="card"><h2 id="cityname"><a href="cities/london/">London</a></h2><div class="sub" id="citysub"></div><div id="cityfig"><svg id="citysvg"></svg></div><div class="days" id="days" hidden></div>
     <div class="emis" id="emis"><div class="emh"><span id="emtitle">What the country emits</span><div class="seg" id="emsp" role="group" aria-label="Pollutant emitted">
       <button data-s="nox">NOₓ</button><button data-s="so2">SO₂</button><button data-s="nh3" title="Ammonia (NH₃), mostly from farming">NH₃</button><button data-s="bc">Soot</button></div></div>
      <div id="emfig"><svg id="emsvg" aria-label="Emissions by sector"></svg></div><div class="emleg" id="emleg"></div><p class="note" id="emnote"></p></div></div>
-   <div class="card rank"><h2 id="ranktitle">Cities ranked</h2><input id="q" type="search" placeholder="Find a city or place" aria-label="Find a city or place" autocomplete="off"><ul class="list places" id="places" hidden></ul><ul class="list" id="list"></ul><p class="cpl"><a href="cities/">Every city: its own page and a CSV download</a></p></div>
+   <div class="card rank"><h2 id="ranktitle">Cities ranked</h2><input id="q" type="search" placeholder="Find a city or place" aria-label="Find a city or place" autocomplete="off"><ul class="list places" id="places" hidden></ul><ul class="list" id="list"></ul></div>
   </div>
  </div>
  <!--r:howto--><div class="howto" id="howto">
@@ -468,11 +467,10 @@ function emChart(){const el=$('emis');if(!FEAT.emis){el.hidden=true;return}if(!C
  [1990,2000,2010,2022].forEach(t=>ax.append('text').attr('x',x(t)).attr('y',h-3).attr('text-anchor',t===1990?'start':t===2022?'end':'middle').text(t));
  y.ticks(3).forEach(t=>{ax.append('text').attr('x',26).attr('y',y(t)+3.5).attr('text-anchor','end').text(t>=1000?(t/1000)+'k':t);svg.append('line').attr('x1',30).attr('x2',w-4).attr('y1',y(t)).attr('y2',y(t)).attr('stroke',cssc('--rule')).attr('stroke-width',.6).lower()});
  if(frame>=Y[0]&&frame<=Y[Y.length-1]&&ind!=='live')svg.append('line').attr('x1',x(frame)).attr('x2',x(frame)).attr('y1',4).attr('y2',h-16).attr('stroke','#ff4f00').attr('stroke-width',1.5);
- const last=Y.length-1,ch=Math.round((tot[last]/tot[0]-1)*100),drops=rows.map((r,i)=>[i,r[0]-r[last]]).sort((a,b)=>b[1]-a[1]);
+ const last=Y.length-1,ch=Math.round((tot[last]/tot[0]-1)*100),kt=v=>v<10?v.toFixed(1):Math.round(v).toLocaleString('en-GB');
  $('emtitle').textContent=`What ${CN[c.c]||c.c} emits`;
  $('emleg').innerHTML=CEDS.sectors.map((n,i)=>`<span><i style="background:${EMC[i]}"></i>${esc(n)}</span>`).join('');
- const big=drops[0][1]>0?` Most of the change came from ${CEDS.sectors[drops[0][0]].toLowerCase()}.`:'';
- $('emnote').textContent=`${EMN[sp][0].toUpperCase()+EMN[sp].slice(1)} emissions ${ch<0?'fell':'rose'} ${Math.abs(ch)}% from 1990 to 2022 (${Math.round(tot[0]).toLocaleString('en-GB')} → ${Math.round(tot[last]).toLocaleString('en-GB')} thousand tonnes a year).${big} Source: CEDS.`}
+ $('emnote').textContent=`${EMN[sp][0].toUpperCase()+EMN[sp].slice(1)} emissions ${ch<0?'fell':'rose'} ${Math.abs(ch)}% from ${Y[0]} to ${Y[last]} (${kt(tot[0])} → ${kt(tot[last])} thousand tonnes a year). Source: CEDS.`}
 function stationEAQI(r){const B={pm:[0,10,20,25,50,75,800],pm10:[0,20,40,50,100,150,1200],no2:[0,40,90,120,230,340,1000],o3:[0,50,100,130,240,380,800]},I=[0,20,40,60,80,100,500];let m=null;
  for(const k in B){const v=r[k];if(v==null)continue;const b=B[k];let x=500;for(let i=1;i<b.length;i++)if(v<=b[i]){x=I[i-1]+(v-b[i-1])/(b[i]-b[i-1])*(I[i]-I[i-1]);break}m=m==null?x:Math.max(m,x)}return m}
 function loadOfficial(){if(OFFI)return;OFFI=[];fetch('stations_now.json').then(r=>r.json()).then(j=>{OFFI=j.stations.map(([la,lo,typ,pm,pm10,no2,o3,t])=>{const r={pm,pm10,no2,o3,t,typ};return [la,lo,stationEAQI(r),'official',r]}).filter(x=>x[2]!=null);OFFI.fetched=j.fetched;if(ind==='live')draw()}).catch(()=>{})}
@@ -660,26 +658,21 @@ function scale(){const s=$('scalesvg'),Wd=s.clientWidth,Hd=s.clientHeight,fs=fra
  h+=`<line x1="${px}" x2="${px}" y1="2" y2="${bot+4}" stroke="#ff4f00" stroke-width="2"/><circle cx="${px}" cy="${yS(ev)}" r="4.5" fill="#ff4f00"/><text x="${px>Wd-130?px-7:px+7}" y="12" text-anchor="${px>Wd-130?'end':'start'}" font-size="12.5" font-weight="600" fill="#ff4f00">${esc(frameLabel(ind,frame))}: ${fmt(ev,ind)}${IND[ind].unit?' '+IND[ind].unit:''}</text>`;
  if(pols.length){const yy=bot+33,cnt={};pols.forEach(p=>{const k=p.y,o=(cnt[k]=(cnt[k]||0)+1)-1,tot=pols.filter(q=>q.y===k).length,cx=x(k)+x.bandwidth()/2+(o-(tot-1)/2)*13,on=PSEL===p;h+=`<g class="pk" data-p="${POLS.indexOf(p)}" tabindex="0" role="button" aria-label="${esc(p.y+': '+p.t)}"><title>${esc(p.y+': '+p.t)}</title><circle cx="${cx}" cy="${yy}" r="12" fill="transparent"/><path d="M${cx} ${yy-6.5}L${cx+6.5} ${yy}L${cx} ${yy+6.5}L${cx-6.5} ${yy}Z" fill="${on?'#ff4f00':'var(--ink)'}" stroke="var(--panel)" stroke-width="1.5"/></g>`})}
  s.innerHTML=h;s._fs=fs;const sc=$('yr');sc.setAttribute('aria-label',ind==='live'?'Day':'Year');sc.setAttribute('aria-valuemin',0);sc.setAttribute('aria-valuemax',fs.length-1);sc.setAttribute('aria-valuenow',fs.indexOf(frame));sc.setAttribute('aria-valuetext',frameLabel(ind,frame))}
-function cityChart(){const c=sel;if(!c)return;emChart();healthAll();const P=IND[ind],s=$('citysvg');$('cityname').textContent=`${c.n}, ${c.c}`;
+function cityChart(){const c=sel;if(!c)return;emChart();healthAll();const P=IND[ind],s=$('citysvg');{const h=$('cityname'),cn=(CN[c.c]||c.c).replace(/^the /,'');h.innerHTML=`<a href="cities/${slug(c.n)}/" title="${esc(c.n)}: every year, every pollutant and a CSV download">${esc(c.n)}</a><span class="cc">${esc(cn)}</span>`}
  if(ind==='live'){$('cityfig').hidden=true;const dd=$('days');dd.hidden=false;const f=frame;
   dd.innerHTML=[0,1,2,3,4].map(i=>{const v=c.live.eaqi[i],col=colorFor('live',v);return `<div style="background:${col};color:${txtOn(col)};outline:${i===f?'2px solid #ff4f00':'none'}">${esc(frameLabel('live',i,true))}<b>${fmt(v,'live')}</b>${esc(eaCat(v))}</div>`}).join('');
-  const L=c.live,f2=x=>x==null?'–':Math.round(x);$('citysub').textContent=`${frameLabel('live',f)}: worst hour ${fmt(L.eaqi[f],'live')} (${eaCat(L.eaqi[f])}). Daily average PM2.5 ${f2(L.pm[f])}, NO₂ ${f2(L.no2[f])}, PM10 ${f2(L.pm10[f])} µg/m³; peak ozone ${f2(L.o3[f])} µg/m³.`;$('cityle').hidden=true;return}
+  const L=c.live,f2=x=>x==null?'–':Math.round(x);$('citysub').textContent=`${frameLabel('live',f)}: worst hour ${fmt(L.eaqi[f],'live')} (${eaCat(L.eaqi[f])}). Daily average PM2.5 ${f2(L.pm[f])}, NO₂ ${f2(L.no2[f])}, PM10 ${f2(L.pm10[f])} µg/m³; peak ozone ${f2(L.o3[f])} µg/m³.`;return}
  $('cityfig').hidden=false;$('days').hidden=true;const Wd=s.clientWidth,Hd=s.clientHeight;if(!Wd)return;const fs=M.years,vals=fs.map(y=>cityVal(c,ind,y)),vv=vals.filter(v=>v!=null),mx=Math.max(d3.max(vv)||1,P.who.length?Math.min(...P.who.map(t=>t.v))*1.6:0)*1.1;
  const Lp=30,R=8,T=8,B=22,xS=d3.scaleLinear().domain([fs[0],fs[fs.length-1]]).range([Lp,Wd-R]),yS=d3.scaleLinear().domain([0,mx]).range([Hd-B,T]);let h='';const th=[0,...P.who.map(t=>t.v).sort((a,b)=>a-b),mx];
  if(P.who.length)for(let i=0;i<th.length-1;i++){const a=th[i],b=Math.min(th[i+1],mx);if(a>=mx)break;h+=`<rect x="${Lp}" width="${Wd-Lp-R}" y="${yS(b)}" height="${yS(a)-yS(b)}" fill="${colorFor(ind,(a+b)/2)}" opacity=".16"/>`}
  {let lastY=1e9;for(const t of [...P.who.concat(P.marks||[])].sort((a,b)=>a.v-b.v))if(t.v<mx){const yy=yS(t.v);h+=`<line x1="${Lp}" x2="${Wd-R}" y1="${yy}" y2="${yy}" stroke="var(--rule)"/>`;if(!P.aqi&&lastY-yy>=12){h+=`<text x="${Wd-R-8}" y="${yy-3}" font-size="11" text-anchor="end" fill="var(--mute)">${esc(t.l)}</text>`;lastY=yy}}}  /* skip labels that would overlap */
  yS.ticks(4).forEach(t=>{h+=`<text x="${Lp-6}" y="${yS(t)+4}" font-size="11" text-anchor="end" fill="var(--mute)">${t}</text>`});
  const isM=i=>ind==='aqi'?EST.has(M.lsrc.pm[i]):EST.has(M.lsrc[ind][i]),ln=d3.line().defined(d=>d[1]!=null).x(d=>xS(d[0])).y(d=>yS(d[1]));
- h+=`<path d="${ln(fs.map((y,i)=>[y,(isM(i)||(i>0&&isM(i-1)))?vals[i]:null]))||''}" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="3 3"/><path d="${ln(fs.map((y,i)=>[y,!isM(i)?vals[i]:null]))||''}" fill="none" stroke="var(--ink)" stroke-width="2.2"/>`;
+ h+=`<path d="${ln(fs.map((y,i)=>[y,(isM(i)||(i>0&&isM(i-1))||(i<fs.length-1&&isM(i+1)))?vals[i]:null]))||''}" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="3 3"/><path d="${ln(fs.map((y,i)=>[y,!isM(i)?vals[i]:null]))||''}" fill="none" stroke="var(--ink)" stroke-width="2.2"/>`;
  fs.filter(y=>y%10===0).forEach(y=>{h+=`<text x="${xS(y)}" y="${Hd-5}" font-size="11" text-anchor="middle" fill="var(--mute)">${y}</text>`});
  const vi=vals[fs.indexOf(frame)];h+=`<line x1="${xS(frame)}" x2="${xS(frame)}" y1="${T}" y2="${Hd-B}" stroke="#ff4f00" stroke-width="1.5"/>`;if(vi!=null)h+=`<circle cx="${xS(frame)}" cy="${yS(vi)}" r="4.5" fill="#ff4f00"/>`;s.innerHTML=h;
- let sub;if(P.aqi){const d=c.dom[fs.indexOf(frame)];sub=`${frame}: index ${fmt(vi,ind)}, ${aqCat(vi)}${d?`, driven mainly by ${POLN[d]}`:''}`}else{sub=`${frame}: ${fmt(vi,ind)} ${P.unit}`;if(P.who.length&&vi!=null)sub+=` · ${(vi/Math.min(...P.who.map(t=>t.v))).toFixed(1)}× the WHO guideline`}
- const first=vals.findIndex(v=>v!=null),last=vals[vals.length-1];if(first>=0&&last!=null)sub+=P.aqi?`. Since ${fs[first]}: ${sgn(Math.round(last-vals[first]))} points`:`. ${fs[first]}–${fs[fs.length-1]}: ${sgn(Math.round((last/vals[first]-1)*100))}%`;const src=M.lsrc[ind==='aqi'?'pm':ind]||[],allM=src.length&&src.every(x=>EST.has(x)),anyM=src.some(x=>EST.has(x));cityLE(c);{const a=$('citypage');a.href=`cities/${slug(c.n)}/`;a.textContent=`${c.n}: full record and CSV →`}$('citysub').textContent=sub+(allM?(RG.noteAll||'. Every year is estimated from a chemistry model and monitors (no satellite data for this pollutant).'):anyM?(RG.noteSome||'. Dashed line: years estimated from a model, before satellite data.'):(RG.noteNone||''))}
-/* life expectancy lost to PM2.5 above the WHO guideline: AQLI, 0.098 years per µg/m³ (Ebenstein et al. 2017; Greenstone & Fan 2018) */
-function leLoss(pm){return pm==null?null:Math.max(0,pm-5)*0.098}
-function leText(y){if(y<=0)return null;if(y<1/24)return 'under a month';const m=Math.round(y*12);return m<12?`${m} month${m>1?'s':''}`:`${(Math.round(y*10)/10).toString()} years`}
-function cityLE(c){const el=$('cityle');if(ind!=='pm'&&ind!=='aqi'){el.hidden=true;return}const v=cityVal(c,'pm',frame),l=leLoss(v);if(l==null){el.hidden=true;return}const s=leText(l);
- el.innerHTML=s?`<b>About ${s} of life</b> lost on average to PM2.5 at ${frame} levels, compared with air that meets the WHO guideline.<details><summary>How this is worked out</summary>Each 10 µg/m³ of long-term PM2.5 above the WHO guideline of 5 µg/m³ shortens life expectancy by about 0.98 years. That figure comes from the <a href="https://aqli.epic.uchicago.edu/" rel="noopener">Air Quality Life Index</a> (Ebenstein et al. 2017). It is an average across everyone living here, not a forecast for any one person.</details>`:`PM2.5 here met the WHO guideline in ${frame}, so no life expectancy is lost to it on this measure.`;el.hidden=false}
+ let sub;if(P.aqi){const d=c.dom[fs.indexOf(frame)];sub=`${frame}: index ${fmt(vi,ind)}, ${aqCat(vi)}${d?`, driven mainly by ${POLN[d]}`:''}`}else{sub=`${frame}: ${fmt(vi,ind)} ${P.unit}`;if(P.who.length&&vi!=null){const g=Math.min(...P.who.map(t=>t.v));sub+=vi<=g?` · within the WHO guideline (${g})`:` · ${(vi/g).toFixed(1)}× the WHO guideline`}}
+ const first=vals.findIndex(v=>v!=null),last=vals[vals.length-1];if(first>=0&&last!=null)sub+=P.aqi?`. Since ${fs[first]}: ${sgn(Math.round(last-vals[first]))} points`:`. ${fs[first]}–${fs[fs.length-1]}: ${sgn(Math.round((last/vals[first]-1)*100))}%`;const src=M.lsrc[ind==='aqi'?'pm':ind]||[],allM=src.length&&src.every(x=>EST.has(x)),anyM=src.some(x=>EST.has(x));$('citysub').textContent=sub+(allM?(RG.noteAll||'. Every year is estimated from a chemistry model and monitors (no satellite data for this pollutant).'):anyM?(RG.noteSome||(EST.has(src[src.length-1])?'. Dashed line: model estimates, for the years before satellite data and for the latest year.':'. Dashed line: years estimated from a model, before satellite data.')):(RG.noteNone||''))}
 function aqiTable(){const t=$('aqitable');if(!t)return;t.innerHTML=AQC.map((n,i)=>{const c=colorFor('aqi',i*50+25);return `<tr><td style="white-space:nowrap">${i*50+(i?1:0)}–${i<5?(i+1)*50:'300+'}</td><td><span style="background:${c};color:${txtOn(c)};padding:2px 8px;border-radius:4px;white-space:nowrap">${n}</span></td><td style="white-space:normal;text-align:left">${AQM[i]}</td></tr>`}).join('')}
 function scaleNote(){const e=$('scalenote');if(!e)return;e.textContent=ind==='live'?'Bars: average of 88 cities for each day. Refreshed every morning.':'Bars: average of 88 cities. Striped years come from a model rather than satellites. Drag along the bars or use the ← → keys. ◆ marks a law or decision that changed the air: click it.'}
 

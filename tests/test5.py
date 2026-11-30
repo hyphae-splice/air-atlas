@@ -82,8 +82,8 @@ async def run():
         # deep link on a fresh page
         pg2 = await ctx.new_page(); e2 = []; pg2.on("pageerror", lambda e: e2.append(str(e)))
         await pg2.goto(URL + "#no2-2010-paris"); await ready(pg2); await pg2.wait_for_timeout(500)
-        st = [await pg2.get_attribute(".chip[data-k=no2]", "aria-pressed"), (await pg2.text_content("#yearbig")).strip(), await pg2.text_content("#cityname")]
-        check("link #no2-2010-paris opens that view", st == ["true", "2010", "Paris, FR"], str(st))
+        st = [await pg2.get_attribute(".chip[data-k=no2]", "aria-pressed"), (await pg2.text_content("#yearbig")).strip(), await pg2.text_content("#cityname a")]
+        check("link #no2-2010-paris opens that view", st == ["true", "2010", "Paris"], str(st))
         await pg2.goto(URL + "#live-plus1-milan"); await pg2.wait_for_timeout(2500); await ready(pg2)
         check("live link opens forecast day + city", (await pg2.get_attribute(".chip[data-k=live]", "aria-pressed")) == "true" and "Milan" in await pg2.text_content("#cityname"))
         check("no script errors on deep links", not e2, "; ".join(e2[:2]))

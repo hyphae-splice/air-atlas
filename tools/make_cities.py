@@ -30,7 +30,7 @@ REGIONS = {
         name='Europe', index=True, est={'emep'},
         src={'sat': 'satellite-based', 'emep': 'model', 'sat25': 'model + 2024 satellite pattern'},
         so2_mark=(20, 'EU limit for ecosystems'), std={},
-        est_note='years estimated from a chemistry model and monitors, before satellite data'),
+        est_note='years estimated from a chemistry model and monitors: before satellite data, and the latest year for PM2.5 and NO₂ (the 2024 satellite pattern carried forward)'),
     'north-america': dict(
         name='North America', index=False, est={'meng', 'back'}, src=None,   # short labels read from the page (RG.srcs)
         so2_mark=None, std={'pm': (9, 'US standard'), 'no2': (101, 'US standard'), 'so2': (27, 'US secondary standard')},
@@ -55,7 +55,7 @@ def le_text(y):
     if y is None or y <= 0: return None
     if y < 1 / 24: return 'under a month'
     m = round(y * 12)
-    return f'{m} month{"s" if m > 1 else ""}' if m < 12 else f'{round(y, 1):g} years'
+    return f'{m} month{"s" if m > 1 else ""}' if m < 12 else f'{y:.1f} years'
 
 
 def country_names(page):
@@ -144,7 +144,12 @@ svg{width:100%;height:auto;display:block}svg text{font:10.5px Geist,system-ui,sa
 .ln{fill:none;stroke:var(--ink);stroke-width:1.8}.ln.est{stroke-dasharray:4 3}.pt{fill:var(--ptr)}.who{stroke:var(--who);stroke-dasharray:4 3}.whot{fill:var(--who)}.std{stroke:var(--mute);stroke-dasharray:2 3}.stdt{fill:var(--mute)}
 table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:5px 8px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}th:first-child,td:first-child,.ci th:nth-child(2),.ci td:nth-child(2){text-align:left}
 th{font-weight:500;color:var(--mute)}.tw{overflow-x:auto;background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:4px 8px}
-.note{font-size:13.5px;color:var(--mute);max-width:75ch}details summary{cursor:pointer}.nod{color:var(--mute);font-size:14px}
+.note{font-size:13.5px;color:var(--mute);max-width:75ch}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+th button{font:inherit;color:inherit;background:none;border:0;padding:2px 0;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+th button:hover,th button:focus-visible{color:var(--ink)}th button::after{content:'↕';opacity:.35;font-size:.9em}
+th[aria-sort=ascending] button::after{content:'↑';opacity:1;color:var(--ptr)}th[aria-sort=descending] button::after{content:'↓';opacity:1;color:var(--ptr)}
+th[aria-sort] button{color:var(--ink)}details summary{cursor:pointer}.nod{color:var(--mute);font-size:14px}
 footer{max-width:1100px;margin:0 auto;padding:20px max(3vw,14px) 40px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--mute)}"""
 
 
@@ -296,19 +301,48 @@ def build(region):
         pc = None
         a = next((j for j, v in enumerate(V['pm']) if v is not None), None)
         if a is not None and pm is not None and a < j_last: pc = round((pm / V['pm'][a] - 1) * 100)
-        trs.append(f'<tr><td><a href="{slugs[i]}/">{esc(c["n"])}</a></td><td>{esc(CN.get(c["c"], c["c"]))}</td><td>{num(pm)}</td><td>{num(V["no2"][j_last])}</td>'
-                   f'<td>{"–" if pc is None else ("+" if pc > 0 else "−" if pc < 0 else "") + str(abs(pc)) + "%"}</td><td>{(le_text(max(0, pm - 5) * LE_PER_UG) or "none") if pm is not None else "–"}</td></tr>')
+        no2 = V['no2'][j_last]; le = max(0, pm - 5) * LE_PER_UG if pm is not None else None
+        dv = lambda x: '' if x is None else f'{x:g}'
+        trs.append(f'<tr><td><a href="{slugs[i]}/">{esc(c["n"])}</a></td><td>{esc(CN.get(c["c"], c["c"]))}</td><td data-v="{dv(pm)}">{num(pm)}</td><td data-v="{dv(no2)}">{num(no2)}</td>'
+                   f'<td data-v="{dv(pc)}">{"–" if pc is None else ("+" if pc > 0 else "−" if pc < 0 else "") + str(abs(pc)) + "%"}</td><td data-v="{dv(round(le, 3) if le is not None else None)}">{(le_text(le) or "none") if le is not None else "–"}</td></tr>')
     canon = f'{ORIGIN}{rel}cities/'
     desc = f'Air quality in {n} {R["name"]} cities, {years[0]}–{last}: PM2.5, NO₂, PM10, ozone and SO₂ year by year, with free CSV downloads.'
     body = f"""<h1>{n} cities, {years[0]}–{last}</h1><p class="sub">{esc(R['name'])} · yearly air quality for each city, with a page and a CSV for every one</p>
 <div class="btns"><a class="btn pri" href="../">Open the map</a><a class="btn" href="../data/cities.csv" download>Download all cities (CSV)</a></div>
-<div class="tw"><table class="ci"><thead><tr><th>City</th><th>Country</th><th>PM2.5 {last}</th><th>NO₂ {last}</th><th>PM2.5 since {years[0]}</th><th>Life exp. lost</th></tr></thead><tbody>{''.join(trs)}</tbody></table></div>
+<div class="tw"><table class="ci sortable"><caption class="vh">{n} cities. Select a column heading to sort.</caption><thead><tr><th scope="col">City</th><th scope="col" aria-sort="ascending">Country</th><th scope="col" data-type="num">PM2.5 {last}</th><th scope="col" data-type="num">NO₂ {last}</th><th scope="col" data-type="num">PM2.5 since {years[0]}</th><th scope="col" data-type="num">Life exp. lost</th></tr></thead><tbody>{''.join(trs)}</tbody></table></div>
 <p class="note">µg/m³. WHO 2021 guidelines: PM2.5 5, NO₂ 10. The CSV has every year and pollutant, how each value was made{", and the health estimates" if health else ""}. Column names are in the first row; empty cells mean no value.</p>"""
     ld = ld_dataset(f'Air quality in {n} {R["name"]} cities, {years[0]}–{last}', desc, canon, f'{ORIGIN}{rel}data/cities.csv')
     crumbs = f'<a href="../">{esc(R["name"])}</a> › Cities'
+    open(os.path.join(base, 'cities', 'sort.js'), 'w', encoding='utf8').write(SORT_JS)
+    body += '<script src="sort.js" defer></script>'
     open(os.path.join(base, 'cities', 'index.html'), 'w', encoding='utf8').write(page(f'{R["name"]} cities: air quality since {years[0]} · Air Maps', desc, canon, body, R['index'], crumbs, 1, ld))
     print(f'{region}: {n} city pages, {n} city CSVs, cities.csv ({os.path.getsize(os.path.join(base, "data/cities.csv")) // 1024} kB)')
     return [f'{ORIGIN}{rel}cities/'] + [f'{ORIGIN}{rel}cities/{s}/' for s in slugs] if R['index'] else []
+
+
+SORT_JS = r"""/* Sortable tables: turns each column heading into a button. Numbers sort by the cell's data-v; empty values go last. */
+document.querySelectorAll('table.sortable').forEach(t => {
+  const hs = [...t.tHead.rows[0].cells], body = t.tBodies[0];
+  hs.forEach((th, i) => {
+    const b = document.createElement('button'); b.type = 'button';
+    while (th.firstChild) b.appendChild(th.firstChild);
+    th.appendChild(b);
+    b.addEventListener('click', () => {
+      const num = th.dataset.type === 'num', cur = th.getAttribute('aria-sort');
+      const dir = cur === 'descending' ? 'ascending' : cur === 'ascending' ? 'descending' : (num ? 'descending' : 'ascending');
+      hs.forEach(h => h.removeAttribute('aria-sort')); th.setAttribute('aria-sort', dir);
+      const key = r => { const c = r.cells[i]; if (!num) return c.textContent.trim(); return c.dataset.v === '' ? null : +c.dataset.v; };
+      const name = r => r.cells[0].textContent.trim();
+      [...body.rows].sort((a, z) => {
+        const x = key(a), y = key(z);
+        if (x === null || y === null) return x === y ? name(a).localeCompare(name(z)) : x === null ? 1 : -1;
+        const d = num ? x - y : x.localeCompare(y);
+        return (dir === 'ascending' ? d : -d) || name(a).localeCompare(name(z));
+      }).forEach(r => body.appendChild(r));
+    });
+  });
+});
+"""
 
 
 def ordinal(n):
