@@ -22,8 +22,11 @@ The site is static: every number on the page comes from plain JSON and PNG files
 
 - [Europe's air since 1990](https://airmaps.earth/europe/): the interactive map, city rankings, health toll, references and sources
 - [North America (preview)](https://airmaps.earth/north-america/): US, Canada and Mexico, 1990–2025, maps only so far
+- [88 European cities](https://airmaps.earth/europe/cities/): one plain page per city (no JavaScript) with every pollutant and year, life expectancy lost to PM2.5 and the health estimate, e.g. [Milan](https://airmaps.earth/europe/cities/milan/)
 
 ## Data files (Europe; North America has the same layout under /north-america/)
+
+- [cities.csv](https://airmaps.earth/europe/data/cities.csv): the easiest download. One row per city and year: `city, country, lat, lon, year`, then for each pollutant `<p>_ugm3` and `<p>_method` (pm25, no2, pm10, o3_peak_season, so2; method is satellite-based / model / model + 2024 satellite pattern), `life_expectancy_lost_years` (0.098 × (PM2.5 − 5), AQLI), and early deaths linked to PM2.5 and NO₂ with low/high ranges and the population within 15 km. One file per city at `/europe/data/cities/<slug>.csv`, where slug is the city name lower-cased with accents and non-letters removed (`malmo`, `newyork`)
 
 - [meta.json](https://airmaps.earth/europe/meta.json): years, layer list, grid, 88 cities with yearly values per pollutant (`cities[].v.pm` etc., µg/m³, one value per year in `years`), regional averages (`eu`), share of people within the WHO guideline (`popshare`) and held-out accuracy (`val`)
 - `b/<pollutant>/<year>.png`: 8-bit grid for one pollutant and year (pollutant ids: pm, no2, pm10, o3, so2). Row 0 is the southern edge. Pixel value q (red channel) 0 = no data; otherwise value = lo × (hi/lo)^((q−1)/254), with [lo, hi] from `layers[].q` and the grid origin and spacing from `base` in meta.json

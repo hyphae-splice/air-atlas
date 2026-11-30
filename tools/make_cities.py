@@ -1,0 +1,337 @@
+"""City pages and downloadable tables, built from each region's meta.json (and health.json where there is one).
+
+For every region folder in site/ that has a meta.json with cities:
+  <region>/cities/index.html           all cities, latest year, links
+  <region>/cities/<slug>/index.html    one page per city: numbers, text, a chart per pollutant, every year in a table
+  <region>/data/cities.csv             every city and year in one table
+  <region>/data/cities/<slug>.csv      one city
+The pages are static (no scripts), so they read without JavaScript and need no CSP hashes. Regions that are still
+previews (REGIONS[...]['index'] False) get noindex pages and stay out of the sitemap.
+
+python3 tools/make_cities.py [site_dir]
+"""
+import csv, html, io, json, math, os, re, shutil, sys, unicodedata
+
+SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..', 'site')
+ORIGIN = 'https://airmaps.earth'
+LE_PER_UG = 0.098          # years of life expectancy per µg/m³ PM2.5 above 5 (AQLI; Ebenstein et al. 2017)
+
+POL = {   # key: name, long name, csv column, WHO 2021 annual (or peak-season) guideline, interim targets
+    'pm':   dict(name='PM2.5', long='PM2.5, annual mean', col='pm25_ugm3', aqg=5, it=[10, 15, 25, 35]),
+    'no2':  dict(name='NO₂', long='NO₂, annual mean', col='no2_ugm3', aqg=10, it=[20, 30, 40]),
+    'pm10': dict(name='PM10', long='PM10, annual mean', col='pm10_ugm3', aqg=15, it=[20, 30, 50, 70]),
+    'o3':   dict(name='Ozone', long='Ozone, summer peak season', col='o3_peak_season_ugm3', aqg=60, it=[70, 100]),
+    'so2':  dict(name='SO₂', long='SO₂, annual mean', col='so2_ugm3', aqg=None, it=[]),
+}
+ORDER = ['pm', 'no2', 'pm10', 'o3', 'so2']
+
+REGIONS = {
+    'europe': dict(
+        name='Europe', index=True, est={'emep'},
+        src={'sat': 'satellite-based', 'emep': 'model', 'sat25': 'model + 2024 satellite pattern'},
+        so2_mark=(20, 'EU limit for ecosystems'), std={},
+        est_note='years estimated from a chemistry model and monitors, before satellite data'),
+    'north-america': dict(
+        name='North America', index=False, est={'meng', 'back'}, src=None,   # short labels read from the page (RG.srcs)
+        so2_mark=None, std={'pm': (9, 'US standard'), 'no2': (101, 'US standard'), 'so2': (27, 'US secondary standard')},
+        est_note='years reconstructed before satellite data (PM2.5 from Meng et al. 2019; NO₂ from the 2005 satellite pattern and monitor trends)'),
+}
+
+
+def slug(s):
+    return re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFD', s.lower()))
+
+
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+
+def num(v):
+    if v is None: return '–'
+    return f'{v:.0f}' if abs(v) >= 10 else f'{v:.1f}'
+
+
+def le_text(y):
+    if y is None or y <= 0: return None
+    if y < 1 / 24: return 'under a month'
+    m = round(y * 12)
+    return f'{m} month{"s" if m > 1 else ""}' if m < 12 else f'{round(y, 1):g} years'
+
+
+def country_names(page):
+    """Country names as the map page uses them: the shared CN table, then the region's own RG.cn."""
+    m = re.search(r'CN=\{([^}]*)\}', page); cn = dict(re.findall(r"(\w+):'([^']*)'", m.group(1))) if m else {}
+    r = re.search(r'<script[^>]*\bid="region"[^>]*>(.*?)</script>', page, re.S)
+    rg = json.loads(r.group(1)) if r else {}
+    cn.update(rg.get('cn', {}))
+    return {k: re.sub(r'^the ', '', v) for k, v in cn.items()}, rg
+
+
+def series_src(meta, k, region, rg):
+    L = next((l for l in meta['layers'] if l['id'] == k), None)
+    src = list(L.get('src', [])) if L else []
+    src += [src[-1] if src else ''] * (len(meta['years']) - len(src))
+    if region == 'europe' and k in ('pm', 'no2'):      # the map labels 2025 as model + 2024 satellite pattern
+        return src, [('sat25' if y > 2024 else s) for s, y in zip(src, meta['years'])]
+    return src, src
+
+
+def chart(years, vals, src, est, p, std=None, mark=None, w=340, h=150):
+    """Small static SVG line chart: dashed where the year is estimated, the WHO guideline as a green dashed line."""
+    L, R, T, B = 34, 10, 12, 22
+    pts = [(y, v) for y, v in zip(years, vals) if v is not None]
+    if not pts: return '<p class="nod">No values for this pollutant here.</p>'
+    refs = [r for r in [p['aqg'], std[0] if std else None, mark[0] if mark else None] if r]
+    lo = 30 if p['col'].startswith('o3') else 0
+    hi = max([v for _, v in pts] + refs) * 1.12
+    if p['col'].startswith('o3'): lo = min(lo, min(v for _, v in pts) * 0.9)
+    y0, y1 = years[0], years[-1]
+    X = lambda y: L + (y - y0) / (y1 - y0) * (w - L - R)
+    Y = lambda v: h - B - (v - lo) / (hi - lo) * (h - B - T)
+    step = [s for s in (1, 2, 2.5, 5, 10, 20, 25, 50, 100) if (hi - lo) / s <= 4][0]
+    g = []
+    t = math.ceil(lo / step) * step
+    while t <= hi:
+        g.append(f'<line x1="{L}" x2="{w - R}" y1="{Y(t):.1f}" y2="{Y(t):.1f}" class="gl"/><text x="{L - 5}" y="{Y(t) + 4:.1f}" text-anchor="end">{t:g}</text>')
+        t += step
+    for yy in (y0, 2000, 2010, 2020, y1):
+        if y0 <= yy <= y1 and (yy in (y0, y1) or (X(yy) - X(y0) > 30 and X(y1) - X(yy) > 30)):
+            anc = 'start' if yy == y0 else 'end' if yy == y1 else 'middle'
+            g.append(f'<text x="{X(yy):.1f}" y="{h - 6}" text-anchor="{anc}">{yy}</text>')
+    def ref(v, label, cls):
+        if v is None or v > hi: return
+        right = cls == 'who'     # WHO label on the right, standards on the left, so close lines never overprint
+        g.append(f'<line x1="{L}" x2="{w - R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" class="{cls}"/><text x="{w - R if right else L + 4}" y="{Y(v) - 3:.1f}" text-anchor="{"end" if right else "start"}" class="{cls}t">{esc(label)}</text>')
+    ref(p['aqg'], f"WHO {p['aqg']}" if p['aqg'] else '', 'who')
+    if std: ref(std[0], f'{std[1]} {std[0]}', 'std')
+    if mark: ref(mark[0], f'{mark[1]} {mark[0]}', 'std')
+    # line, split into solid (measured/satellite) and dashed (estimated) runs
+    segs, cur, cur_est = [], [], None
+    prev = None
+    for y, v, s in zip(years, vals, src):
+        e = s in est
+        if v is None:
+            if cur: segs.append((cur_est, cur)); cur = []
+            prev = None; continue
+        if cur and e != cur_est:
+            segs.append((cur_est, cur)); cur = [prev] if prev else []
+        cur_est = e; cur.append((y, v)); prev = (y, v)
+    if cur: segs.append((cur_est, cur))
+    for e, s in segs:
+        if len(s) < 2: continue
+        d = 'M' + 'L'.join(f'{X(y):.1f},{Y(v):.1f}' for y, v in s)
+        g.append(f'<path d="{d}" class="ln{" est" if e else ""}"/>')
+    ly, lv = pts[-1]
+    g.append(f'<circle cx="{X(ly):.1f}" cy="{Y(lv):.1f}" r="3.5" class="pt"/>')
+    return f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="{esc(p["long"])}, {years[0]}–{years[-1]}">{"".join(g)}</svg>'
+
+
+CSS = """@font-face{font-family:Geist;src:url(../../lib/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f6f6f7,#1b1d20);--ink:light-dark(#0d0e10,#ecedef);--mute:light-dark(#5b5f66,#9a9ea6);--rule:light-dark(#cfd1d5,#2c2f34);--ptr:#ff4f00;--who:light-dark(#2f9e44,#51cf66)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif}
+a{color:inherit;text-underline-offset:3px}.sitebar{padding:0 max(3vw,14px);border-bottom:1px solid var(--rule)}
+.sbw{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px;height:50px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600;text-decoration:none}.logo .dot{width:13px;height:13px;border-radius:50%;background:conic-gradient(from 200deg,#1f7a55,#5dbb6c,#d4d64a,#f6b93b,#ec6b33,#c92f3f,#8c2b7c,#1f7a55)}
+.crumb{font-size:13.5px;color:var(--mute)}main{max-width:1100px;margin:0 auto;padding:28px max(3vw,14px) 60px}
+h1{font-weight:500;font-size:clamp(28px,4vw,44px);line-height:1.08;margin:0 0 6px}h2{font-weight:500;font-size:22px;margin:40px 0 12px}
+.sub{color:var(--mute);margin:0 0 22px}.lead{font-size:18px;max-width:68ch}.btns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+.btn{display:inline-block;padding:8px 14px;border:1px solid var(--rule);border-radius:999px;background:var(--panel);text-decoration:none;font-size:14.5px}.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:22px 0}
+.stat{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}.stat b{display:block;font-size:26px;font-weight:600;line-height:1.1}.stat span{font-size:13.5px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
+.card h3{font-weight:500;font-size:16px;margin:0 0 2px}.card p{margin:0 0 6px;font-size:13.5px;color:var(--mute)}
+svg{width:100%;height:auto;display:block}svg text{font:10.5px Geist,system-ui,sans-serif;fill:var(--mute)}.gl{stroke:var(--rule)}
+.ln{fill:none;stroke:var(--ink);stroke-width:1.8}.ln.est{stroke-dasharray:4 3}.pt{fill:var(--ptr)}.who{stroke:var(--who);stroke-dasharray:4 3}.whot{fill:var(--who)}.std{stroke:var(--mute);stroke-dasharray:2 3}.stdt{fill:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:5px 8px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}th:first-child,td:first-child,.ci th:nth-child(2),.ci td:nth-child(2){text-align:left}
+th{font-weight:500;color:var(--mute)}.tw{overflow-x:auto;background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:4px 8px}
+.note{font-size:13.5px;color:var(--mute);max-width:75ch}details summary{cursor:pointer}.nod{color:var(--mute);font-size:14px}
+footer{max-width:1100px;margin:0 auto;padding:20px max(3vw,14px) 40px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--mute)}"""
+
+
+def page(title, desc, canon, body, robots, crumbs, depth, ld):
+    up = '../' * depth
+    head_robots = '<meta name="robots" content="noindex">' if not robots else ''
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)}</title><meta name="description" content="{esc(desc)}">{head_robots}
+<link rel="canonical" href="{canon}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canon}"><meta property="og:type" content="website"><meta property="og:site_name" content="Air Maps">
+<link rel="icon" href="data:,"><style>{CSS.replace('../../lib/', up + 'lib/')}</style>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(',', ':'))}</script>
+</head><body><header class="sitebar"><div class="sbw"><a class="logo" href="/"><span class="dot" aria-hidden="true"></span>airmaps.earth</a><nav class="crumb" aria-label="Breadcrumb">{crumbs}</nav></div></header>
+<main id="main">{body}</main>
+<footer>Data: <a href="{up}">Air Maps</a>, built from satellite data, chemistry models and official monitoring stations; methods and sources are on the map page. Free to reuse under <a href="https://github.com/hyphae-splice/europe-air-map/blob/main/LICENSE-DATA.md">CC BY 4.0</a>, credit “Air Maps Earth (airmaps.earth)”; third-party sources keep their own terms.</footer>
+</body></html>
+"""
+
+
+def build(region):
+    R = REGIONS[region]; base = os.path.join(SITE, region)
+    mp = os.path.join(base, 'meta.json')
+    if not os.path.exists(mp): return None
+    meta = json.load(open(mp)); years = meta['years']; cities = meta['cities']
+    pagehtml = open(os.path.join(base, 'index.html'), encoding='utf8').read()
+    CN, rg = country_names(pagehtml)
+    srcl = R['src'] or {k: v.lower() for k, v in rg.get('srcs', {}).items()}
+    health = json.load(open(os.path.join(base, 'health.json'))) if os.path.exists(os.path.join(base, 'health.json')) else None
+    hy = health['years'] if health else []
+    keys = [k for k in ORDER if all(k in c['v'] for c in cities)]
+    SS = {k: series_src(meta, k, region, rg) for k in keys}; SRC = {k: v[0] for k, v in SS.items()}; LAB = {k: v[1] for k, v in SS.items()}
+    last = years[-1]; j_last = len(years) - 1
+    for d in ('cities', 'data/cities'):
+        p = os.path.join(base, d)
+        if os.path.isdir(p): shutil.rmtree(p)
+        os.makedirs(p)
+    slugs = [slug(c['n']) for c in cities]
+    assert len(set(slugs)) == len(slugs), 'two cities share a slug'
+    rank_pm = sorted(range(len(cities)), key=lambda i: -(cities[i]['v']['pm'][j_last] or -1))
+    rank_of = {i: r + 1 for r, i in enumerate(rank_pm)}
+    # ---------- tables ----------
+    cols = ['city', 'country', 'lat', 'lon', 'year'] + [x for k in keys for x in (POL[k]['col'], POL[k]['col'].replace('_ugm3', '_method'))]
+    cols += ['life_expectancy_lost_years']
+    if health: cols += ['population_within_15km', 'pm25_early_deaths', 'pm25_early_deaths_low', 'pm25_early_deaths_high', 'no2_early_deaths', 'no2_early_deaths_low', 'no2_early_deaths_high']
+    def rows(c):
+        h = health['cities'].get(c['n']) if health else None
+        for j, y in enumerate(years):
+            r = [c['n'], CN.get(c['c'], c['c']), c['lat'], c['lon'], y]
+            for k in keys:
+                v = c['v'][k][j]; r += [v if v is not None else '', srcl.get(LAB[k][j], LAB[k][j]) if v is not None else '']
+            pm = c['v']['pm'][j]; r.append(round(max(0, pm - 5) * LE_PER_UG, 2) if pm is not None else '')
+            if health:
+                hj = hy.index(y) if (h and y in hy) else None
+                r += ([h['pop'][hj]] + h['pm'][hj] + h['no2'][hj]) if hj is not None else [''] * 7
+            yield r
+    allbuf = io.StringIO(); wa = csv.writer(allbuf, lineterminator='\n'); wa.writerow(cols)
+    for c, s in zip(cities, slugs):
+        buf = io.StringIO(); w = csv.writer(buf, lineterminator='\n'); w.writerow(cols)
+        for r in rows(c): w.writerow(r); wa.writerow(r)
+        open(os.path.join(base, 'data/cities', s + '.csv'), 'w', encoding='utf8').write(buf.getvalue())
+    open(os.path.join(base, 'data/cities.csv'), 'w', encoding='utf8').write(allbuf.getvalue())
+    # ---------- city pages ----------
+    rel = f'/{region}/'
+    n = len(cities)
+    def ld_dataset(name, desc, url, csvurl, spatial=None):
+        d = {'@context': 'https://schema.org', '@type': 'Dataset', 'name': name, 'description': desc, 'url': url,
+             'license': 'https://creativecommons.org/licenses/by/4.0/', 'isAccessibleForFree': True,
+             'creator': {'@type': 'Organization', 'name': 'Air Maps Earth', 'url': ORIGIN + '/'}, 'citation': 'Air Maps Earth (airmaps.earth), CC BY 4.0',
+             'temporalCoverage': f'{years[0]}/{years[-1]}', 'variableMeasured': [POL[k]['long'] for k in keys],
+             'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'text/csv', 'contentUrl': csvurl}]}
+        if spatial: d['spatialCoverage'] = {'@type': 'Place', 'name': spatial[0], 'geo': {'@type': 'GeoCoordinates', 'latitude': spatial[1], 'longitude': spatial[2]}}
+        return d
+    for i, (c, s) in enumerate(zip(cities, slugs)):
+        cname, country = c['n'], CN.get(c['c'], c['c'])
+        V = c['v']; pm = V['pm'][j_last]; no2 = V['no2'][j_last]
+        first_pm = next((j for j, v in enumerate(V['pm']) if v is not None), None)
+        def chg(k):
+            a = next((j for j, v in enumerate(V[k]) if v is not None), None); z = V[k][j_last]
+            if a is None or z is None or a == j_last: return None, None
+            return years[a], round((z / V[k][a] - 1) * 100)
+        txt = []
+        if pm is not None:
+            y0, pc = chg('pm')
+            txt.append(f'In {last}, PM2.5 in {esc(cname)} averaged <b>{num(pm)} µg/m³</b>, '
+                       + (f'{pm / 5:.1f} times the WHO guideline of 5 µg/m³' if pm > 5 else 'within the WHO guideline of 5 µg/m³')
+                       + (f', {abs(pc)}% {"lower" if pc < 0 else "higher"} than in {y0}' if pc is not None else '') + '. '
+                       + f'That is the {ordinal(rank_of[i])} highest of the {n} cities on the {esc(R["name"])} map.')
+        if no2 is not None:
+            y0, pc = chg('no2')
+            txt.append(f'NO₂, mostly from traffic, averaged <b>{num(no2)} µg/m³</b>'
+                       + (f' against a guideline of 10' if no2 > 10 else ', within the guideline of 10')
+                       + (f', {abs(pc)}% {"lower" if pc < 0 else "higher"} than in {y0}' if pc is not None else '') + '.')
+        le = le_text(max(0, pm - 5) * LE_PER_UG) if pm is not None else None
+        if le: txt.append(f'At that PM2.5 level, people living here lose about <b>{le} of life expectancy</b> on average, compared with air that meets the WHO guideline (Air Quality Life Index method).')
+        h = health['cities'].get(cname) if health else None
+        hd = None
+        if h and last in hy:
+            hj = hy.index(last); d = h['pm'][hj]; hd = d
+            if d[0] > 0:
+                txt.append(f'Among the {h["pop"][hj] / 1e6:.1f} million people within 15 km, about <b>{fmtk(d[0])} early deaths a year</b> (range {fmtk(d[1])}–{fmtk(d[2])}) are linked to PM2.5 above the WHO guideline, by the European Environment Agency’s method.')
+        stats = []
+        if pm is not None: stats.append((f'{num(pm)}', f'PM2.5 in {last}, µg/m³ (WHO: 5)'))
+        if no2 is not None: stats.append((f'{num(no2)}', f'NO₂ in {last}, µg/m³ (WHO: 10)'))
+        if first_pm is not None and pm is not None and first_pm < j_last:
+            pc = round((pm / V['pm'][first_pm] - 1) * 100); stats.append((f'{"+" if pc > 0 else "−" if pc < 0 else ""}{abs(pc)}%', f'PM2.5 change since {years[first_pm]}'))
+        if le: stats.append((le, 'life expectancy lost to PM2.5'))
+        elif pm is not None: stats.append(('0', 'life expectancy lost to PM2.5 (meets WHO)'))
+        if hd and hd[0] > 0: stats.append((fmtk(hd[0]), f'early deaths a year within 15 km'))
+        cards = []
+        for k in keys:
+            p = POL[k]; v = V[k][j_last]
+            mark = R['so2_mark'] if k == 'so2' else None
+            sub = (f'{last}: {num(v)} µg/m³' if v is not None else f'No value for {last}')
+            if k == 'so2': sub += ' · WHO sets only a 24-hour level (40)'
+            elif v is not None and p['aqg']: sub += f' · {v / p["aqg"]:.1f}× the WHO guideline'
+            cards.append(f'<div class="card"><h3>{esc(p["long"])}</h3><p>{sub}</p>{chart(years, V[k], SRC[k], R["est"], p, R["std"].get(k), mark)}</div>')
+        th = ''.join(f'<th>{esc(POL[k]["name"])}</th>' for k in keys) + '<th>Life exp. lost (yrs)</th>' + ('<th>Early deaths (PM2.5)</th>' if h else '')
+        trs = []
+        for j in range(len(years) - 1, -1, -1):
+            y = years[j]; tds = ''.join(f'<td>{num(V[k][j])}{"*" if V[k][j] is not None and SRC[k][j] in R["est"] else ""}</td>' for k in keys)
+            pmj = V['pm'][j]; tds += f'<td>{max(0, pmj - 5) * LE_PER_UG:.1f}</td>' if pmj is not None else '<td>–</td>'
+            if h: tds += f'<td>{fmtk(h["pm"][hy.index(y)][0]) if y in hy else "–"}</td>'
+            trs.append(f'<tr><td>{y}</td>{tds}</tr>')
+        estn = [POL[k]['name'] for k in keys if any(s_ in R['est'] for s_ in SRC[k])]
+        allest = [POL[k]['name'] for k in keys if all(s_ in R['est'] for s_ in SRC[k])]
+        notes = []
+        if estn: notes.append(f'Dashed lines and * in the table: {R["est_note"]}' + (f' (every year for {", ".join(allest)})' if allest else '') + '.')
+        canon = f'{ORIGIN}{rel}cities/{s}/'
+        mapl = f'../../#pm-{last}-{s}'
+        body = f"""<h1>{esc(cname)}</h1><p class="sub">{esc(country)} · air quality {years[0]}–{last}</p>
+<p class="lead">{' '.join(txt)}</p>
+<div class="btns"><a class="btn pri" href="{mapl}">Open {esc(cname)} on the map</a><a class="btn" href="../../data/cities/{s}.csv" download>Download CSV</a><a class="btn" href="../">All {n} cities</a></div>
+<div class="stats">{''.join(f'<div class="stat"><b>{a}</b><span>{esc(b)}</span></div>' for a, b in stats)}</div>
+<h2>Every pollutant since {years[0]}</h2><div class="grid">{''.join(cards)}</div>
+<p class="note">{' '.join(notes)} Values are for the area around the city centre, from the same station-corrected maps as the main page. Green dashed line: WHO 2021 guideline.{" Grey dotted line: US national standard (annual)." if R["std"] else ""}</p>
+<h2>Year by year</h2><details><summary>Show all {len(years)} years</summary><div class="tw"><table><thead><tr><th>Year</th>{th}</tr></thead><tbody>{''.join(trs)}</tbody></table></div></details>
+<p class="note">µg/m³. Ozone is the summer peak-season mean of the daily 8-hour maximum. Life expectancy lost: 0.098 years per µg/m³ of PM2.5 above 5 (Air Quality Life Index, Ebenstein et al. 2017).</p>"""
+        desc = f'Air pollution in {cname}, {country}, every year {years[0]}–{last}: PM2.5, NO₂, PM10, ozone and SO₂ against WHO guidelines, life expectancy lost, free CSV.'
+        ld = ld_dataset(f'Air quality in {cname}, {years[0]}–{last}', desc, canon, f'{ORIGIN}{rel}data/cities/{s}.csv', (cname, c['lat'], c['lon']))
+        crumbs = f'<a href="../../">{esc(R["name"])}</a> › <a href="../">Cities</a> › {esc(cname)}'
+        os.makedirs(os.path.join(base, 'cities', s))
+        open(os.path.join(base, 'cities', s, 'index.html'), 'w', encoding='utf8').write(
+            page(f'{cname} air quality since {years[0]} · Air Maps', desc, canon, body, R['index'], crumbs, 2, ld))
+    # ---------- index ----------
+    order = sorted(range(n), key=lambda i: (CN.get(cities[i]['c'], ''), cities[i]['n']))
+    trs = []
+    for i in order:
+        c = cities[i]; V = c['v']; pm = V['pm'][j_last]
+        pc = None
+        a = next((j for j, v in enumerate(V['pm']) if v is not None), None)
+        if a is not None and pm is not None and a < j_last: pc = round((pm / V['pm'][a] - 1) * 100)
+        trs.append(f'<tr><td><a href="{slugs[i]}/">{esc(c["n"])}</a></td><td>{esc(CN.get(c["c"], c["c"]))}</td><td>{num(pm)}</td><td>{num(V["no2"][j_last])}</td>'
+                   f'<td>{"–" if pc is None else ("+" if pc > 0 else "−" if pc < 0 else "") + str(abs(pc)) + "%"}</td><td>{(le_text(max(0, pm - 5) * LE_PER_UG) or "none") if pm is not None else "–"}</td></tr>')
+    canon = f'{ORIGIN}{rel}cities/'
+    desc = f'Air quality in {n} {R["name"]} cities, {years[0]}–{last}: PM2.5, NO₂, PM10, ozone and SO₂ year by year, with free CSV downloads.'
+    body = f"""<h1>{n} cities, {years[0]}–{last}</h1><p class="sub">{esc(R['name'])} · yearly air quality for each city, with a page and a CSV for every one</p>
+<div class="btns"><a class="btn pri" href="../">Open the map</a><a class="btn" href="../data/cities.csv" download>Download all cities (CSV)</a></div>
+<div class="tw"><table class="ci"><thead><tr><th>City</th><th>Country</th><th>PM2.5 {last}</th><th>NO₂ {last}</th><th>PM2.5 since {years[0]}</th><th>Life exp. lost</th></tr></thead><tbody>{''.join(trs)}</tbody></table></div>
+<p class="note">µg/m³. WHO 2021 guidelines: PM2.5 5, NO₂ 10. The CSV has every year and pollutant, how each value was made{", and the health estimates" if health else ""}. Column names are in the first row; empty cells mean no value.</p>"""
+    ld = ld_dataset(f'Air quality in {n} {R["name"]} cities, {years[0]}–{last}', desc, canon, f'{ORIGIN}{rel}data/cities.csv')
+    crumbs = f'<a href="../">{esc(R["name"])}</a> › Cities'
+    open(os.path.join(base, 'cities', 'index.html'), 'w', encoding='utf8').write(page(f'{R["name"]} cities: air quality since {years[0]} · Air Maps', desc, canon, body, R['index'], crumbs, 1, ld))
+    print(f'{region}: {n} city pages, {n} city CSVs, cities.csv ({os.path.getsize(os.path.join(base, "data/cities.csv")) // 1024} kB)')
+    return [f'{ORIGIN}{rel}cities/'] + [f'{ORIGIN}{rel}cities/{s}/' for s in slugs] if R['index'] else []
+
+
+def ordinal(n):
+    return f'{n}{"th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")}'
+
+
+def fmtk(v):
+    return f'{v:,.0f}' if v < 10000 else f'{v / 1000:.0f} thousand'
+
+
+def sitemap(urls):
+    """Keep the hand-written entries; replace the generated city block."""
+    p = os.path.join(SITE, 'sitemap.xml'); t = open(p, encoding='utf8').read()
+    t = re.sub(r'\s*<!-- cities -->.*?<!-- /cities -->', '', t, flags=re.S)
+    m = re.search(r'<lastmod>([^<]+)</lastmod>', t); lm = f'<lastmod>{m.group(1)}</lastmod>' if m else ''   # same date as the map page
+    block = '\n<!-- cities -->' + ''.join(f'\n<url><loc>{u}</loc>{lm}</url>' for u in urls) + '\n<!-- /cities -->'
+    t = t.replace('</urlset>', block + '\n</urlset>')
+    open(p, 'w', encoding='utf8').write(t)
+
+
+if __name__ == '__main__':
+    urls = []
+    for r in REGIONS:
+        u = build(r)
+        if u: urls += u
+    sitemap(urls)

@@ -30,6 +30,8 @@ jobs:
         with: { path: site }
       - name: Region pages (built from the Europe page)
         run: python tools/make_region.py north_america site
+      - name: City pages and CSV downloads
+        run: python tools/make_cities.py site
       - name: Content security policy (hashes of inline scripts)
         run: python tools/csp.py site
       - name: Also deploy to Cloudflare (Worker europe-air-map; only if a token is set)

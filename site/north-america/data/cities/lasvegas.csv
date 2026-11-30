@@ -1,0 +1,37 @@
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years
+Las Vegas,US,36.17,-115.14,1990,12.8,reconstruction,77.9,estimated,55.1,derived from pm2.5,98.3,from monitors,,,0.76
+Las Vegas,US,36.17,-115.14,1991,11.7,reconstruction,82.8,estimated,39.3,derived from pm2.5,100.6,from monitors,,,0.66
+Las Vegas,US,36.17,-115.14,1992,11.0,reconstruction,78.2,estimated,33.0,derived from pm2.5,100.1,from monitors,,,0.59
+Las Vegas,US,36.17,-115.14,1993,10.3,reconstruction,81.7,estimated,27.4,derived from pm2.5,101.9,from monitors,,,0.52
+Las Vegas,US,36.17,-115.14,1994,10.1,reconstruction,64.2,estimated,31.6,derived from pm2.5,100.7,from monitors,14.3,from monitors,0.5
+Las Vegas,US,36.17,-115.14,1995,10.0,reconstruction,65.0,estimated,39.5,derived from pm2.5,101.1,from monitors,,,0.49
+Las Vegas,US,36.17,-115.14,1996,8.8,reconstruction,75.5,estimated,27.5,derived from pm2.5,110.8,from monitors,16.6,from monitors,0.37
+Las Vegas,US,36.17,-115.14,1997,7.1,reconstruction,66.1,estimated,31.9,derived from pm2.5,102.1,from monitors,,,0.21
+Las Vegas,US,36.17,-115.14,1998,6.5,satellite-based,74.4,estimated,31.5,derived from pm2.5,109.1,from monitors,5.6,from monitors,0.15
+Las Vegas,US,36.17,-115.14,1999,8.3,satellite-based,70.8,estimated,34.0,derived from pm2.5,114.1,from monitors,5.3,from monitors,0.32
+Las Vegas,US,36.17,-115.14,2000,8.2,satellite-based,50.4,estimated,31.4,derived from pm2.5,110.4,from monitors,5.2,from monitors,0.31
+Las Vegas,US,36.17,-115.14,2001,8.7,satellite-based,53.0,estimated,32.6,derived from pm2.5,114.2,from monitors,4.7,from monitors,0.36
+Las Vegas,US,36.17,-115.14,2002,8.6,satellite-based,60.4,estimated,36.0,derived from pm2.5,117.3,from monitors,4.0,from monitors,0.35
+Las Vegas,US,36.17,-115.14,2003,9.3,satellite-based,56.9,estimated,30.4,derived from pm2.5,116.6,from monitors,5.2,from monitors,0.42
+Las Vegas,US,36.17,-115.14,2004,8.3,satellite-based,47.9,estimated,27.4,derived from pm2.5,113.2,from monitors,5.6,from monitors,0.32
+Las Vegas,US,36.17,-115.14,2005,7.6,satellite-based,52.3,satellite-based,25.6,derived from pm2.5,115.3,from monitors,12.8,from monitors,0.25
+Las Vegas,US,36.17,-115.14,2006,7.9,satellite-based,53.6,satellite-based,25.1,derived from pm2.5,117.3,from monitors,3.7,from monitors,0.28
+Las Vegas,US,36.17,-115.14,2007,7.7,satellite-based,48.9,satellite-based,23.6,derived from pm2.5,115.1,from monitors,2.9,from monitors,0.26
+Las Vegas,US,36.17,-115.14,2008,8.3,satellite-based,45.4,satellite-based,23.3,derived from pm2.5,111.7,from monitors,6.5,from monitors,0.32
+Las Vegas,US,36.17,-115.14,2009,7.3,satellite-based,41.4,satellite-based,20.2,derived from pm2.5,109.4,from monitors,5.0,from monitors,0.23
+Las Vegas,US,36.17,-115.14,2010,6.3,satellite-based,37.4,satellite-based,17.3,derived from pm2.5,110.6,from monitors,4.7,from monitors,0.13
+Las Vegas,US,36.17,-115.14,2011,7.1,satellite-based,36.9,satellite-based,17.9,derived from pm2.5,112.7,from monitors,4.1,from monitors,0.21
+Las Vegas,US,36.17,-115.14,2012,7.6,satellite-based,37.6,satellite-based,21.6,derived from pm2.5,114.6,from monitors,4.1,from monitors,0.25
+Las Vegas,US,36.17,-115.14,2013,8.2,satellite-based,24.3,satellite-based,21.2,derived from pm2.5,110.8,from monitors,4.2,from monitors,0.31
+Las Vegas,US,36.17,-115.14,2014,8.5,satellite-based,27.3,satellite-based,21.6,derived from pm2.5,107.8,from monitors,3.8,from monitors,0.34
+Las Vegas,US,36.17,-115.14,2015,7.8,satellite-based,40.4,satellite-based,19.6,derived from pm2.5,105.8,from monitors,3.4,from monitors,0.27
+Las Vegas,US,36.17,-115.14,2016,8.1,satellite-based,37.8,satellite-based,20.3,derived from pm2.5,108.4,from monitors,2.4,from monitors,0.3
+Las Vegas,US,36.17,-115.14,2017,7.2,satellite-based,45.7,satellite-based,20.0,derived from pm2.5,107.7,from monitors,2.4,from monitors,0.22
+Las Vegas,US,36.17,-115.14,2018,7.1,satellite-based,44.8,satellite-based,22.8,derived from pm2.5,115.0,from monitors,1.8,from monitors,0.21
+Las Vegas,US,36.17,-115.14,2019,5.9,satellite-based,43.6,satellite-based,20.5,derived from pm2.5,106.7,from monitors,1.8,from monitors,0.09
+Las Vegas,US,36.17,-115.14,2020,7.1,satellite-based,42.9,satellite-based,25.6,derived from pm2.5,107.3,from monitors,2.0,from monitors,0.21
+Las Vegas,US,36.17,-115.14,2021,6.5,satellite-based,38.5,satellite-based,25.3,derived from pm2.5,111.2,from monitors,1.6,from monitors,0.15
+Las Vegas,US,36.17,-115.14,2022,6.1,satellite-based,37.6,satellite-based,30.9,derived from pm2.5,109.8,from monitors,2.1,from monitors,0.11
+Las Vegas,US,36.17,-115.14,2023,5.6,satellite-based,37.7,satellite-based,22.8,derived from pm2.5,111.7,from monitors,1.6,from monitors,0.06
+Las Vegas,US,36.17,-115.14,2024,5.6,satellite-based,37.5,satellite-based,24.9,derived from pm2.5,114.3,from monitors,2.1,from monitors,0.06
+Las Vegas,US,36.17,-115.14,2025,5.3,satellite-based,37.4,satellite-based,23.2,derived from pm2.5,110.8,from monitors,1.9,from monitors,0.03

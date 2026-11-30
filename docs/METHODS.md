@@ -102,6 +102,8 @@ Yearly means for reference monitors (OpenAQ v3 `isMonitor`) in Türkiye, Ukraine
 
 Result: NO₂ 798 station-years continue EEA stations and 27 come from new monitors (Spain 295, Austria 137, Italy 133, Romania 55, Norway 39 …); PM2.5 335 + 116; PM10 741 + 170; 19 rejected by the sanity check. Cross-validated accuracy is unchanged (NO₂ held-out MAE 4.24 µg/m³, PM2.5 1.74). The biggest change is in Spanish cities for 2024–25, e.g. Barcelona NO₂ 2025 from 20 to 26 µg/m³. Still missing: Türkiye 2023–25 (OpenAQ has nothing after 2023) and most of Ireland.
 
+**One value per station per year (`tools/build/st_dedupe.py`, run last).** The 1990–2014 history can give one map station several yearly values: EEA stations with more than one sampling point for a pollutant, and EMEP rural sites with more than one series in the TFMM file. Those are merged into their mean, the usual station-level value (7,266 repeats across the five station files, nearly all before 2013). Before this the map drew stacked dots at those stations.
+
 ## 7. Health toll
 
 EEA method (natural-cause mortality above the WHO 2021 guideline levels), at 1 km:
@@ -125,6 +127,11 @@ EEA method (natural-cause mortality above the WHO 2021 guideline levels), at 1 k
 | 2025 | 322,877 (246,830–359,836) | 56,934 (28,862–110,861) |
 
 The 2025 rise follows the measurements: at 850 background stations reporting in both years, PM2.5 rose 4–6% from 2024 to 2025, and the excess above 5 µg/m³ about 8%.
+
+
+**Life expectancy (city card and city pages).** Years of life expectancy lost = 0.098 × (PM2.5 − 5 µg/m³), floored at zero: the Air Quality Life Index relationship (Ebenstein et al. 2017, PNAS; 0.98 years per 10 µg/m³ of long-term PM2.5), measured against the WHO 2021 guideline. It is applied to the city's yearly PM2.5 value and is a population average, not a forecast for any one person. It answers a different question from the death estimates above (how much shorter lives are on average, rather than how many deaths are brought forward), so the two are shown side by side and not combined.
+
+**City pages and downloads (`tools/make_cities.py`, run at every deploy).** One static page per city under `/<region>/cities/<slug>/` and one CSV per city under `/<region>/data/cities/`, plus `/<region>/data/cities.csv` with every city and year. The values are the same as in `meta.json` and `health.json`; the `_method` columns say how each value was made (satellite-based, model, model + 2024 satellite pattern; for North America reconstruction, estimated, derived from PM2.5, from monitors). North America pages are noindex while that map is a preview.
 
 ## 8. Imagery and labels
 

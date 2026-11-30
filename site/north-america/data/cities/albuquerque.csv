@@ -1,0 +1,37 @@
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years
+Albuquerque,US,35.084,-106.65,1990,11.3,reconstruction,49.9,estimated,30.5,derived from pm2.5,99.5,from monitors,27.6,from monitors,0.62
+Albuquerque,US,35.084,-106.65,1991,10.0,reconstruction,45.4,estimated,26.6,derived from pm2.5,100.5,from monitors,10.9,from monitors,0.49
+Albuquerque,US,35.084,-106.65,1992,10.0,reconstruction,38.2,estimated,25.0,derived from pm2.5,100.2,from monitors,9.9,from monitors,0.49
+Albuquerque,US,35.084,-106.65,1993,9.8,reconstruction,58.3,estimated,24.1,derived from pm2.5,94.7,from monitors,10.1,from monitors,0.47
+Albuquerque,US,35.084,-106.65,1994,9.5,reconstruction,45.8,estimated,24.2,derived from pm2.5,99.0,from monitors,22.0,from monitors,0.44
+Albuquerque,US,35.084,-106.65,1995,8.2,reconstruction,47.2,estimated,25.1,derived from pm2.5,96.6,from monitors,17.9,from monitors,0.31
+Albuquerque,US,35.084,-106.65,1996,8.3,reconstruction,34.9,estimated,27.4,derived from pm2.5,103.0,from monitors,17.9,from monitors,0.32
+Albuquerque,US,35.084,-106.65,1997,6.7,reconstruction,42.6,estimated,23.5,derived from pm2.5,101.6,from monitors,18.4,from monitors,0.17
+Albuquerque,US,35.084,-106.65,1998,6.7,satellite-based,41.6,estimated,18.4,derived from pm2.5,107.5,from monitors,18.3,from monitors,0.17
+Albuquerque,US,35.084,-106.65,1999,6.9,satellite-based,37.3,estimated,25.2,derived from pm2.5,106.6,from monitors,17.4,from monitors,0.19
+Albuquerque,US,35.084,-106.65,2000,6.5,satellite-based,36.7,estimated,23.8,derived from pm2.5,110.5,from monitors,15.5,from monitors,0.15
+Albuquerque,US,35.084,-106.65,2001,6.7,satellite-based,43.1,estimated,24.5,derived from pm2.5,105.4,from monitors,14.3,from monitors,0.17
+Albuquerque,US,35.084,-106.65,2002,7.1,satellite-based,47.6,estimated,30.4,derived from pm2.5,107.2,from monitors,13.3,from monitors,0.21
+Albuquerque,US,35.084,-106.65,2003,7.2,satellite-based,32.2,estimated,33.8,derived from pm2.5,115.0,from monitors,3.9,from monitors,0.22
+Albuquerque,US,35.084,-106.65,2004,6.7,satellite-based,32.2,estimated,26.5,derived from pm2.5,109.6,from monitors,,,0.17
+Albuquerque,US,35.084,-106.65,2005,6.5,satellite-based,40.0,satellite-based,29.4,derived from pm2.5,109.1,from monitors,10.2,from monitors,0.15
+Albuquerque,US,35.084,-106.65,2006,6.6,satellite-based,40.6,satellite-based,31.0,derived from pm2.5,107.6,from monitors,8.4,from monitors,0.16
+Albuquerque,US,35.084,-106.65,2007,6.6,satellite-based,37.5,satellite-based,27.9,derived from pm2.5,105.9,from monitors,7.6,from monitors,0.16
+Albuquerque,US,35.084,-106.65,2008,6.8,satellite-based,33.8,satellite-based,23.7,derived from pm2.5,103.6,from monitors,6.3,from monitors,0.18
+Albuquerque,US,35.084,-106.65,2009,6.0,satellite-based,33.5,satellite-based,24.9,derived from pm2.5,100.9,from monitors,5.2,from monitors,0.1
+Albuquerque,US,35.084,-106.65,2010,6.0,satellite-based,32.8,satellite-based,30.1,derived from pm2.5,102.5,from monitors,4.4,from monitors,0.1
+Albuquerque,US,35.084,-106.65,2011,6.9,satellite-based,34.4,satellite-based,27.1,derived from pm2.5,109.3,from monitors,1.9,from monitors,0.19
+Albuquerque,US,35.084,-106.65,2012,6.9,satellite-based,32.6,satellite-based,24.6,derived from pm2.5,111.6,from monitors,2.4,from monitors,0.19
+Albuquerque,US,35.084,-106.65,2013,6.6,satellite-based,28.8,satellite-based,23.0,derived from pm2.5,106.1,from monitors,2.5,from monitors,0.16
+Albuquerque,US,35.084,-106.65,2014,5.5,satellite-based,29.6,satellite-based,25.4,derived from pm2.5,102.4,from monitors,2.0,from monitors,0.05
+Albuquerque,US,35.084,-106.65,2015,5.9,satellite-based,29.0,satellite-based,23.5,derived from pm2.5,103.4,from monitors,2.2,from monitors,0.09
+Albuquerque,US,35.084,-106.65,2016,5.7,satellite-based,27.1,satellite-based,25.7,derived from pm2.5,104.2,from monitors,2.3,from monitors,0.07
+Albuquerque,US,35.084,-106.65,2017,6.1,satellite-based,27.2,satellite-based,27.3,derived from pm2.5,106.8,from monitors,1.4,from monitors,0.11
+Albuquerque,US,35.084,-106.65,2018,6.1,satellite-based,26.9,satellite-based,30.0,derived from pm2.5,112.8,from monitors,1.6,from monitors,0.11
+Albuquerque,US,35.084,-106.65,2019,6.1,satellite-based,27.6,satellite-based,25.0,derived from pm2.5,105.9,from monitors,1.6,from monitors,0.11
+Albuquerque,US,35.084,-106.65,2020,7.2,satellite-based,25.4,satellite-based,31.1,derived from pm2.5,104.8,from monitors,1.4,from monitors,0.22
+Albuquerque,US,35.084,-106.65,2021,7.9,satellite-based,25.4,satellite-based,36.4,derived from pm2.5,106.8,from monitors,1.6,from monitors,0.28
+Albuquerque,US,35.084,-106.65,2022,7.1,satellite-based,26.2,satellite-based,35.1,derived from pm2.5,105.4,from monitors,0.9,from monitors,0.21
+Albuquerque,US,35.084,-106.65,2023,6.5,satellite-based,25.0,satellite-based,29.4,derived from pm2.5,106.0,from monitors,1.1,from monitors,0.15
+Albuquerque,US,35.084,-106.65,2024,6.0,satellite-based,26.7,satellite-based,29.6,derived from pm2.5,110.2,from monitors,1.1,from monitors,0.1
+Albuquerque,US,35.084,-106.65,2025,6.2,satellite-based,25.5,satellite-based,31.8,derived from pm2.5,104.5,from monitors,1.3,from monitors,0.12
