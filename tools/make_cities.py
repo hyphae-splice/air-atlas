@@ -181,7 +181,7 @@ def page(title, desc, canon, body, robots, crumbs, depth, ld):
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(',', ':'))}</script>
 </head><body><header class="sitebar"><div class="sbw"><a class="logo" href="/"><svg class="mk" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#38a35a"/><circle cx="32" cy="24.5" r="22.5" fill="#f5c330"/><circle cx="32" cy="17.3" r="15.3" fill="#f0862b"/><circle cx="32" cy="10" r="8" fill="#e0402e"/></svg>airatlas.cc</a><nav class="crumb" aria-label="Breadcrumb">{crumbs}</nav></div></header>
 <main id="main">{body}</main>
-<footer>© 2026 airatlas.cc · <a href="https://github.com/hyphae-splice/air-atlas/blob/main/LICENSE-DATA.md">CC BY 4.0</a> · <a href="https://github.com/hyphae-splice/air-atlas/blob/main/LICENSE">MIT</a></footer>
+<footer>© 2026 airatlas.cc</footer>
 </body></html>
 """
 
