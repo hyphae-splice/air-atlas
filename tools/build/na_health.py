@@ -7,7 +7,7 @@ Concentrations: the station-corrected 0.1 deg maps (dl/na/fin.npz), bilinear to 
 land value. Population: GHSL GHS-POP 2020 at 0.01 deg (dl/na/popdens.npz), scaled over time by each country's World Bank
 population. Baseline: World Bank crude death rate x 0.95 (natural causes). In the US the rate is spread over the states in
 proportion to each state's crude death rate (CDC, all causes, 2015-2017 deaths / GHSL 2020 population), keeping the national
-population-weighted mean unchanged; Canada and Mexico use one national rate.
+population-weighted mean unchanged; Canadian provinces (Statistics Canada) and Mexican states (INEGI) the same way.
 PM2.5 and NO2 results overlap and must not be added.
 
 python3 na_health.py [site/north-america]  ->  <out>/health.json
@@ -59,23 +59,40 @@ CM = np.zeros((NY, NX), np.int8)          # 1 USA, 2 CAN, 3 MEX
 for i, c in code_of.items(): CM[R0 == i] = list(NAC).index(c) + 1
 masks = {c: CM == j + 1 for j, c in enumerate(NAC)}
 
-# ---- US state baseline: crude death rate by state, relative to the national rate
-g1 = json.load(open(get('https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_1_states_provinces.geojson', f'{D}/ne_50m_admin1.geojson')))
-states = [f for f in g1['features'] if f['properties'].get('adm0_a3') == 'USA']
-RS = rf.rasterize([(f['geometry'], i + 1) for i, f in enumerate(states)], out_shape=(NY, NX), transform=TR, fill=0, dtype='int16')[::-1]
+# ---- regional baseline: each state's / province's crude death rate relative to its country's, from national statistics;
+# within each country the population-weighted mean is kept at 1, so the World Bank national rate still sets the total.
+#   US: CDC all-cause deaths by state 2015-2017 over GHSL population; Canada: Statistics Canada table 13-10-0710-01, crude
+#   rate 2015-2019; Mexico: INEGI EDR 2023, crude rate by state of residence (bulletin 661/24, chart 4).
+A1 = json.load(open(get('https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_1_states_provinces.geojson', f'{D}/ne_10m_admin1.geojson')))
+SHOW = {'Distrito Federal': 'Mexico City', 'México': 'State of Mexico', 'Québec': 'Quebec'}
+MXN = {'Distrito Federal': 'Ciudad de México', 'Coahuila': 'Coahuila de Zaragoza', 'Michoacán': 'Michoacán de Ocampo', 'Veracruz': 'Veracruz de Ignacio de la Llave'}
+REG = [(f['properties']['adm0_a3'], f['properties']['name'], f) for f in A1['features'] if f['properties'].get('adm0_a3') in NAC and f['properties'].get('name')]
+RS = rf.rasterize([(f['geometry'], i + 1) for i, (_, _, f) in enumerate(REG)], out_shape=(NY, NX), transform=TR, fill=0, dtype='int16')[::-1]
+RS = np.where(CM > 0, RS, 0).astype(np.int16)                       # only cells inside the three countries
+NR = len(REG) + 1; rpop = np.bincount(RS.ravel(), weights=POP.ravel(), minlength=NR)
 cdc = json.load(open(get('https://data.cdc.gov/resource/bi63-dtpu.json?cause_name=All%20causes&$limit=5000', f'{D}/cdc_all_causes_state.json')))
 dth = {}
 for r in cdc:
     if int(r['year']) in (2015, 2016, 2017) and r['state'] != 'United States': dth[r['state']] = dth.get(r['state'], 0) + float(r['deaths']) / 3
-FG = np.ones((NY, NX), np.float32); us = masks['USA']; tot_d = sum(dth.values()); tot_p = float(POP[us].sum()); used = 0
-for i, f in enumerate(states):
-    n = f['properties']['name']; m = RS == i + 1
-    if n not in dth or not m.any(): continue
-    pp = float(POP[m].sum())
-    if pp < 1000: continue
-    FG[m] = (dth[n] / tot_d) / (pp / tot_p); used += 1
-w = POP[us]; FG[us] /= float((FG[us] * w).sum() / w.sum())     # national population-weighted mean stays 1
-print(f'US state baseline from {used} states; range {FG[us][w > 0].min():.2f}-{FG[us][w > 0].max():.2f}', flush=True)
+CA = json.load(open(f'{D}/ca_prov_cdr.json'))['rates']; MX = json.load(open(f'{D}/mx_state_cdr_2023.json'))['per100k']
+rate = np.full(NR, np.nan)
+for i, (c, n, _) in enumerate(REG):
+    if rpop[i + 1] < 1000: continue
+    if c == 'USA' and n in dth: rate[i + 1] = dth[n] / rpop[i + 1] * 1000
+    elif c == 'CAN':
+        r = CA.get(SHOW.get(n, n), {}); v = [r[str(y)] for y in range(2015, 2020) if str(y) in r]
+        if v: rate[i + 1] = float(np.mean(v))
+    elif c == 'MEX' and MXN.get(n, n) in MX: rate[i + 1] = MX[MXN.get(n, n)] / 100
+rcountry = np.array([0] + [list(NAC).index(c) + 1 for c, _, _ in REG])
+fac = np.ones(NR)
+for j, c in enumerate(NAC):
+    sel = (rcountry == j + 1) & np.isfinite(rate)
+    mean = float((rate[sel] * rpop[sel]).sum() / rpop[sel].sum())
+    fac[sel] = rate[sel] / mean
+    print(f'{c}: regional baseline for {sel.sum()} of {(rcountry == j + 1).sum()} regions, range {fac[sel].min():.2f}-{fac[sel].max():.2f}', flush=True)
+FG = fac[RS].astype(np.float32)
+for j, c in enumerate(NAC):                                          # exact: country population-weighted mean of FG = 1
+    m = masks[c]; w = POP[m]; FG[m] /= float((FG[m] * w).sum() / w.sum())
 
 # ---- concentrations, 0.1 deg -> 0.01 deg
 F = np.load(f'{D}/fin.npz')
@@ -96,23 +113,37 @@ for ci in cities:
     c3 = {v: k for k, v in NAC.items()}.get(ci['c'])
     if c3: cmask[ci['n']] = (sl, dx * dx + dy * dy <= 225, c3)
 
-out = {'years': Y, 'method': __doc__, 'countries': {}, 'total': {}, 'cities': {n: {'pop': [], 'pm': [], 'no2': []} for n in cmask},
-       'resolution': '1 km (from the 10 km maps)', 'baseline': 'national (World Bank); US by state (CDC)'}
+out = {'years': Y, 'method': __doc__, 'countries': {}, 'total': {}, 'regions': {}, 'cities': {n: {'pop': [], 'pm': [], 'no2': []} for n in cmask},
+       'resolution': '1 km (from the 10 km maps)', 'baseline': 'regional: US states (CDC), Canadian provinces (Statistics Canada), Mexican states (INEGI), within World Bank national rates'}
 recs = {c: {'name': c, 'pop': [], 'pwe_pm': [], 'pwe_no2': [], 'pm': [], 'no2': []} for c in NAC}
+regs = {i + 1: {'c': NAC[c], 'pop': [], 'pwe_pm': [], 'pwe_no2': [], 'pm': [], 'no2': []} for i, (c, n, _) in enumerate(REG) if rpop[i + 1] >= 1000}
 tot = {k: np.zeros((len(Y), 3)) for k in RR}
+CMf = CM.ravel(); RSf = RS.ravel()
 for j, y in enumerate(Y):
     Fk = {k: fine(k, y) for k in RR}
-    for c, rec in recs.items():
-        m = masks[c]; p = POP[m] * wb(c, 'SP.POP.TOTL', y) / wb(c, 'SP.POP.TOTL', 2020); base = p * wb(c, 'SP.DYN.CDRT.IN', y) / 1000 * 0.95 * FG[m]
-        rec['pop'].append(round(float(p.sum())))
-        for k, (r0, r1, r2, c0) in RR.items():
-            Cf = Fk[k][m]; rec['pwe_' + k].append(round(float((Cf * p).sum() / max(p.sum(), 1)), 2))
-            d = [float((af(Cf, r, c0) * base).sum()) for r in (r0, r1, r2)]; rec[k].append([round(x) for x in d]); tot[k][j] += d
+    ps = np.zeros(4, np.float32); cd = np.zeros(4, np.float32)
+    for i, c in enumerate(NAC): ps[i + 1] = wb(c, 'SP.POP.TOTL', y) / wb(c, 'SP.POP.TOTL', 2020); cd[i + 1] = wb(c, 'SP.DYN.CDRT.IN', y)
+    P = POP * ps[CM]; B = P * cd[CM] / 1000 * 0.95 * FG; Pf = P.ravel()
+    cpop = np.bincount(CMf, weights=Pf, minlength=4); rp = np.bincount(RSf, weights=Pf, minlength=NR)
+    for i, c in enumerate(NAC): recs[c]['pop'].append(round(float(cpop[i + 1])))
+    for r in regs: regs[r]['pop'].append(round(float(rp[r])))
+    for k, (r0, r1, r2, c0) in RR.items():
+        Cf = Fk[k]; CP = (Cf * P).ravel()
+        cw = np.bincount(CMf, weights=CP, minlength=4); rw = np.bincount(RSf, weights=CP, minlength=NR)
+        dc = []; dr = []
+        for rr in (r0, r1, r2):
+            Df = (af(Cf, rr, c0) * B).ravel(); dc.append(np.bincount(CMf, weights=Df, minlength=4)); dr.append(np.bincount(RSf, weights=Df, minlength=NR))
+        for i, c in enumerate(NAC):
+            recs[c]['pwe_' + k].append(round(float(cw[i + 1] / max(cpop[i + 1], 1)), 2)); d = [float(x[i + 1]) for x in dc]
+            recs[c][k].append([round(x) for x in d]); tot[k][j] += d
+        for r in regs:
+            regs[r]['pwe_' + k].append(round(float(rw[r] / max(rp[r], 1)), 2)); regs[r][k].append([round(float(x[r])) for x in dr])
     for n, (sl, mm, c3) in cmask.items():
-        p = POP[sl][mm] * wb(c3, 'SP.POP.TOTL', y) / wb(c3, 'SP.POP.TOTL', 2020); base = p * wb(c3, 'SP.DYN.CDRT.IN', y) / 1000 * 0.95 * FG[sl][mm]
+        p = P[sl][mm]; b = B[sl][mm]
         out['cities'][n]['pop'].append(round(float(p.sum())))
-        for k, (r0, r1, r2, c0) in RR.items(): out['cities'][n][k].append([round(float((af(Fk[k][sl][mm], r, c0) * base).sum())) for r in (r0, r1, r2)])
+        for k, (r0, r1, r2, c0) in RR.items(): out['cities'][n][k].append([round(float((af(Fk[k][sl][mm], r, c0) * b).sum())) for r in (r0, r1, r2)])
     print(y, 'PM2.5', {c: recs[c]['pm'][-1][0] for c in recs}, 'NO2', round(tot['no2'][j][0]), flush=True)
+out['regions'] = {SHOW.get(REG[r - 1][1], REG[r - 1][1]): v for r, v in regs.items()}
 out['countries'] = {NAC[c]: r for c, r in recs.items()}
 out['total'] = {k: [[round(x) for x in row] for row in v] for k, v in tot.items()}
 json.dump(out, open(os.path.join(OUT, 'health.json'), 'w'), separators=(',', ':'))

@@ -24,7 +24,7 @@ REGION = {
             "so2": {"v": 27, "l": "US standard 27", "s": "US 27"}},
     "feat": {"live": True, "fires": False, "health": True, "photos": True, "emis": False},
     "aqi": "us", "liveSt": False, "imgp": "north-america/",
-    "hnote": " Baseline death rates: by state in the US (CDC), national in Canada and Mexico.",
+    "hnote": " Baseline death rates by state and province: CDC (US), Statistics Canada, INEGI (Mexico).",
     "cn": {"US": "the US", "CA": "Canada", "MX": "Mexico", "PR": "Puerto Rico"},
     "est": ["meng", "back"],
     "src": {

@@ -1,37 +1,37 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Mexico City,Mexico,19.433,-99.133,1990,37.9,reconstruction,148.6,estimated,68.8,derived from pm2.5,,,,,3.22,5274874,6149,4780,6796,6542,3484,11595
-Mexico City,Mexico,19.433,-99.133,1991,39.9,reconstruction,153.8,estimated,73.7,derived from pm2.5,,,,,3.42,5377442,6514,5072,7195,6786,3622,11981
-Mexico City,Mexico,19.433,-99.133,1992,33.6,reconstruction,144.2,estimated,60.9,derived from pm2.5,,,,,2.8,5480254,5402,4185,5981,6392,3398,11367
-Mexico City,Mexico,19.433,-99.133,1993,34.7,reconstruction,145.2,estimated,61.5,derived from pm2.5,,,,,2.91,5582732,5675,4401,6280,6462,3437,11481
-Mexico City,Mexico,19.433,-99.133,1994,35.2,reconstruction,147.3,estimated,65.4,derived from pm2.5,,,,,2.96,5684981,5842,4534,6463,6573,3499,11661
-Mexico City,Mexico,19.433,-99.133,1995,30.9,reconstruction,139.2,estimated,58.6,derived from pm2.5,,,,,2.54,5787093,5007,3871,5549,6232,3307,11125
-Mexico City,Mexico,19.433,-99.133,1996,30.9,reconstruction,133.3,estimated,57.5,derived from pm2.5,,,,,2.54,5888376,5084,3931,5634,6001,3176,10760
-Mexico City,Mexico,19.433,-99.133,1997,33.2,reconstruction,131.0,estimated,63.3,derived from pm2.5,,,,,2.76,5988276,5545,4296,6140,5933,3137,10658
-Mexico City,Mexico,19.433,-99.133,1998,20.5,satellite-based,132.7,estimated,41.3,derived from pm2.5,,,,,1.52,6087254,3606,2770,4010,6082,3218,10909
-Mexico City,Mexico,19.433,-99.133,1999,14.4,satellite-based,135.4,estimated,28.7,derived from pm2.5,,,,,0.92,6185366,2272,1735,2533,6254,3313,11196
-Mexico City,Mexico,19.433,-99.133,2000,23.5,satellite-based,125.7,estimated,46.4,derived from pm2.5,,,,,1.81,6281530,4381,3374,4864,5889,3107,10621
-Mexico City,Mexico,19.433,-99.133,2001,22.4,satellite-based,123.6,estimated,46.0,derived from pm2.5,,,,,1.71,6375381,4125,3174,4583,5825,3071,10523
-Mexico City,Mexico,19.433,-99.133,2002,22.8,satellite-based,122.5,estimated,44.6,derived from pm2.5,,,,,1.74,6467702,4257,3276,4729,5875,3096,10623
-Mexico City,Mexico,19.433,-99.133,2003,22.5,satellite-based,116.7,estimated,47.1,derived from pm2.5,,,,,1.72,6558772,4282,3294,4757,5699,2996,10351
-Mexico City,Mexico,19.433,-99.133,2004,22.5,satellite-based,109.3,estimated,45.7,derived from pm2.5,,,,,1.72,6648934,4209,3236,4677,5449,2855,9954
-Mexico City,Mexico,19.433,-99.133,2005,23.2,satellite-based,104.4,satellite-based,47.7,derived from pm2.5,,,,,1.78,6739208,4616,3554,5127,5290,2767,9702
-Mexico City,Mexico,19.433,-99.133,2006,23.0,satellite-based,99.8,satellite-based,52.1,derived from pm2.5,,,,,1.76,6831060,4570,3516,5077,5180,2704,9529
-Mexico City,Mexico,19.433,-99.133,2007,23.2,satellite-based,95.5,satellite-based,52.1,derived from pm2.5,,,,,1.78,6927914,4691,3609,5211,5132,2676,9467
-Mexico City,Mexico,19.433,-99.133,2008,21.6,satellite-based,98.3,satellite-based,48.6,derived from pm2.5,,,,,1.63,7029815,4511,3467,5014,5404,2820,9947
-Mexico City,Mexico,19.433,-99.133,2009,21.4,satellite-based,93.8,satellite-based,47.6,derived from pm2.5,,,,,1.61,7133340,4592,3529,5104,5288,2755,9766
-Mexico City,Mexico,19.433,-99.133,2010,20.3,satellite-based,93.6,satellite-based,44.1,derived from pm2.5,,,,,1.5,7236785,4481,3442,4982,5328,2775,9843
-Mexico City,Mexico,19.433,-99.133,2011,22.6,satellite-based,91.4,satellite-based,48.2,derived from pm2.5,,,,,1.72,7339939,5040,3878,5599,5246,2730,9710
-Mexico City,Mexico,19.433,-99.133,2012,22.5,satellite-based,90.1,satellite-based,51.8,derived from pm2.5,,,,,1.72,7440233,5124,3943,5692,5131,2668,9517
-Mexico City,Mexico,19.433,-99.133,2013,23.1,satellite-based,89.7,satellite-based,51.5,derived from pm2.5,,,,,1.77,7537384,5354,4123,5946,5183,2694,9615
-Mexico City,Mexico,19.433,-99.133,2014,21.5,satellite-based,83.0,satellite-based,49.0,derived from pm2.5,,,,,1.62,7629143,5067,3897,5631,4852,2515,9050
-Mexico City,Mexico,19.433,-99.133,2015,22.9,satellite-based,79.8,satellite-based,51.7,derived from pm2.5,,,,,1.75,7711179,5481,4219,6087,4732,2449,8850
-Mexico City,Mexico,19.433,-99.133,2016,22.3,satellite-based,57.5,satellite-based,40.9,derived from pm2.5,,,7.2,from monitors,1.7,7786274,5409,4161,6010,3353,1719,6385
-Mexico City,Mexico,19.433,-99.133,2017,24.2,satellite-based,67.6,satellite-based,52.1,derived from pm2.5,,,,,1.88,7859435,6155,4743,6833,4197,2161,7926
-Mexico City,Mexico,19.433,-99.133,2018,23.5,satellite-based,59.9,satellite-based,51.7,derived from pm2.5,,,,,1.81,7934186,6079,4682,6751,3780,1940,7180
-Mexico City,Mexico,19.433,-99.133,2019,23.9,satellite-based,58.5,satellite-based,59.8,derived from pm2.5,,,2.1,from monitors,1.85,8009932,6503,5013,7218,3698,1897,7034
-Mexico City,Mexico,19.433,-99.133,2020,23.1,satellite-based,50.6,satellite-based,56.5,derived from pm2.5,,,2.0,from monitors,1.77,8075920,8596,6619,9545,4382,2241,8387
-Mexico City,Mexico,19.433,-99.133,2021,23.2,satellite-based,52.1,satellite-based,56.6,derived from pm2.5,,,2.1,from monitors,1.78,8129998,9287,7153,10313,4815,2463,9210
-Mexico City,Mexico,19.433,-99.133,2022,20.6,satellite-based,50.6,satellite-based,36.3,derived from pm2.5,,,6.2,from monitors,1.53,8191458,5968,4587,6634,3445,1762,6594
-Mexico City,Mexico,19.433,-99.133,2023,20.6,satellite-based,60.0,satellite-based,59.5,derived from pm2.5,,,2.0,from monitors,1.53,8263216,5782,4445,6426,4002,2054,7600
-Mexico City,Mexico,19.433,-99.133,2024,26.4,satellite-based,50.5,satellite-based,59.9,derived from pm2.5,,,1.8,from monitors,2.1,8334628,7661,5918,8495,3329,1702,6372
-Mexico City,Mexico,19.433,-99.133,2025,19.9,satellite-based,51.3,satellite-based,39.6,derived from pm2.5,,,6.4,from monitors,1.46,8403789,5512,4233,6130,3418,1748,6539
+Mexico City,Mexico,19.433,-99.133,1990,37.9,reconstruction,148.6,estimated,68.8,derived from pm2.5,,,,,3.22,5274874,6485,5042,7168,6918,3685,12257
+Mexico City,Mexico,19.433,-99.133,1991,39.9,reconstruction,153.8,estimated,73.7,derived from pm2.5,,,,,3.42,5377442,6873,5352,7592,7176,3831,12664
+Mexico City,Mexico,19.433,-99.133,1992,33.6,reconstruction,144.2,estimated,60.9,derived from pm2.5,,,,,2.8,5480254,5700,4416,6311,6759,3594,12016
+Mexico City,Mexico,19.433,-99.133,1993,34.7,reconstruction,145.2,estimated,61.5,derived from pm2.5,,,,,2.91,5582732,5985,4642,6624,6833,3635,12136
+Mexico City,Mexico,19.433,-99.133,1994,35.2,reconstruction,147.3,estimated,65.4,derived from pm2.5,,,,,2.96,5684981,6164,4783,6819,6951,3701,12326
+Mexico City,Mexico,19.433,-99.133,1995,30.9,reconstruction,139.2,estimated,58.6,derived from pm2.5,,,,,2.54,5787093,5284,4085,5856,6591,3497,11760
+Mexico City,Mexico,19.433,-99.133,1996,30.9,reconstruction,133.3,estimated,57.5,derived from pm2.5,,,,,2.54,5888377,5364,4148,5944,6346,3359,11375
+Mexico City,Mexico,19.433,-99.133,1997,33.2,reconstruction,131.0,estimated,63.3,derived from pm2.5,,,,,2.76,5988276,5852,4533,6479,6275,3318,11267
+Mexico City,Mexico,19.433,-99.133,1998,20.5,satellite-based,132.7,estimated,41.3,derived from pm2.5,,,,,1.52,6087254,3791,2911,4215,6431,3404,11533
+Mexico City,Mexico,19.433,-99.133,1999,14.4,satellite-based,135.4,estimated,28.7,derived from pm2.5,,,,,0.92,6185367,2388,1824,2662,6613,3504,11835
+Mexico City,Mexico,19.433,-99.133,2000,23.5,satellite-based,125.7,estimated,46.4,derived from pm2.5,,,,,1.81,6281530,4611,3551,5120,6228,3286,11229
+Mexico City,Mexico,19.433,-99.133,2001,22.4,satellite-based,123.6,estimated,46.0,derived from pm2.5,,,,,1.71,6375381,4340,3339,4822,6160,3248,11126
+Mexico City,Mexico,19.433,-99.133,2002,22.8,satellite-based,122.5,estimated,44.6,derived from pm2.5,,,,,1.74,6467702,4480,3447,4977,6214,3274,11232
+Mexico City,Mexico,19.433,-99.133,2003,22.5,satellite-based,116.7,estimated,47.1,derived from pm2.5,,,,,1.72,6558773,4505,3466,5006,6028,3169,10944
+Mexico City,Mexico,19.433,-99.133,2004,22.5,satellite-based,109.3,estimated,45.7,derived from pm2.5,,,,,1.72,6648935,4428,3404,4921,5763,3020,10525
+Mexico City,Mexico,19.433,-99.133,2005,23.2,satellite-based,104.4,satellite-based,47.7,derived from pm2.5,,,,,1.78,6739208,4860,3741,5398,5596,2927,10259
+Mexico City,Mexico,19.433,-99.133,2006,23.0,satellite-based,99.8,satellite-based,52.1,derived from pm2.5,,,,,1.76,6831060,4816,3705,5350,5479,2861,10078
+Mexico City,Mexico,19.433,-99.133,2007,23.2,satellite-based,95.5,satellite-based,52.1,derived from pm2.5,,,,,1.78,6927914,4939,3800,5487,5426,2829,10005
+Mexico City,Mexico,19.433,-99.133,2008,21.6,satellite-based,98.3,satellite-based,48.6,derived from pm2.5,,,,,1.63,7029815,4749,3650,5278,5710,2981,10510
+Mexico City,Mexico,19.433,-99.133,2009,21.4,satellite-based,93.8,satellite-based,47.6,derived from pm2.5,,,,,1.61,7133340,4840,3720,5379,5585,2910,10313
+Mexico City,Mexico,19.433,-99.133,2010,20.3,satellite-based,93.6,satellite-based,44.1,derived from pm2.5,,,,,1.5,7236785,4706,3615,5233,5628,2932,10397
+Mexico City,Mexico,19.433,-99.133,2011,22.6,satellite-based,91.4,satellite-based,48.2,derived from pm2.5,,,,,1.72,7339939,5305,4082,5894,5542,2884,10257
+Mexico City,Mexico,19.433,-99.133,2012,22.5,satellite-based,90.1,satellite-based,51.8,derived from pm2.5,,,,,1.72,7440233,5393,4150,5991,5421,2818,10052
+Mexico City,Mexico,19.433,-99.133,2013,23.1,satellite-based,89.7,satellite-based,51.5,derived from pm2.5,,,,,1.77,7537384,5631,4336,6254,5475,2846,10155
+Mexico City,Mexico,19.433,-99.133,2014,21.5,satellite-based,83.0,satellite-based,49.0,derived from pm2.5,,,,,1.62,7629143,5328,4097,5921,5127,2658,9561
+Mexico City,Mexico,19.433,-99.133,2015,22.9,satellite-based,79.8,satellite-based,51.7,derived from pm2.5,,,,,1.75,7711179,5769,4441,6408,4999,2587,9349
+Mexico City,Mexico,19.433,-99.133,2016,22.3,satellite-based,57.5,satellite-based,40.9,derived from pm2.5,,,7.2,from monitors,1.7,7786274,5696,4381,6328,3544,1817,6748
+Mexico City,Mexico,19.433,-99.133,2017,24.2,satellite-based,67.6,satellite-based,52.1,derived from pm2.5,,,,,1.88,7859435,6484,4996,7198,4435,2284,8375
+Mexico City,Mexico,19.433,-99.133,2018,23.5,satellite-based,59.9,satellite-based,51.7,derived from pm2.5,,,,,1.81,7934186,6397,4926,7104,3995,2051,7588
+Mexico City,Mexico,19.433,-99.133,2019,23.9,satellite-based,58.5,satellite-based,59.8,derived from pm2.5,,,2.1,from monitors,1.85,8009932,6848,5279,7601,3905,2003,7427
+Mexico City,Mexico,19.433,-99.133,2020,23.1,satellite-based,50.6,satellite-based,56.5,derived from pm2.5,,,2.0,from monitors,1.77,8075920,9049,6968,10049,4622,2364,8847
+Mexico City,Mexico,19.433,-99.133,2021,23.2,satellite-based,52.1,satellite-based,56.6,derived from pm2.5,,,2.1,from monitors,1.78,8129999,9770,7524,10849,5082,2600,9721
+Mexico City,Mexico,19.433,-99.133,2022,20.6,satellite-based,50.6,satellite-based,36.3,derived from pm2.5,,,6.2,from monitors,1.53,8191458,6280,4826,6980,3637,1860,6960
+Mexico City,Mexico,19.433,-99.133,2023,20.6,satellite-based,60.0,satellite-based,59.5,derived from pm2.5,,,2.0,from monitors,1.53,8263216,6078,4673,6756,4218,2165,8011
+Mexico City,Mexico,19.433,-99.133,2024,26.4,satellite-based,50.5,satellite-based,59.9,derived from pm2.5,,,1.8,from monitors,2.1,8334628,8063,6228,8940,3521,1801,6739
+Mexico City,Mexico,19.433,-99.133,2025,19.9,satellite-based,51.3,satellite-based,39.6,derived from pm2.5,,,6.4,from monitors,1.46,8403790,5801,4454,6451,3616,1849,6916

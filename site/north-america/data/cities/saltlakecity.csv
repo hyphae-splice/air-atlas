@@ -1,37 +1,37 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Salt Lake City,US,40.761,-111.891,1990,11.6,reconstruction,81.2,estimated,32.3,derived from pm2.5,100.3,from monitors,41.9,from monitors,0.65,512841,138,105,154,352,183,652
-Salt Lake City,US,40.761,-111.891,1991,10.6,reconstruction,83.4,estimated,42.6,derived from pm2.5,103.8,from monitors,33.6,from monitors,0.55,519740,117,89,131,367,191,678
-Salt Lake City,US,40.761,-111.891,1992,11.7,reconstruction,55.5,estimated,36.8,derived from pm2.5,99.5,from monitors,30.2,from monitors,0.66,526998,141,108,158,233,120,443
-Salt Lake City,US,40.761,-111.891,1993,10.9,reconstruction,83.1,estimated,36.5,derived from pm2.5,,,35.6,from monitors,0.58,533993,130,99,145,385,200,713
-Salt Lake City,US,40.761,-111.891,1994,10.2,reconstruction,75.9,estimated,32.7,derived from pm2.5,,,19.3,from monitors,0.51,540582,118,90,132,352,182,655
-Salt Lake City,US,40.761,-111.891,1995,8.1,reconstruction,70.4,estimated,28.5,derived from pm2.5,,,12.0,from monitors,0.3,547058,71,54,80,331,171,619
-Salt Lake City,US,40.761,-111.891,1996,8.8,reconstruction,77.7,estimated,33.4,derived from pm2.5,,,8.7,from monitors,0.37,553459,90,68,101,367,190,683
-Salt Lake City,US,40.761,-111.891,1997,7.5,reconstruction,71.9,estimated,27.4,derived from pm2.5,,,8.6,from monitors,0.24,560163,60,46,67,334,173,625
-Salt Lake City,US,40.761,-111.891,1998,7.6,satellite-based,71.6,estimated,24.8,derived from pm2.5,,,7.1,from monitors,0.25,566731,59,45,66,337,174,630
-Salt Lake City,US,40.761,-111.891,1999,10.0,satellite-based,75.4,estimated,28.4,derived from pm2.5,,,7.6,from monitors,0.49,573277,118,90,132,361,187,673
-Salt Lake City,US,40.761,-111.891,2000,10.9,satellite-based,69.0,estimated,27.2,derived from pm2.5,,,7.7,from monitors,0.58,579692,138,105,154,330,170,618
-Salt Lake City,US,40.761,-111.891,2001,13.0,satellite-based,68.9,estimated,29.5,derived from pm2.5,,,8.8,from monitors,0.78,585458,185,141,207,333,172,624
-Salt Lake City,US,40.761,-111.891,2002,13.2,satellite-based,72.8,estimated,31.7,derived from pm2.5,,,9.5,from monitors,0.8,590915,192,146,214,353,183,660
-Salt Lake City,US,40.761,-111.891,2003,9.7,satellite-based,63.1,estimated,27.7,derived from pm2.5,,,7.3,from monitors,0.46,596015,121,92,135,296,152,558
-Salt Lake City,US,40.761,-111.891,2004,13.7,satellite-based,68.2,estimated,28.4,derived from pm2.5,89.9,from monitors,7.5,from monitors,0.85,601557,205,156,228,321,166,603
-Salt Lake City,US,40.761,-111.891,2005,10.9,satellite-based,65.0,satellite-based,25.0,derived from pm2.5,101.8,from monitors,7.7,from monitors,0.58,607127,139,106,155,311,160,585
-Salt Lake City,US,40.761,-111.891,2006,9.9,satellite-based,54.0,satellite-based,24.3,derived from pm2.5,107.3,from monitors,8.0,from monitors,0.48,613010,121,92,135,244,125,463
-Salt Lake City,US,40.761,-111.891,2007,11.6,satellite-based,64.9,satellite-based,27.4,derived from pm2.5,105.1,from monitors,6.4,from monitors,0.65,618868,161,123,180,303,156,570
-Salt Lake City,US,40.761,-111.891,2008,10.3,satellite-based,61.7,satellite-based,25.9,derived from pm2.5,102.2,from monitors,5.7,from monitors,0.52,624749,129,98,144,293,151,552
-Salt Lake City,US,40.761,-111.891,2009,11.4,satellite-based,56.3,satellite-based,26.1,derived from pm2.5,102.1,from monitors,6.2,from monitors,0.63,630250,148,113,165,263,135,499
-Salt Lake City,US,40.761,-111.891,2010,9.9,satellite-based,52.9,satellite-based,24.2,derived from pm2.5,99.7,from monitors,5.2,from monitors,0.48,635606,126,96,140,240,123,457
-Salt Lake City,US,40.761,-111.891,2011,9.3,satellite-based,52.5,satellite-based,20.8,derived from pm2.5,104.0,from monitors,3.9,from monitors,0.42,640662,110,83,122,244,125,465
-Salt Lake City,US,40.761,-111.891,2012,8.7,satellite-based,49.7,satellite-based,21.6,derived from pm2.5,108.0,from monitors,3.4,from monitors,0.36,645797,95,72,106,230,118,440
-Salt Lake City,US,40.761,-111.891,2013,12.2,satellite-based,53.4,satellite-based,23.5,derived from pm2.5,101.7,from monitors,3.3,from monitors,0.71,650702,184,140,205,249,127,474
-Salt Lake City,US,40.761,-111.891,2014,8.6,satellite-based,40.8,satellite-based,20.7,derived from pm2.5,101.5,from monitors,2.1,from monitors,0.35,655902,100,76,112,183,93,352
-Salt Lake City,US,40.761,-111.891,2015,8.0,satellite-based,29.9,satellite-based,19.6,derived from pm2.5,103.6,from monitors,1.5,from monitors,0.29,661157,90,68,101,119,60,232
-Salt Lake City,US,40.761,-111.891,2016,8.5,satellite-based,36.8,satellite-based,20.9,derived from pm2.5,100.5,from monitors,2.2,from monitors,0.34,666371,94,72,105,174,88,335
-Salt Lake City,US,40.761,-111.891,2017,8.4,satellite-based,30.8,satellite-based,21.3,derived from pm2.5,109.0,from monitors,2.3,from monitors,0.33,671004,104,79,116,135,68,262
-Salt Lake City,US,40.761,-111.891,2018,8.2,satellite-based,36.4,satellite-based,21.4,derived from pm2.5,112.2,from monitors,2.4,from monitors,0.31,674951,98,74,109,170,86,328
-Salt Lake City,US,40.761,-111.891,2019,6.7,satellite-based,36.8,satellite-based,16.6,derived from pm2.5,101.5,from monitors,2.0,from monitors,0.17,678437,50,38,56,177,90,343
-Salt Lake City,US,40.761,-111.891,2020,8.3,satellite-based,36.1,satellite-based,24.3,derived from pm2.5,101.8,from monitors,1.1,from monitors,0.32,681214,108,82,121,207,105,399
-Salt Lake City,US,40.761,-111.891,2021,9.2,satellite-based,33.0,satellite-based,24.5,derived from pm2.5,112.3,from monitors,2.2,from monitors,0.41,682287,149,113,167,178,91,346
-Salt Lake City,US,40.761,-111.891,2022,8.0,satellite-based,38.3,satellite-based,23.8,derived from pm2.5,103.0,from monitors,2.3,from monitors,0.29,686182,103,78,115,205,105,397
-Salt Lake City,US,40.761,-111.891,2023,7.1,satellite-based,34.8,satellite-based,19.1,derived from pm2.5,106.8,from monitors,2.3,from monitors,0.21,691850,78,59,87,168,86,326
-Salt Lake City,US,40.761,-111.891,2024,7.3,satellite-based,30.8,satellite-based,21.9,derived from pm2.5,107.9,from monitors,1.5,from monitors,0.23,698524,69,52,77,147,74,285
-Salt Lake City,US,40.761,-111.891,2025,6.8,satellite-based,31.1,satellite-based,23.0,derived from pm2.5,108.9,from monitors,1.7,from monitors,0.18,702184,54,41,61,149,76,290
+Salt Lake City,US,40.761,-111.891,1990,11.6,reconstruction,81.2,estimated,32.3,derived from pm2.5,100.3,from monitors,41.9,from monitors,0.65,512841,138,105,154,351,182,651
+Salt Lake City,US,40.761,-111.891,1991,10.6,reconstruction,83.4,estimated,42.6,derived from pm2.5,103.8,from monitors,33.6,from monitors,0.55,519740,117,89,130,366,190,676
+Salt Lake City,US,40.761,-111.891,1992,11.7,reconstruction,55.5,estimated,36.8,derived from pm2.5,99.5,from monitors,30.2,from monitors,0.66,526998,141,107,157,233,120,442
+Salt Lake City,US,40.761,-111.891,1993,10.9,reconstruction,83.1,estimated,36.5,derived from pm2.5,,,35.6,from monitors,0.58,533993,130,99,145,384,200,711
+Salt Lake City,US,40.761,-111.891,1994,10.2,reconstruction,75.9,estimated,32.7,derived from pm2.5,,,19.3,from monitors,0.51,540582,118,90,132,351,182,653
+Salt Lake City,US,40.761,-111.891,1995,8.1,reconstruction,70.4,estimated,28.5,derived from pm2.5,,,12.0,from monitors,0.3,547058,71,54,79,330,171,617
+Salt Lake City,US,40.761,-111.891,1996,8.8,reconstruction,77.7,estimated,33.4,derived from pm2.5,,,8.7,from monitors,0.37,553459,90,68,100,366,190,681
+Salt Lake City,US,40.761,-111.891,1997,7.5,reconstruction,71.9,estimated,27.4,derived from pm2.5,,,8.6,from monitors,0.24,560163,60,45,67,333,172,623
+Salt Lake City,US,40.761,-111.891,1998,7.6,satellite-based,71.6,estimated,24.8,derived from pm2.5,,,7.1,from monitors,0.25,566731,59,45,66,336,174,628
+Salt Lake City,US,40.761,-111.891,1999,10.0,satellite-based,75.4,estimated,28.4,derived from pm2.5,,,7.6,from monitors,0.49,573277,118,90,131,360,187,671
+Salt Lake City,US,40.761,-111.891,2000,10.9,satellite-based,69.0,estimated,27.2,derived from pm2.5,,,7.7,from monitors,0.58,579692,138,105,154,329,170,616
+Salt Lake City,US,40.761,-111.891,2001,13.0,satellite-based,68.9,estimated,29.5,derived from pm2.5,,,8.8,from monitors,0.78,585458,185,141,206,332,172,622
+Salt Lake City,US,40.761,-111.891,2002,13.2,satellite-based,72.8,estimated,31.7,derived from pm2.5,,,9.5,from monitors,0.8,590915,191,146,213,352,182,658
+Salt Lake City,US,40.761,-111.891,2003,9.7,satellite-based,63.1,estimated,27.7,derived from pm2.5,,,7.3,from monitors,0.46,596015,121,92,135,295,152,557
+Salt Lake City,US,40.761,-111.891,2004,13.7,satellite-based,68.2,estimated,28.4,derived from pm2.5,89.9,from monitors,7.5,from monitors,0.85,601557,204,156,228,321,166,602
+Salt Lake City,US,40.761,-111.891,2005,10.9,satellite-based,65.0,satellite-based,25.0,derived from pm2.5,101.8,from monitors,7.7,from monitors,0.58,607127,138,105,155,310,160,583
+Salt Lake City,US,40.761,-111.891,2006,9.9,satellite-based,54.0,satellite-based,24.3,derived from pm2.5,107.3,from monitors,8.0,from monitors,0.48,613010,120,92,134,243,125,462
+Salt Lake City,US,40.761,-111.891,2007,11.6,satellite-based,64.9,satellite-based,27.4,derived from pm2.5,105.1,from monitors,6.4,from monitors,0.65,618868,161,123,179,302,156,569
+Salt Lake City,US,40.761,-111.891,2008,10.3,satellite-based,61.7,satellite-based,25.9,derived from pm2.5,102.2,from monitors,5.7,from monitors,0.52,624749,128,98,143,292,150,551
+Salt Lake City,US,40.761,-111.891,2009,11.4,satellite-based,56.3,satellite-based,26.1,derived from pm2.5,102.1,from monitors,6.2,from monitors,0.63,630250,147,112,165,262,135,498
+Salt Lake City,US,40.761,-111.891,2010,9.9,satellite-based,52.9,satellite-based,24.2,derived from pm2.5,99.7,from monitors,5.2,from monitors,0.48,635606,125,95,140,239,123,456
+Salt Lake City,US,40.761,-111.891,2011,9.3,satellite-based,52.5,satellite-based,20.8,derived from pm2.5,104.0,from monitors,3.9,from monitors,0.42,640662,109,83,122,243,125,464
+Salt Lake City,US,40.761,-111.891,2012,8.7,satellite-based,49.7,satellite-based,21.6,derived from pm2.5,108.0,from monitors,3.4,from monitors,0.36,645797,95,72,106,229,117,438
+Salt Lake City,US,40.761,-111.891,2013,12.2,satellite-based,53.4,satellite-based,23.5,derived from pm2.5,101.7,from monitors,3.3,from monitors,0.71,650702,183,140,205,248,127,473
+Salt Lake City,US,40.761,-111.891,2014,8.6,satellite-based,40.8,satellite-based,20.7,derived from pm2.5,101.5,from monitors,2.1,from monitors,0.35,655902,100,76,111,182,93,351
+Salt Lake City,US,40.761,-111.891,2015,8.0,satellite-based,29.9,satellite-based,19.6,derived from pm2.5,103.6,from monitors,1.5,from monitors,0.29,661157,90,68,100,119,60,231
+Salt Lake City,US,40.761,-111.891,2016,8.5,satellite-based,36.8,satellite-based,20.9,derived from pm2.5,100.5,from monitors,2.2,from monitors,0.34,666371,94,71,105,173,88,334
+Salt Lake City,US,40.761,-111.891,2017,8.4,satellite-based,30.8,satellite-based,21.3,derived from pm2.5,109.0,from monitors,2.3,from monitors,0.33,671005,104,79,116,135,68,261
+Salt Lake City,US,40.761,-111.891,2018,8.2,satellite-based,36.4,satellite-based,21.4,derived from pm2.5,112.2,from monitors,2.4,from monitors,0.31,674951,97,74,109,169,86,328
+Salt Lake City,US,40.761,-111.891,2019,6.7,satellite-based,36.8,satellite-based,16.6,derived from pm2.5,101.5,from monitors,2.0,from monitors,0.17,678437,50,38,56,177,90,342
+Salt Lake City,US,40.761,-111.891,2020,8.3,satellite-based,36.1,satellite-based,24.3,derived from pm2.5,101.8,from monitors,1.1,from monitors,0.32,681214,108,82,121,206,105,398
+Salt Lake City,US,40.761,-111.891,2021,9.2,satellite-based,33.0,satellite-based,24.5,derived from pm2.5,112.3,from monitors,2.2,from monitors,0.41,682287,149,113,166,178,90,345
+Salt Lake City,US,40.761,-111.891,2022,8.0,satellite-based,38.3,satellite-based,23.8,derived from pm2.5,103.0,from monitors,2.3,from monitors,0.29,686182,103,78,115,205,104,396
+Salt Lake City,US,40.761,-111.891,2023,7.1,satellite-based,34.8,satellite-based,19.1,derived from pm2.5,106.8,from monitors,2.3,from monitors,0.21,691850,78,59,87,168,85,326
+Salt Lake City,US,40.761,-111.891,2024,7.3,satellite-based,30.8,satellite-based,21.9,derived from pm2.5,107.9,from monitors,1.5,from monitors,0.23,698524,69,52,77,146,74,284
+Salt Lake City,US,40.761,-111.891,2025,6.8,satellite-based,31.1,satellite-based,23.0,derived from pm2.5,108.9,from monitors,1.7,from monitors,0.18,702184,54,41,61,149,76,289

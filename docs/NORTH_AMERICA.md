@@ -131,9 +131,11 @@ Still to do for the page:
 
 ## Health toll (`tools/build/na_health.py`)
 
-Same method as the Europe page (EEA approach): PM2.5 RR 1.08 (1.06–1.09) per 10 µg/m³ above 5; NO₂ RR 1.02 (1.01–1.04) per 10 µg/m³ above 10. Exposure is the station-corrected 10 km map taken to 1 km (bilinear; coastal cells use the nearest land value) and weighted by GHSL 2020 population at 1 km, scaled over time by World Bank population. Baseline deaths: World Bank crude death rate × 0.95; in the US the rate is spread over the states in proportion to each state's crude death rate (CDC all-cause deaths 2015–2017 over GHSL population), keeping the national mean; Canada and Mexico use one national rate.
+Same method as the Europe page (EEA approach): PM2.5 RR 1.08 (1.06–1.09) per 10 µg/m³ above 5; NO₂ RR 1.02 (1.01–1.04) per 10 µg/m³ above 10. Exposure is the station-corrected 10 km map taken to 1 km (bilinear; coastal cells use the nearest land value) and weighted by GHSL 2020 population at 1 km, scaled over time by World Bank population. Baseline deaths: World Bank crude death rate × 0.95; the rate is spread over each country's states and provinces in proportion to their own crude death rates, keeping the national mean: US states from CDC all-cause deaths 2015–2017 over GHSL population; Canadian provinces and territories from Statistics Canada table 13-10-0710-01 (mean 2015–2019); Mexican states from INEGI's *Estadísticas de Defunciones Registradas 2023* (chart 4, deaths per 100,000 by state of residence). Boundaries: Natural Earth 10m admin-1.
 
-Results, 2019 (PM2.5 central, range): US 46,700 (35,500–52,200), Canada 2,300 (1,700–2,600), Mexico 58,400 (44,800–65,000). Mexico's figure rests on satellite-only PM2.5 until Mexican monitors are added. 2020–21 rise with the COVID-19 jump in baseline deaths; 2023 with the Canadian wildfire smoke.
+The health section can show **countries** or **states & provinces** (91 inside the map area). Per-100,000 rates are crude, not age-standardised, so places with older populations rank higher partly for that reason; the page says so under the chart. Regional sums match the country totals to within 0.3% (cells on borders and at the coast).
+
+Results, 2019 (PM2.5 central, range): US 46,700 (35,500–52,200), Canada 2,300 (1,700–2,600), Mexico 58,400 (44,800–65,000). Mexico's figure uses the SINAICA/AirNow monitors (OpenAQ) to correct the satellite PM2.5. 2020–21 rise with the COVID-19 jump in baseline deaths; 2023 with the Canadian wildfire smoke.
 
 ## Mexican monitors (`fetch_openaq_mx.py`, `na_mx.py`)
 

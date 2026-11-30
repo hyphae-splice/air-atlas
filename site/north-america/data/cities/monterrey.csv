@@ -1,37 +1,37 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Monterrey,Mexico,25.687,-100.316,1990,28.8,reconstruction,82.0,estimated,57.0,derived from pm2.5,,,,,2.33,1989692,1698,1311,1883,1348,699,2515
-Monterrey,Mexico,25.687,-100.316,1991,30.4,reconstruction,83.9,estimated,61.2,derived from pm2.5,,,,,2.49,2028381,1821,1408,2019,1387,720,2583
-Monterrey,Mexico,25.687,-100.316,1992,28.4,reconstruction,81.8,estimated,56.3,derived from pm2.5,,,,,2.29,2067161,1681,1297,1864,1352,701,2521
-Monterrey,Mexico,25.687,-100.316,1993,27.9,reconstruction,81.9,estimated,53.3,derived from pm2.5,,,,,2.24,2105816,1676,1293,1859,1358,704,2533
-Monterrey,Mexico,25.687,-100.316,1994,24.4,reconstruction,82.1,estimated,49.2,derived from pm2.5,,,,,1.9,2144385,1424,1095,1582,1367,708,2549
-Monterrey,Mexico,25.687,-100.316,1995,25.6,reconstruction,78.9,estimated,52.6,derived from pm2.5,,,,,2.02,2182902,1508,1161,1675,1310,678,2450
-Monterrey,Mexico,25.687,-100.316,1996,24.9,reconstruction,75.0,estimated,50.2,derived from pm2.5,,,,,1.95,2221106,1468,1130,1631,1245,643,2336
-Monterrey,Mexico,25.687,-100.316,1997,23.8,reconstruction,71.1,estimated,49.5,derived from pm2.5,90.9,from monitors,,,1.84,2258788,1409,1083,1566,1181,609,2221
-Monterrey,Mexico,25.687,-100.316,1998,19.8,satellite-based,70.2,estimated,43.6,derived from pm2.5,99.8,from monitors,,,1.45,2296123,1172,898,1304,1177,607,2216
-Monterrey,Mexico,25.687,-100.316,1999,17.9,satellite-based,71.4,estimated,35.9,derived from pm2.5,96.8,from monitors,,,1.26,2333131,1025,784,1142,1210,625,2277
-Monterrey,Mexico,25.687,-100.316,2000,20.9,satellite-based,68.6,estimated,42.6,derived from pm2.5,90.9,from monitors,,,1.56,2369404,1314,1009,1462,1172,604,2210
-Monterrey,Mexico,25.687,-100.316,2001,19.6,satellite-based,64.5,estimated,43.3,derived from pm2.5,94.2,from monitors,,,1.43,2404805,1163,891,1295,1098,565,2078
-Monterrey,Mexico,25.687,-100.316,2002,18.7,satellite-based,65.5,estimated,39.1,derived from pm2.5,97.4,from monitors,,,1.34,2439629,1160,888,1291,1138,586,2151
-Monterrey,Mexico,25.687,-100.316,2003,19.8,satellite-based,64.4,estimated,43.8,derived from pm2.5,91.9,from monitors,,,1.45,2473980,1251,959,1392,1134,583,2146
-Monterrey,Mexico,25.687,-100.316,2004,18.1,satellite-based,61.1,estimated,39.5,derived from pm2.5,87.1,from monitors,,,1.28,2507990,1110,850,1237,1091,560,2070
-Monterrey,Mexico,25.687,-100.316,2005,18.4,satellite-based,59.3,satellite-based,41.2,derived from pm2.5,94.0,from monitors,,,1.31,2542041,1171,897,1305,1073,551,2039
-Monterrey,Mexico,25.687,-100.316,2006,19.1,satellite-based,57.4,satellite-based,47.0,derived from pm2.5,90.2,from monitors,,,1.38,2576688,1231,943,1371,1058,543,2014
-Monterrey,Mexico,25.687,-100.316,2007,19.6,satellite-based,55.2,satellite-based,46.7,derived from pm2.5,89.2,from monitors,,,1.43,2613222,1337,1025,1488,1057,542,2014
-Monterrey,Mexico,25.687,-100.316,2008,18.7,satellite-based,59.9,satellite-based,42.2,derived from pm2.5,87.1,from monitors,,,1.34,2651658,1328,1017,1479,1173,602,2227
-Monterrey,Mexico,25.687,-100.316,2009,19.1,satellite-based,56.7,satellite-based,43.3,derived from pm2.5,84.0,from monitors,,,1.38,2690708,1329,1018,1480,1103,566,2100
-Monterrey,Mexico,25.687,-100.316,2010,18.8,satellite-based,57.7,satellite-based,40.5,derived from pm2.5,87.2,from monitors,,,1.35,2729728,1317,1008,1466,1146,588,2180
-Monterrey,Mexico,25.687,-100.316,2011,20.2,satellite-based,59.3,satellite-based,44.2,derived from pm2.5,88.9,from monitors,,,1.49,2768638,1481,1136,1648,1204,618,2286
-Monterrey,Mexico,25.687,-100.316,2012,19.4,satellite-based,54.1,satellite-based,44.3,derived from pm2.5,92.3,from monitors,,,1.41,2806469,1418,1087,1579,1078,552,2056
-Monterrey,Mexico,25.687,-100.316,2013,19.6,satellite-based,54.2,satellite-based,44.1,derived from pm2.5,84.4,from monitors,,,1.43,2843115,1479,1134,1646,1098,562,2094
-Monterrey,Mexico,25.687,-100.316,2014,18.4,satellite-based,46.1,satellite-based,44.4,derived from pm2.5,83.3,from monitors,,,1.31,2877726,1388,1063,1545,929,474,1784
-Monterrey,Mexico,25.687,-100.316,2015,19.9,satellite-based,42.1,satellite-based,45.8,derived from pm2.5,82.2,from monitors,,,1.46,2908670,1566,1200,1743,847,432,1632
-Monterrey,Mexico,25.687,-100.316,2016,18.4,satellite-based,37.8,satellite-based,43.0,derived from pm2.5,83.7,from monitors,,,1.31,2936996,1448,1109,1612,742,377,1435
-Monterrey,Mexico,25.687,-100.316,2017,19.2,satellite-based,40.3,satellite-based,41.7,derived from pm2.5,83.6,from monitors,,,1.39,2964592,1633,1252,1818,839,427,1620
-Monterrey,Mexico,25.687,-100.316,2018,18.4,satellite-based,40.0,satellite-based,43.2,derived from pm2.5,86.0,from monitors,,,1.31,2992789,1561,1195,1738,870,443,1680
-Monterrey,Mexico,25.687,-100.316,2019,20.2,satellite-based,43.7,satellite-based,48.0,derived from pm2.5,83.6,from monitors,,,1.49,3021360,1772,1359,1971,1003,512,1930
-Monterrey,Mexico,25.687,-100.316,2020,19.4,satellite-based,37.8,satellite-based,47.1,derived from pm2.5,80.5,from monitors,,,1.41,3046251,2309,1769,2570,1187,604,2293
-Monterrey,Mexico,25.687,-100.316,2021,20.0,satellite-based,36.8,satellite-based,46.4,derived from pm2.5,83.9,from monitors,,,1.47,3066650,2623,2011,2919,1234,628,2387
-Monterrey,Mexico,25.687,-100.316,2022,19.5,satellite-based,42.7,satellite-based,52.1,derived from pm2.5,,,,,1.42,3089833,1834,1405,2041,1125,574,2163
-Monterrey,Mexico,25.687,-100.316,2023,19.3,satellite-based,37.2,satellite-based,73.3,derived from pm2.5,92.5,from monitors,5.1,from monitors,1.4,3116899,1730,1326,1925,880,448,1700
-Monterrey,Mexico,25.687,-100.316,2024,20.0,satellite-based,39.0,satellite-based,49.6,derived from pm2.5,86.5,from monitors,,,1.47,3143836,1861,1427,2071,930,473,1795
-Monterrey,Mexico,25.687,-100.316,2025,26.2,satellite-based,33.0,satellite-based,51.7,derived from pm2.5,85.2,from monitors,7.1,from monitors,2.08,3169924,2580,1989,2864,743,377,1441
+Monterrey,Mexico,25.687,-100.316,1990,28.8,reconstruction,82.0,estimated,57.0,derived from pm2.5,,,,,2.33,1989692,1658,1280,1838,1316,682,2455
+Monterrey,Mexico,25.687,-100.316,1991,30.4,reconstruction,83.9,estimated,61.2,derived from pm2.5,,,,,2.49,2028380,1778,1374,1971,1354,703,2522
+Monterrey,Mexico,25.687,-100.316,1992,28.4,reconstruction,81.8,estimated,56.3,derived from pm2.5,,,,,2.29,2067161,1641,1266,1820,1320,684,2462
+Monterrey,Mexico,25.687,-100.316,1993,27.9,reconstruction,81.9,estimated,53.3,derived from pm2.5,,,,,2.24,2105816,1636,1262,1815,1326,687,2473
+Monterrey,Mexico,25.687,-100.316,1994,24.4,reconstruction,82.1,estimated,49.2,derived from pm2.5,,,,,1.9,2144384,1390,1069,1544,1334,692,2488
+Monterrey,Mexico,25.687,-100.316,1995,25.6,reconstruction,78.9,estimated,52.6,derived from pm2.5,,,,,2.02,2182902,1472,1133,1635,1279,662,2392
+Monterrey,Mexico,25.687,-100.316,1996,24.9,reconstruction,75.0,estimated,50.2,derived from pm2.5,,,,,1.95,2221106,1433,1103,1592,1216,628,2280
+Monterrey,Mexico,25.687,-100.316,1997,23.8,reconstruction,71.1,estimated,49.5,derived from pm2.5,90.9,from monitors,,,1.84,2258788,1375,1058,1528,1153,595,2169
+Monterrey,Mexico,25.687,-100.316,1998,19.8,satellite-based,70.2,estimated,43.6,derived from pm2.5,99.8,from monitors,,,1.45,2296122,1144,877,1273,1149,593,2164
+Monterrey,Mexico,25.687,-100.316,1999,17.9,satellite-based,71.4,estimated,35.9,derived from pm2.5,96.8,from monitors,,,1.26,2333131,1001,766,1114,1182,610,2223
+Monterrey,Mexico,25.687,-100.316,2000,20.9,satellite-based,68.6,estimated,42.6,derived from pm2.5,90.9,from monitors,,,1.56,2369404,1283,985,1427,1144,590,2157
+Monterrey,Mexico,25.687,-100.316,2001,19.6,satellite-based,64.5,estimated,43.3,derived from pm2.5,94.2,from monitors,,,1.43,2404805,1136,870,1264,1072,552,2029
+Monterrey,Mexico,25.687,-100.316,2002,18.7,satellite-based,65.5,estimated,39.1,derived from pm2.5,97.4,from monitors,,,1.34,2439628,1132,867,1261,1111,572,2100
+Monterrey,Mexico,25.687,-100.316,2003,19.8,satellite-based,64.4,estimated,43.8,derived from pm2.5,91.9,from monitors,,,1.45,2473980,1221,936,1359,1107,570,2095
+Monterrey,Mexico,25.687,-100.316,2004,18.1,satellite-based,61.1,estimated,39.5,derived from pm2.5,87.1,from monitors,,,1.28,2507990,1084,829,1207,1065,547,2021
+Monterrey,Mexico,25.687,-100.316,2005,18.4,satellite-based,59.3,satellite-based,41.2,derived from pm2.5,94.0,from monitors,,,1.31,2542041,1144,876,1274,1048,538,1990
+Monterrey,Mexico,25.687,-100.316,2006,19.1,satellite-based,57.4,satellite-based,47.0,derived from pm2.5,90.2,from monitors,,,1.38,2576688,1202,920,1338,1033,530,1966
+Monterrey,Mexico,25.687,-100.316,2007,19.6,satellite-based,55.2,satellite-based,46.7,derived from pm2.5,89.2,from monitors,,,1.43,2613222,1305,1001,1453,1032,529,1967
+Monterrey,Mexico,25.687,-100.316,2008,18.7,satellite-based,59.9,satellite-based,42.2,derived from pm2.5,87.1,from monitors,,,1.34,2651658,1297,993,1443,1145,588,2174
+Monterrey,Mexico,25.687,-100.316,2009,19.1,satellite-based,56.7,satellite-based,43.3,derived from pm2.5,84.0,from monitors,,,1.38,2690708,1297,994,1444,1077,552,2051
+Monterrey,Mexico,25.687,-100.316,2010,18.8,satellite-based,57.7,satellite-based,40.5,derived from pm2.5,87.2,from monitors,,,1.35,2729728,1285,984,1431,1119,574,2128
+Monterrey,Mexico,25.687,-100.316,2011,20.2,satellite-based,59.3,satellite-based,44.2,derived from pm2.5,88.9,from monitors,,,1.49,2768638,1446,1109,1609,1175,603,2232
+Monterrey,Mexico,25.687,-100.316,2012,19.4,satellite-based,54.1,satellite-based,44.3,derived from pm2.5,92.3,from monitors,,,1.41,2806469,1384,1061,1541,1052,539,2007
+Monterrey,Mexico,25.687,-100.316,2013,19.6,satellite-based,54.2,satellite-based,44.1,derived from pm2.5,84.4,from monitors,,,1.43,2843114,1444,1107,1607,1072,549,2044
+Monterrey,Mexico,25.687,-100.316,2014,18.4,satellite-based,46.1,satellite-based,44.4,derived from pm2.5,83.3,from monitors,,,1.31,2877726,1355,1037,1508,907,463,1742
+Monterrey,Mexico,25.687,-100.316,2015,19.9,satellite-based,42.1,satellite-based,45.8,derived from pm2.5,82.2,from monitors,,,1.46,2908670,1529,1172,1701,827,421,1593
+Monterrey,Mexico,25.687,-100.316,2016,18.4,satellite-based,37.8,satellite-based,43.0,derived from pm2.5,83.7,from monitors,,,1.31,2936996,1413,1082,1574,724,368,1401
+Monterrey,Mexico,25.687,-100.316,2017,19.2,satellite-based,40.3,satellite-based,41.7,derived from pm2.5,83.6,from monitors,,,1.39,2964592,1595,1222,1775,819,417,1581
+Monterrey,Mexico,25.687,-100.316,2018,18.4,satellite-based,40.0,satellite-based,43.2,derived from pm2.5,86.0,from monitors,,,1.31,2992789,1524,1167,1697,850,433,1640
+Monterrey,Mexico,25.687,-100.316,2019,20.2,satellite-based,43.7,satellite-based,48.0,derived from pm2.5,83.6,from monitors,,,1.49,3021360,1730,1327,1925,980,500,1884
+Monterrey,Mexico,25.687,-100.316,2020,19.4,satellite-based,37.8,satellite-based,47.1,derived from pm2.5,80.5,from monitors,,,1.41,3046251,2254,1727,2509,1159,590,2239
+Monterrey,Mexico,25.687,-100.316,2021,20.0,satellite-based,36.8,satellite-based,46.4,derived from pm2.5,83.9,from monitors,,,1.47,3066650,2561,1964,2849,1205,613,2330
+Monterrey,Mexico,25.687,-100.316,2022,19.5,satellite-based,42.7,satellite-based,52.1,derived from pm2.5,,,,,1.42,3089832,1790,1372,1993,1099,561,2112
+Monterrey,Mexico,25.687,-100.316,2023,19.3,satellite-based,37.2,satellite-based,73.3,derived from pm2.5,92.5,from monitors,5.1,from monitors,1.4,3116899,1689,1294,1880,859,437,1660
+Monterrey,Mexico,25.687,-100.316,2024,20.0,satellite-based,39.0,satellite-based,49.6,derived from pm2.5,86.5,from monitors,,,1.47,3143836,1817,1393,2021,908,462,1752
+Monterrey,Mexico,25.687,-100.316,2025,26.2,satellite-based,33.0,satellite-based,51.7,derived from pm2.5,85.2,from monitors,7.1,from monitors,2.08,3169924,2519,1941,2796,725,368,1407
