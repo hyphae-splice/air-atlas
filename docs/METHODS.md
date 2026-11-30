@@ -277,7 +277,7 @@ The World Bank indicator EN.ATM.PM25.MC.M3 ("PM2.5 air pollution, mean annual ex
 - **axe-core** (WCAG 2.1 AA + best practice), light and dark: no issues.
 - **Lighthouse** (local server, no compression): accessibility, best practices and SEO 100; performance 87 desktop, 65 on the simulated slow phone (the remaining cost is drawing the background photos on a test machine without a graphics chip). Fixed from it: layout shift when the headline figures fill in (placeholders), the title link's accessible name, and d3 is now a custom bundle of the modules used (`tools/d3-entry.js`, built with esbuild: 37 kB gzipped instead of 93 kB).
 - **Random click-through test** (`tests/test_monkey.py`: tabs, years, fires, compare, full screen, background, zoom, cities, play, share on desktop, phone and dark mode): no script errors, no failed requests.
-- **Ireland SAFER archive** (EPA, daily PM2.5 2003–2019, 28 stations, 110 station-years): would fill Irish PM2.5 before 2022 (currently 0–4 station-years a year). Downloads require accepting the EPA's conditions (cite the EPA and inform the original authors of published use); not added until the site owner accepts them.
+- **Ireland SAFER archive** (EPA, daily PM2.5 2003–2019, 28 stations, 110 station-years): would fill Irish PM2.5 before 2022 (currently 0–4 station-years a year). Downloads imply accepting the EPA's data download disclaimer, which asks for proper citation (the suggested citation is on each dataset page); it does not ask users to notify the EPA; not added until the site owner accepts them.
 
 ### Policy markers added and page text removed (29 Nov 2026)
 Three region-wide markers, each measured with the same background stations before and after (no reference area, as for the other Europe-wide markers):
