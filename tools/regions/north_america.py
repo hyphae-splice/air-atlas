@@ -15,6 +15,11 @@ REGION = {
     "city": "New York",
     "res": "10 km",
     "marks": {"so2": [{"v": 20, "l": "Yearly level 20"}]},
+    # US EPA yearly standards (NAAQS) where the measure matches the map's yearly mean:
+    # PM2.5 primary 9.0 ug/m3 (3-year average of annual means), NO2 53 ppb x 1.91, SO2 secondary 10 ppb x 2.66.
+    # Ozone (4th-highest daily 8-hour maximum) and PM10 (24-hour) have no comparable yearly standard.
+    "std": {"pm": {"v": 9, "l": "US standard 9", "s": "US 9"}, "no2": {"v": 101, "l": "US yearly standard: 101", "s": "US 101"},
+            "so2": {"v": 27, "l": "US standard 27", "s": "US 27"}},
     "feat": {"live": False, "fires": False, "health": False, "photos": False, "emis": False},
     "cn": {"US": "the US", "CA": "Canada", "MX": "Mexico", "PR": "Puerto Rico"},
     "est": ["meng", "back"],

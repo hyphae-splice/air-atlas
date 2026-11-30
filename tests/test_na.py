@@ -27,6 +27,8 @@ async def main():
             check(f"{w}px: city count in the stats", s['read'].startswith('80-city'))
             check(f"{w}px: wildfire and photo buttons and health section hidden", s['hidden'] == 'none,none' and s['health'])
             check(f"{w}px: region title", s['h1'].startswith('North America'))
+            await pg.click('.chip[data-k="pm"]'); await pg.wait_for_timeout(600)
+            check(f"{w}px: US PM2.5 standard marked on the legend", await pg.evaluate("(document.querySelector('.lbar em.std')||{}).textContent||''") in ('US standard 9', 'US 9'))
             for k in ('no2', 'o3', 'so2', 'pm10'):
                 await pg.click(f'.chip[data-k="{k}"]'); await pg.wait_for_timeout(900)
             check(f"{w}px: every tab loads", not errs and not bad)

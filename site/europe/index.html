@@ -187,6 +187,7 @@ a{color:inherit;text-underline-offset:3px}
 @media(max-width:860px){.cols.wia{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.cols.wia>div{padding:14px 16px}}
 .zoom button[hidden]{display:none}
+.lbar.hasstd{margin-top:22px}.lbar i.std{top:-8px;bottom:-2px;width:2px;background:var(--ink)}.lbar em.std{top:-22px;font-weight:600}
 /* year over the map: lighter, white with a soft shadow on photos; dark ink on the light map */
 .yearbig{font-weight:400;font-size:clamp(28px,3.2vw,44px);letter-spacing:-.02em;color:#fff;text-shadow:0 0 2px rgba(0,0,0,.75),0 1px 3px rgba(0,0,0,.6),0 0 16px rgba(0,0,0,.35)}
 .mapbox.bg-dark .yearbig{color:#f3f3f1;text-shadow:0 1px 2px rgba(0,0,0,.6)}.mapbox.bg-light .yearbig{color:#141414;text-shadow:0 1px 0 rgba(255,255,255,.7)}
@@ -305,7 +306,7 @@ html.fs-lock,html.fs-lock body{overflow:hidden}
 
 <section class="band" style="border-top:1px solid var(--rule)" id="health"><div class="wrap">
  <h2>Health toll</h2>
- <p class="lede">Estimated early deaths each year from long-term exposure above the WHO guideline levels, using the same method as the European Environment Agency. Bands show the range from the uncertainty in the risk estimates. These are statistical estimates of deaths brought forward by pollution, not deaths recorded as caused by it.</p>
+ <p class="lede">Estimated early deaths each year from long-term exposure above the WHO guideline levels, using the same method as the European Environment Agency. The shaded band is the uncertainty range. These are statistical estimates of deaths brought forward by pollution, not deaths recorded as caused by it.</p>
  <div class="ctrl"><div class="seg" id="hsp" role="group" aria-label="Pollutant"><button data-s="pm" aria-pressed="true">PM2.5 above 5 µg/m³</button><button data-s="no2">NO₂ above 10 µg/m³</button></div></div>
  <div class="hgrid">
   <div><h3 id="htitle">Europe</h3><div id="hfig"><p class="hload" id="hload">Loading the health estimates…</p><svg id="hsvg"></svg></div><p class="note" id="hnote"></p></div>
@@ -624,7 +625,9 @@ function legend(){const P=IND[ind],el=$('lbar'),mn=P.min||0,mx=P.max,stops=[];fo
  const tv=(P.who.length?P.who.map(t=>t.v):[]).sort((a,b)=>a-b),gap=tv.length>1?Math.min(...tv.slice(1).map((v,i)=>v-tv[i])):99,cat=P.aqi||P.live,narrow=cat?el.clientWidth<520:el.clientWidth*gap/(mx-mn)<56,pos=v=>(v-mn)/(mx-mn)*100;
  if(cat){const step=P.aqi?50:20;el.innerHTML=[1,2,3,4,5].map(i=>`<i style="left:${pos(i*step)}%"></i>`).join('')+AQC.map((n,i)=>`<em style="left:${Math.min(95,pos(i*step+step/2))}%">${esc(narrow?['Good','Fair','Mod.','Poor','V. poor','Ext.'][i]:n)}</em>`).join('')}
  else{const ticks=P.who.length?P.who:(P.marks||[]);el.innerHTML=ticks.filter(t=>t.v>=mn&&t.v<=mx).map(t=>`<i style="left:${pos(t.v)}%"></i><em style="left:${Math.min(94,Math.max(5,pos(t.v)))}%">${esc(narrow?String(t.v):t.l)}</em>`).join('')}
- const sml=innerWidth<=600;$('lgt').textContent=cat?(sml?P.name:P.long):`${sml?P.name:P.long}, ${P.unit}`;$('lgs').textContent=P.live?'EEA scale, daily':P.aqi?'Based on WHO 2021 guidelines':P.who.length?'':'No yearly WHO level'}
+ /* a national standard (region setting std), drawn above the bar so it doesn't collide with the WHO marks */
+ const S=RG.std&&RG.std[ind],inS=S&&S.v>=mn&&S.v<=mx;el.classList.toggle('hasstd',!!inS);if(inS)el.innerHTML+=`<i class="std" style="left:${pos(S.v)}%"></i><em class="std" style="left:${Math.min(92,Math.max(8,pos(S.v)))}%">${esc(innerWidth<=600?S.s||S.l:S.l)}</em>`;
+ const sml=innerWidth<=600;$('lgt').textContent=cat?(sml?P.name:P.long):`${sml?P.name:P.long}, ${P.unit}`;$('lgs').textContent=S&&!inS?`${S.l} µg/m³, beyond this scale`:P.live?'EEA scale, daily':P.aqi?'Based on WHO 2021 guidelines':P.who.length?'':'No yearly WHO level'}
 function euMean(k,f){if(k==='live'){let s=0,n=0;for(const c of M.cities){const v=c.live&&c.live.eaqi[f];if(v!=null){s+=v;n++}}return s/n}return M.eu[k][M.years.indexOf(f)]}
 function shareMeeting(k,f){const P=IND[k];if(k==='live'){const g=LIVE.G[f].data;let a=0,n=0;for(let i=0;i<g.length;i++)if(g[i]){n++;if(g[i]-1<=40)a++}return a/n}if(!P.who.length)return null;const lim=Math.min(...P.who.map(t=>t.v));if(!(BASE[k]&&BASE[k][f]))return null;const g=BASE[k][f].data;let a=0,n=0;for(let i=0;i<g.length;i++)if(g[i]){n++;if(qval(k,g[i])<=lim)a++}return a/n}
 const euCache={};function euSeries(k){return k==='live'?framesOf(k).map(f=>euMean(k,f)):euCache[k]||(euCache[k]=framesOf(k).map(f=>euMean(k,f)))}
