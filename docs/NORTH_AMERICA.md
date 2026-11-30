@@ -1,6 +1,8 @@
 # North America page: plan and status
 
-Target address: `airatlas.cc/north-america/`. Same page code as Europe, driven by a region settings file.
+Live at [airatlas.cc/north-america/](https://airatlas.cc/north-america/), listed in the region switcher and the sitemap. Same page code as Europe, driven by a region settings file.
+
+**Status (30 Nov 2026).** Maps 1990–2025 for PM2.5, NO₂, PM10, ozone and SO₂ with station correction and held-out errors; 80 metro areas with their own pages and CSVs; health toll by country and by state, province and territory (91); Mexican monitors (SINAICA/AirNow via OpenAQ); satellite photos with 1 km detail and street-level city windows; the forecast in US AQI. Not yet: fires and emissions panels, ozone and SO₂ far from monitors, Canada before 2005 at monitors. The sections below are the build log, oldest first.
 
 ## Region and grids
 - Area: lat 15–60°N, lon 130–60°W (contiguous US, southern Canada, Mexico). Alaska, Hawaii and Puerto Rico later.
@@ -48,7 +50,7 @@ ACAG uses many of these monitors in its own calibration, so these are upper boun
 
 | NO₂ 1990–2004 (`tools/build/na_no2_early.py`) | done: 2005 satellite map × the local change at monitors since 2005 (kernel 300 km, shrunk to the continental median). 1990 is 40% above 2005 at the median monitor; leave-one-out error of that ratio 6–15%. Canada has no monitor data before 2005 here, so it follows nearby US monitors. |
 | PM10 base maps 1990–2024 (`tools/build/na_pm10.py`) | done: PM2.5 map × the local PM10/PM2.5 ratio at ~300–400 co-located sites (median ratio 1.7 in 1999 rising to 2.5 in 2024 as PM2.5 fell faster). Leave-one-out PM10 error 10–15% at those sites; against all ~600–800 PM10 monitors R² 0.16–0.46 before station correction (Europe's model base: 0.31–0.51). |
-| Ozone and SO₂ base maps | workflow ready: `cams-global.yml` fetches CAMS EAC4 monthly means for 2003–2024 (lowest model level, 0.75°). Run it after the European CAMS run finishes (the data store queues requests per user); the EAC4 licence must be accepted once on the ADS dataset page. Ozone before 2003 and the fine detail will come from the ~1,100 US ozone monitors. |
+| Ozone and SO₂ base maps | done (see below; CAMS EAC4 2003–2025 is now on the `cams-data` branch, tested and not used for ozone and SO₂). Original note: `cams-global.yml` fetches CAMS EAC4 monthly means for 2003–2024 (lowest model level, 0.75°). Run it after the European CAMS run finishes (the data store queues requests per user); the EAC4 licence must be accepted once on the ADS dataset page. Ozone before 2003 and the fine detail will come from the ~1,100 US ozone monitors. |
 
 Still to do in stage 2:
 
@@ -86,10 +88,10 @@ What this shows:
 - Final maps checked against all background monitors (in-sample, 2024): R² PM2.5 0.63, NO₂ 0.81, PM10 0.63, ozone 0.77, SO₂ 0.18. The correction is computed on a 0.2° grid and interpolated to 0.1° (it varies over 40 km or more).
 - Caveat for PM10: in the 2023–24 Canadian smoke the PM10 base takes the US PM10/PM2.5 ratio (about 2.5), which overstates smoke PM10 (smoke is mostly fine particles); there are few Canadian PM10 monitors to correct it. To revisit before the page shows PM10 for Canada.
 - Ozone and SO₂ are only shown within about 250 km of a monitor (see `near.npz`); elsewhere the page will show no colour rather than an extrapolation.
-- Mexico has no monitor data in this set (SINAICA is the next source); its PM2.5 and NO₂ come from the satellite maps alone.
+- Mexico had no monitor data in this set at first; SINAICA and AirNow monitors (via OpenAQ, 2016–2025) were added on 30 Nov 2026.
 
 ## Stage 3 progress: the page (preview, 30 Nov 2026)
-Live but unlisted at `airatlas.cc/north-america/` (noindex, not linked from the Europe page yet; the Europe page's switcher still says "soon").
+Originally live but unlisted; made public on 30 Nov 2026 (indexed, in the sitemap and the region switcher).
 
 - **One page code for every region.** `tools/make_region.py north_america` builds `site/north-america/index.html` from the Europe page: it swaps the blocks marked `<!--r:…-->` (title and description, header, Reading the map, What's in the air, References, footer), the region settings and the policy markers, and fails if a block is missing. The deploy workflow runs it before every deploy, and `tests/test_na.py` checks the committed page matches a fresh build.
 - **Region settings** (`tools/regions/north_america.py`): azimuthal equal-area projection centred on 97° W, 40° N; data box for the edge fade; default city; country names; source labels; which features exist (`feat`: forecast, fires, photos, health, emissions all off for now); which sources count as estimates (striped bars: Meng PM2.5 before 1998, carried-back NO₂ before 2005).

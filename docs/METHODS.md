@@ -251,15 +251,15 @@ d3 and topojson-client are served from the site (`lib/`, ISC licences) instead o
 ### CAMS European reanalysis vs the current model base (2019–22, background stations)
 Ozone (peak season): CAMS R² 0.53–0.57, MAE 6.1–6.8 µg/m³; current base R² 0.29–0.34, MAE 7.5–8.0. PM10: CAMS R² 0.64–0.70, MAE 3.4–3.9 (bias −13 to −18%); current base R² 0.31–0.51, MAE 4.0–5.3. The validated reanalysis assimilates these same stations, so this flatters CAMS; a fair test is the spatial block cross-validation after correction, once CAMS covers more years.
 
-## 11. Wildfires (29 Nov 2026)
+## 13. Wildfires (29 Nov 2026)
 - **Burned area by year (2001–2025):** NASA MODIS MCD64A1 Collection 6.1 (500 m, monthly) in Earth Engine. A 500 m pixel counts as burned in a year if any month has a burn date; the share of burned pixels is averaged to the page's 0.1° grid (`tools/build/fires_burned.py`). Cells with ≥ 0.3% burned are stored per year in `fires/<year>.json` (flat row, column, permille; ~100 kB a year) with `fires/index.json`. Drawn as dark burn scars when the flame button is on; hovering gives the share of the 10 km square burned. MODIS starts in late 2000, so there is no burned-area layer for 1990–2000. Across the whole grid (which includes North Africa and western Russia) the burned area is 25,000–85,000 km² a year.
 - **Active fires (Today tab):** NASA FIRMS VIIRS 375 m near-real-time detections from Suomi NPP, NOAA-20 and NOAA-21, last 7 days, public CSV files (no key), nominal and high confidence only, merged within ~1 km per day (`tools/fires_now.py`, run by the daily workflow). Note that FIRMS also detects some industrial heat sources (gas flares, steelworks) and agricultural burning.
 - The flame state is kept in the link (`~fire`).
 
-## 12. Ireland: EPA national network (29 Nov 2026)
+## 14. Ireland: EPA national network (29 Nov 2026)
 `tools/build/fetch_ie.py` reads hourly readings of the EPA's national stations from airquality.ie (`EPA-*` codes; local and low-cost monitors are skipped), six months per request, and keeps yearly means with ≥ 75% time coverage for 2022–2025. Station locations come from each station page. `tools/build/add_ie.py` merges them into the official set before OpenAQ: monitors within 300 m of a known station continue it; the others are new 'EPA Ireland' stations, typed suburban background when no background station lies within 50 km (the EPA's small-town monitors measure residential solid-fuel smoke), otherwise shown but not used for the correction. Ozone is skipped (the page uses the WHO peak-season metric). Result: Irish PM2.5 goes from 4 station-years for 2022–25 to about 190 (53 new stations), PM10 about 200, NO₂ about 50. The EPA's SAFER archive (daily PM2.5 spreadsheets) and data.gov.ie's modelled annual maps were checked: the first could fill pre-2022 years later; the second are model outputs, not measurements.
 
-## 13. Page features added 29 Nov 2026
+## 15. Page features added 29 Nov 2026
 - **Share:** a button in the timeline bar copies a link to the exact view (layer, year, city, fires, comparison and the map position `~v=lat,lon,zoom`), downloads a PNG of the map with title, colour scale and credits, or opens the phone's share sheet.
 - **Compare two years:** a swipe divider shows another year on the left of the map (default the first year) and the timeline year on the right; the left year is chosen from a list; kept in the link (`~cmp=1990`).
 - **Offline cache:** `sw.js` keeps map data and photos so repeat visits open instantly and the page works offline with the last data; the page and daily files are always fetched fresh when online.
@@ -267,12 +267,12 @@ Ozone (peak season): CAMS R² 0.53–0.57, MAE 6.1–6.8 µg/m³; current base R
 - **One engine for regions:** grid origin, projection, place-search box, photo tile origin and region name come from a JSON block (`<script id="region">`), so the North America page can reuse the same page code.
 - **Accessibility:** axe-core audit (WCAG 2.1 AA and best practice) now reports no issues in light or dark mode: badge text picks the colour with the better contrast, a `main` landmark, and the year slider is its own focusable element (policy markers are no longer nested in it). The page also passes the W3C Nu HTML Checker (HTML and inline CSS) with no errors; the footer badges link to the live check.
 - **Air quality index removed** from the tabs (old `#aqi…` links open PM2.5). The Today tab keeps the EEA's European Air Quality Index.
-- **Licences in the footer:** © 2026 Air Atlas; code MIT, maps and data made for the site CC BY 4.0.
+- **Licences in the footer:** every page ends with "© 2026 airatlas.cc · CC BY 4.0 · MIT" (maps and data · code), linking to `LICENSE-DATA.md` and `LICENSE`.
 
-## 14. Independent check against the World Bank (29 Nov 2026)
+## 16. Independent check against the World Bank (29 Nov 2026)
 The World Bank indicator EN.ATM.PM25.MC.M3 ("PM2.5 air pollution, mean annual exposure", population-weighted, by country, 1990–2023) is an independent satellite/model estimate. Compared with this page's population-weighted country exposure (health.json, `pwe_pm`) for 42 countries, 1,428 country-years: R² 0.73 overall, 0.91–0.95 for 2010–2023 (0.57 in 1990, 0.69 in 2000); this page reads on average ~10% lower (median ratio 0.89; 0.98 in 2019). Largest differences: Latvia (0.59), Andorra, Montenegro, Cyprus and Bosnia (0.66–0.77), where the World Bank estimate is higher (desert dust and fewer monitors). The 1990→2023 decline agrees: median country −54% here, −51% World Bank. The World Bank data is country-level only, so it is used as a check, not on the map. Copy: `dl/worldbank_pm25.json` (CC BY 4.0, World Bank).
 
-## 15. Site checks (29 Nov 2026)
+## 17. Site checks (29 Nov 2026)
 - **W3C Nu HTML Checker** (HTML and inline CSS): no errors.
 - **axe-core** (WCAG 2.1 AA + best practice), light and dark: no issues.
 - **Lighthouse** (local server, no compression): accessibility, best practices and SEO 100; performance 87 desktop, 65 on the simulated slow phone (the remaining cost is drawing the background photos on a test machine without a graphics chip). Fixed from it: layout shift when the headline figures fill in (placeholders), the title link's accessible name, and d3 is now a custom bundle of the modules used (`tools/d3-entry.js`, built with esbuild: 37 kB gzipped instead of 93 kB).
@@ -289,3 +289,6 @@ Removed from the page (kept here): the policy card sentence "A before/after chan
 
 ### EPA Ireland PM2.5 archive (SAFER), added 30 Nov 2026
 All 110 files of the EPA's SAFER PM2.5 archive (isoID 77, 2003–2019, daily values) were downloaded by hand (the site asks for a picture code) and read with `tools/build/ie_safer_yearly.py`: 110 station-years from 22 stations, of which 86 have at least 75% of days and are used. The year is taken from the dates in each file, because some file names are wrong (`D059ECDublin_Marino_PM25_2015_day.xlsx` holds 2016) or have none. None of the 86 overlapped station-years we already had; 85 continue existing stations (EEA or EPA Ireland) and 1 is a new station (Cork, Old Station Road, closed). Merged by `add_ie.py` like the airquality.ie data. Effect: Irish PM2.5 stations per year 0 → 1 (2005), 4 (2009), 9 (2015), 18 (2019); Ireland's population-weighted PM2.5 rises by 0.1–0.5 µg/m³ in those years, as the small-town monitors record winter solid-fuel smoke the satellite map underestimates. Source: Environmental Protection Agency (Ireland), SAFER-Data; conditions: cite the EPA and tell the original authors of any published use.
+
+## 18. New name and address (30 Nov 2026)
+The site is now **Air Atlas** at **airatlas.cc** (previously Air Maps at airmaps.earth; the repository is `hyphae-splice/air-atlas`). The old domain redirects every path to the same path on airatlas.cc with a 301, so old links and citations keep working; photos are served from `img.airatlas.cc` (the same R2 bucket also stays reachable at `img.airmaps.earth`). The credit for reuse is "Air Atlas (airatlas.cc), CC BY 4.0". The logo is four offset circles in the map's green → yellow → orange → red, touching at the top. Both sharing images carry the new name.

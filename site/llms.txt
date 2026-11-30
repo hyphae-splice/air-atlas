@@ -2,14 +2,14 @@
 
 > Interactive maps of yearly outdoor air pollution since 1990: PM2.5, NO₂, PM10, ozone and SO₂. The Europe page covers 1990–2025 and 44 countries, built from satellite data and chemistry-model estimates corrected with 5,000+ official monitoring stations, with held-out accuracy figures, values for 88 cities, the estimated health toll and today's forecast. The North America page covers the US, Canada and Mexico the same way (6,000+ stations, 80 metro areas, health toll, forecast in US AQI). Maps and data are CC BY 4.0; code is MIT.
 
-The site is static: every number on the page comes from plain JSON and PNG files you can fetch directly (see "Data files"). Values are yearly averages in µg/m³ on a 20 km grid (finer near cities for recent years). Ozone uses the WHO peak-season measure (average of daily 8-hour maxima over the six highest months).
+The site is static: every number on the page comes from plain JSON and PNG files you can fetch directly (see "Data files"). Values are yearly averages in µg/m³ on a 10–20 km grid (finer near cities for recent years). Ozone uses the WHO peak-season measure (average of daily 8-hour maxima over the six highest months).
 
 ## When to use this
 
-- Questions about how air pollution in a European city, country or region has changed since 1990, or how places compare in a given year.
+- Questions about how air pollution in a European or North American city, country, state or region has changed since 1990, or how places compare in a given year.
 - Whether a place meets the WHO 2021 air quality guidelines (yearly PM2.5 5 µg/m³, NO₂ 10 µg/m³) or the EU limits, now or in the past.
 - Long-term exposure context, for example for research, journalism or teaching, with sources and accuracy stated.
-- Estimated early deaths linked to long-term PM2.5 and NO₂ exposure by country (EEA method).
+- Estimated early deaths linked to long-term PM2.5 and NO₂ exposure by country (EEA method); for North America also by state, province and territory.
 - The effect of past policies (for example Dublin's smoky-coal ban, low-emission zones) shown on the timeline.
 
 ## When not to use this
@@ -32,7 +32,7 @@ The site is static: every number on the page comes from plain JSON and PNG files
 - [meta.json](https://airatlas.cc/europe/meta.json): years, layer list, grid, 88 cities with yearly values per pollutant (`cities[].v.pm` etc., µg/m³, one value per year in `years`), regional averages (`eu`), share of people within the WHO guideline (`popshare`) and held-out accuracy (`val`)
 - `b/<pollutant>/<year>.png`: 8-bit grid for one pollutant and year (pollutant ids: pm, no2, pm10, o3, so2). Row 0 is the southern edge. Pixel value q (red channel) 0 = no data; otherwise value = lo × (hi/lo)^((q−1)/254), with [lo, hi] from `layers[].q` and the grid origin and spacing from `base` in meta.json
 - `st/<pollutant>.json`: monitoring stations, `s` = [lat, lon, source, station type], `v` = {year: [[station index, yearly mean µg/m³]]}
-- [health.json](https://airatlas.cc/europe/health.json): estimated early deaths by country and year, with uncertainty ranges
+- [health.json](https://airatlas.cc/europe/health.json): estimated early deaths by country and year, with uncertainty ranges (North America's file adds `regions`: the same per state, province and territory)
 
 ## Methods, sources and licence
 

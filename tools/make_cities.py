@@ -179,9 +179,9 @@ def page(title, desc, canon, body, robots, crumbs, depth, ld):
 <link rel="canonical" href="{canon}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canon}"><meta property="og:type" content="website"><meta property="og:site_name" content="Air Atlas">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Ccircle%20cx='32'%20cy='32'%20r='30'%20fill='%2338a35a'/%3E%3Ccircle%20cx='32'%20cy='24.5'%20r='22.5'%20fill='%23f5c330'/%3E%3Ccircle%20cx='32'%20cy='17.3'%20r='15.3'%20fill='%23f0862b'/%3E%3Ccircle%20cx='32'%20cy='10'%20r='8'%20fill='%23e0402e'/%3E%3C/svg%3E"><style>{CSS.replace('../../lib/', up + 'lib/')}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(',', ':'))}</script>
-</head><body><header class="sitebar"><div class="sbw"><a class="logo" href="/"><svg class="mk" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#38a35a"/><circle cx="32" cy="24.5" r="22.5" fill="#f5c330"/><circle cx="32" cy="17.3" r="15.3" fill="#f0862b"/><circle cx="32" cy="10" r="8" fill="#e0402e"/></svg>Air Atlas</a><nav class="crumb" aria-label="Breadcrumb">{crumbs}</nav></div></header>
+</head><body><header class="sitebar"><div class="sbw"><a class="logo" href="/"><svg class="mk" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#38a35a"/><circle cx="32" cy="24.5" r="22.5" fill="#f5c330"/><circle cx="32" cy="17.3" r="15.3" fill="#f0862b"/><circle cx="32" cy="10" r="8" fill="#e0402e"/></svg>airatlas.cc</a><nav class="crumb" aria-label="Breadcrumb">{crumbs}</nav></div></header>
 <main id="main">{body}</main>
-<footer>© 2026 Air Atlas · <a href="https://github.com/hyphae-splice/air-atlas/blob/main/LICENSE-DATA.md">CC BY 4.0</a> · <a href="https://github.com/hyphae-splice/air-atlas/blob/main/LICENSE">MIT</a></footer>
+<footer>© 2026 airatlas.cc · <a href="https://github.com/hyphae-splice/air-atlas/blob/main/LICENSE-DATA.md">CC BY 4.0</a> · <a href="https://github.com/hyphae-splice/air-atlas/blob/main/LICENSE">MIT</a></footer>
 </body></html>
 """
 

@@ -49,6 +49,9 @@ swap('aria-label="Heat map of air pollution in Europe"', f'aria-label="Heat map 
 # region switcher: the current region gets aria-current
 swap('<nav class="regions" aria-label="Regions"><a href="/europe/" aria-current="page">Europe</a><a href="/north-america/">North America</a></nav>',
      '<nav class="regions" aria-label="Regions"><a href="/europe/">Europe</a><a href="/north-america/" aria-current="page">North America</a></nav>')
+# the city card's starting link (before the script fills it) names the region's default city
+_c = R.REGION.get('city', 'London')
+swap('<h2 id="cityname"><a href="cities/london/">London</a></h2>', f'<h2 id="cityname"><a href="cities/{re.sub(r"[^a-z0-9]", "", _c.lower())}/">{_c}</a></h2>')
 # the Europe placeholder picture is replaced by the region's own (or nothing)
 if not os.path.exists(os.path.join(site, R.SLUG, 'placeholder.jpg')):
     swap('<img class="ph" id="ph" src="placeholder.jpg" alt="" aria-hidden="true">', '<div class="ph" id="ph" aria-hidden="true"></div>')
