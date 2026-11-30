@@ -55,7 +55,7 @@ HOWTO = f'''<div class="howto" id="howto">
   <h2>Reading the map</h2>
   <div class="cols c4">
    <p><b>Colours</b> show the yearly average: green meets the WHO guideline, then yellow, orange, red and purple as pollution rises. <b>Squares</b> are monitoring stations (US EPA and Environment Canada) and <b>dots</b> are 80 large metro areas. Hover or tap anywhere to see the value.</p>
-   <p><b>Detail</b>: the map is drawn in 10 km squares. Ozone and SO₂ come from monitors alone, so they are left blank more than 250 km from the nearest monitor, which leaves most of Mexico and northern Canada empty for those two.</p>
+   <p><b>Detail</b>: the map is drawn in 10 km squares. Ozone and SO₂ come from monitors alone, so they are left blank more than 250 km from the nearest monitor, which leaves most of Mexico and the far north empty for those two. Canadian ozone monitors are included from 2005; before that, only areas near US monitors have ozone colour.</p>
    <p><b>The timeline</b>: press ▶ to play the years, or pick a year. Striped bars are years reconstructed before satellite data (PM2.5 before 1998, NO₂ before 2005).</p>
    <p>On the map: {I_FS} full screen. Next to the timeline: {I_CMP} compare two years and {I_SH} share this view. Mexico has no monitor data here yet, so its PM2.5 and NO₂ come from satellites alone.</p>
   </div>
@@ -63,7 +63,6 @@ HOWTO = f'''<div class="howto" id="howto">
 </div>'''
 
 POLLUTANTS = '''<h2>What's in the air</h2>
- <p class="lede2">Five pollutants are mapped. Here is what each one is, where it comes from and why it matters for health.</p>
  <div class="cols c4 wia">
   <div>
    <h3>PM2.5: fine particles</h3>

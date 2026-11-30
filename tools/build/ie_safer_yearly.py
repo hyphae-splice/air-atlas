@@ -50,11 +50,10 @@ STATIONS = {
 
 
 def station_of(fn):
-    b = os.path.basename(fn).replace('_', '_')
-    m = re.match(r"(.+?)_PM2\.?5_(\d{4})", b)
-    if not m:
-        return None, None
-    return m.group(1), int(m.group(2))
+    """Station key from the file name. The year is taken from the dates inside the file: some names are wrong
+    (D059ECDublin_Marino_PM25_2015_day.xlsx holds 2016) or have no year (Cork_OldStationRoad_PM25_ugm3_day.xlsx)."""
+    m = re.match(r"(.+?)_PM2\.?5_", os.path.basename(fn))
+    return (m.group(1), None) if m else (None, None)
 
 
 def read_any(fn):
@@ -66,20 +65,26 @@ def read_any(fn):
         raw = fh.read().decode('latin-1')
     sep = '\t' if raw.count('\t') > raw.count(',') else (';' if raw.count(';') > raw.count(',') else ',')
     from io import StringIO
-    return pd.read_csv(StringIO(raw), sep=sep, header=None, engine='python', on_bad_lines='skip')
+    # data rows can end with a trailing separator, so allow more fields than the header has
+    return pd.read_csv(StringIO(raw), sep=sep, header=None, names=range(6), engine='python')
 
 
-def series(df, year):
-    """Find the date column and the PM2.5 column; return a Series of values indexed by timestamp."""
+def series(df, year=None):
+    """Find the date column and the PM2.5 column; return (year, Series of values indexed by timestamp).
+    The year is the one most of the dates fall in."""
     best = None
     for c in df.columns:
         t = pd.to_datetime(df[c], errors='coerce', dayfirst=True)
-        ok = t.notna() & (t.dt.year == year)
+        if year is None and t.notna().sum() > 20:
+            yy = int(t.dt.year.mode().iloc[0])
+        else:
+            yy = year
+        ok = t.notna() & (t.dt.year == yy)
         if ok.sum() > 20 and (best is None or ok.sum() > best[1]):
-            best = (c, ok.sum(), t)
+            best = (c, ok.sum(), t, yy)
     if best is None:
-        return None
-    dc, _, t = best
+        return None, None
+    dc, _, t, year = best
     # a separate time column (hourly files) is added to the date
     vals = None
     for c in df.columns:
@@ -91,11 +96,11 @@ def series(df, year):
             if vals is None or good.sum() > vals[1]:
                 vals = (c, good.sum(), v)
     if vals is None:
-        return None
+        return year, None
     s = pd.Series(vals[2].values, index=t.values)
     s = s[s.index.notna()]
     s = s[(s.index.year == year) & s.notna() & (s >= 0)]
-    return s
+    return year, s
 
 
 def main():
@@ -104,12 +109,12 @@ def main():
     for fn in sorted(glob.glob(os.path.join(d, '*'))):
         if os.path.basename(fn).startswith('_'):
             continue
-        key, y = station_of(fn)
+        key, _ = station_of(fn)
         if key not in STATIONS:
             skipped.append((os.path.basename(fn), 'station not in the list'))
             continue
         try:
-            s = series(read_any(fn), y)
+            y, s = series(read_any(fn))
         except Exception as e:
             skipped.append((os.path.basename(fn), f'unreadable: {e}'))
             continue

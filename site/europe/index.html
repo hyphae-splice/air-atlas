@@ -118,7 +118,7 @@ details summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;alig
 .emis{border-top:1px solid var(--rule);margin-top:12px;padding-top:10px}
 .hline{font-size:13px;line-height:1.45;margin:8px 0 0;padding:7px 10px;border-radius:6px;background:color-mix(in srgb,var(--ptr) 9%,transparent)}.hline:empty{display:none}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;margin-top:14px}@media(max-width:860px){.hgrid{grid-template-columns:1fr}}
-#hfig{position:relative;height:250px}#hfig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#hfig{position:relative;height:250px;touch-action:pan-y}#hfig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .hbars{max-height:300px;overflow:auto;font-size:13.5px}.hbars div{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.2em;gap:8px;align-items:center;padding:3px 0}
 .hbars i{display:block;height:12px;border-radius:2px;background:var(--ptr);opacity:.85}.hbars span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .emh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;font-weight:500}
@@ -277,7 +277,6 @@ html.fs-lock,html.fs-lock body{overflow:hidden}
 
 <section class="band" style="border-top:1px solid var(--rule)" id="pollutants"><div class="wrap">
  <!--r:pollutants--><h2>What's in the air</h2>
- <p class="lede2">Five pollutants are mapped. Here is what each one is, where it comes from and why it matters for health.</p>
  <div class="cols c4 wia">
   <div>
    <h3>PM2.5: fine particles</h3>
@@ -306,7 +305,7 @@ html.fs-lock,html.fs-lock body{overflow:hidden}
 
 <section class="band" style="border-top:1px solid var(--rule)" id="health"><div class="wrap">
  <h2>Health toll</h2>
- <p class="lede">Estimated early deaths each year from long-term exposure above the WHO guideline levels, using the same method as the European Environment Agency. Bands show the range from the uncertainty in the risk estimates. PM2.5 and NO₂ overlap, so the two shouldn't be added. These are statistical estimates of deaths brought forward by pollution, not deaths recorded as caused by it.</p>
+ <p class="lede">Estimated early deaths each year from long-term exposure above the WHO guideline levels, using the same method as the European Environment Agency. Bands show the range from the uncertainty in the risk estimates. These are statistical estimates of deaths brought forward by pollution, not deaths recorded as caused by it.</p>
  <div class="ctrl"><div class="seg" id="hsp" role="group" aria-label="Pollutant"><button data-s="pm" aria-pressed="true">PM2.5 above 5 µg/m³</button><button data-s="no2">NO₂ above 10 µg/m³</button></div></div>
  <div class="hgrid">
   <div><h3 id="htitle">Europe</h3><div id="hfig"><p class="hload" id="hload">Loading the health estimates…</p><svg id="hsvg"></svg></div><p class="note" id="hnote"></p></div>
@@ -433,7 +432,19 @@ function healthAll(){healthCity();if(!HEALTH)return;{const l=$('hload');if(l)l.r
  [1990,2000,2010,2020,Y[Y.length-1]].forEach(t=>svg.append('text').attr('x',x(t)).attr('y',h-4).attr('text-anchor','middle').attr('font-size',11).attr('fill',cssc('--mute')).text(t));
  svg.append('path').attr('d',d3.area().x((_,i)=>x(Y[i])).y0(d=>y(d[1])).y1(d=>y(d[2]))(E)).attr('fill','#ff4f00').attr('opacity',.18);
  svg.append('path').attr('d',d3.line().x((_,i)=>x(Y[i])).y(d=>y(d[0]))(E)).attr('fill','none').attr('stroke','#ff4f00').attr('stroke-width',2);
- const j=Math.max(0,Y.indexOf(ind==='live'?Y[Y.length-1]:frame)),fy=Y[j];svg.append('circle').attr('cx',x(fy)).attr('cy',y(E[j][0])).attr('r',4.5).attr('fill','#ff4f00');
+ const j=Math.max(0,Y.indexOf(ind==='live'?Y[Y.length-1]:frame)),fy=Y[j];const dot=svg.append('circle').attr('cx',x(fy)).attr('cy',y(E[j][0])).attr('r',4.5).attr('fill','#ff4f00');
+ /* hover or drag sideways: the dot follows the line and shows that year's estimate */
+ const hv=svg.append('g').style('display','none').attr('pointer-events','none'),hl=hv.append('line').attr('y1',6).attr('y2',h-20).attr('stroke',cssc('--mute')).attr('stroke-dasharray','2 3'),
+  hd=hv.append('circle').attr('r',5.5).attr('fill','#ff4f00').attr('stroke',cssc('--panel')).attr('stroke-width',2),hb=hv.append('rect').attr('rx',4).attr('fill',cssc('--panel')).attr('stroke',cssc('--rule')),
+  ht=hv.append('text').attr('font-size',12.5).attr('fill',cssc('--ink'));
+ const show=ev=>{const r=$('hsvg').getBoundingClientRect(),mx=ev.clientX-r.left,yr=Math.max(Y[0],Math.min(Y[Y.length-1],Math.round(x.invert(mx)))),k=Y.indexOf(yr);if(k<0)return;
+  const cx=x(yr),cy=y(E[k][0]);hv.style('display',null);dot.style('display','none');hl.attr('x1',cx).attr('x2',cx);hd.attr('cx',cx).attr('cy',cy);
+  ht.selectAll('*').remove();ht.append('tspan').attr('font-weight',600).text(`${yr}: ${fmtK(E[k][0])}`);ht.append('tspan').attr('fill',cssc('--mute')).text(` (${fmtK(E[k][1])}–${fmtK(E[k][2])})`);
+  const bb=ht.node().getBBox(),bw=bb.width+16,left=cx+12+bw>w-4,tx=left?cx-12-bw:cx+12,ty=Math.max(8,Math.min(h-48,cy-34));
+  hb.attr('x',tx).attr('y',ty).attr('width',bw).attr('height',24);ht.attr('x',tx+8).attr('y',ty+16.5)},
+  hide=()=>{hv.style('display','none');dot.style('display',null)};
+ svg.append('rect').attr('x',0).attr('y',0).attr('width',w).attr('height',h-20).attr('fill','transparent').style('cursor','crosshair')
+  .on('pointermove',show).on('pointerdown',show).on('pointerleave',hide).on('pointercancel',hide);
  const nm=sp==='pm'?'PM2.5':'NO₂';$('htitle').textContent=`${RG.name}: early deaths linked to ${nm}, ${Y[0]}–${Y[Y.length-1]}`;
  const e27=H.eu27[sp][Y.indexOf(2023)];$('hnote').textContent=`${fy}: about ${fmtK(E[j][0])} (range ${fmtK(E[j][1])}–${fmtK(E[j][2])}) across ${Object.keys(H.countries).length} countries, down from ${fmtK(E[0][0])} in ${Y[0]}. For the EU-27 in 2023 this method gives ${fmtK(e27[0])}; the EEA's official estimate is ${sp==='pm'?'182,000':'34,000'}.`;
  const rows=Object.entries(H.countries).map(([c,r])=>[c,r[sp][j][0]/Math.max(r.pop[j],1)*1e5,r[sp][j][0]]).sort((a,b)=>b[1]-a[1]),mx=rows[0]?rows[0][1]:1;

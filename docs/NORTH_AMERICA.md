@@ -97,7 +97,7 @@ Live but unlisted at `airmaps.earth/north-america/` (noindex, not linked from th
 - **Borders**: Natural Earth 1:50m countries, US states and Canadian provinces (`tools/build/na_borders/make_topo.js`, 128 kB).
 
 Still to do for the page:
-- Ozone for Canada: NAPS hourly ozone to compute the WHO peak-season measure (the map now covers the US only).
+- ~~Ozone for Canada~~ 2005–2024 done (`na_naps_o3.py`, from the NAPS annual summaries' monthly means of daily 8-hour maxima): 320 stations, about 190–216 a year. Canadian monitors read 5% above US monitors within 40 km (184 pairs). Held-out ozone R² 0.46 → 0.49. Before 2005 Canada still needs the NAPS hourly files.
 - Mexico monitors (SINAICA) for all pollutants; until then Mexico's PM2.5 and NO₂ are satellite-only, and its early NO₂ (before 2005) follows US monitor trends.
 - PM10 in wildfire smoke (see above).
 - Health toll (CDC WONDER, Statistics Canada, INEGI death rates), policy markers, satellite photos, the Today tab (AirNow), wildfires (FIRMS for the region), emissions (CEDS for US, CA, MX).
