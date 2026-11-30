@@ -2,7 +2,7 @@
 
 **Interactive map of Europe's air pollution: PM2.5, NO₂, PM10, ozone and SO₂. Information gathered from satellites, models and 5,000+ monitoring stations, with held-out validation, 100 m street-level NO₂ for 88 cities and a daily forecast.**
 
-Live site: https://airmaps.earth · Method and validation: [docs/METHODS.md](docs/METHODS.md)
+Live site: https://airatlas.cc · Method and validation: [docs/METHODS.md](docs/METHODS.md)
 
 
 - `site/` is the whole website: static files, no build step.

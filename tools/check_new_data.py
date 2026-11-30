@@ -2,7 +2,7 @@
 import json, urllib.request, datetime as dt, re, sys
 found = []
 def get(u):
-    try: return urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "europe-air-map"}), timeout=60).read().decode("utf-8", "ignore")
+    try: return urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "air-atlas/1.0 (https://airatlas.cc)"}), timeout=60).read().decode("utf-8", "ignore")
     except Exception as e: return ""
 y = dt.date.today().year
 # EMEP MSC-W model runs: a new reporting year appears each autumn

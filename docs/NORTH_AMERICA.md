@@ -1,6 +1,6 @@
 # North America page: plan and status
 
-Target address: `airmaps.earth/north-america/`. Same page code as Europe, driven by a region settings file.
+Target address: `airatlas.cc/north-america/`. Same page code as Europe, driven by a region settings file.
 
 ## Region and grids
 - Area: lat 15–60°N, lon 130–60°W (contiguous US, southern Canada, Mexico). Alaska, Hawaii and Puerto Rico later.
@@ -89,7 +89,7 @@ What this shows:
 - Mexico has no monitor data in this set (SINAICA is the next source); its PM2.5 and NO₂ come from the satellite maps alone.
 
 ## Stage 3 progress: the page (preview, 30 Nov 2026)
-Live but unlisted at `airmaps.earth/north-america/` (noindex, not linked from the Europe page yet; the Europe page's switcher still says "soon").
+Live but unlisted at `airatlas.cc/north-america/` (noindex, not linked from the Europe page yet; the Europe page's switcher still says "soon").
 
 - **One page code for every region.** `tools/make_region.py north_america` builds `site/north-america/index.html` from the Europe page: it swaps the blocks marked `<!--r:…-->` (title and description, header, Reading the map, What's in the air, References, footer), the region settings and the policy markers, and fails if a block is missing. The deploy workflow runs it before every deploy, and `tests/test_na.py` checks the committed page matches a fresh build.
 - **Region settings** (`tools/regions/north_america.py`): azimuthal equal-area projection centred on 97° W, 40° N; data box for the edge fade; default city; country names; source labels; which features exist (`feat`: forecast, fires, photos, health, emissions all off for now); which sources count as estimates (striped bars: Meng PM2.5 before 1998, carried-back NO₂ before 2005).

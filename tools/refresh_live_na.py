@@ -11,7 +11,7 @@ pts = [(i, j) for i in range(NY) for j in range(NX) if MASK[(i * NX + j) >> 3] &
 def get(url, tries=4):
     for k in range(tries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "airmaps.earth/1.0 (https://airmaps.earth)"})
+            req = urllib.request.Request(url, headers={"User-Agent": "airatlas.cc/1.0 (https://airatlas.cc)"})
             with urllib.request.urlopen(req, timeout=300) as r: return json.loads(r.read())
         except Exception as e:
             print("retry", k, str(e)[:120], flush=True); time.sleep(30 * (k + 1))

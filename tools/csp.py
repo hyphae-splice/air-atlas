@@ -18,9 +18,9 @@ POLICY = {
     # + hashes of inline scripts; Cloudflare Web Analytics adds its beacon script at the edge
     "script-src": ["'self'", "https://static.cloudflareinsights.com"],
     "style-src": ["'self'", "'unsafe-inline'"],    # style attributes are used throughout
-    "img-src": ["'self'", "data:", "blob:", "https://img.airmaps.earth", "https://basemaps.cartocdn.com"],
+    "img-src": ["'self'", "data:", "blob:", "https://img.airatlas.cc", "https://img.airmaps.earth", "https://basemaps.cartocdn.com"],
     "font-src": ["'self'"],
-    "connect-src": ["'self'", "https://img.airmaps.earth", "https://photon.komoot.io", "https://cloudflareinsights.com"],
+    "connect-src": ["'self'", "https://img.airatlas.cc", "https://img.airmaps.earth", "https://photon.komoot.io", "https://cloudflareinsights.com"],
     "worker-src": ["'self'"],
     "manifest-src": ["'self'"],
     "object-src": ["'none'"],

@@ -5,7 +5,7 @@ time coverage. Station coordinates come from each station's page. Output: dl/ie_
 import requests, re, json, time, calendar, csv, os
 from concurrent.futures import ThreadPoolExecutor
 B = 'https://airquality.ie'; OUT = '/home/claude/dl/ie_yearly.csv'; YEARS = range(2022, 2026)
-S = requests.Session(); S.headers['User-Agent'] = 'airmaps.earth research (annual means for an air-pollution map)'
+S = requests.Session(); S.headers['User-Agent'] = 'airatlas.cc research (annual means for an air-pollution map)'
 BAD = []
 def get(url):
     for t in range(4):

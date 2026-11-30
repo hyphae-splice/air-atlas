@@ -23,7 +23,7 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file_
 Y = list(range(1990, 2026)); RR = {'pm': (1.08, 1.06, 1.09, 5.0), 'no2': (1.02, 1.01, 1.04, 10.0)}
 NAC = {'USA': 'US', 'CAN': 'CA', 'MEX': 'MX'}
 NY, NX = 4500, 7000                       # 0.01 deg, 15-60 N, 130-60 W, row 0 = south
-UA = {'User-Agent': 'airmaps.earth build (https://airmaps.earth)'}
+UA = {'User-Agent': 'airatlas.cc build (https://airatlas.cc)'}
 
 
 def get(url, path):

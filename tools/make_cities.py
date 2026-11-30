@@ -13,7 +13,7 @@ python3 tools/make_cities.py [site_dir]
 import csv, html, io, json, math, os, re, shutil, sys, unicodedata
 
 SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..', 'site')
-ORIGIN = 'https://airmaps.earth'
+ORIGIN = 'https://airatlas.cc'
 LE_PER_UG = 0.098          # years of life expectancy per µg/m³ PM2.5 above 5 (AQLI; Ebenstein et al. 2017)
 
 POL = {   # key: name, long name, csv column, WHO 2021 annual (or peak-season) guideline, interim targets
@@ -148,7 +148,7 @@ CSS = """@font-face{font-family:Geist;src:url(../../lib/geist.woff2) format("wof
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif}
 a{color:inherit;text-underline-offset:3px}.sitebar{padding:0 max(3vw,14px);border-bottom:1px solid var(--rule)}
 .sbw{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px;height:50px}
-.logo{display:flex;align-items:center;gap:8px;font-weight:600;text-decoration:none}.logo .dot{width:13px;height:13px;border-radius:50%;background:conic-gradient(from 200deg,#1f7a55,#5dbb6c,#d4d64a,#f6b93b,#ec6b33,#c92f3f,#8c2b7c,#1f7a55)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600;text-decoration:none}.logo .mk{width:17px;height:17px;flex:none;display:block}footer a{color:inherit}
 .crumb{font-size:13.5px;color:var(--mute)}main{max-width:1100px;margin:0 auto;padding:28px max(3vw,14px) 60px}
 h1{font-weight:500;font-size:clamp(28px,4vw,44px);line-height:1.08;margin:0 0 6px}h2{font-weight:500;font-size:22px;margin:40px 0 12px}
 .sub{color:var(--mute);margin:0 0 22px}.lead{font-size:18px;max-width:68ch}.btns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
@@ -176,12 +176,12 @@ def page(title, desc, canon, body, robots, crumbs, depth, ld):
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}">{head_robots}
-<link rel="canonical" href="{canon}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canon}"><meta property="og:type" content="website"><meta property="og:site_name" content="Air Maps">
-<link rel="icon" href="data:,"><style>{CSS.replace('../../lib/', up + 'lib/')}</style>
+<link rel="canonical" href="{canon}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canon}"><meta property="og:type" content="website"><meta property="og:site_name" content="Air Atlas">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Ccircle%20cx='32'%20cy='32'%20r='30'%20fill='%2338a35a'/%3E%3Ccircle%20cx='32'%20cy='24.5'%20r='22.5'%20fill='%23f5c330'/%3E%3Ccircle%20cx='32'%20cy='17.3'%20r='15.3'%20fill='%23f0862b'/%3E%3Ccircle%20cx='32'%20cy='10'%20r='8'%20fill='%23e0402e'/%3E%3C/svg%3E"><style>{CSS.replace('../../lib/', up + 'lib/')}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(',', ':'))}</script>
-</head><body><header class="sitebar"><div class="sbw"><a class="logo" href="/"><span class="dot" aria-hidden="true"></span>airmaps.earth</a><nav class="crumb" aria-label="Breadcrumb">{crumbs}</nav></div></header>
+</head><body><header class="sitebar"><div class="sbw"><a class="logo" href="/"><svg class="mk" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#38a35a"/><circle cx="32" cy="24.5" r="22.5" fill="#f5c330"/><circle cx="32" cy="17.3" r="15.3" fill="#f0862b"/><circle cx="32" cy="10" r="8" fill="#e0402e"/></svg>Air Atlas</a><nav class="crumb" aria-label="Breadcrumb">{crumbs}</nav></div></header>
 <main id="main">{body}</main>
-<footer>Data: <a href="{up}">Air Maps</a>, built from satellite data, chemistry models and official monitoring stations; methods and sources are on the map page. Free to reuse under <a href="https://github.com/hyphae-splice/europe-air-map/blob/main/LICENSE-DATA.md">CC BY 4.0</a>, credit “Air Maps Earth (airmaps.earth)”; third-party sources keep their own terms.</footer>
+<footer>© 2026 Air Atlas · <a href="https://github.com/hyphae-splice/air-atlas/blob/main/LICENSE-DATA.md">CC BY 4.0</a> · <a href="https://github.com/hyphae-splice/air-atlas/blob/main/LICENSE">MIT</a></footer>
 </body></html>
 """
 
@@ -234,7 +234,7 @@ def build(region):
     def ld_dataset(name, desc, url, csvurl, spatial=None):
         d = {'@context': 'https://schema.org', '@type': 'Dataset', 'name': name, 'description': desc, 'url': url,
              'license': 'https://creativecommons.org/licenses/by/4.0/', 'isAccessibleForFree': True,
-             'creator': {'@type': 'Organization', 'name': 'Air Maps Earth', 'url': ORIGIN + '/'}, 'citation': 'Air Maps Earth (airmaps.earth), CC BY 4.0',
+             'creator': {'@type': 'Organization', 'name': 'Air Atlas', 'url': ORIGIN + '/'}, 'citation': 'Air Atlas (airatlas.cc), CC BY 4.0',
              'temporalCoverage': f'{years[0]}/{years[-1]}', 'variableMeasured': [POL[k]['long'] for k in keys],
              'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'text/csv', 'contentUrl': csvurl}]}
         if spatial: d['spatialCoverage'] = {'@type': 'Place', 'name': spatial[0], 'geo': {'@type': 'GeoCoordinates', 'latitude': spatial[1], 'longitude': spatial[2]}}
@@ -309,7 +309,7 @@ def build(region):
         crumbs = f'<a href="../../">{esc(R["name"])}</a> › <a href="../">Cities</a> › {esc(cname)}'
         os.makedirs(os.path.join(base, 'cities', s))
         open(os.path.join(base, 'cities', s, 'index.html'), 'w', encoding='utf8').write(
-            page(f'{cname} air quality since {years[0]} · Air Maps', desc, canon, body, R['index'], crumbs, 2, ld))
+            page(f'{cname} air quality since {years[0]} · Air Atlas', desc, canon, body, R['index'], crumbs, 2, ld))
     # ---------- index ----------
     order = sorted(range(n), key=lambda i: (CN.get(cities[i]['c'], ''), cities[i]['n']))
     trs = []
@@ -332,7 +332,7 @@ def build(region):
     crumbs = f'<a href="../">{esc(R["name"])}</a> › Cities'
     open(os.path.join(base, 'cities', 'sort.js'), 'w', encoding='utf8').write(SORT_JS)
     body += '<script src="sort.js" defer></script>'
-    open(os.path.join(base, 'cities', 'index.html'), 'w', encoding='utf8').write(page(f'{R["name"]} cities: air quality since {years[0]} · Air Maps', desc, canon, body, R['index'], crumbs, 1, ld))
+    open(os.path.join(base, 'cities', 'index.html'), 'w', encoding='utf8').write(page(f'{R["name"]} cities: air quality since {years[0]} · Air Atlas', desc, canon, body, R['index'], crumbs, 1, ld))
     print(f'{region}: {n} city pages, {n} city CSVs, cities.csv ({os.path.getsize(os.path.join(base, "data/cities.csv")) // 1024} kB)')
     return [f'{ORIGIN}{rel}cities/'] + [f'{ORIGIN}{rel}cities/{s}/' for s in slugs] if R['index'] else []
 

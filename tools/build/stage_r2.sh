@@ -12,5 +12,5 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_0114d8ouiWwzJtqFzdiTvzgV"
 git remote add origin "$(git -C /home/claude/europe-air-map remote get-url origin)"
 git push -q origin "$name"
-gh api repos/hyphae-splice/europe-air-map/actions/workflows/r2-release.yml/dispatches -f ref=main -f "inputs[branch]=$name"
+gh api repos/hyphae-splice/air-atlas/actions/workflows/r2-release.yml/dispatches -f ref=main -f "inputs[branch]=$name"
 echo "dispatched $name"

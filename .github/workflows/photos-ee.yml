@@ -76,8 +76,8 @@ jobs:
           EE_KEY: ${{ secrets.EE_SERVICE_ACCOUNT_KEY }}
         run: |
           printf '%s' "$EE_KEY" > /tmp/ee.json
-          if [ "${{ inputs.region }}" = europe ]; then OUT=$PWD/out; WINS=data/tlw_windows.json; URL=https://img.airmaps.earth/
-          else OUT=$PWD/out/${{ inputs.region }}; WINS=data/na_windows.json; URL=https://img.airmaps.earth/${{ inputs.region }}/; fi
+          if [ "${{ inputs.region }}" = europe ]; then OUT=$PWD/out; WINS=data/tlw_windows.json; URL=https://img.airatlas.cc/
+          else OUT=$PWD/out/${{ inputs.region }}; WINS=data/na_windows.json; URL=https://img.airatlas.cc/${{ inputs.region }}/; fi
           EE_KEY_FILE=/tmp/ee.json PHOTO_OUT=$OUT PHOTO_WINDOWS=$WINS PHOTO_META=site/europe/meta.json PHOTO_URL=$URL \
           PHOTO_TLC=site/europe/tlc PHOTO_EXISTING=/tmp/existing.txt \
             python tools/build/photos_more.py "${{ inputs.minutes }}" --only ${{ inputs.only }} 2>&1 | grep -v -i warn

@@ -8,7 +8,7 @@ on:
     inputs:
       url:
         description: "Page to check"
-        default: "https://airmaps.earth/europe/"
+        default: "https://airatlas.cc/europe/"
   schedule:
     - cron: "41 6 * * 1"   # Mondays 06:41 UTC
 permissions:
@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      URL: ${{ inputs.url || 'https://airmaps.earth/europe/' }}
+      URL: ${{ inputs.url || 'https://airatlas.cc/europe/' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://airmaps.earth/sitemap.xml
+Sitemap: https://airatlas.cc/sitemap.xml
