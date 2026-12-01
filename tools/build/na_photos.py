@@ -148,6 +148,8 @@ def meta():
     full = keys and all(f'tlw/{y}/{k}.avif' in keys for y in ANCHORS for k in range(len(w)))
     if not full: w = w[:80]
     m['tlw'] = {'w': [[q['lat0'], q['lat1'], q['lon0'], q['lon1']] for q in w], 'years': ANCHORS}
+    cy = sorted(set(ANCHORS) | {y for y in range(1990, 2023) if keys and all(f'tlw/{y}/{k}.avif' in keys for k in range(80))})
+    if len(cy) > len(ANCHORS): m['tlw'].update(nc=80, cy=cy)      # the 80 city windows also have the years in between
     hy = [y for y in range(2017, 2026) if keys and all(f'tlh/{y}/{k}_{r}{c}.avif' in keys for k in range(80) for r in range(3) for c in range(3))]
     m['tlh'] = {'c': [str(k) for k in range(80)], 'years': hy, 'src': 'tlw'} if hy else None
     m = {k: v for k, v in m.items() if v is not None}

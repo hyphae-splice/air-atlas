@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       only:
-        description: "Batches, e.g. 'tlw:1990,1995,2000,2005,2010,2015 tlh:2017,2018'"
+        description: "Batches, e.g. 'tlw:1990,1995,2000,2005,2010,2015 tlh:2017,2018' (North America also tlwc:<years> = city windows only)"
         default: "tlh:2018,2017 tlw:2015,2010,2005,2000,1995,1990"
         required: true
       region:
@@ -62,7 +62,7 @@ jobs:
               for y in ys.split(','):
                   cursor = None
                   while True:
-                      q = {'prefix': f'{pre}{kind}/{y}/', 'per_page': 1000}
+                      q = {'prefix': f'{pre}{"tlw" if kind == "tlwc" else kind}/{y}/', 'per_page': 1000}
                       if cursor: q['cursor'] = cursor
                       req = urllib.request.Request(f'https://api.cloudflare.com/client/v4/accounts/{acct}/r2/buckets/airmaps-imagery/objects?' + urllib.parse.urlencode(q), headers={'Authorization': f'Bearer {tok}'})
                       r = json.load(urllib.request.urlopen(req)); keys += [o['key'][len(pre):] for o in r['result']]

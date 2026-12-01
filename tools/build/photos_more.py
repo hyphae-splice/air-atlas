@@ -5,7 +5,8 @@
        colour-matched to the same year's 30 m window, so zooming in keeps the colours. North America: PHOTO_TLH_N=80
        uses the first 80 windows of PHOTO_WINDOWS (its city windows) instead of the Europe city-window layer.
 Output: /home/claude/dl/tlw/<year>/<k>.avif and /home/claude/dl/tlh/<year>/<k>_<row><col>.avif
-Usage: python photos_more.py [max_minutes] [--only tlw:1990,1995 tlh:2018]
+Usage: python photos_more.py [max_minutes] [--only tlw:1990,1995 tlh:2018 tlwc:1991,1992]
+  tlwc: (North America, PHOTO_TLH_N set) the city windows only, for the years between the anchor years; same files as tlw.
 Environment (for GitHub Actions; defaults are this workspace): EE_KEY_FILE, PHOTO_OUT (output folder),
 PHOTO_WINDOWS (town window list, skips GeoNames), PHOTO_META (meta.json with tlc.cities), PHOTO_TLC (folder with the
 city windows: <c>.webp for 2022, <year>/<c>.avif otherwise), PHOTO_EXISTING (text file of keys already on R2 to skip),
@@ -130,6 +131,8 @@ def tasks():
     for y in (2025, 2024, 2023): T += [('tlw', y, i) for i in range(len(WIN))]
     for y in (2023, 2022, 2021, 2020, 2019, 2018, 2017): T += [('tlh', y, c) for c in sorted(C88, key=int)]
     for y in (2015, 2010, 2005, 2000, 1995, 1990): T += [('tlw', y, i) for i in range(len(WIN))]   # anchor years only; the page shows the nearest one
+    if TLH_N:                                    # North America: city windows (the first TLH_N) for every Timelapse year
+        T += [('tlwc', y, i) for y in range(2021, 1989, -1) if y not in (2015, 2010, 2005, 2000, 1995, 1990) for i in range(TLH_N)]
     return T
 
 if __name__ == '__main__':
@@ -146,7 +149,7 @@ if __name__ == '__main__':
     def run(t):
         if time.time() > stop: return 0
         kind, y, i = t
-        try: return do_tlw(y, i) if kind == 'tlw' else do_tlh(y, i)
+        try: return do_tlw(y, i) if kind in ('tlw', 'tlwc') else do_tlh(y, i)
         except Exception as e: print('FAILED', t, str(e)[:160], flush=True); return 0
     last = None
     with ThreadPoolExecutor(8) as ex:
