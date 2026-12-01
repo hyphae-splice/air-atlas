@@ -294,3 +294,16 @@ All 110 files of the EPA's SAFER PM2.5 archive (isoID 77, 2003–2019, daily val
 
 ## 18. New name and address (30 Nov 2026)
 The site is now **Air Atlas** at **airatlas.cc** (previously Air Maps at airmaps.earth; the repository is `hyphae-splice/air-atlas`). The old domain redirects every path to the same path on airatlas.cc with a 301, so old links and citations keep working; photos are served from `img.airatlas.cc` (the same R2 bucket also stays reachable at `img.airmaps.earth`). The credit for reuse is "Air Atlas (airatlas.cc), CC BY 4.0". The logo is four offset circles in the map's green → yellow → orange → red, touching at the top. Both sharing images carry the new name.
+
+## 19. CAMS reanalysis as the starting map: the fair test (1 Dec 2026)
+CAMS European air quality reanalyses now cover 2013–2025 (PM2.5 from 2023), so the test promised above was run (`tools/build/cams_cv.py`): the production station correction and the same 2 × 2° block cross-validation, starting from (a) the current maps, (b) CAMS, (c) the geometric mean of the two. CAMS assimilates the EEA background stations, so scores at those stations flatter it even when held out; the deciding scores use only stations CAMS does not see: UK DEFRA sites from 2021 (the UK stopped reporting to the EEA after Brexit) and OpenAQ reference monitors from other networks.
+
+| Held-out MAE at independent stations, 2021–2025 (µg/m³) | current | CAMS | blend |
+|---|---|---|---|
+| PM2.5 (2023–2025) | 1.22 | 1.24 | **1.16** |
+| NO₂ | 2.75 | **2.34** | 2.35 |
+| PM10 | 2.20 | **1.82** | 1.92 |
+| SO₂ (85 station-years) | 0.55 | 0.47 | 0.47 |
+| Ozone | no independent stations | | |
+
+CAMS (or the blend) is the better starting map for NO₂ and PM10 near monitors, by about 15 %. It is also much lower than the current maps away from monitors (median CAMS/current over the grid: NO₂ about 0.5, PM10 0.6–0.8, PM2.5 0.7–0.8), and SO₂ from CAMS runs about 20 % low overall. Switching from 2013 would therefore lower rural and sea values and the health estimates, and put a step into every long series at 2012/2013. **Not adopted yet**; the decision is recorded here with the numbers.

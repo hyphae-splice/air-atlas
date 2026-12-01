@@ -26,7 +26,7 @@ async def main():
             check(f"{w}px: New York selected, 80 cities ranked", s['city'].startswith('New York') and s['rank'] == 80)
             check(f"{w}px: city count in the stats", s['read'].startswith('80-city'))
             hid = s['hidden'].split(',')
-            check(f"{w}px: wildfire button hidden, photo button and health section shown", hid[0] == 'none' and hid[1] != 'none' and not s['health'])
+            check(f"{w}px: wildfire and photo buttons and health section shown", hid[0] != 'none' and hid[1] != 'none' and not s['health'])
             check(f"{w}px: region title", s['h1'].startswith('North America'))
             await pg.click('.chip[data-k="pm"]'); await pg.wait_for_timeout(600)
             check(f"{w}px: US PM2.5 standard marked on the legend", await pg.evaluate("(document.querySelector('.lbar em.std')||{}).textContent||''") in ('US standard 9', 'US 9'))

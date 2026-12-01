@@ -1,14 +1,17 @@
-"""Yearly burned area 2001-2025 on the Europe page grid (0.1 deg, lat 34-70, lon -25-45), from NASA MODIS MCD64A1
+"""Yearly burned area 2001-2025 on a region page's grid (0.1 deg), from NASA MODIS MCD64A1
 (Collection 6.1, 500 m monthly burned area) in Earth Engine: a 500 m pixel counts as burned in a year if any month
-has a burn date; the share of burned pixels is averaged to 0.1 deg. Output: site5/fires.json with, per year, the cells
-with >= 0.2 % burned as [row, col, permille] (compact, ~ tens of kB per year), plus totals in km2 per country later.
+has a burn date; the share of burned pixels is averaged to 0.1 deg. Output: <site>/fires/index.json (grid, years, km2
+burned per year) and <site>/fires/<year>.json, the cells with >= 0.2 % burned as a flat list row, col, permille, ...
+Usage: python3 tools/build/fires_burned.py europe site/europe   |   north_america site/north-america
 Source: Giglio et al. (2018), MCD64A1 v061, NASA LP DAAC; public domain (NASA data policy)."""
-import ee, json, io, os, time, numpy as np
+import ee, json, io, os, sys, time, numpy as np
 from PIL import Image
 k = json.load(open(os.environ.get('EE_KEY_FILE', '/home/claude/secrets/ee.json')))
 ee.Initialize(ee.ServiceAccountCredentials(k['client_email'], os.environ.get('EE_KEY_FILE', '/home/claude/secrets/ee.json')), project=k['project_id'])
 MC = ee.ImageCollection('MODIS/061/MCD64A1'); proj = MC.first().projection()
-NY, NX, D = 360, 700, 0.1
+GRIDS = {'europe': (34, -25, 360, 700), 'north_america': (15, -130, 450, 700)}   # lat0, lon0, rows, cols
+LAT0, LON0, NY, NX = GRIDS[sys.argv[1]]; D = 0.1; OUT = sys.argv[2] + '/fires'
+os.makedirs(OUT, exist_ok=True)
 def year(y):
     b = MC.filterDate(f'{y}-01-01', f'{y + 1}-01-01').select('BurnDate').max().gt(0).unmask(0).setDefaultProjection(proj)
     f = b.reduceResolution(ee.Reducer.mean(), maxPixels=1024).multiply(1000).round().toUint16()
@@ -18,7 +21,7 @@ def year(y):
         for t in range(5):
             try:
                 raw = ee.data.computePixels({'expression': f, 'fileFormat': 'NPY', 'grid': {'dimensions': {'width': TX, 'height': TY},
-                      'affineTransform': {'scaleX': D, 'shearX': 0, 'translateX': -25 + c0 * D, 'shearY': 0, 'scaleY': -D, 'translateY': 70 - r0 * D}, 'crsCode': 'EPSG:4326'}})
+                      'affineTransform': {'scaleX': D, 'shearX': 0, 'translateX': LON0 + c0 * D, 'shearY': 0, 'scaleY': -D, 'translateY': LAT0 + NY * D - r0 * D}, 'crsCode': 'EPSG:4326'}})
                 o = np.load(io.BytesIO(raw)); return rc, (o[o.dtype.names[0]] if o.dtype.names else o)
             except Exception as e:
                 if t == 4: raise
@@ -27,12 +30,12 @@ def year(y):
     with ThreadPoolExecutor(8) as ex:
         for (r0, c0), o in ex.map(tile, [(r, c) for r in range(0, NY, TY) for c in range(0, NX, TX)]): a[r0:r0 + TY, c0:c0 + TX] = o
     return a[::-1].astype(np.int32)          # rows south -> north, like the page's base grid
-res = {'grid': {'lat0': 34, 'lon0': -25, 'd': D, 'ny': NY, 'nx': NX}, 'unit': 'permille of the 0.1 degree cell burned', 'years': {}}
+res = {'grid': {'lat0': LAT0, 'lon0': LON0, 'd': D, 'ny': NY, 'nx': NX}, 'unit': 'permille of the 0.1 degree cell burned', 'years': [], 'km2': {}}
 for y in range(2001, 2026):
     try: a = year(y)
     except Exception as e: print(y, 'not available:', str(e)[:120]); continue
-    r, c = np.nonzero(a >= 2); res['years'][str(y)] = np.stack([r, c, a[r, c]], 1).tolist()
-    km2 = float((a / 1000.0 * (11.1 * 11.1 * np.cos(np.radians(34 + D * (np.arange(NY)[:, None] + 0.5))))).sum())
-    res.setdefault('km2', {})[str(y)] = round(km2)
+    r, c = np.nonzero(a >= 2); json.dump(np.stack([r, c, a[r, c]], 1).ravel().tolist(), open(f'{OUT}/{y}.json', 'w'), separators=(',', ':'))   # flat [r, c, v, r, c, v, ...] as the page reads it; res['years'].append(y)
+    km2 = float((a / 1000.0 * (11.1 * 11.1 * np.cos(np.radians(LAT0 + D * (np.arange(NY)[:, None] + 0.5))))).sum())
+    res['km2'][str(y)] = round(km2)
     print(y, len(r), 'cells, about', round(km2), 'km2 burned', flush=True)
-    json.dump(res, open('/home/claude/site5/fires.json', 'w'), separators=(',', ':'))   # saved after every year
+    json.dump(res, open(f'{OUT}/index.json', 'w'), separators=(',', ':'))   # saved after every year

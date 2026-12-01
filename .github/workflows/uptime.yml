@@ -1,0 +1,56 @@
+name: Site check
+
+# Every hour: pages, data, photos, forecast freshness and the old-domain redirects.
+# On failure it opens (or comments on) one issue labelled "site-down"; when the
+# site is healthy again it closes that issue.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: uptime
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/uptime.py
+          sparse-checkout-cone-mode: false
+      - name: Check the site
+        id: run
+        run: |
+          set +e
+          python3 tools/uptime.py | tee report.txt
+          echo "status=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+      - name: Open or update the issue
+        if: steps.run.outputs.status != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create site-down --color B60205 --description "Opened by the hourly site check" 2>/dev/null || true
+          n=$(gh issue list --label site-down --state open --json number --jq '.[0].number')
+          body=$(printf 'The hourly site check failed at %s UTC.\n\n```\n%s\n```\n\n[Run log](%s/%s/actions/runs/%s)' "$(date -u '+%Y-%m-%d %H:%M')" "$(cat report.txt)" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
+          if [ -z "$n" ]; then gh issue create --title "Site check failing" --label site-down --body "$body"
+          else
+            # at most one comment every 6 hours while it stays down
+            last=$(gh issue view "$n" --json updatedAt --jq .updatedAt)
+            if [ $(( $(date -u +%s) - $(date -u -d "$last" +%s) )) -gt 21600 ]; then gh issue comment "$n" --body "$body"; fi
+          fi
+          exit 1
+      - name: Close the issue when healthy again
+        if: steps.run.outputs.status == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for n in $(gh issue list --label site-down --state open --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "All checks pass again ($(date -u '+%Y-%m-%d %H:%M') UTC)."
+          done

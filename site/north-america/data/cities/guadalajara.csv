@@ -1,19 +1,19 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Guadalajara,Mexico,20.659,-103.35,1990,27.2,reconstruction,89.0,estimated,49.4,derived from pm2.5,,,,,2.18,2447044,1852,1426,2057,1535,794,2874
-Guadalajara,Mexico,20.659,-103.35,1991,27.5,reconstruction,92.2,estimated,50.8,derived from pm2.5,,,,,2.21,2494626,1843,1419,2046,1601,829,2990
-Guadalajara,Mexico,20.659,-103.35,1992,24.8,reconstruction,86.4,estimated,44.9,derived from pm2.5,,,,,1.94,2542321,1620,1245,1802,1493,772,2800
-Guadalajara,Mexico,20.659,-103.35,1993,24.2,reconstruction,87.0,estimated,42.9,derived from pm2.5,,,,,1.88,2589862,1618,1243,1799,1511,781,2833
-Guadalajara,Mexico,20.659,-103.35,1994,25.7,reconstruction,88.3,estimated,47.7,derived from pm2.5,,,,,2.03,2637295,1732,1332,1925,1541,797,2885
-Guadalajara,Mexico,20.659,-103.35,1995,19.2,reconstruction,83.4,estimated,36.3,derived from pm2.5,,,,,1.39,2684666,1126,861,1255,1448,748,2722
-Guadalajara,Mexico,20.659,-103.35,1996,23.3,reconstruction,79.9,estimated,43.4,derived from pm2.5,,,,,1.79,2731652,1548,1188,1722,1385,714,2610
-Guadalajara,Mexico,20.659,-103.35,1997,21.8,reconstruction,78.5,estimated,41.6,derived from pm2.5,,,,,1.65,2777996,1414,1084,1573,1366,704,2576
-Guadalajara,Mexico,20.659,-103.35,1998,23.0,satellite-based,79.6,estimated,46.4,derived from pm2.5,,,,,1.76,2823912,1617,1242,1799,1403,723,2644
-Guadalajara,Mexico,20.659,-103.35,1999,18.8,satellite-based,81.1,estimated,37.6,derived from pm2.5,,,,,1.35,2869428,1252,958,1395,1447,746,2724
-Guadalajara,Mexico,20.659,-103.35,2000,24.0,satellite-based,75.3,estimated,47.3,derived from pm2.5,,,,,1.86,2914038,1965,1512,2182,1347,693,2546
-Guadalajara,Mexico,20.659,-103.35,2001,24.4,satellite-based,74.0,estimated,50.1,derived from pm2.5,,,,,1.9,2957576,1964,1512,2182,1328,683,2513
-Guadalajara,Mexico,20.659,-103.35,2002,24.2,satellite-based,73.4,estimated,47.2,derived from pm2.5,,,,,1.88,3000404,1918,1475,2131,1338,688,2533
-Guadalajara,Mexico,20.659,-103.35,2003,23.0,satellite-based,70.0,estimated,48.0,derived from pm2.5,,,,,1.76,3042653,1822,1400,2025,1287,661,2443
-Guadalajara,Mexico,20.659,-103.35,2004,21.7,satellite-based,65.5,estimated,44.0,derived from pm2.5,,,,,1.64,3084479,1832,1407,2037,1217,624,2316
+Guadalajara,Mexico,20.659,-103.35,1990,27.2,reconstruction,85.8,estimated,49.4,derived from pm2.5,,,,,2.18,2447044,1852,1426,2057,1473,761,2763
+Guadalajara,Mexico,20.659,-103.35,1991,27.5,reconstruction,85.6,estimated,50.8,derived from pm2.5,,,,,2.21,2494626,1843,1419,2046,1474,762,2767
+Guadalajara,Mexico,20.659,-103.35,1992,24.8,reconstruction,82.2,estimated,44.9,derived from pm2.5,,,,,1.94,2542321,1620,1245,1802,1412,729,2657
+Guadalajara,Mexico,20.659,-103.35,1993,24.2,reconstruction,84.1,estimated,42.9,derived from pm2.5,,,,,1.88,2589862,1618,1243,1799,1455,751,2732
+Guadalajara,Mexico,20.659,-103.35,1994,25.7,reconstruction,85.1,estimated,47.7,derived from pm2.5,,,,,2.03,2637295,1732,1332,1925,1479,764,2776
+Guadalajara,Mexico,20.659,-103.35,1995,19.2,reconstruction,80.5,estimated,36.2,derived from pm2.5,,,,,1.39,2684666,1126,861,1255,1392,718,2621
+Guadalajara,Mexico,20.659,-103.35,1996,23.3,reconstruction,77.1,estimated,43.4,derived from pm2.5,,,,,1.79,2731652,1548,1188,1722,1330,685,2510
+Guadalajara,Mexico,20.659,-103.35,1997,21.8,reconstruction,75.1,estimated,41.6,derived from pm2.5,,,,,1.65,2777996,1414,1084,1573,1299,668,2456
+Guadalajara,Mexico,20.659,-103.35,1998,23.0,satellite-based,77.2,estimated,46.7,derived from pm2.5,,,,,1.76,2823912,1617,1242,1799,1356,698,2560
+Guadalajara,Mexico,20.659,-103.35,1999,18.8,satellite-based,77.7,estimated,37.6,derived from pm2.5,,,,,1.35,2869428,1252,958,1395,1377,709,2599
+Guadalajara,Mexico,20.659,-103.35,2000,24.0,satellite-based,73.7,estimated,47.5,derived from pm2.5,,,,,1.86,2914038,1965,1512,2182,1313,675,2485
+Guadalajara,Mexico,20.659,-103.35,2001,24.4,satellite-based,71.3,estimated,50.4,derived from pm2.5,,,,,1.9,2957576,1964,1512,2182,1272,654,2411
+Guadalajara,Mexico,20.659,-103.35,2002,24.2,satellite-based,70.6,estimated,47.2,derived from pm2.5,,,,,1.88,3000404,1918,1475,2131,1278,657,2424
+Guadalajara,Mexico,20.659,-103.35,2003,23.0,satellite-based,67.8,estimated,48.3,derived from pm2.5,,,,,1.76,3042653,1822,1400,2025,1241,637,2358
+Guadalajara,Mexico,20.659,-103.35,2004,21.7,satellite-based,63.0,estimated,44.0,derived from pm2.5,,,,,1.64,3084479,1832,1407,2037,1162,595,2216
 Guadalajara,Mexico,20.659,-103.35,2005,23.3,satellite-based,62.6,satellite-based,47.8,derived from pm2.5,,,,,1.79,3126358,2116,1628,2350,1172,600,2235
 Guadalajara,Mexico,20.659,-103.35,2006,23.4,satellite-based,62.8,satellite-based,52.9,derived from pm2.5,,,,,1.8,3168968,1859,1427,2067,1189,609,2269
 Guadalajara,Mexico,20.659,-103.35,2007,22.2,satellite-based,58.5,satellite-based,49.9,derived from pm2.5,,,,,1.69,3213900,1894,1454,2106,1151,589,2200
@@ -29,9 +29,9 @@ Guadalajara,Mexico,20.659,-103.35,2016,22.7,satellite-based,39.1,satellite-based
 Guadalajara,Mexico,20.659,-103.35,2017,25.3,satellite-based,37.4,satellite-based,54.6,derived from pm2.5,,,,,1.99,3646037,2888,2226,3205,754,382,1464
 Guadalajara,Mexico,20.659,-103.35,2018,22.1,satellite-based,37.4,satellite-based,48.7,derived from pm2.5,,,,,1.68,3680715,2331,1790,2592,733,372,1425
 Guadalajara,Mexico,20.659,-103.35,2019,23.0,satellite-based,41.6,satellite-based,56.4,derived from pm2.5,,,3.1,from monitors,1.76,3715854,2556,1965,2841,864,439,1675
-Guadalajara,Mexico,20.659,-103.35,2020,21.5,satellite-based,39.1,satellite-based,53.7,derived from pm2.5,,,3.2,from monitors,1.62,3746466,2995,2297,3333,1114,565,2163
+Guadalajara,Mexico,20.659,-103.35,2020,21.5,satellite-based,39.1,satellite-based,53.7,derived from pm2.5,,,3.3,from monitors,1.62,3746466,2995,2297,3333,1114,565,2163
 Guadalajara,Mexico,20.659,-103.35,2021,24.0,satellite-based,37.3,satellite-based,58.1,derived from pm2.5,,,3.3,from monitors,1.86,3771554,3968,3052,4409,1148,582,2231
 Guadalajara,Mexico,20.659,-103.35,2022,22.5,satellite-based,39.9,satellite-based,57.6,derived from pm2.5,,,3.1,from monitors,1.72,3800065,2646,2033,2943,955,485,1851
-Guadalajara,Mexico,20.659,-103.35,2023,23.7,satellite-based,38.9,satellite-based,53.6,derived from pm2.5,,,2.8,from monitors,1.83,3833353,2658,2044,2955,883,448,1714
+Guadalajara,Mexico,20.659,-103.35,2023,23.7,satellite-based,39.8,satellite-based,53.6,derived from pm2.5,,,2.8,from monitors,1.83,3833353,2658,2044,2955,911,463,1767
 Guadalajara,Mexico,20.659,-103.35,2024,24.3,satellite-based,35.2,satellite-based,60.3,derived from pm2.5,,,2.1,from monitors,1.89,3866482,2774,2133,3082,746,378,1453
-Guadalajara,Mexico,20.659,-103.35,2025,26.2,satellite-based,44.8,satellite-based,57.0,derived from pm2.5,,,4.2,from monitors,2.08,3898566,3060,2357,3398,1074,547,2076
+Guadalajara,Mexico,20.659,-103.35,2025,26.2,satellite-based,42.8,satellite-based,57.0,derived from pm2.5,,,4.3,from monitors,2.08,3898566,3060,2357,3398,1004,511,1944

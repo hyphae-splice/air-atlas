@@ -4,7 +4,7 @@ on:
     - cron: "17 5 * * *"   # every day 05:17 UTC
   push:
     branches: [main]
-    paths-ignore: ["docs/**", "tests/**", "README.md", ".github/workflows/site-checks.yml", "tools/checks_report.py"]
+    paths-ignore: ["docs/**", "tests/**", "README.md", ".github/workflows/site-checks.yml", "tools/checks_report.py", ".github/workflows/uptime.yml", "tools/uptime.py"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,22 +20,33 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install pandas pyarrow requests
+      - name: On pushes, reuse today's live data from the site (saves ~20 min)
+        id: reuse
+        if: github.event_name == 'push'
+        run: python tools/reuse_live.py
       - name: Forecast (CAMS via Open-Meteo)
+        if: ${{ !contains(steps.reuse.outputs.reused, 'eu_forecast') }}
         run: python tools/refresh_live_eu.py site/europe || echo "forecast refresh failed, keeping previous"
       - name: Forecast for North America (CAMS global via Open-Meteo, US AQI)
+        if: ${{ !contains(steps.reuse.outputs.reused, 'na_forecast') }}
         run: python tools/refresh_live_na.py site/north-america || echo "North America forecast refresh failed, keeping previous"
       - name: Official stations, last 24 h (EEA)
+        if: ${{ !contains(steps.reuse.outputs.reused, 'eu_stations') }}
         run: python tools/live_stations.py site/europe tools/st_lookup.json || echo "station refresh failed, keeping previous"
       - name: Active fires, last 7 days (NASA FIRMS)
+        if: ${{ !contains(steps.reuse.outputs.reused, 'eu_fires') }}
         run: python tools/fires_now.py site/europe || echo "fires refresh failed, keeping previous"
-      - uses: actions/upload-pages-artifact@v3
-        with: { path: site }
+      - name: Active fires in North America, last 7 days (NASA FIRMS)
+        if: ${{ !contains(steps.reuse.outputs.reused, 'na_fires') }}
+        run: python tools/fires_now.py site/north-america || echo "North America fires refresh failed, keeping previous"
       - name: Region pages (built from the Europe page)
         run: python tools/make_region.py north_america site
       - name: City pages and CSV downloads
         run: python tools/make_cities.py site
       - name: Content security policy (hashes of inline scripts)
         run: python tools/csp.py site
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
       - name: Also deploy to Cloudflare (Worker europe-air-map; only if a token is set)
         if: ${{ env.CF_TOKEN != '' }}
         env:
