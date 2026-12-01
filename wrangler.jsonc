@@ -2,5 +2,8 @@
 {
   "name": "europe-air-map",
   "compatibility_date": "2026-11-01",
-  "assets": { "directory": "./site", "not_found_handling": "404-page" }
+  "assets": { "directory": "./site", "not_found_handling": "404-page" },
+  // before every deploy (GitHub workflow or Cloudflare's Git build): bring in the live site's forecast, stations and
+  // fires if they are newer than the files here, so no deploy can roll the live data back to the committed copy
+  "build": { "command": "python3 tools/reuse_live.py || true" }
 }

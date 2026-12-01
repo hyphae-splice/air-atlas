@@ -1,4 +1,8 @@
-"""On a push (not the daily run), reuse today's live data from the deployed site instead of recomputing it.
+"""Reuse today's live data from the deployed site instead of recomputing it, whenever the site's copy is newer.
+
+Runs on pushes in the GitHub workflow, and as wrangler's build command before every `wrangler deploy`, so a deploy
+from the plain repository files (Cloudflare's Git build, which knows nothing of the daily refresh) also ships the
+current forecast instead of the copy committed to the repository.
 
 The forecasts take about 20 minutes to rebuild (Open-Meteo is queried point by point), so a code-only push
 would otherwise wait that long. For each file below this copies the live copy from airatlas.cc into site/ if it
@@ -35,11 +39,20 @@ def age_h(stamp):
 
 
 reused, missing = [], []
+def local_age(path):
+    try:
+        return age_h(json.load(open(os.path.join("site", path)))["fetched"])
+    except Exception:
+        return 1e9
+
+
 for name, path in FILES.items():
     try:
         req = urllib.request.Request(f"{SITE}/{path}", headers={"User-Agent": "air-atlas-build/1.0"})
         raw = urllib.request.urlopen(req, timeout=60).read()
         h = age_h(json.loads(raw)["fetched"])
+        if local_age(path) <= h:                       # the copy here is as new or newer (e.g. just refreshed)
+            print(f"kept local {path}"); reused.append(name); continue
         if h < MAX_H:
             open(os.path.join("site", path), "wb").write(raw)
             reused.append(name)
