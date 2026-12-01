@@ -22,7 +22,8 @@ REGION = {
     # Ozone (4th-highest daily 8-hour maximum) and PM10 (24-hour) have no comparable yearly standard.
     "std": {"pm": {"v": 9, "l": "US standard 9", "s": "US 9"}, "no2": {"v": 101, "l": "US yearly standard: 101", "s": "US 101"},
             "so2": {"v": 27, "l": "US standard 27", "s": "US 27"}},
-    "feat": {"live": True, "fires": True, "health": True, "photos": True, "emis": True},
+    "feat": {"live": True, "fires": True, "health": True, "photos": True, "emis": True, "regions": True},
+    "langs": ["en", "es", "fr"],
     "aqi": "us", "liveSt": False, "imgp": "north-america/",
     "hnote": " Baseline death rates by state and province: CDC (US), Statistics Canada, INEGI (Mexico).",
     "cn": {"US": "the US", "CA": "Canada", "MX": "Mexico", "PR": "Puerto Rico"},

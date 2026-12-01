@@ -306,4 +306,23 @@ CAMS European air quality reanalyses now cover 2013–2025 (PM2.5 from 2023), so
 | SO₂ (85 station-years) | 0.55 | 0.47 | 0.47 |
 | Ozone | no independent stations | | |
 
-CAMS (or the blend) is the better starting map for NO₂ and PM10 near monitors, by about 15 %. It is also much lower than the current maps away from monitors (median CAMS/current over the grid: NO₂ about 0.5, PM10 0.6–0.8, PM2.5 0.7–0.8), and SO₂ from CAMS runs about 20 % low overall. Switching from 2013 would therefore lower rural and sea values and the health estimates, and put a step into every long series at 2012/2013. **Not adopted yet**; the decision is recorded here with the numbers.
+CAMS (or the blend) is the better starting map for NO₂ and PM10 near monitors, by about 15 %. It is also much lower than the current maps away from monitors (median CAMS/current over the grid: NO₂ about 0.5, PM10 0.6–0.8, PM2.5 0.7–0.8), and SO₂ from CAMS runs about 20 % low overall. Switching from 2013 would therefore lower rural and sea values and the health estimates, and put a step into every long series at 2012/2013.
+
+**Far from monitors** (`cams_cv_dist.py`): at independent stations more than 40 km from any station the correction could use, CAMS still does as well or better (NO₂ MAE 2.27 vs 2.74, PM10 1.73 vs 2.06, PM2.5 1.29 vs 1.29, blend 1.23). Weighted by population, raw CAMS is 15–25 % below the current maps; the largest gaps (CAMS at about half) are over sea and thinly populated land, where no independent station can check either map.
+
+**Carrying the adjustment back** (`cams_transfer.py`): R = the smoothed mean of blend/current over 2013–2017 (SO₂ 2016–2020, PM2.5 2023–2025), applied to the starting map of earlier years and run through the same correction and block cross-validation. CAMS assimilated nothing for those years, so every station is independent:
+
+| Held-out MAE (µg/m³) | current | current × R |
+|---|---|---|
+| NO₂ 1995–2004 / 2005–2012 | 4.75 / 4.41 | **4.24 / 4.00** |
+| PM10 1995–2004 / 2005–2012 | 4.93 / 4.32 | **4.70 / 4.04** |
+| Ozone 1995–2004 / 2005–2012 | 6.43 / 5.80 | **6.28 / 5.51** |
+| SO₂ 1995–2004 / 2005–2012 | 3.46 / 2.43 | **3.08 / 2.10** |
+| PM2.5 2000–2011 / 2012–2022 | **2.11** / 1.63 | 2.19 / **1.58** (fit weaker, bias −1 point) |
+
+Bias is unchanged within about a point except where noted. So for NO₂, PM10, ozone and SO₂, the blend from the CAMS years with its mean spatial adjustment applied to every earlier year is better in every period tested, and keeps one method across the series (no step at 2013). PM2.5 keeps the satellite-based maps. **Not adopted yet: waiting for a decision.**
+
+## 20. City pages, translations, photos (1 Dec 2026)
+- **City pages** add a PM2.5 map snapshot around the city (latest year, the page's own layer and colours, Natural Earth 1:10m coast, lakes and borders; `tools/city_maps.py`, rerun when the maps change) and the country's emissions by sector for the latest CEDS year.
+- **Translations**: buttons and labels on the map pages in German, French, Spanish, Italian and Polish (Europe) and Spanish and French (North America); explanatory text stays in English. `site/i18n/<lang>.json` holds the strings and a few templates; it is fetched only when a language other than English is chosen (menu in the top bar, or the browser's language on a first visit). Country names come from the browser (Intl.DisplayNames).
+- **Photos as AVIF**: the yearly photos are WebP at quality 72 and the originals were not kept. Re-encoding the WebP files as AVIF saves only 25–30 % at the same visual quality and loses detail; doing it properly means rebuilding each year's photo from Earth Engine and encoding AVIF from the original. Not done yet.

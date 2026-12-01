@@ -164,7 +164,7 @@ a{color:inherit;text-underline-offset:3px}
 .logo{display:flex;align-items:center;gap:8px;flex:none;font-weight:600;font-size:16px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
 .logo .mk{width:17px;height:17px;flex:none;display:block}.foot .own{margin:18px 0 0;font-size:13px;color:var(--mute)}.foot .own a{color:inherit}
 .logo:hover{text-decoration:underline;text-underline-offset:4px}
-.regions{display:flex;gap:6px;flex:none;font-size:13.5px}
+.regions{display:flex;gap:6px;flex:none;font-size:13.5px}.sbr{display:flex;align-items:center;gap:8px;flex:none}.lang{font:inherit;font-size:12.5px;border:1px solid var(--rule);border-radius:999px;padding:3px 6px;background:transparent;color:var(--mute);max-width:96px}
 .regions a{padding:4px 12px;border-radius:999px;border:1px solid var(--rule);color:var(--mute);text-decoration:none;white-space:nowrap;line-height:1.4}
 .regions a[aria-current=page]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .sitebar a:focus-visible{outline:2px solid var(--ptr);outline-offset:2px}
@@ -176,7 +176,7 @@ a{color:inherit;text-underline-offset:3px}
 @media(max-width:600px){.sbw{gap:8px;height:46px}.logo{font-size:15px}
  .regions{gap:4px;font-size:12.5px}.regions a{padding:3px 9px}
  @media(max-width:420px){.logo{font-size:13.5px;gap:6px}.logo .mk{width:15px;height:15px}.regions{font-size:12px;gap:3px}.regions a{padding:3px 7px}}
- @media(max-width:360px){.sitebar{padding:0 10px}.regions a{padding:3px 6px}}
+ @media(max-width:360px){.sitebar{padding:0 10px}.logo{font-size:14px;gap:5px}.lang{padding:3px 2px}.regions a{padding:3px 6px}}
  .mast.v3{padding-top:14px}.v3 .ttl{font-size:31px}.v3 .mwrap{padding-bottom:10px}.mast .intro{font-size:14px;margin-top:6px}
  .read b{font-size:21px}.read span{font-size:12.5px;line-height:1.35;min-height:2.7em}.read{padding-top:8px}
  .ctrl{margin:12px 0 8px}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * max(3vw,14px));padding:0 max(3vw,14px);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent)}.chips::-webkit-scrollbar{display:none}.chip{flex:none}
@@ -228,7 +228,7 @@ html.fs-lock,html.fs-lock body{overflow:hidden}
 <body><a class="skip" href="#main">Skip to the map</a><div class="sr" id="srstat" role="status" aria-live="polite"></div>
 <header class="sitebar" id="sitebar"><div class="sbw">
  <a class="logo" href="/"><svg class="mk" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#38a35a"/><circle cx="32" cy="24.5" r="22.5" fill="#f5c330"/><circle cx="32" cy="17.3" r="15.3" fill="#f0862b"/><circle cx="32" cy="10" r="8" fill="#e0402e"/></svg>airatlas.cc</a>
- <nav class="regions" aria-label="Regions"><a href="/europe/" aria-current="page">Europe</a><a href="/north-america/">North America</a></nav>
+ <div class="sbr"><nav class="regions" aria-label="Regions"><a href="/europe/" aria-current="page">Europe</a><a href="/north-america/">North America</a></nav><select id="lang" class="lang" aria-label="Language" hidden></select></div>
 </div></header>
 <main id="main">
 <div class="mast v3" id="mast"><div class="mwrap">
@@ -342,7 +342,7 @@ html.fs-lock,html.fs-lock body{overflow:hidden}
 
 </main>
 <footer class="band foot" id="sources"><div class="wrap"><!--r:foot--><h2>Data, sources and code</h2>
- <p class="links"><a href="https://sites.wustl.edu/acag/datasets/surface-pm2-5/">ACAG</a> · <a href="https://emep.int/mscw/mscw_ydata.html">EMEP</a> · <a href="https://atmosphere.copernicus.eu/">CAMS</a> · <a href="https://open-meteo.com/en/docs/air-quality-api">Open-Meteo</a> · <a href="https://sensor.community/">Sensor.Community</a> · <a href="https://eeadmz1-downloads-webapp.azurewebsites.net/">EEA download service</a> · <a href="https://zenodo.org/records/17085064">EEA stations 2015–2023</a> · <a href="https://www.who.int/publications/i/item/9789240034228">WHO guidelines 2021</a> · <a href="https://earthengine.google.com/timelapse/">Earth Timelapse</a> · <a href="https://overturemaps.org/">Overture Maps</a> / <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://esa-worldcover.org/">ESA WorldCover</a> · Natural Earth · <a href="https://uk-air.defra.gov.uk/">UK-AIR (DEFRA)</a> · <a href="https://openaq.org/">OpenAQ</a> · <a href="https://data.worldbank.org/">World Bank population and death rates</a> · <a href="https://ec.europa.eu/eurostat/databrowser/view/demo_r_gind3/default/table">Eurostat regional death rates</a> · <a href="https://www.eea.europa.eu/en/analysis/publications/harm-to-human-health-from-air-pollution-burden-of-disease-status-2025">EEA burden of disease</a> · <a href="https://dataspace.copernicus.eu/">Sentinel-2 (Copernicus)</a> · <a href="https://www.ceds-community.org/">CEDS emissions</a> · <a href="https://human-settlement.emergency.copernicus.eu/">GHSL population (JRC)</a> · <a href="https://firms.modaps.eosdis.nasa.gov/">NASA FIRMS</a> · <a href="https://lpdaac.usgs.gov/products/mcd64a1v061/">MODIS burned area (MCD64A1)</a> · <a href="https://airquality.ie/">EPA Ireland</a> · <a href="https://github.com/hyphae-splice/air-atlas">GitHub</a></p>
+ <p class="links"><a href="https://sites.wustl.edu/acag/datasets/surface-pm2-5/">ACAG</a> · <a href="https://emep.int/mscw/mscw_ydata.html">EMEP</a> · <a href="https://atmosphere.copernicus.eu/">CAMS</a> · <a href="https://open-meteo.com/en/docs/air-quality-api">Open-Meteo</a> · <a href="https://sensor.community/">Sensor.Community</a> · <a href="https://eeadmz1-downloads-webapp.azurewebsites.net/">EEA download service</a> · <a href="https://zenodo.org/records/17085064">EEA stations 2015–2023</a> · <a href="https://www.who.int/publications/i/item/9789240034228">WHO guidelines 2021</a> · <a href="https://earthengine.google.com/timelapse/">Earth Timelapse</a> · <a href="https://overturemaps.org/">Overture Maps</a> / <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://esa-worldcover.org/">ESA WorldCover</a> · Natural Earth · <a href="https://uk-air.defra.gov.uk/">UK-AIR (DEFRA)</a> · <a href="https://openaq.org/">OpenAQ</a> · <a href="https://data.worldbank.org/">World Bank population and death rates</a> · <a href="https://ec.europa.eu/eurostat/databrowser/view/demo_r_gind3/default/table">Eurostat regional death rates</a> · <a href="https://www.eea.europa.eu/en/analysis/publications/harm-to-human-health-from-air-pollution-burden-of-disease-status-2025">EEA burden of disease</a> · <a href="https://dataspace.copernicus.eu/">Sentinel-2 (Copernicus)</a> · <a href="https://www.pnnl.gov/projects/ceds">CEDS emissions</a> · <a href="https://human-settlement.emergency.copernicus.eu/">GHSL population (JRC)</a> · <a href="https://firms.modaps.eosdis.nasa.gov/">NASA FIRMS</a> · <a href="https://lpdaac.usgs.gov/products/mcd64a1v061/">MODIS burned area (MCD64A1)</a> · <a href="https://airquality.ie/">EPA Ireland</a> · <a href="https://github.com/hyphae-splice/air-atlas">GitHub</a></p>
  <p class="lic"><b>Licences.</b> Air quality data © European Environment Agency, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Model data based on data from MET Norway (EMEP MSC-W), CC BY 4.0. Satellite PM2.5 and NO₂: Atmospheric Composition Analysis Group, Washington University in St. Louis (PM2.5 CC BY 4.0). Contains modified Copernicus Atmosphere Monitoring Service information 2025 and modified Copernicus Sentinel data 2023–2025; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains. UK data © Crown copyright, Open Government Licence v3.0. OpenAQ data: licences vary by provider. Sensor.Community data: ODbL. Forecast via Open-Meteo, CC BY 4.0. Population: GHSL (European Commission, JRC) and World Bank, CC BY 4.0. Regional death rates and boundaries: Eurostat / GISCO, © EuroGeographics, CC BY 4.0. Emissions: CEDS. Map and labels © <a href="https://carto.com/attributions">CARTO</a>, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL). Satellite photos: Google Earth Timelapse (Google, Landsat, Copernicus), CC BY 4.0; 2023–25 photos contain modified Copernicus Sentinel data. Natural Earth: public domain. Place search: Photon by komoot, data © OpenStreetMap contributors (ODbL). Fire data: NASA FIRMS (VIIRS active fires) and MODIS MCD64A1 burned area (NASA LP DAAC), NASA open data. Irish station data: Environmental Protection Agency, Ireland (airquality.ie). Irish PM2.5 2003–2019: EPA, “EPA Ireland Archive of PM 2.5 Monitoring Data”, Secure Archive For Environmental Research Data (<a href="https://eparesearch.epa.ie/safer/iso19115/display?isoID=77">SAFER</a>), Environmental Protection Agency Ireland.</p>
 <!--/r:foot--><p class="own">© 2026 airatlas.cc</p></div></footer>
 <script src="lib/d3.custom.min.js"></script>
@@ -386,12 +386,12 @@ const eaCat=v=>{if(v==null)return '';let i=0;while(i<5&&v>LCUT[i])i++;return LCA
 /* hover text for the WHO lines on the timeline */
 function whoDesc(t,P){const [code]=t.l.split(' '),u=P.unit?' '+P.unit:'',n=code.replace('IT‑','');
  return code==='AQG'?`WHO air quality guideline (2021): ${t.v}${u}. The level the WHO recommends staying below; long-term exposure above it is linked to harm to health.`
-  :`WHO interim target ${n} (IT‑${n}): ${t.v}${u}. A stepping stone for places above the guideline: IT‑1 is the first and least strict step, the highest-numbered target the last before the guideline.`}
+  :`WHO interim target ${n}: ${t.v}${u}.`}
 function bandName(k,v){if(k==='aqi')return aqCat(v);if(k==='live')return eaCat(v);const w=IND[k].who;if(!w.length||v==null)return '';const s=[...w].sort((a,b)=>a.v-b.v);if(v<=s[0].v)return 'Meets WHO guideline';const top=s[s.length-1];if(v>top.v)return `Above ${top.l.split(' ')[0]}`;let last=s[0].l;for(const t of s)if(v>t.v)last=t.l;return `Above ${last.split(' ')[0]}`}
 function txtOn(c){const r=d3.rgb(c),f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4},L=.2126*f(r.r)+.7152*f(r.g)+.0722*f(r.b);return (L+.05)/.0556>1.05/(L+.05)?'#111':'#fff'}
 function fmt(v,k){if(v==null||!isFinite(v))return '–';if(k==='aqi')return v>=299.5?'300+':Math.round(v);if(k==='live')return Math.round(v);return Math.abs(v)>=10?Math.round(v):v.toFixed(1)}
 const framesOf=k=>k==='live'?[0,1,2,3,4]:M.years;
-function frameLabel(k,f,short){if(k!=='live')return String(f);const d=new Date(LIVE.days[f]+'T12:00:00Z');if(f===1)return 'Today';if(f===0)return short?'Yest.':'Yesterday';return d.toLocaleDateString('en-GB',{weekday:short?'short':'long',timeZone:'UTC'})}
+function frameLabel(k,f,short){if(k!=='live')return String(f);const d=new Date(LIVE.days[f]+'T12:00:00Z');if(f===1)return 'Today';if(f===0)return short?'Yest.':'Yesterday';return d.toLocaleDateString(LOC,{weekday:short?'short':'long',timeZone:'UTC'})}
 function sensorEAQI(p){const B=[0,10,20,25,50,75,800],I=[0,20,40,60,80,100,500];for(let i=1;i<B.length;i++)if(p<=B[i])return I[i-1]+(p-B[i-1])/(B[i]-B[i-1])*(I[i]-I[i-1]);return 500}
 
 /* ---------- data loading ---------- */
@@ -428,7 +428,25 @@ const USAQI=RG.aqi==='us',LCAT=USAQI?['Good','Moderate','Unhealthy for sensitive
  LSHORT=USAQI?['Good','Mod.','USG','Unh.','V. unh.','Haz.']:['Good','Fair','Mod.','Poor','V. poor','Ext.'],LCUT=USAQI?[50,100,150,200,300]:[20,40,60,80,100],LQ=USAQI?2:1;
 if(USAQI)Object.assign(IND.live,{long:'US Air Quality Index (EPA), worst hour of the day',who:LCUT.map(v=>({v,l:String(v)})),stops:[[0,1],[45,1],[55,2],[100,3],[150,4],[200,5],[300,6],[350,7]],max:350});
 /* region features: what this region has data for (all on for Europe) */
-const FEAT=Object.assign({live:true,fires:true,health:true,photos:true,emis:true},RG.feat||{});
+const FEAT=Object.assign({live:true,fires:true,health:true,photos:true,emis:true,regions:false},RG.feat||{});
+/* buttons and labels in other languages (prose stays English): /i18n/<lang>.json, fetched only when a language other than
+   English is chosen. Exact English strings are swapped, plus a few templates for labels with numbers or names; a
+   MutationObserver translates labels the page writes later. Country names come from the browser (Intl.DisplayNames). */
+const LANGS=RG.langs||['en','de','fr','es','it','pl'],LNAME={en:'English',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',pl:'Polski'};
+let LANG='';try{LANG=localStorage.getItem('lang')||''}catch(e){}
+if(!LANGS.includes(LANG))LANG=(navigator.languages||[navigator.language||'en']).map(l=>String(l).slice(0,2).toLowerCase()).find(l=>LANGS.includes(l))||'en';
+const LOC=LANG==='en'?'en-GB':LANG;let I18=null;
+function cnTr(g){const n=g.replace(/^the /,''),code=Object.keys(CN).find(c=>CN[c]===g||String(CN[c]).replace(/^the /,'')===n);try{return code?new Intl.DisplayNames([LANG],{type:'region'}).of(code):g}catch(e){return g}}
+function trS(s){if(!I18||!s)return null;const k=s.trim();if(!k||k.length>140)return null;const o=I18.s[k];if(o)return s.replace(k,o);
+ for(const [re,rep] of I18.p){const m=k.match(re);if(m)return s.replace(k,rep.replace(/\{(t|c)?(\d)\}/g,(_,f,n)=>{const g=m[+n]||'';return f==='t'?(I18.s[g]||I18.s[g.charAt(0).toUpperCase()+g.slice(1)]||g):f==='c'?cnTr(g):g}))}return null}
+function trEl(n){for(const a of ['aria-label','title','placeholder']){const v=n.getAttribute(a);if(v){const r=trS(v);if(r!=null&&r!==v)n.setAttribute(a,r)}}}
+function trNode(root){if(!I18)return;if(root.nodeType===3){if(root.parentNode&&root.parentNode.closest&&root.parentNode.closest('script,style,#lang'))return;const r=trS(root.nodeValue);if(r!=null&&r!==root.nodeValue)root.nodeValue=r;return}
+ if(root.nodeType!==1||root.closest('script,style,#lang'))return;trEl(root);const w=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);let n;
+ while((n=w.nextNode())){if(n.nodeType===3){if(n.parentNode.closest('script,style'))continue;const r=trS(n.nodeValue);if(r!=null&&r!==n.nodeValue)n.nodeValue=r}else trEl(n)}}
+{const sel=$('lang');if(sel&&LANGS.length>1){sel.hidden=false;const sm=matchMedia('(max-width:520px)').matches;sel.innerHTML=LANGS.map(l=>`<option value="${l}"${l===LANG?' selected':''} lang="${l}" label="${sm?l.toUpperCase():LNAME[l]}">${LNAME[l]}</option>`).join('');
+ sel.addEventListener('change',()=>{try{localStorage.setItem('lang',sel.value)}catch(e){}location.reload()})}}
+if(LANG!=='en'){document.documentElement.lang=LANG;fetch('/i18n/'+LANG+'.json').then(r=>r.json()).then(j=>{I18={s:j.s,p:j.p.map(([a,b])=>[new RegExp(a),b])};trNode(document.body);
+ new MutationObserver(ms=>{for(const m of ms){if(m.type==='childList')m.addedNodes.forEach(trNode);else trNode(m.target)}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','title','placeholder']})}).catch(()=>{})}
 const BOX=RG.box||[-24.9,34.1,44.9,69.9];   /* data area [west, south, east, north]: the map fades out at its edges */
 const EST=new Set(RG.est||['emep']);   /* sources drawn as estimates: striped bars, dashed lines */
 const fmtK=n=>(n>=10000?Math.round(n/1000)*1000:n>=1000?Math.round(n/100)*100:Math.round(n)).toLocaleString('en-GB');
@@ -832,12 +850,17 @@ function fireHere(ll,mx,my,p){if(!FIRE)return '';
   return best?`<br><span style="color:#ff5a00">●</span> Fire detected ${best[3]===0?'today':best[3]===1?'yesterday':best[3]+' days ago'} by satellite (${Math.round(best[2])} MW)`:''}
  const m=fireYear(frame);if(!m)return '';const g=FIREH.grid,r=Math.floor((ll[1]-g.lat0)/g.d),c=Math.floor((ll[0]-g.lon0)/g.d),v=m.get(r*1000+c);
  return v?`<br><span style="color:#4a1a06">■</span> Burned in ${frame}: ${v>=100?Math.round(v/10):(v/10).toFixed(1)}% of this 10 km square`:''}
+/* state and province averages under the pointer (North America): regions.json + regions.png, loaded on first hover */
+let REGN=null;function loadRegions(){if(REGN!==null||!FEAT.regions)return;REGN=false;Promise.all([fetch('regions.json').then(r=>r.json()),pngBytes('regions.png')]).then(([j,p])=>{REGN={j,g:p.d,w:p.w||M.base.nx}}).catch(()=>{})}
+function regionLine(lat,lon){if(!FEAT.regions||ind==='live')return '';if(!REGN){loadRegions();return ''}const b=M.base,r=Math.round((lat-b.lat0)/b.d),c=Math.round((lon-b.lon0)/b.d);if(r<0||c<0||r>=b.ny||c>=b.nx)return '';
+ const i=REGN.g[r*b.nx+c];if(!i)return '';const s=REGN.j.v[ind],y=REGN.j.years.indexOf(frame),v=s&&s[i-1]&&y>=0?s[i-1][y]:null;if(v==null)return '';
+ return `<br><span style="opacity:.8">${esc(REGN.j.names[i-1])}, where people live: <b>${fmt(v,ind)}</b> ${IND[ind].unit}</span>`}
 function hover(e){if(!ready)return;const r=box.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,p=curProj(),ll=p.invert([mx,my]);if(!ll){tip.style.display='none';return}
  const {city,st}=nearest(mx,my),P=IND[ind];let h;
  if(city){const v=cityVal(city,ind,frame);h=`<b>${esc(city.n)}</b>, ${esc(city.c)}<br>${P.name} ${esc(frameLabel(ind,frame))}: <b>${fmt(v,ind)}</b> ${P.unit}`;if(v!=null&&(P.who.length))h+=`<br>${esc(bandName(ind,v))}`;if(P.aqi){const d=city.dom[M.years.indexOf(frame)];if(d)h+=` · mainly ${POLN[d]}`}}
  else if(st&&st[3]==='official'){const r=st[4],f=x=>x==null?'–':Math.round(x);h=`<b>Official station: ${esc(eaCat(st[2]))}</b><br>${esc(r.typ)} · 24-hour average to ${esc(r.t.slice(11,16))} UTC<br>PM2.5 ${f(r.pm)} · PM10 ${f(r.pm10)} · NO₂ ${f(r.no2)} · O₃ ${f(r.o3)} µg/m³`}
  else if(st){h=st[3]==='sensor'?`<b>Citizen sensor: PM2.5 ${fmt(st[2],'pm')}</b> µg/m³<br>average over the last 24 hours`:`${stHead(st[3],st[4])}<br>Measured <b>${fmt(st[2],ind)}</b> ${P.unit} in ${esc(frameLabel(ind,frame))}`+(ind!=='live'?`<br><span style="opacity:.75">${matchMedia('(hover: none)').matches?'Tap':'Click'} for its full record</span>`:'')}
- else{const v=pointVal(ll[1],ll[0]);if(v==null){tip.style.display='none';return}h=`${P.name} ${esc(frameLabel(ind,frame))}: <b>${fmt(v,ind)}</b> ${P.unit}`;if(P.who.length)h+=`<br>${esc(bandName(ind,v))}`;
+ else{const v=pointVal(ll[1],ll[0]);if(v==null){tip.style.display='none';return}h=`${P.name} ${esc(frameLabel(ind,frame))}: <b>${fmt(v,ind)}</b> ${P.unit}`;if(P.who.length)h+=`<br>${esc(bandName(ind,v))}`;h+=regionLine(ll[1],ll[0]);
   if(ind==='live'){const g=LIVE.V,lv=k=>{const x=liveAt(g[k][frame],ll[1],ll[0]);return x==null?'–':Math.round(x)};h+=`<br>PM2.5 ${lv('pm')} · NO₂ ${lv('no2')} · PM10 ${lv('pm10')} µg/m³`}}
  h+=fireHere(ll,mx,my,p);tip.innerHTML=h;tip.style.display='block';const tw=tip.offsetWidth,th=tip.offsetHeight;tip.style.left=Math.min(W-tw-6,mx+14)+'px';tip.style.top=Math.max(6,my-th-10)+'px'}
 

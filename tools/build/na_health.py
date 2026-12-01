@@ -138,12 +138,27 @@ for j, y in enumerate(Y):
             recs[c][k].append([round(x) for x in d]); tot[k][j] += d
         for r in regs:
             regs[r]['pwe_' + k].append(round(float(rw[r] / max(rp[r], 1)), 2)); regs[r][k].append([round(float(x[r])) for x in dr])
+    for k in ('pm10', 'o3', 'so2'):                                   # the other pollutants: state averages only
+        if f'{k}_{y}' not in F.files: continue
+        rw = np.bincount(RSf, weights=(fine(k, y) * P).ravel(), minlength=NR)
+        for r in regs: regs[r].setdefault('pwe_' + k, []).append(round(float(rw[r] / max(rp[r], 1)), 2))
     for n, (sl, mm, c3) in cmask.items():
         p = P[sl][mm]; b = B[sl][mm]
         out['cities'][n]['pop'].append(round(float(p.sum())))
         for k, (r0, r1, r2, c0) in RR.items(): out['cities'][n][k].append([round(float((af(Fk[k][sl][mm], r, c0) * b).sum())) for r in (r0, r1, r2)])
     print(y, 'PM2.5', {c: recs[c]['pm'][-1][0] for c in recs}, 'NO2', round(tot['no2'][j][0]), flush=True)
-out['regions'] = {SHOW.get(REG[r - 1][1], REG[r - 1][1]): v for r, v in regs.items()}
+out['regions'] = {SHOW.get(REG[r - 1][1], REG[r - 1][1]): {kk: vv for kk, vv in v.items() if kk not in ('pwe_pm10', 'pwe_o3', 'pwe_so2')} for r, v in regs.items()}
+# state and province averages for the map hover: regions.json (population-weighted means, every pollutant and year)
+# and regions.png, the state index of each 0.1 deg map cell (0 = none), first row = south, like the map layers
+from PIL import Image
+order = sorted(regs); ix = {r: i + 1 for i, r in enumerate(order)}
+grid = np.zeros_like(RS[5::10, 5::10], dtype=np.uint8); g01 = RS[5::10, 5::10]
+for r in order: grid[g01 == r] = ix[r]
+Image.fromarray(grid).save(os.path.join(OUT, 'regions.png'), optimize=True)
+json.dump({'years': Y, 'note': 'population-weighted mean of the station-corrected maps (GHSL population)',
+           'names': [SHOW.get(REG[r - 1][1], REG[r - 1][1]) for r in order], 'c': [regs[r]['c'] for r in order],
+           'v': {k: [regs[r].get('pwe_' + k, []) for r in order] for k in ('pm', 'no2', 'pm10', 'o3', 'so2')}},
+          open(os.path.join(OUT, 'regions.json'), 'w'), separators=(',', ':'))
 out['countries'] = {NAC[c]: r for c, r in recs.items()}
 out['total'] = {k: [[round(x) for x in row] for row in v] for k, v in tot.items()}
 json.dump(out, open(os.path.join(OUT, 'health.json'), 'w'), separators=(',', ':'))
