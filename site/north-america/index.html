@@ -609,8 +609,8 @@ function backFor(y){if(y==null||!TL.look)return null;const tier=playing?0:1,c=TL
  if(zoomT.k>=8&&!playing&&M.tlc){const b=viewBox();if(b)for(const k in M.tlc.cities){const q=M.tlc.cities[k];if(q.lon0>b[1]||q.lon1<b[0]||q.lat0>b[3]||q.lat1<b[2])continue;
    const cy=nearestOf(M.tlc.years||[M.tlc.year],y);let u=cy===M.tlc.year?`tlc/${q.f}`:`${IMG}tlc/${cy}/${k}.avif`,uy=cy;if(IMG&&TL.tile.get(u)?.err)u=`tlc/${cy}/${k}.avif`;if(TL.tile.get(u)?.err){u=`tlc/${q.f}`;uy=M.tlc.year}
    const ti=tileImg(u);if(ti){warp(g,ti,{x0:q.lon0,x1:q.lon1,y0:q.lat0,y1:q.lat1,sx:q.ox,sy:q.oy,sw:q.nx,sh:q.ny});shown=uy}else done=false}}
- if(zoomT.k>=8&&!playing&&M.tlw&&M.tlw.years.length&&IMG){const b=viewBox();if(b){const cy=nearestOf(M.tlw.years,y);M.tlw.w.forEach((q,k)=>{if(q[2]>b[1]||q[3]<b[0]||q[0]>b[3]||q[1]<b[2])return;
-   const u=`${IMG}${RG.imgp||''}tlw/${cy}/${k}.avif`,ti=tileImg(u);if(ti){warp(g,ti,{x0:q[2],x1:q[3],y0:q[0],y1:q[1],sx:0,sy:0,sw:834,sh:834});shown=cy}else if(!TL.tile.get(u)?.err)done=false})}}
+ if(zoomT.k>=8&&!playing&&M.tlw&&M.tlw.years.length&&IMG){const b=viewBox();if(b){const cy0=nearestOf(M.tlw.years,y),cyC=M.tlw.cy?nearestOf(M.tlw.cy,y):cy0;M.tlw.w.forEach((q,k)=>{if(q[2]>b[1]||q[3]<b[0]||q[0]>b[3]||q[1]<b[2])return;
+   const cy=k<(M.tlw.nc||0)?cyC:cy0,u=`${IMG}${RG.imgp||''}tlw/${cy}/${k}.avif`   /* city windows (k < nc) can have every year */,ti=tileImg(u);if(ti){warp(g,ti,{x0:q[2],x1:q[3],y0:q[0],y1:q[1],sx:0,sy:0,sw:834,sh:834});shown=cy}else if(!TL.tile.get(u)?.err)done=false})}}
  if(zoomT.k>=64&&!playing&&M.tlh&&IMG&&M.tlh.years.includes(y)){const b=viewBox();if(b)for(const k of M.tlh.c){const w=M.tlh.src==='tlw'&&M.tlw?M.tlw.w[k]:null,q=w?{lat0:w[0],lat1:w[1],lon0:w[2],lon1:w[3]}:M.tlc&&M.tlc.cities[k];   /* North America: the 10 m tiles sit on its city windows */
  if(!q||q.lon0>b[1]||q.lon1<b[0]||q.lat0>b[3]||q.lat1<b[2])continue;const DX=(q.lon1-q.lon0)/3,DY=(q.lat1-q.lat0)/3;
    for(let r=0;r<3;r++)for(let c=0;c<3;c++){const x0=q.lon0+c*DX,y1=q.lat1-r*DY;if(x0>b[1]||x0+DX<b[0]||y1-DY>b[3]||y1<b[2])continue;const u=`${IMG}${RG.imgp||''}tlh/${y}/${k}_${r}${c}.avif`,ti=tileImg(u);
