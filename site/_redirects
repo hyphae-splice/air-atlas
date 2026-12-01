@@ -1,2 +1,2 @@
-# Cloudflare static assets: redirects (GitHub Pages ignores this file; site/index.html stays as a fallback there)
-/ /europe/ 302
+# Cloudflare static assets: redirects (GitHub Pages ignores this file).
+# No rule for "/": site/index.html picks the region by browser time zone (1 Dec 2026).
