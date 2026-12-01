@@ -3,8 +3,9 @@
   base  one photo of the whole region per year, 1984-2022 (lon -150..-45, lat 5..72, 1/30 deg ~ 3 km per pixel):
         Google Earth Timelapse annual mosaics 1984-2022; 2023-2025 Sentinel-2 summer medians (Cloud Score+), colour-matched
         to Timelapse 2022 so the years blend. -> site/north-america/tl/tl_<y>.webp and tl/s/tl_<y>.webp (1/3 size)
-  tlx   10 x 10 deg tiles at 0.01 deg (~1 km), Timelapse 2022, land tiles only, from RG.tl0 (-130, 60):
-        -> site/north-america/tlx/2022/<r>_<c>.avif (AVIF keeps them ~150 kB each, so they stay in the repo)
+  tlx   10 x 10 deg tiles at 0.01 deg (~1 km), Timelapse 1990-2022 (as Europe; 2023-25 show 2022), land tiles only,
+        from RG.tl0 (-130, 60): -> site/north-america/tlx/<y>/<r>_<c>.avif (AVIF, ~130 kB each, 30 tiles a year, so
+        about 4 MB a year and they stay in the repo). TLX_YEARS=2022 (or 1990-2021) limits the years.
   windows  the 80 city windows (28 km, 834 px, ~30 m) are made by photos_more.py in the photos-ee workflow
         (region north-america); this script writes their list to data/na_windows.json.
 Also writes the photo keys of site/north-america/meta.json (tl, tlx, tlw, tlbox).
@@ -95,14 +96,28 @@ def land_tiles():
     return out
 
 
+def tlx_years():
+    a, _, b = os.environ.get('TLX_YEARS', '1990-2022').partition('-')
+    return list(range(int(a), int(b or a) + 1))
+
+
 def tlx():
-    os.makedirs(f'{SITE}/tlx/2022', exist_ok=True); im = tl_vis(2022)
-    def one(rc):
-        r, c = rc; f = f'{SITE}/tlx/2022/{r}_{c}.avif'
+    tiles = land_tiles(); jobs = []
+    for y in tlx_years():
+        os.makedirs(f'{SITE}/tlx/{y}', exist_ok=True); jobs += [(y, rc) for rc in tiles]
+    ims = {}
+    def one(job):
+        y, (r, c) = job; f = f'{SITE}/tlx/{y}/{r}_{c}.avif'
         if os.path.exists(f): return
-        A = cp(im, 1000, 1000, 0.01, TL0[0] + 10 * c, TL0[1] - 10 * r)
-        Image.fromarray(A[..., :3]).save(f, 'AVIF', quality=60); print('tlx', r, c, os.path.getsize(f) // 1024, 'KB', flush=True)
-    with ThreadPoolExecutor(4) as ex: list(ex.map(one, land_tiles()))
+        for k in range(4):                                   # Earth Engine sometimes drops a request; retry
+            try:
+                A = cp(ims.setdefault(y, tl_vis(y)), 1000, 1000, 0.01, TL0[0] + 10 * c, TL0[1] - 10 * r); break
+            except Exception as e:
+                if k == 3: print('tlx failed', y, r, c, e, flush=True); return
+                time.sleep(20 * (k + 1))
+        Image.fromarray(A[..., :3]).save(f + '.tmp', 'AVIF', quality=60); os.replace(f + '.tmp', f)
+        print('tlx', y, r, c, os.path.getsize(f) // 1024, 'KB', flush=True)
+    with ThreadPoolExecutor(4) as ex: list(ex.map(one, jobs))
 
 
 def windows():
@@ -119,12 +134,14 @@ def meta():
     p = f'{SITE}/meta.json'; m = json.load(open(p))
     m['tl'] = sorted(int(f[3:7]) for f in os.listdir(f'{SITE}/tl') if f.startswith('tl_'))
     m['tlbox'] = list(BOX)
-    tiles = sorted(f[:-5] for f in os.listdir(f'{SITE}/tlx/2022')) if os.path.isdir(f'{SITE}/tlx/2022') else []
-    m['tlx'] = {'years': [2022], 'tiles': tiles, 'ext': 'avif'} if tiles else None
+    tiles = sorted(f[:-5] for f in os.listdir(f'{SITE}/tlx/2022') if f.endswith('.avif')) if os.path.isdir(f'{SITE}/tlx/2022') else []
+    # only years with every tile, so the page never asks for a missing one
+    yrs = sorted(int(d) for d in os.listdir(f'{SITE}/tlx') if d.isdigit() and all(os.path.exists(f'{SITE}/tlx/{d}/{t}.avif') for t in tiles)) if tiles else []
+    m['tlx'] = {'years': yrs, 'tiles': tiles, 'ext': 'avif'} if tiles else None
     w = json.load(open(os.path.join(REPO, 'data', 'na_windows.json')))
     m['tlw'] = {'w': [[q['lat0'], q['lat1'], q['lon0'], q['lon1']] for q in w], 'years': ANCHORS}
     m = {k: v for k, v in m.items() if v is not None}
-    json.dump(m, open(p, 'w'), separators=(',', ':')); print('meta: tl', len(m['tl']), 'tlx', len(tiles), 'tlw', len(w))
+    json.dump(m, open(p, 'w'), separators=(',', ':')); print('meta: tl', len(m['tl']), 'tlx', len(tiles), 'tiles x', len(m['tlx']['years']) if m.get('tlx') else 0, 'years, tlw', len(w))
 
 
 if __name__ == '__main__':

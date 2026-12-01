@@ -119,7 +119,7 @@ details summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;alig
 .hline{font-size:13px;line-height:1.45;margin:8px 0 0;padding:7px 10px;border-radius:6px;background:color-mix(in srgb,var(--ptr) 9%,transparent)}.hline:empty{display:none}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;margin-top:14px}@media(max-width:860px){.hgrid{grid-template-columns:1fr}}
 #hfig{position:relative;height:250px;touch-action:pan-y}#hfig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.hbars{max-height:300px;overflow:auto;font-size:13.5px}.hbars.long{max-height:470px}.hbars.long div{grid-template-columns:minmax(9.5em,13em) minmax(0,1fr) 3.4em}.hbars small{color:var(--mute);font-size:11px}#hlev{margin:0 0 8px;width:max-content}.hbars div{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.2em;gap:8px;align-items:center;padding:3px 0}
+.hbars{max-height:300px;overflow:auto;font-size:13.5px}.hbars.long div{grid-template-columns:minmax(9.5em,13em) minmax(0,1fr) 3.4em}.hbars small{color:var(--mute);font-size:11px}#hlev{margin:0 0 8px;width:max-content}.hbars div{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.2em;gap:8px;align-items:center;padding:3px 0}
 .hbars i{display:block;height:12px;border-radius:2px;background:var(--ptr);opacity:.85}.hbars span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .emh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;font-weight:500}
 .seg{display:flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;flex:none}
@@ -411,7 +411,7 @@ function needD3(a){if(d3Busy[a]||D3['a'+a])return;d3Busy[a]=1;pngBytes(`d3/no2_$
 function viewBox(){const p=curProj(),pts=[];for(let i=0;i<=6;i++)for(let j=0;j<=6;j++){const ll=p.invert([W*j/6,H*i/6]);if(ll)pts.push(ll)}if(!pts.length)return null;
  const la=pts.map(x=>x[1]),lo=pts.map(x=>x[0]);return [Math.min(...lo),Math.max(...lo),Math.min(...la),Math.max(...la)]}
 function d3Visible(){const c=M.d3,b=viewBox();if(!c||!b)return [];return Object.entries(c.cities).filter(([i,g])=>g.lon0<b[1]&&g.lon0+g.dlon*g.nx>b[0]&&g.lat0<b[3]&&g.lat0+g.dlat*g.ny>b[2])}
-let OFFI=null,flyTo=()=>{},viewTo=()=>{},CEDS=null,emSp=null,HEALTH=null,hSp='pm',HLEV='c';
+let OFFI=null,flyTo=()=>{},viewTo=()=>{},CEDS=null,emSp=null,HEALTH=null,hSp='pm',HLEV='r';
 const CN2={AD:'Andorra',LI:'Liechtenstein',MC:'Monaco',SM:'San Marino',XK:'Kosovo'};
 const RG=JSON.parse(document.getElementById('region').textContent);
 /* forecast index: European AQI (EEA) by default; regions with RG.aqi 'us' show the US AQI (EPA) */
@@ -478,8 +478,10 @@ function healthAll(){healthCity();if(!HEALTH)return;{const l=$('hload');if(l)l.r
  $('hbtitle').textContent=`Early deaths per 100,000 people, ${fy}`;
  $('hbars').classList.toggle('long',lev==='r');
  $('hbars').innerHTML=rows.map(([c,v,n,cc])=>`<div title="${fmtK(n)} deaths"><span>${lev==='r'?`${esc(c)} <small>${esc(cc)}</small>`:cname(c)}<span class="sr">:</span></span><i style="width:${(v/mx*100).toFixed(1)}%"></i><span>${Math.round(v)}<span class="sr"> early deaths per 100,000 people</span></span></div>`).join('');
- let hn=$('hbnote');if(H.regions&&!hn){hn=document.createElement('p');hn.className='note';hn.id='hbnote';$('hbars').after(hn)}
- if(hn)hn.textContent=lev==='r'?`${rows.length} states, provinces and territories inside the map area. Places with older populations rank higher partly because more of their residents are at ages when death rates are high.`:''}
+ fitBars()}
+function fitBars(){const b=$('hbars'),l=b&&b.closest('.hgrid')?.firstElementChild;if(!l)return;const side=Math.abs(l.getBoundingClientRect().top-b.parentElement.getBoundingClientRect().top)<2;
+ b.style.maxHeight=side?Math.max(200,Math.round(Math.max(...[...l.children].map(e=>e.offsetParent?e.getBoundingClientRect().bottom:0))-b.getBoundingClientRect().top))+'px':''}
+addEventListener('resize',()=>{clearTimeout(fitBars.t);fitBars.t=setTimeout(fitBars,150)});
 /* country emissions by sector (CEDS), stacked areas, 1990-2022 */
 const EMC=['#3b4a6b','#7a6a58','#d06b2d','#2f8f9d','#c9a227','#6a9a3f','#9a9aa3'],EMN={nox:'NOₓ',so2:'SO₂',nh3:'ammonia (NH₃)',bc:'soot (black carbon)'};
 const CN={AL:'Albania',AT:'Austria',BA:'Bosnia and Herzegovina',BE:'Belgium',BG:'Bulgaria',BY:'Belarus',CH:'Switzerland',CY:'Cyprus',CZ:'Czechia',DE:'Germany',DK:'Denmark',EE:'Estonia',ES:'Spain',FI:'Finland',FR:'France',GB:'the UK',GR:'Greece',HR:'Croatia',HU:'Hungary',IE:'Ireland',IS:'Iceland',IT:'Italy',LT:'Lithuania',LU:'Luxembourg',LV:'Latvia',MD:'Moldova',ME:'Montenegro',MK:'North Macedonia',MT:'Malta',NL:'the Netherlands',NO:'Norway',PL:'Poland',PT:'Portugal',RO:'Romania',RS:'Serbia',RU:'Russia',SE:'Sweden',SI:'Slovenia',SK:'Slovakia',TR:'Türkiye',UA:'Ukraine'};
@@ -644,7 +646,9 @@ function cartoLayer(st,C){if(!TL.look||(LBL.fails>6&&!LBL.loads))return null;con
 function updChip(){const e=$('srcchip');if(!e)return;e.textContent=srcText()+(ind!=='live'&&FEAT.photos?` · photo ${TL.shown||tlPair()[0]}`:'')}
 
 /* ---------- drawing ---------- */
-function stationsNow(){if(ind==='live')return [...(LIVE&&LIVE.sensors||[]).map(s=>[s[0],s[1],s[2],'sensor']),...(frame<=1&&OFFI?OFFI:[])];const s=ST[ind];if(!s)return [];const f=tween?(tween.t<.5?tween.a:tween.b):frame;return (s.v[f]||[]).map(([i,v])=>[s.s[i][0],s.s[i][1],v,s.s[i][3],s.s[i][2],i])}
+document.querySelector('nav.regions')?.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const r=a.getAttribute('href').split('/').filter(Boolean)[0];try{localStorage.setItem('region',r)}catch(_){}});
+function stationsNow(){if(playing)return [];   /* the time-lapse shows only the city dots; monitors come back on pause */
+ if(ind==='live')return [...(LIVE&&LIVE.sensors||[]).map(s=>[s[0],s[1],s[2],'sensor']),...(frame<=1&&OFFI?OFFI:[])];const s=ST[ind];if(!s)return [];const f=tween?(tween.t<.5?tween.a:tween.b):frame;return (s.v[f]||[]).map(([i,v])=>[s.s[i][0],s.s[i][1],v,s.s[i][3],s.s[i][2],i])}
 function cityVal(c,k,f){if(k==='live')return c.live?c.live.eaqi[f]:null;const v=c.v[k][M.years.indexOf(f)];return v==null?null:v}
 function draw(){if(!ready||!look||gesturing)return;if(!UNDER){clearTimeout(UTm);UTm=setTimeout(()=>window.requestIdleCallback?requestIdleCallback(renderUnder,{timeout:2500}):renderUnder(),900)}if(ind!=='live'&&!(BASE[ind]&&(BASE[ind][frame]||M.bsplit)))return;raster();const p=curProj(),pa=d3.geoPath(p,ctx);
  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
