@@ -10,7 +10,7 @@
         (region north-america); this script writes their list to data/na_windows.json.
 Also writes the photo keys of site/north-america/meta.json (tl, tlx, tlw, tlbox).
 
-python3 na_photos.py [base] [tlx] [windows] [meta]"""
+python3 na_photos.py [base] [tlx] [windows] [meta]      (meta: R2_KEYS=<file of keys under north-america/> to list town windows and 10 m years)"""
 import io, json, math, os, sys, time
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
@@ -141,9 +141,17 @@ def meta():
     yrs = sorted(int(d) for d in os.listdir(f'{SITE}/tlx') if d.isdigit() and all(os.path.exists(f'{SITE}/tlx/{d}/{t}.avif') for t in tiles)) if tiles else []
     m['tlx'] = {'years': yrs, 'tiles': tiles, 'ext': 'avif'} if tiles else None
     w = json.load(open(os.path.join(REPO, 'data', 'na_windows.json')))
+    # R2_KEYS: a text file of the keys under north-america/ on R2. With it, the town windows are listed only once every
+    # town has every anchor year, and 10 m years only once all 80 cities x 9 tiles exist, so the page never asks for a
+    # missing file. Without it, the town windows are left out (the 80 city windows were exported in Nov 2026).
+    keys = set(open(os.environ['R2_KEYS']).read().split()) if os.environ.get('R2_KEYS') else set()
+    full = keys and all(f'tlw/{y}/{k}.avif' in keys for y in ANCHORS for k in range(len(w)))
+    if not full: w = w[:80]
     m['tlw'] = {'w': [[q['lat0'], q['lat1'], q['lon0'], q['lon1']] for q in w], 'years': ANCHORS}
+    hy = [y for y in range(2017, 2026) if keys and all(f'tlh/{y}/{k}_{r}{c}.avif' in keys for k in range(80) for r in range(3) for c in range(3))]
+    m['tlh'] = {'c': [str(k) for k in range(80)], 'years': hy, 'src': 'tlw'} if hy else None
     m = {k: v for k, v in m.items() if v is not None}
-    json.dump(m, open(p, 'w'), separators=(',', ':')); print('meta: tl', len(m['tl']), 'tlx', len(tiles), 'tiles x', len(m['tlx']['years']) if m.get('tlx') else 0, 'years, tlw', len(w))
+    json.dump(m, open(p, 'w'), separators=(',', ':')); print('meta: tl', len(m['tl']), 'tlx', len(tiles), 'tiles x', len(m['tlx']['years']) if m.get('tlx') else 0, 'years, tlw', len(w), 'windows, tlh years', hy)
 
 
 if __name__ == '__main__':
