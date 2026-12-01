@@ -2,7 +2,8 @@
   tlw: ~30 m windows (28 km square, 834 px) around towns of 100,000+ (GeoNames), every year 1990-2025.
        1990-2022 Google Earth Timelapse; 2023-2025 Sentinel-2 summer median, colour-matched to the town's 2022 window.
   tlh: 10 m tiles for the 88 city windows, 2017-2025: each window split 3 x 3 into 834 px tiles (Sentinel-2),
-       colour-matched to the same year's 30 m window, so zooming in keeps the colours.
+       colour-matched to the same year's 30 m window, so zooming in keeps the colours. North America: PHOTO_TLH_N=80
+       uses the first 80 windows of PHOTO_WINDOWS (its city windows) instead of the Europe city-window layer.
 Output: /home/claude/dl/tlw/<year>/<k>.avif and /home/claude/dl/tlh/<year>/<k>_<row><col>.avif
 Usage: python photos_more.py [max_minutes] [--only tlw:1990,1995 tlh:2018]
 Environment (for GitHub Actions; defaults are this workspace): EE_KEY_FILE, PHOTO_OUT (output folder),
@@ -33,6 +34,10 @@ else:
                         lon0=round(t['lon'] - lo_span / 2, 5), lon1=round(t['lon'] + lo_span / 2, 5), nx=834, ny=834))
     json.dump(WIN, open(f'{DL}/tlw_windows.json', 'w'), ensure_ascii=False)
 C88 = json.load(open(os.environ.get('PHOTO_META', '/home/claude/europe-air-map/site/europe/meta.json'))).get('tlc', {}).get('cities', {})
+# North America has no separate city-window layer: its 80 city windows are the first 80 town windows (PHOTO_TLH_N=80),
+# and the 30 m colour reference for each year is that window (from R2) or, for years without one, made from Timelapse.
+TLH_N = int(os.environ.get('PHOTO_TLH_N', '0'))
+if TLH_N: C88 = {str(i): WIN[i] for i in range(TLH_N)}
 
 _vis = {}; _lock = threading.Lock()
 def vis(kind, y):
@@ -87,6 +92,14 @@ def do_tlw(y, i):
     save(a, f); return 1
 
 def ref30(y, c):
+    if TLH_N:
+        f = f'{DL}/tlw/{y}/{c}.avif'
+        if not os.path.exists(f) and have(f) and os.environ.get('PHOTO_URL'):
+            import urllib.request; os.makedirs(os.path.dirname(f), exist_ok=True)
+            urllib.request.urlretrieve(f"{os.environ['PHOTO_URL']}tlw/{y}/{c}.avif", f)
+        if os.path.exists(f): return np.asarray(Image.open(f).convert('RGB')).astype(float)
+        w = WIN[int(c)]; dx = (w['lon1'] - w['lon0']) / 834; dy = (w['lat1'] - w['lat0']) / 834
+        return pixels(vis('tl', min(y, 2022)), w['lon0'], w['lat1'], dx, dy, 834, 834)[..., :3]   # not saved: tlw keeps its anchor years
     if y == 2022: return np.asarray(Image.open(f'{TLC or DL + "/tlc"}/{c}.webp').convert('RGB')).astype(float)
     return np.asarray(Image.open(f'{TLC or DL + "/tlc_y"}/{y}/{c}.avif').convert('RGB')).astype(float)
 

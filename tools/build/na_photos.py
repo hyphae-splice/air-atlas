@@ -126,8 +126,10 @@ def windows():
         lo = span / math.cos(math.radians(ci['lat']))
         W8.append(dict(n=ci['n'], cc=ci['c'], lat0=round(ci['lat'] - span / 2, 5), lat1=round(ci['lat'] + span / 2, 5),
                        lon0=round(ci['lon'] - lo / 2, 5), lon1=round(ci['lon'] + lo / 2, 5), nx=834, ny=834))
+    tw = os.path.join(REPO, 'data', 'na_town_windows.json')        # towns of 100,000+ after the 80 cities (na_towns.py)
+    n8 = len(W8); W8 += json.load(open(tw)) if os.path.exists(tw) else []
     json.dump(W8, open(os.path.join(REPO, 'data', 'na_windows.json'), 'w'), ensure_ascii=False, indent=0)
-    print('windows', len(W8))
+    print('windows', n8, 'cities +', len(W8) - n8, 'towns')
 
 
 def meta():

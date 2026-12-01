@@ -12,7 +12,7 @@ on:
         default: "tlh:2018,2017 tlw:2015,2010,2005,2000,1995,1990"
         required: true
       region:
-        description: "Region: europe or north-america (North America has city windows only: tlw)"
+        description: "Region: europe or north-america (North America: tlw = 80 city + 353 town windows, tlh = 10 m tiles for the 80 cities)"
         default: "europe"
         required: true
       minutes:
@@ -77,8 +77,8 @@ jobs:
         run: |
           printf '%s' "$EE_KEY" > /tmp/ee.json
           if [ "${{ inputs.region }}" = europe ]; then OUT=$PWD/out; WINS=data/tlw_windows.json; URL=https://img.airatlas.cc/
-          else OUT=$PWD/out/${{ inputs.region }}; WINS=data/na_windows.json; URL=https://img.airatlas.cc/${{ inputs.region }}/; fi
-          EE_KEY_FILE=/tmp/ee.json PHOTO_OUT=$OUT PHOTO_WINDOWS=$WINS PHOTO_META=site/europe/meta.json PHOTO_URL=$URL \
+          else OUT=$PWD/out/${{ inputs.region }}; WINS=data/na_windows.json; URL=https://img.airatlas.cc/${{ inputs.region }}/; TLHN=80; fi
+          EE_KEY_FILE=/tmp/ee.json PHOTO_OUT=$OUT PHOTO_WINDOWS=$WINS PHOTO_META=site/europe/meta.json PHOTO_URL=$URL PHOTO_TLH_N=${TLHN:-0} \
           PHOTO_TLC=site/europe/tlc PHOTO_EXISTING=/tmp/existing.txt \
             python tools/build/photos_more.py "${{ inputs.minutes }}" --only ${{ inputs.only }} 2>&1 | grep -v -i warn
           rm -f /tmp/ee.json
