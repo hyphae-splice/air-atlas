@@ -1,37 +1,37 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Boise,US,43.615,-116.202,1990,11.3,reconstruction,41.5,estimated,29.8,derived from pm2.5,,,,,0.62,284469,89,68,99,116,59,223
-Boise,US,43.615,-116.202,1991,12.4,reconstruction,40.8,estimated,28.4,derived from pm2.5,,,,,0.73,288296,103,79,115,114,58,220
-Boise,US,43.615,-116.202,1992,11.3,reconstruction,38.1,estimated,30.2,derived from pm2.5,,,,,0.62,292322,91,69,101,105,53,203
-Boise,US,43.615,-116.202,1993,11.1,reconstruction,39.3,estimated,32.9,derived from pm2.5,90.5,from monitors,,,0.6,296202,89,68,99,115,58,221
-Boise,US,43.615,-116.202,1994,9.6,reconstruction,39.9,estimated,32.3,derived from pm2.5,100.9,from monitors,,,0.45,299857,65,49,73,119,60,228
-Boise,US,43.615,-116.202,1995,6.6,reconstruction,38.5,estimated,29.5,derived from pm2.5,95.3,from monitors,,,0.16,303449,20,15,23,115,58,221
-Boise,US,43.615,-116.202,1996,7.0,reconstruction,37.1,estimated,28.4,derived from pm2.5,97.1,from monitors,,,0.2,307000,26,20,30,110,56,213
-Boise,US,43.615,-116.202,1997,8.0,reconstruction,35.1,estimated,29.3,derived from pm2.5,93.5,from monitors,,,0.29,310718,45,34,50,102,52,197
-Boise,US,43.615,-116.202,1998,6.2,satellite-based,39.8,estimated,24.0,derived from pm2.5,103.6,from monitors,,,0.12,314362,19,14,21,121,62,233
-Boise,US,43.615,-116.202,1999,8.5,satellite-based,40.5,estimated,30.1,derived from pm2.5,103.9,from monitors,,,0.34,317992,59,45,66,125,64,241
-Boise,US,43.615,-116.202,2000,8.6,satellite-based,34.8,estimated,23.3,derived from pm2.5,101.1,from monitors,,,0.35,321551,68,52,76,102,52,197
-Boise,US,43.615,-116.202,2001,8.9,satellite-based,33.8,estimated,24.6,derived from pm2.5,93.4,from monitors,,,0.38,324749,71,54,79,99,50,191
-Boise,US,43.615,-116.202,2002,8.5,satellite-based,35.0,estimated,26.9,derived from pm2.5,106.7,from monitors,,,0.34,327776,69,52,77,105,53,203
-Boise,US,43.615,-116.202,2003,7.4,satellite-based,36.7,estimated,24.4,derived from pm2.5,101.7,from monitors,,,0.24,330605,47,36,53,111,57,215
-Boise,US,43.615,-116.202,2004,8.2,satellite-based,30.5,estimated,21.6,derived from pm2.5,99.6,from monitors,,,0.31,333679,66,50,73,84,43,164
-Boise,US,43.615,-116.202,2005,10.0,satellite-based,29.6,satellite-based,21.9,derived from pm2.5,,,,,0.49,336769,95,72,106,82,42,160
-Boise,US,43.615,-116.202,2006,9.4,satellite-based,25.8,satellite-based,24.0,derived from pm2.5,,,,,0.43,340032,82,62,91,65,33,126
-Boise,US,43.615,-116.202,2007,9.1,satellite-based,25.7,satellite-based,23.7,derived from pm2.5,96.6,from monitors,,,0.4,343281,73,56,82,64,32,124
-Boise,US,43.615,-116.202,2008,8.3,satellite-based,25.4,satellite-based,21.4,derived from pm2.5,99.5,from monitors,,,0.32,346544,58,44,65,61,31,119
-Boise,US,43.615,-116.202,2009,7.7,satellite-based,23.9,satellite-based,22.1,derived from pm2.5,91.9,from monitors,,,0.26,349595,49,37,55,55,28,108
-Boise,US,43.615,-116.202,2010,7.1,satellite-based,24.3,satellite-based,18.3,derived from pm2.5,95.1,from monitors,,,0.21,352566,37,28,41,57,29,111
-Boise,US,43.615,-116.202,2011,8.2,satellite-based,20.9,satellite-based,20.3,derived from pm2.5,97.4,from monitors,3.3,from monitors,0.31,355370,64,49,72,45,23,88
-Boise,US,43.615,-116.202,2012,9.2,satellite-based,19.2,satellite-based,25.6,derived from pm2.5,98.1,from monitors,3.7,from monitors,0.41,358219,75,57,84,38,19,75
-Boise,US,43.615,-116.202,2013,11.4,satellite-based,20.4,satellite-based,24.8,derived from pm2.5,91.1,from monitors,,,0.63,360939,119,91,133,45,23,89
-Boise,US,43.615,-116.202,2014,7.2,satellite-based,18.7,satellite-based,18.9,derived from pm2.5,92.8,from monitors,2.3,from monitors,0.22,363824,49,38,55,36,18,70
-Boise,US,43.615,-116.202,2015,7.4,satellite-based,20.3,satellite-based,21.5,derived from pm2.5,93.6,from monitors,2.0,from monitors,0.24,366739,59,45,66,45,23,89
-Boise,US,43.615,-116.202,2016,8.2,satellite-based,18.4,satellite-based,20.2,derived from pm2.5,90.8,from monitors,2.1,from monitors,0.31,369631,61,47,69,38,19,75
-Boise,US,43.615,-116.202,2017,9.7,satellite-based,18.0,satellite-based,22.0,derived from pm2.5,98.2,from monitors,1.2,from monitors,0.46,372201,102,77,114,36,18,70
-Boise,US,43.615,-116.202,2018,8.9,satellite-based,18.4,satellite-based,20.9,derived from pm2.5,89.8,from monitors,1.2,from monitors,0.38,374390,85,65,95,41,21,80
-Boise,US,43.615,-116.202,2019,7.3,satellite-based,18.3,satellite-based,19.8,derived from pm2.5,75.5,from monitors,1.3,from monitors,0.23,376324,47,36,53,40,20,79
-Boise,US,43.615,-116.202,2020,9.4,satellite-based,19.0,satellite-based,23.9,derived from pm2.5,89.7,from monitors,0.9,from monitors,0.43,377864,111,84,124,55,28,108
-Boise,US,43.615,-116.202,2021,9.6,satellite-based,19.9,satellite-based,26.5,derived from pm2.5,100.6,from monitors,0.9,from monitors,0.45,378459,115,87,128,59,30,116
-Boise,US,43.615,-116.202,2022,8.7,satellite-based,21.6,satellite-based,26.3,derived from pm2.5,97.2,from monitors,0.9,from monitors,0.36,380620,94,71,105,67,34,131
-Boise,US,43.615,-116.202,2023,6.8,satellite-based,18.3,satellite-based,18.9,derived from pm2.5,97.8,from monitors,0.9,from monitors,0.18,383764,46,35,51,45,23,88
-Boise,US,43.615,-116.202,2024,9.6,satellite-based,18.0,satellite-based,26.1,derived from pm2.5,100.8,from monitors,1.1,from monitors,0.45,387466,102,78,114,43,22,84
-Boise,US,43.615,-116.202,2025,7.1,satellite-based,17.6,satellite-based,23.4,derived from pm2.5,94.7,from monitors,,,0.21,389496,46,35,52,41,21,81
+Boise,US,43.615,-116.202,1990,11.0,reconstruction,41.4,estimated,29.8,derived from pm2.5,,,,,0.59,284469,85,64,94,115,59,222
+Boise,US,43.615,-116.202,1991,10.8,reconstruction,40.8,estimated,28.4,derived from pm2.5,,,,,0.57,288296,80,61,90,115,58,220
+Boise,US,43.615,-116.202,1992,10.5,reconstruction,38.1,estimated,30.2,derived from pm2.5,,,,,0.54,292322,79,60,89,105,53,203
+Boise,US,43.615,-116.202,1993,10.6,reconstruction,39.2,estimated,32.9,derived from pm2.5,91.2,from monitors,,,0.55,296202,81,62,91,114,58,220
+Boise,US,43.615,-116.202,1994,9.9,reconstruction,39.8,estimated,32.3,derived from pm2.5,101.6,from monitors,,,0.48,299857,71,54,79,118,60,227
+Boise,US,43.615,-116.202,1995,6.7,reconstruction,38.1,estimated,29.5,derived from pm2.5,96.0,from monitors,,,0.17,303449,21,16,24,113,58,218
+Boise,US,43.615,-116.202,1996,7.0,reconstruction,36.9,estimated,28.4,derived from pm2.5,97.8,from monitors,,,0.2,307000,27,21,30,109,56,211
+Boise,US,43.615,-116.202,1997,7.6,reconstruction,34.8,estimated,29.3,derived from pm2.5,94.1,from monitors,,,0.25,310718,38,29,43,101,51,195
+Boise,US,43.615,-116.202,1998,6.0,satellite-based,39.5,estimated,24.0,derived from pm2.5,104.3,from monitors,,,0.1,314362,16,12,17,120,61,231
+Boise,US,43.615,-116.202,1999,8.2,satellite-based,40.2,estimated,30.1,derived from pm2.5,104.6,from monitors,,,0.31,317992,55,42,61,124,63,238
+Boise,US,43.615,-116.202,2000,8.4,satellite-based,34.4,estimated,23.3,derived from pm2.5,101.8,from monitors,,,0.33,321551,66,50,74,100,51,194
+Boise,US,43.615,-116.202,2001,8.7,satellite-based,33.2,estimated,24.6,derived from pm2.5,93.6,from monitors,,,0.36,324749,66,50,74,96,49,186
+Boise,US,43.615,-116.202,2002,8.5,satellite-based,34.9,estimated,26.9,derived from pm2.5,106.9,from monitors,,,0.34,327776,68,52,76,104,53,202
+Boise,US,43.615,-116.202,2003,7.6,satellite-based,36.2,estimated,24.4,derived from pm2.5,101.8,from monitors,,,0.25,330605,50,38,56,109,56,211
+Boise,US,43.615,-116.202,2004,8.1,satellite-based,30.2,estimated,21.6,derived from pm2.5,99.7,from monitors,,,0.3,333679,64,49,72,83,42,162
+Boise,US,43.615,-116.202,2005,9.8,satellite-based,29.2,satellite-based,22.0,derived from pm2.5,,,,,0.47,336769,91,69,102,81,41,157
+Boise,US,43.615,-116.202,2006,9.3,satellite-based,25.6,satellite-based,24.0,derived from pm2.5,,,,,0.42,340032,80,61,89,63,32,124
+Boise,US,43.615,-116.202,2007,8.9,satellite-based,25.4,satellite-based,23.7,derived from pm2.5,97.3,from monitors,,,0.38,343281,69,53,78,62,32,122
+Boise,US,43.615,-116.202,2008,8.1,satellite-based,25.1,satellite-based,21.4,derived from pm2.5,100.3,from monitors,,,0.3,346544,55,41,61,59,30,116
+Boise,US,43.615,-116.202,2009,7.5,satellite-based,23.6,satellite-based,22.1,derived from pm2.5,92.1,from monitors,,,0.24,349595,46,35,51,54,27,105
+Boise,US,43.615,-116.202,2010,7.0,satellite-based,23.7,satellite-based,18.3,derived from pm2.5,95.2,from monitors,,,0.2,352566,36,27,40,54,27,106
+Boise,US,43.615,-116.202,2011,8.0,satellite-based,20.8,satellite-based,20.3,derived from pm2.5,97.5,from monitors,3.4,from monitors,0.29,355370,60,45,67,44,22,87
+Boise,US,43.615,-116.202,2012,9.2,satellite-based,18.7,satellite-based,25.6,derived from pm2.5,98.4,from monitors,4.1,from monitors,0.41,358219,75,57,83,36,18,71
+Boise,US,43.615,-116.202,2013,11.0,satellite-based,19.7,satellite-based,24.8,derived from pm2.5,91.3,from monitors,,,0.59,360939,111,85,124,42,21,82
+Boise,US,43.615,-116.202,2014,7.1,satellite-based,18.3,satellite-based,18.9,derived from pm2.5,93.0,from monitors,2.6,from monitors,0.21,363824,47,36,53,34,17,66
+Boise,US,43.615,-116.202,2015,7.4,satellite-based,19.8,satellite-based,21.5,derived from pm2.5,93.7,from monitors,2.3,from monitors,0.24,366739,59,45,66,43,22,85
+Boise,US,43.615,-116.202,2016,8.2,satellite-based,18.3,satellite-based,20.2,derived from pm2.5,91.0,from monitors,2.3,from monitors,0.31,369631,61,46,68,38,19,74
+Boise,US,43.615,-116.202,2017,9.6,satellite-based,17.9,satellite-based,22.0,derived from pm2.5,98.3,from monitors,1.4,from monitors,0.45,372201,99,76,111,35,18,68
+Boise,US,43.615,-116.202,2018,8.8,satellite-based,18.3,satellite-based,20.9,derived from pm2.5,89.8,from monitors,1.4,from monitors,0.37,374390,82,63,92,40,20,79
+Boise,US,43.615,-116.202,2019,7.2,satellite-based,18.2,satellite-based,19.8,derived from pm2.5,75.6,from monitors,1.5,from monitors,0.22,376324,44,34,50,40,20,78
+Boise,US,43.615,-116.202,2020,9.3,satellite-based,18.6,satellite-based,23.8,derived from pm2.5,89.8,from monitors,1.1,from monitors,0.42,377864,109,83,122,53,27,104
+Boise,US,43.615,-116.202,2021,9.7,satellite-based,19.8,satellite-based,26.5,derived from pm2.5,100.7,from monitors,1.1,from monitors,0.46,378459,115,88,129,58,30,115
+Boise,US,43.615,-116.202,2022,8.6,satellite-based,21.4,satellite-based,26.3,derived from pm2.5,97.3,from monitors,1.1,from monitors,0.35,380620,92,70,103,66,33,129
+Boise,US,43.615,-116.202,2023,6.8,satellite-based,18.0,satellite-based,18.9,derived from pm2.5,97.9,from monitors,1.1,from monitors,0.18,383764,46,35,51,43,22,85
+Boise,US,43.615,-116.202,2024,9.4,satellite-based,18.1,satellite-based,26.1,derived from pm2.5,100.9,from monitors,1.3,from monitors,0.43,387466,98,75,110,43,22,85
+Boise,US,43.615,-116.202,2025,7.5,satellite-based,17.4,satellite-based,23.4,derived from pm2.5,94.7,from monitors,,,0.24,389496,56,43,63,40,20,78

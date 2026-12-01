@@ -47,7 +47,7 @@ Limits: R2 holds 1.66 GB of the 10 GB free tier, and the site has 5,578 files; A
 |---|---|---|---|
 | PM2.5 | ACAG SatPM2.5 V6.GL.03 (global, 0.01°) | 1998–2024 | Same product as Europe and North America. 1990–97 from an aerosol reanalysis (MERRA-2, 0.5°, from 1980) scaled to ACAG in 1998–99 |
 | NO₂ | ACAG SatNO₂ V4.GL.01 (global, monthly 0.01°) | 2005–2024 | Same as the other regions |
-| NO₂ before 2005 | Anenberg & Mohegh global surface NO₂, 1 km (figshare 12968114 / NASA GES DISC SFC_NITROGEN_DIOXIDE_CONC) | 1990, 1995, 2000 (also 2005–2020) | Land-use regression scaled by OMI. The 1990, 1995, 2000 and 2005 files are already downloaded (`dl/anen`). Years in between interpolated, then scaled to ACAG in 2005–06 |
+| NO₂ before 2005 | Anenberg & Mohegh global surface NO₂, 1 km (figshare 12968114 / NASA GES DISC SFC_NITROGEN_DIOXIDE_CONC) | 1990, 1995, 2000 (also 2005–2020) | Land-use regression scaled by OMI. The 1990, 1995, 2000 and 2005 files are already downloaded (`dl/anen`). Tested in North America (1 Dec 2026): worse than carrying the 2005 satellite map back with monitor trends, and its trend is too flat. Use only where there are no early monitors, and mark those years as estimates |
 | PM10, ozone, SO₂ | CAMS global reanalysis (EAC4, 0.75°) | 2003–2025 | Coarse; Stage 3 |
 | Monitors | Japan NIES, Korea AirKorea, Taiwan MOENV, India CPCB, China CNEMC, Thailand PCD; OpenAQ for recent years | Varies; CNEMC from 2014, CPCB continuous from about 2015 | Bulk archives to be checked one by one; some may need a manual download |
 | Emissions | CEDS by sector (as North America) | 1990–2022 | |

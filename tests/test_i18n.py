@@ -1,4 +1,4 @@
-"""Buttons and labels in other languages: picked from the browser language, remembered, English untouched.
+"""Buttons and labels in other languages: picked from the browser language (no selector; ?lang= overrides), English untouched.
 Run against a local server: python3 -m http.server 8770 in site/, then python3 tests/test_i18n.py"""
 import asyncio, json, sys
 from playwright.async_api import async_playwright
@@ -24,12 +24,12 @@ async def main():
         chk(await pg.evaluate("document.querySelector('[aria-label=\"Vergrößern\"]')!==null"), 'aria-label translated')
         await pg.click('.chip[data-k="no2"]'); await pg.wait_for_timeout(1200)
         chk('NO₂' in await pg.evaluate("document.getElementById('ranktitle').textContent") and 'Städte' in await pg.evaluate("document.getElementById('ranktitle').textContent"), 'labels written later are translated')
-        await pg.select_option('#lang', 'fr'); await pg.wait_for_timeout(3500)
-        chk(await pg.evaluate("document.documentElement.lang") == 'fr' and await pg.evaluate("localStorage.getItem('lang')") == 'fr', 'choice switches and is remembered')
+        chk(await pg.evaluate("document.getElementById('lang')===null"), 'no language selector')
+        await pg.goto(B + '/europe/?lang=fr#pm-2019'); await pg.wait_for_timeout(3500)
+        chk(await pg.evaluate("document.documentElement.lang") == 'fr', '?lang= overrides the browser language')
         await ctx.close()
         ctx = await b.new_context(viewport={'width': 1280, 'height': 900}, locale='es-MX'); pg = await ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.goto(B + '/north-america/'); await pg.wait_for_timeout(3500)
-        chk(await pg.evaluate("[...document.querySelectorAll('#lang option')].map(o=>o.value).join()") == 'en,es,fr', 'North America offers en, es, fr')
         chk(await pg.evaluate("document.documentElement.lang") == 'es', 'Spanish on North America')
         await ctx.close()
         ctx = await b.new_context(viewport={'width': 1280, 'height': 900}, locale='ja-JP'); pg = await ctx.new_page(); req = []

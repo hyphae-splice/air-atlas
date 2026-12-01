@@ -167,7 +167,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:2px 0;curs
 th button:hover,th button:focus-visible{color:var(--ink)}th button::after{content:'↕';opacity:.35;font-size:.9em}
 th[aria-sort=ascending] button::after{content:'↑';opacity:1;color:var(--ptr)}th[aria-sort=descending] button::after{content:'↓';opacity:1;color:var(--ptr)}
 th[aria-sort] button{color:var(--ink)}details summary{cursor:pointer}.nod{color:var(--mute);font-size:14px}
-footer{max-width:1100px;margin:0 auto;padding:20px max(3vw,14px) 40px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--mute)}.cm{margin:0 0 8px}.cm img{display:block;width:100%;max-width:480px;height:auto;border-radius:8px;border:1px solid var(--rule)}.cm figcaption{max-width:480px;font-size:13px;color:var(--mute);margin-top:6px}.cm .key{height:8px;border-radius:4px}.cm .ticks{position:relative;height:16px;font-size:11px;margin-bottom:4px}.cm .ticks span{position:absolute;transform:translateX(-50%)}.cm .ticks span:first-child{transform:none}.cm .ticks span:last-child{transform:translateX(-100%)}.ems{display:grid;gap:8px;max-width:640px}.em{display:grid;grid-template-columns:70px 1fr;gap:2px 10px;align-items:center}.em .bar{display:flex;height:14px;border-radius:3px;overflow:hidden}.em .bar i{display:block;height:100%}.em small{grid-column:2;color:var(--mute);font-size:12px}.eleg{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12px;color:var(--mute);margin:10px 0 0;max-width:640px}.eleg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}"""
+footer{max-width:1100px;margin:0 auto;padding:20px max(3vw,14px) 40px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--mute)}.sm{margin:0 0 8px}.sm img{display:block;width:100%;max-width:560px;height:auto;border-radius:8px;border:1px solid var(--rule)}.sm figcaption{max-width:560px;font-size:13px;color:var(--mute);margin-top:6px}.sm .key{height:8px;border-radius:4px}.sm .ticks{position:relative;height:16px;font-size:11px;margin-bottom:4px}.sm .ticks span{position:absolute;transform:translateX(-50%)}.sm .ticks span:first-child{transform:none}.sm .ticks span:last-child{transform:translateX(-100%)}"""
 
 
 def page(title, desc, canon, body, robots, crumbs, depth, ld):
@@ -195,7 +195,6 @@ def build(region):
     CN, rg = country_names(pagehtml)
     srcl = R['src'] or {k: v.lower() for k, v in rg.get('srcs', {}).items()}
     health = json.load(open(os.path.join(base, 'health.json'))) if os.path.exists(os.path.join(base, 'health.json')) else None
-    ceds = json.load(open(os.path.join(base, 'ceds.json'))) if os.path.exists(os.path.join(base, 'ceds.json')) else None
     hy = health['years'] if health else []
     keys = [k for k in ORDER if all(k in c['v'] for c in cities)]
     SS = {k: series_src(meta, k, region, rg) for k in keys}; SRC = {k: v[0] for k, v in SS.items()}; LAB = {k: v[1] for k, v in SS.items()}
@@ -301,9 +300,9 @@ def build(region):
 <p class="lead">{' '.join(txt)}</p>
 <div class="btns"><a class="btn pri" href="{mapl}">Open {esc(cname)} on the map</a><a class="btn" href="../../data/cities/{s}.csv" download>Download CSV</a><a class="btn" href="../">All {n} cities</a></div>
 <div class="stats">{''.join(f'<div class="stat"><b>{a}</b><span>{esc(b)}</span></div>' for a, b in stats)}</div>
-{snapshot_html(base, s, cname, last)}<h2>Every pollutant since {years[0]}</h2><div class="grid">{''.join(cards)}</div>
+{street_html(base, s, cname)}<h2>Every pollutant since {years[0]}</h2><div class="grid">{''.join(cards)}</div>
 <p class="note">{' '.join(notes)} Values are for the area around the city centre, from the same station-corrected maps as the main page. Green dashed line: WHO 2021 guideline.{" Grey dotted line: US national standard (annual)." if R["std"] else ""}</p>
-{emissions_html(ceds, c['c'], country)}{local_html(s, cname)}<h2>Year by year</h2><details><summary>Show all {len(years)} years</summary><div class="tw"><table><thead><tr><th>Year</th>{th}</tr></thead><tbody>{''.join(trs)}</tbody></table></div></details>
+{local_html(base, s, cname)}<h2>Year by year</h2><details><summary>Show all {len(years)} years</summary><div class="tw"><table><thead><tr><th>Year</th>{th}</tr></thead><tbody>{''.join(trs)}</tbody></table></div></details>
 <p class="note">µg/m³. Ozone is the summer peak-season mean of the daily 8-hour maximum. Life expectancy lost: 0.098 years per µg/m³ of PM2.5 above 5 (Air Quality Life Index, Ebenstein et al. 2017).</p>"""
         desc = f'Air pollution in {cname}, {country}, every year {years[0]}–{last}: PM2.5, NO₂, PM10, ozone and SO₂ against WHO guidelines, life expectancy lost, free CSV.'
         ld = ld_dataset(f'Air quality in {cname}, {years[0]}–{last}', desc, canon, f'{ORIGIN}{rel}data/cities/{s}.csv', (cname, c['lat'], c['lon']))
@@ -363,42 +362,28 @@ document.querySelectorAll('table.sortable').forEach(t => {
 """
 
 
-EMC = ['#3b4a6b', '#7a6a58', '#d06b2d', '#2f8f9d', '#c9a227', '#6a9a3f', '#9a9aa3']   # sector colours, as on the map page
-EMS = [('nox', 'NOₓ'), ('so2', 'SO₂'), ('nh3', 'Ammonia'), ('bc', 'Soot')]
-PM_STOPS = [(0, '#1f7a55'), (5, '#5dbb6c'), (10, '#d4d64a'), (15, '#f6b93b'), (25, '#ec6b33'), (35, '#c92f3f'), (55, '#8c2b7c')]
+NO2_STOPS = [(0, '#1f7a55'), (10, '#5dbb6c'), (20, '#f6b93b'), (30, '#ec6b33'), (40, '#c92f3f'), (60, '#8c2b7c')]
 
 
-def snapshot_html(base, s, cname, last):
-    """the PM2.5 map around the city (tools/city_maps.py), with a colour key"""
-    if not os.path.exists(os.path.join(base, 'cm', f'{s}.webp')): return ''
-    grad = ','.join(f'{c} {v / 55 * 100:.1f}%' for v, c in PM_STOPS)
-    ticks = ''.join(f'<span style="left:{v / 55 * 100:.1f}%">{v}{"+" if v == 55 else ""}</span>' for v, _ in PM_STOPS)
-    return (f'<h2>Around {esc(cname)}</h2><figure class="cm"><img src="../../cm/{s}.webp" width="480" height="320" loading="lazy" '
-            f'alt="Map of PM2.5 around {esc(cname)} in {last}: the city is marked with a dot in the centre."><figcaption>'
+def street_html(base, s, cname):
+    """the 100 m street-level NO2 estimate over the city's satellite photo (tools/street_maps.py), with a colour key"""
+    if not os.path.exists(os.path.join(base, 'sm', f'{s}.webp')): return ''
+    grad = ','.join(f'{c} {v / 60 * 100:.1f}%' for v, c in NO2_STOPS)
+    ticks = ''.join(f'<span style="left:{v / 60 * 100:.1f}%">{v}{"+" if v == 60 else ""}</span>' for v, _ in NO2_STOPS)
+    return (f'<h2>NO₂ street by street</h2><figure class="sm"><img src="../../sm/{s}.webp" width="560" height="560" loading="lazy" '
+            f'alt="Map of estimated NO₂ in 2024 across central {esc(cname)} at 100 m: main roads show the highest levels."><figcaption>'
             f'<div class="key" style="background:linear-gradient(90deg,{grad})"></div><div class="ticks">{ticks}</div>'
-            f'PM2.5 in {last}, µg/m³, about 330 × 220 km around the city. Same map and colours as the main page.</figcaption></figure>')
+            f'Estimated NO₂ in 2024, µg/m³, at 100 m across a 28 km square around the centre (WHO guideline: 10). '
+            f'A model of roads, buildings, green space and satellite NO₂, checked against monitors of every type: typical error about 7 µg/m³, '
+            f'and it reads low right beside the busiest roads. Background: 2022 satellite photo.</figcaption></figure>')
 
 
-def emissions_html(ceds, cc, country):
-    """the country's emissions by sector in the latest CEDS year, one bar per pollutant"""
-    if not ceds or cc not in ceds['c']: return ''
-    y = ceds['years'][-1]; j = len(ceds['years']) - 1; rows = []
-    for k, lab in EMS:
-        v = [r[j] for r in ceds['c'][cc][k]]; tot = sum(v) or 1
-        segs = ''.join(f'<i style="width:{x / tot * 100:.2f}%;background:{EMC[i]}" title="{esc(ceds["sectors"][i])}: {x / tot * 100:.0f}%"></i>' for i, x in enumerate(v) if x > 0)
-        top = max(range(len(v)), key=lambda i: v[i])
-        rows.append(f'<div class="em"><span>{lab}</span><div class="bar">{segs}</div><small>{fmtk(tot)} kt · mostly {esc(ceds["sectors"][top].lower())} ({v[top] / tot * 100:.0f}%)</small></div>')
-    leg = ''.join(f'<span><i style="background:{EMC[i]}"></i>{esc(n)}</span>' for i, n in enumerate(ceds['sectors']))
-    return (f'<h2>What {esc(country)} emits</h2><div class="ems">{"".join(rows)}</div><div class="eleg">{leg}</div>'
-            f'<p class="note">Share of each pollutant by sector in {y}, for the whole country (CEDS emissions inventory, kt = thousand tonnes). '
-            f'Soot is black carbon, part of PM2.5; NOₓ, SO₂ and ammonia also form particles in the air.</p>')
-
-
-def local_html(s, cname):
+def local_html(base, s, cname):
     if s not in LOCAL: return ''
     name, url, what = LOCAL[s]
-    return (f'<h2>Street by street</h2><p class="note">This page and the map show {esc(cname)} at 1–10 km (and NO₂ at 100 m for 2024), '
-            f'the same way for every city. For detail down to individual streets, see the city\'s own official map: '
+    has = os.path.exists(os.path.join(base, 'sm', f'{s}.webp'))
+    return (('' if has else '<h2>Street by street</h2>') + f'<p class="note">{"" if has else f"This page and the map show {esc(cname)} at 1–10 km, the same way for every city. "}'
+            f'For measured detail on individual streets, see the city\'s own official map: '
             f'<a href="{esc(url)}" rel="noopener">{esc(name)}</a>. {esc(what)}.</p>')
 
 

@@ -1,37 +1,37 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Puebla,Mexico,19.041,-98.206,1990,31.1,reconstruction,61.1,estimated,56.4,derived from pm2.5,,,,,2.56,1335017,1367,1058,1514,644,331,1223
-Puebla,Mexico,19.041,-98.206,1991,33.7,reconstruction,61.0,estimated,62.3,derived from pm2.5,,,,,2.81,1360976,1492,1158,1651,645,331,1225
-Puebla,Mexico,19.041,-98.206,1992,30.6,reconstruction,58.6,estimated,55.5,derived from pm2.5,,,,,2.51,1386996,1346,1042,1491,616,316,1173
-Puebla,Mexico,19.041,-98.206,1993,32.7,reconstruction,60.0,estimated,57.8,derived from pm2.5,,,,,2.71,1412932,1468,1138,1624,635,326,1208
-Puebla,Mexico,19.041,-98.206,1994,33.3,reconstruction,60.7,estimated,61.7,derived from pm2.5,,,,,2.77,1438810,1509,1171,1669,646,332,1228
-Puebla,Mexico,19.041,-98.206,1995,27.7,reconstruction,57.4,estimated,52.5,derived from pm2.5,,,,,2.22,1464654,1226,947,1360,606,311,1155
-Puebla,Mexico,19.041,-98.206,1996,27.4,reconstruction,54.9,estimated,51.0,derived from pm2.5,,,,,2.2,1490288,1219,941,1352,577,296,1102
-Puebla,Mexico,19.041,-98.206,1997,28.6,reconstruction,53.6,estimated,54.5,derived from pm2.5,,,,,2.31,1515572,1297,1003,1438,563,288,1076
-Puebla,Mexico,19.041,-98.206,1998,20.0,satellite-based,55.0,estimated,40.5,derived from pm2.5,,,,,1.47,1540622,859,659,956,589,301,1124
-Puebla,Mexico,19.041,-98.206,1999,14.1,satellite-based,55.4,estimated,28.1,derived from pm2.5,,,,,0.89,1565453,542,414,605,598,306,1142
-Puebla,Mexico,19.041,-98.206,2000,21.8,satellite-based,52.5,estimated,43.2,derived from pm2.5,,,,,1.65,1589791,999,768,1110,568,291,1087
-Puebla,Mexico,19.041,-98.206,2001,19.4,satellite-based,50.9,estimated,40.0,derived from pm2.5,,,,,1.41,1613544,928,713,1033,549,281,1052
-Puebla,Mexico,19.041,-98.206,2002,20.1,satellite-based,50.3,estimated,39.2,derived from pm2.5,,,,,1.48,1636909,954,733,1061,551,282,1056
-Puebla,Mexico,19.041,-98.206,2003,21.2,satellite-based,48.4,estimated,44.6,derived from pm2.5,,,,,1.59,1659958,1032,793,1147,533,272,1024
-Puebla,Mexico,19.041,-98.206,2004,19.1,satellite-based,44.9,estimated,38.8,derived from pm2.5,,,,,1.38,1682777,931,714,1036,496,253,955
-Puebla,Mexico,19.041,-98.206,2005,20.7,satellite-based,44.6,satellite-based,42.6,derived from pm2.5,,,,,1.54,1705625,1020,783,1134,500,255,963
-Puebla,Mexico,19.041,-98.206,2006,20.0,satellite-based,43.5,satellite-based,45.3,derived from pm2.5,,,,,1.47,1728872,992,762,1104,494,252,951
-Puebla,Mexico,19.041,-98.206,2007,20.4,satellite-based,44.2,satellite-based,45.9,derived from pm2.5,,,,,1.51,1753384,1029,790,1145,504,257,972
-Puebla,Mexico,19.041,-98.206,2008,18.8,satellite-based,44.7,satellite-based,42.3,derived from pm2.5,,,,,1.35,1779174,966,741,1075,524,267,1009
-Puebla,Mexico,19.041,-98.206,2009,18.8,satellite-based,41.5,satellite-based,41.8,derived from pm2.5,,,,,1.35,1805376,963,738,1072,474,241,916
-Puebla,Mexico,19.041,-98.206,2010,18.5,satellite-based,44.1,satellite-based,40.3,derived from pm2.5,,,,,1.32,1831556,991,760,1103,517,264,997
-Puebla,Mexico,19.041,-98.206,2011,19.5,satellite-based,46.1,satellite-based,41.5,derived from pm2.5,,,,,1.42,1857664,1063,816,1183,550,281,1059
-Puebla,Mexico,19.041,-98.206,2012,19.1,satellite-based,39.9,satellite-based,43.9,derived from pm2.5,,,,,1.38,1883047,1079,828,1200,451,229,872
-Puebla,Mexico,19.041,-98.206,2013,20.3,satellite-based,36.6,satellite-based,45.1,derived from pm2.5,,,,,1.5,1907635,1146,880,1274,412,209,799
-Puebla,Mexico,19.041,-98.206,2014,19.0,satellite-based,34.2,satellite-based,43.3,derived from pm2.5,,,,,1.37,1930858,1013,776,1127,392,199,761
-Puebla,Mexico,19.041,-98.206,2015,19.8,satellite-based,35.0,satellite-based,44.6,derived from pm2.5,,,,,1.45,1951621,1132,868,1259,404,205,785
-Puebla,Mexico,19.041,-98.206,2016,18.5,satellite-based,26.8,satellite-based,34.3,derived from pm2.5,,,6.9,from monitors,1.32,1970626,1068,818,1189,271,137,529
-Puebla,Mexico,19.041,-98.206,2017,21.1,satellite-based,31.1,satellite-based,45.6,derived from pm2.5,,,,,1.58,1989143,1274,978,1417,364,185,710
-Puebla,Mexico,19.041,-98.206,2018,19.4,satellite-based,28.1,satellite-based,42.8,derived from pm2.5,,,,,1.41,2008061,1196,918,1331,322,163,628
-Puebla,Mexico,19.041,-98.206,2019,22.3,satellite-based,29.1,satellite-based,52.5,derived from pm2.5,,,,,1.7,2027232,1423,1094,1582,334,169,652
-Puebla,Mexico,19.041,-98.206,2020,21.3,satellite-based,27.2,satellite-based,50.7,derived from pm2.5,,,,,1.6,2043933,1850,1421,2058,436,220,851
-Puebla,Mexico,19.041,-98.206,2021,21.1,satellite-based,24.8,satellite-based,48.4,derived from pm2.5,,,,,1.58,2057620,2005,1540,2230,412,208,806
-Puebla,Mexico,19.041,-98.206,2022,19.2,satellite-based,27.9,satellite-based,36.5,derived from pm2.5,,,5.6,from monitors,1.39,2073174,1308,1003,1455,356,180,694
-Puebla,Mexico,19.041,-98.206,2023,19.5,satellite-based,29.4,satellite-based,52.2,derived from pm2.5,,,,,1.42,2091335,1229,942,1368,361,183,703
-Puebla,Mexico,19.041,-98.206,2024,25.0,satellite-based,24.9,satellite-based,56.7,derived from pm2.5,,,,,1.96,2109409,1741,1342,1933,276,139,540
-Puebla,Mexico,19.041,-98.206,2025,19.8,satellite-based,24.0,satellite-based,39.3,derived from pm2.5,,,5.4,from monitors,1.45,2126914,1328,1019,1477,259,131,508
+Puebla,Mexico,19.041,-98.206,1990,30.3,reconstruction,55.6,estimated,56.4,derived from pm2.5,136.6,from monitors,98.7,from monitors,2.48,1335017,1326,1026,1469,572,293,1092
+Puebla,Mexico,19.041,-98.206,1991,29.4,reconstruction,56.9,estimated,62.3,derived from pm2.5,,,89.1,from monitors,2.39,1360976,1284,993,1424,591,303,1126
+Puebla,Mexico,19.041,-98.206,1992,28.6,reconstruction,58.6,estimated,55.5,derived from pm2.5,,,76.0,from monitors,2.31,1386996,1246,962,1381,616,316,1173
+Puebla,Mexico,19.041,-98.206,1993,31.2,reconstruction,58.0,estimated,57.8,derived from pm2.5,172.1,from monitors,54.6,from monitors,2.57,1412932,1396,1081,1546,609,312,1159
+Puebla,Mexico,19.041,-98.206,1994,35.1,reconstruction,46.2,estimated,61.7,derived from pm2.5,186.8,from monitors,50.5,from monitors,2.95,1438810,1585,1232,1753,457,233,879
+Puebla,Mexico,19.041,-98.206,1995,23.9,reconstruction,38.4,estimated,61.2,derived from pm2.5,171.2,from monitors,44.0,from monitors,1.85,1464654,1033,795,1147,356,181,689
+Puebla,Mexico,19.041,-98.206,1996,25.1,reconstruction,40.8,estimated,66.9,derived from pm2.5,157.7,from monitors,41.0,from monitors,1.97,1490288,1102,849,1224,390,199,754
+Puebla,Mexico,19.041,-98.206,1997,27.1,reconstruction,38.9,estimated,69.8,derived from pm2.5,149.9,from monitors,35.3,from monitors,2.17,1515572,1212,936,1345,368,187,711
+Puebla,Mexico,19.041,-98.206,1998,19.5,satellite-based,33.0,estimated,66.1,derived from pm2.5,161.3,from monitors,34.4,from monitors,1.42,1540622,831,637,925,292,148,568
+Puebla,Mexico,19.041,-98.206,1999,15.1,satellite-based,32.2,estimated,48.6,derived from pm2.5,163.3,from monitors,34.0,from monitors,0.99,1565453,601,459,670,282,143,549
+Puebla,Mexico,19.041,-98.206,2000,22.5,satellite-based,33.7,estimated,51.5,derived from pm2.5,163.2,from monitors,43.9,from monitors,1.72,1589791,1032,794,1147,307,156,597
+Puebla,Mexico,19.041,-98.206,2001,20.2,satellite-based,30.0,estimated,44.6,derived from pm2.5,152.7,from monitors,37.6,from monitors,1.49,1613544,974,749,1083,259,131,505
+Puebla,Mexico,19.041,-98.206,2002,20.6,satellite-based,32.0,estimated,42.6,derived from pm2.5,148.0,from monitors,31.2,from monitors,1.53,1636909,983,755,1092,291,148,566
+Puebla,Mexico,19.041,-98.206,2003,21.9,satellite-based,35.4,estimated,51.6,derived from pm2.5,132.8,from monitors,31.0,from monitors,1.66,1659958,1068,821,1187,347,176,674
+Puebla,Mexico,19.041,-98.206,2004,22.6,satellite-based,34.2,estimated,43.8,derived from pm2.5,123.6,from monitors,31.3,from monitors,1.72,1682777,1132,871,1258,337,171,655
+Puebla,Mexico,19.041,-98.206,2005,24.5,satellite-based,34.0,satellite-based,48.6,derived from pm2.5,140.5,from monitors,27.7,from monitors,1.91,1705625,1234,950,1370,340,172,660
+Puebla,Mexico,19.041,-98.206,2006,22.9,satellite-based,33.6,satellite-based,44.4,derived from pm2.5,131.2,from monitors,18.1,from monitors,1.75,1728872,1164,895,1293,341,173,663
+Puebla,Mexico,19.041,-98.206,2007,22.7,satellite-based,34.0,satellite-based,42.6,derived from pm2.5,134.0,from monitors,16.9,from monitors,1.73,1753384,1165,896,1294,346,175,672
+Puebla,Mexico,19.041,-98.206,2008,22.0,satellite-based,33.7,satellite-based,45.8,derived from pm2.5,126.4,from monitors,15.6,from monitors,1.67,1779174,1167,898,1298,350,178,680
+Puebla,Mexico,19.041,-98.206,2009,20.5,satellite-based,31.7,satellite-based,43.4,derived from pm2.5,124.8,from monitors,13.6,from monitors,1.52,1805376,1067,819,1187,316,160,615
+Puebla,Mexico,19.041,-98.206,2010,19.6,satellite-based,33.4,satellite-based,43.6,derived from pm2.5,119.1,from monitors,13.1,from monitors,1.43,1831556,1057,811,1176,345,175,671
+Puebla,Mexico,19.041,-98.206,2011,21.5,satellite-based,36.4,satellite-based,46.7,derived from pm2.5,131.3,from monitors,13.0,from monitors,1.62,1857664,1190,914,1323,393,199,762
+Puebla,Mexico,19.041,-98.206,2012,20.5,satellite-based,30.4,satellite-based,40.0,derived from pm2.5,116.2,from monitors,11.4,from monitors,1.52,1883047,1171,900,1302,297,151,580
+Puebla,Mexico,19.041,-98.206,2013,21.9,satellite-based,27.1,satellite-based,41.3,derived from pm2.5,120.5,from monitors,10.8,from monitors,1.66,1907635,1254,964,1394,254,128,496
+Puebla,Mexico,19.041,-98.206,2014,19.7,satellite-based,26.3,satellite-based,37.4,derived from pm2.5,114.4,from monitors,9.7,from monitors,1.44,1930858,1058,811,1178,253,128,495
+Puebla,Mexico,19.041,-98.206,2015,20.1,satellite-based,28.9,satellite-based,36.5,derived from pm2.5,119.9,from monitors,9.1,from monitors,1.48,1951621,1150,883,1279,297,150,579
+Puebla,Mexico,19.041,-98.206,2016,19.1,satellite-based,26.9,satellite-based,36.0,derived from pm2.5,130.5,from monitors,7.1,from monitors,1.38,1970626,1108,849,1233,273,138,534
+Puebla,Mexico,19.041,-98.206,2017,20.4,satellite-based,28.3,satellite-based,40.5,derived from pm2.5,122.6,from monitors,7.0,from monitors,1.51,1989143,1217,934,1354,311,157,607
+Puebla,Mexico,19.041,-98.206,2018,19.5,satellite-based,26.8,satellite-based,35.3,derived from pm2.5,118.0,from monitors,6.6,from monitors,1.42,2008061,1199,920,1334,297,150,581
+Puebla,Mexico,19.041,-98.206,2019,21.2,satellite-based,25.2,satellite-based,38.5,derived from pm2.5,116.5,from monitors,5.8,from monitors,1.59,2027232,1339,1028,1488,258,131,505
+Puebla,Mexico,19.041,-98.206,2020,18.4,satellite-based,23.6,satellite-based,34.8,derived from pm2.5,122.6,from monitors,5.6,from monitors,1.31,2043933,1533,1174,1707,335,169,656
+Puebla,Mexico,19.041,-98.206,2021,19.1,satellite-based,23.7,satellite-based,34.6,derived from pm2.5,118.4,from monitors,5.8,from monitors,1.38,2057620,1769,1356,1969,376,190,737
+Puebla,Mexico,19.041,-98.206,2022,18.6,satellite-based,26.7,satellite-based,36.8,derived from pm2.5,118.8,from monitors,5.7,from monitors,1.33,2073174,1248,956,1389,331,168,647
+Puebla,Mexico,19.041,-98.206,2023,19.7,satellite-based,26.3,satellite-based,41.0,derived from pm2.5,122.6,from monitors,5.4,from monitors,1.44,2091335,1238,949,1377,297,150,580
+Puebla,Mexico,19.041,-98.206,2024,21.2,satellite-based,26.2,satellite-based,39.1,derived from pm2.5,116.7,from monitors,5.1,from monitors,1.59,2109409,1428,1097,1588,302,153,591
+Puebla,Mexico,19.041,-98.206,2025,20.3,satellite-based,24.3,satellite-based,39.4,derived from pm2.5,124.7,from monitors,6.1,from monitors,1.5,2126914,1371,1052,1525,266,135,522

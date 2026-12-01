@@ -1,37 +1,37 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Las Vegas,US,36.17,-115.14,1990,12.8,reconstruction,79.1,estimated,55.1,derived from pm2.5,116.5,from monitors,,,0.76,1281659,484,369,540,1101,571,2055
-Las Vegas,US,36.17,-115.14,1991,11.7,reconstruction,79.5,estimated,39.3,derived from pm2.5,121.5,from monitors,,,0.66,1298901,452,344,505,1121,581,2090
-Las Vegas,US,36.17,-115.14,1992,11.0,reconstruction,75.7,estimated,33.0,derived from pm2.5,118.2,from monitors,,,0.59,1317040,402,306,449,1067,552,1996
-Las Vegas,US,36.17,-115.14,1993,10.3,reconstruction,78.7,estimated,27.4,derived from pm2.5,116.8,from monitors,,,0.52,1334523,370,281,413,1164,603,2173
-Las Vegas,US,36.17,-115.14,1994,10.1,reconstruction,70.1,estimated,31.6,derived from pm2.5,118.7,from monitors,14.1,from monitors,0.5,1350989,373,284,417,1039,536,1953
-Las Vegas,US,36.17,-115.14,1995,10.0,reconstruction,70.7,estimated,39.5,derived from pm2.5,115.3,from monitors,,,0.49,1367172,369,281,413,1063,549,1998
-Las Vegas,US,36.17,-115.14,1996,8.8,reconstruction,72.0,estimated,27.5,derived from pm2.5,120.2,from monitors,16.0,from monitors,0.37,1383171,294,224,329,1096,566,2057
-Las Vegas,US,36.17,-115.14,1997,9.3,reconstruction,63.5,estimated,31.9,derived from pm2.5,112.5,from monitors,,,0.42,1399925,332,252,371,951,489,1797
-Las Vegas,US,36.17,-115.14,1998,6.5,satellite-based,72.7,estimated,31.5,derived from pm2.5,113.6,from monitors,5.5,from monitors,0.15,1416339,99,75,111,1108,572,2078
-Las Vegas,US,36.17,-115.14,1999,8.3,satellite-based,72.3,estimated,34.0,derived from pm2.5,116.4,from monitors,5.3,from monitors,0.32,1432698,250,190,280,1115,576,2092
-Las Vegas,US,36.17,-115.14,2000,8.2,satellite-based,52.4,estimated,31.4,derived from pm2.5,113.0,from monitors,5.1,from monitors,0.31,1448729,242,184,271,768,393,1466
-Las Vegas,US,36.17,-115.14,2001,8.7,satellite-based,54.9,estimated,32.6,derived from pm2.5,116.0,from monitors,4.6,from monitors,0.36,1463139,277,211,310,821,421,1564
-Las Vegas,US,36.17,-115.14,2002,8.6,satellite-based,65.8,estimated,36.0,derived from pm2.5,119.2,from monitors,3.9,from monitors,0.35,1476777,269,205,301,1018,524,1921
-Las Vegas,US,36.17,-115.14,2003,9.3,satellite-based,59.9,estimated,30.5,derived from pm2.5,118.6,from monitors,5.1,from monitors,0.42,1489524,317,241,354,907,466,1721
-Las Vegas,US,36.17,-115.14,2004,8.3,satellite-based,51.2,estimated,27.4,derived from pm2.5,116.0,from monitors,5.5,from monitors,0.32,1503374,241,183,270,741,379,1417
-Las Vegas,US,36.17,-115.14,2005,7.6,satellite-based,55.6,satellite-based,25.6,derived from pm2.5,116.6,from monitors,12.8,from monitors,0.25,1517294,197,150,221,835,428,1590
-Las Vegas,US,36.17,-115.14,2006,7.9,satellite-based,53.2,satellite-based,25.1,derived from pm2.5,117.6,from monitors,3.7,from monitors,0.28,1531996,230,175,258,766,392,1463
-Las Vegas,US,36.17,-115.14,2007,7.7,satellite-based,49.7,satellite-based,23.6,derived from pm2.5,115.7,from monitors,2.9,from monitors,0.26,1546636,225,171,252,711,364,1361
-Las Vegas,US,36.17,-115.14,2008,8.3,satellite-based,46.6,satellite-based,23.3,derived from pm2.5,115.0,from monitors,6.5,from monitors,0.32,1561334,249,189,278,694,355,1332
-Las Vegas,US,36.17,-115.14,2009,7.3,satellite-based,43.3,satellite-based,20.2,derived from pm2.5,110.7,from monitors,5.0,from monitors,0.23,1575082,186,141,208,610,311,1174
-Las Vegas,US,36.17,-115.14,2010,6.3,satellite-based,39.0,satellite-based,17.3,derived from pm2.5,111.1,from monitors,4.7,from monitors,0.13,1588466,111,84,124,541,275,1045
-Las Vegas,US,36.17,-115.14,2011,7.1,satellite-based,38.8,satellite-based,17.9,derived from pm2.5,113.6,from monitors,4.1,from monitors,0.21,1601102,174,132,195,554,282,1070
-Las Vegas,US,36.17,-115.14,2012,7.6,satellite-based,38.3,satellite-based,21.6,derived from pm2.5,115.5,from monitors,4.1,from monitors,0.25,1613936,202,153,226,540,275,1045
-Las Vegas,US,36.17,-115.14,2013,8.2,satellite-based,28.1,satellite-based,21.2,derived from pm2.5,110.6,from monitors,4.2,from monitors,0.31,1626193,238,180,266,351,178,684
-Las Vegas,US,36.17,-115.14,2014,8.5,satellite-based,31.1,satellite-based,21.6,derived from pm2.5,109.9,from monitors,3.8,from monitors,0.34,1639190,295,224,330,412,209,801
-Las Vegas,US,36.17,-115.14,2015,7.8,satellite-based,38.8,satellite-based,19.6,derived from pm2.5,107.9,from monitors,3.4,from monitors,0.27,1652321,239,182,268,583,297,1126
-Las Vegas,US,36.17,-115.14,2016,8.1,satellite-based,38.6,satellite-based,20.3,derived from pm2.5,109.3,from monitors,2.4,from monitors,0.3,1665354,273,208,306,586,298,1132
-Las Vegas,US,36.17,-115.14,2017,7.2,satellite-based,44.3,satellite-based,20.0,derived from pm2.5,110.0,from monitors,2.4,from monitors,0.22,1676933,223,169,249,711,363,1369
-Las Vegas,US,36.17,-115.14,2018,7.1,satellite-based,43.3,satellite-based,22.8,derived from pm2.5,115.2,from monitors,1.8,from monitors,0.21,1686796,207,157,232,678,345,1306
-Las Vegas,US,36.17,-115.14,2019,5.9,satellite-based,42.0,satellite-based,20.5,derived from pm2.5,107.8,from monitors,1.8,from monitors,0.09,1695507,88,66,98,673,343,1297
-Las Vegas,US,36.17,-115.14,2020,7.1,satellite-based,41.6,satellite-based,25.6,derived from pm2.5,109.1,from monitors,2.0,from monitors,0.21,1702448,271,205,303,781,398,1506
-Las Vegas,US,36.17,-115.14,2021,6.5,satellite-based,36.4,satellite-based,25.3,derived from pm2.5,111.8,from monitors,1.6,from monitors,0.15,1705129,210,160,235,669,340,1296
-Las Vegas,US,36.17,-115.14,2022,6.1,satellite-based,36.8,satellite-based,30.9,derived from pm2.5,110.1,from monitors,2.1,from monitors,0.11,1714864,142,108,159,678,345,1310
-Las Vegas,US,36.17,-115.14,2023,5.6,satellite-based,36.4,satellite-based,22.8,derived from pm2.5,111.0,from monitors,1.6,from monitors,0.06,1729028,73,55,81,617,314,1195
-Las Vegas,US,36.17,-115.14,2024,5.6,satellite-based,36.8,satellite-based,24.9,derived from pm2.5,114.9,from monitors,2.1,from monitors,0.06,1745709,85,65,95,632,321,1223
-Las Vegas,US,36.17,-115.14,2025,5.3,satellite-based,37.6,satellite-based,23.2,derived from pm2.5,110.8,from monitors,2.0,from monitors,0.03,1754854,59,45,66,655,333,1267
+Las Vegas,US,36.17,-115.14,1990,13.0,reconstruction,79.0,estimated,55.1,derived from pm2.5,116.6,from monitors,,,0.78,1281659,499,381,557,1100,570,2052
+Las Vegas,US,36.17,-115.14,1991,10.7,reconstruction,79.5,estimated,39.3,derived from pm2.5,121.6,from monitors,,,0.56,1298901,375,285,419,1121,581,2090
+Las Vegas,US,36.17,-115.14,1992,10.3,reconstruction,75.7,estimated,33.0,derived from pm2.5,118.3,from monitors,,,0.52,1317040,352,268,394,1067,552,1996
+Las Vegas,US,36.17,-115.14,1993,9.8,reconstruction,78.6,estimated,27.4,derived from pm2.5,116.8,from monitors,,,0.47,1334523,338,257,377,1162,602,2169
+Las Vegas,US,36.17,-115.14,1994,10.4,reconstruction,69.8,estimated,31.6,derived from pm2.5,118.8,from monitors,7.4,from monitors,0.53,1350989,395,301,442,1035,534,1946
+Las Vegas,US,36.17,-115.14,1995,8.8,reconstruction,70.1,estimated,39.5,derived from pm2.5,115.4,from monitors,,,0.37,1367172,280,213,313,1054,544,1982
+Las Vegas,US,36.17,-115.14,1996,8.7,reconstruction,71.7,estimated,27.6,derived from pm2.5,120.3,from monitors,6.3,from monitors,0.36,1383171,286,217,320,1090,563,2046
+Las Vegas,US,36.17,-115.14,1997,8.7,reconstruction,63.0,estimated,31.9,derived from pm2.5,112.5,from monitors,,,0.36,1399925,286,217,320,942,485,1781
+Las Vegas,US,36.17,-115.14,1998,6.4,satellite-based,72.3,estimated,31.5,derived from pm2.5,113.6,from monitors,5.6,from monitors,0.14,1416339,88,66,98,1100,569,2065
+Las Vegas,US,36.17,-115.14,1999,8.3,satellite-based,72.0,estimated,34.0,derived from pm2.5,116.4,from monitors,5.6,from monitors,0.32,1432698,251,191,281,1109,573,2081
+Las Vegas,US,36.17,-115.14,2000,8.1,satellite-based,52.3,estimated,31.4,derived from pm2.5,113.0,from monitors,5.5,from monitors,0.3,1448729,235,178,263,765,392,1460
+Las Vegas,US,36.17,-115.14,2001,8.6,satellite-based,54.6,estimated,32.6,derived from pm2.5,116.0,from monitors,4.8,from monitors,0.35,1463139,269,205,301,815,418,1552
+Las Vegas,US,36.17,-115.14,2002,8.6,satellite-based,65.7,estimated,36.0,derived from pm2.5,119.3,from monitors,4.1,from monitors,0.35,1476777,266,202,298,1016,523,1918
+Las Vegas,US,36.17,-115.14,2003,8.9,satellite-based,59.5,estimated,30.5,derived from pm2.5,118.7,from monitors,4.7,from monitors,0.38,1489524,290,220,324,900,462,1709
+Las Vegas,US,36.17,-115.14,2004,8.2,satellite-based,51.1,estimated,27.4,derived from pm2.5,116.0,from monitors,4.9,from monitors,0.31,1503374,232,176,260,739,378,1412
+Las Vegas,US,36.17,-115.14,2005,7.7,satellite-based,55.3,satellite-based,25.6,derived from pm2.5,116.6,from monitors,8.0,from monitors,0.26,1517294,204,155,228,831,426,1583
+Las Vegas,US,36.17,-115.14,2006,7.8,satellite-based,53.0,satellite-based,25.1,derived from pm2.5,117.6,from monitors,4.0,from monitors,0.27,1531996,224,170,251,763,390,1456
+Las Vegas,US,36.17,-115.14,2007,7.7,satellite-based,49.1,satellite-based,23.6,derived from pm2.5,115.7,from monitors,3.3,from monitors,0.26,1546636,224,170,250,700,358,1341
+Las Vegas,US,36.17,-115.14,2008,8.3,satellite-based,46.2,satellite-based,23.3,derived from pm2.5,115.1,from monitors,3.7,from monitors,0.32,1561334,248,188,277,687,351,1318
+Las Vegas,US,36.17,-115.14,2009,7.2,satellite-based,43.0,satellite-based,20.2,derived from pm2.5,110.8,from monitors,3.3,from monitors,0.22,1575082,179,136,200,604,308,1162
+Las Vegas,US,36.17,-115.14,2010,6.4,satellite-based,38.3,satellite-based,17.3,derived from pm2.5,111.2,from monitors,3.5,from monitors,0.14,1588466,114,86,127,527,268,1019
+Las Vegas,US,36.17,-115.14,2011,7.1,satellite-based,38.6,satellite-based,17.9,derived from pm2.5,113.7,from monitors,3.8,from monitors,0.21,1601102,171,130,191,551,281,1065
+Las Vegas,US,36.17,-115.14,2012,7.6,satellite-based,37.7,satellite-based,21.6,derived from pm2.5,115.5,from monitors,3.4,from monitors,0.25,1613936,202,153,226,528,269,1021
+Las Vegas,US,36.17,-115.14,2013,8.2,satellite-based,27.6,satellite-based,21.2,derived from pm2.5,110.7,from monitors,3.3,from monitors,0.31,1626193,236,179,264,341,173,665
+Las Vegas,US,36.17,-115.14,2014,8.3,satellite-based,30.7,satellite-based,21.6,derived from pm2.5,109.9,from monitors,2.9,from monitors,0.32,1639190,279,212,312,405,205,787
+Las Vegas,US,36.17,-115.14,2015,7.6,satellite-based,38.3,satellite-based,19.6,derived from pm2.5,107.9,from monitors,2.5,from monitors,0.25,1652321,225,171,252,573,292,1108
+Las Vegas,US,36.17,-115.14,2016,8.0,satellite-based,38.5,satellite-based,20.2,derived from pm2.5,109.4,from monitors,2.0,from monitors,0.29,1665354,269,204,301,583,297,1127
+Las Vegas,US,36.17,-115.14,2017,7.2,satellite-based,44.1,satellite-based,20.0,derived from pm2.5,110.0,from monitors,2.2,from monitors,0.22,1676933,223,169,250,708,361,1362
+Las Vegas,US,36.17,-115.14,2018,7.2,satellite-based,43.2,satellite-based,22.8,derived from pm2.5,115.2,from monitors,2.0,from monitors,0.22,1686796,214,162,239,676,344,1302
+Las Vegas,US,36.17,-115.14,2019,6.0,satellite-based,41.8,satellite-based,20.5,derived from pm2.5,107.8,from monitors,1.9,from monitors,0.1,1695507,100,76,112,669,341,1289
+Las Vegas,US,36.17,-115.14,2020,7.3,satellite-based,41.1,satellite-based,25.6,derived from pm2.5,109.1,from monitors,1.8,from monitors,0.23,1702448,291,221,325,768,391,1482
+Las Vegas,US,36.17,-115.14,2021,6.6,satellite-based,36.2,satellite-based,25.3,derived from pm2.5,111.8,from monitors,1.5,from monitors,0.16,1705129,223,169,249,665,338,1289
+Las Vegas,US,36.17,-115.14,2022,6.2,satellite-based,36.6,satellite-based,30.9,derived from pm2.5,110.1,from monitors,1.7,from monitors,0.12,1714864,153,116,171,673,342,1301
+Las Vegas,US,36.17,-115.14,2023,5.7,satellite-based,36.1,satellite-based,22.8,derived from pm2.5,111.0,from monitors,1.3,from monitors,0.07,1729028,85,64,95,610,310,1182
+Las Vegas,US,36.17,-115.14,2024,5.7,satellite-based,36.9,satellite-based,24.9,derived from pm2.5,114.9,from monitors,1.6,from monitors,0.07,1745709,93,70,104,635,323,1228
+Las Vegas,US,36.17,-115.14,2025,5.5,satellite-based,37.4,satellite-based,23.2,derived from pm2.5,110.8,from monitors,1.6,from monitors,0.05,1754854,73,56,82,650,331,1256

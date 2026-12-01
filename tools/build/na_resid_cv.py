@@ -17,9 +17,10 @@ from scipy.ndimage import map_coordinates
 D = '/home/claude/dl/na'
 k = sys.argv[1]
 FLAT = len(sys.argv) > 2 and sys.argv[2] == 'flat'
-B = np.load(f'{D}/base_flat.npz' if FLAT else f'{D}/base_all.npz')
+import os
+B = np.load(f'{D}/base_flat.npz' if FLAT else os.environ.get('BASE', f'{D}/base_all.npz'))   # BASE: test another base file
 P = np.load(f'{D}/popdens.npz')['p001']
-st = json.load(open(f'{D}/st/{k}.json'))
+st = json.load(open(os.environ.get('STDIR', f'{D}/st') + f'/{k}.json'))   # STDIR: test another station set
 Y = list(range(1990, 2026))
 LA0, LO0 = 15.05, -129.95
 
@@ -112,6 +113,7 @@ best = min(res, key=lambda r: r['all']['rmse'])
 p, o, b, ar, yr = best['_p'], best['_o'], best['_b'], best['_ar'], best['_yr']
 ok = np.isfinite(p)
 rep = {'pollutant': k, 'base': 'flat' if FLAT else 'map', 'settings': {x: best[x] for x in ('split', 'L', 'lam', 'g')},
+       'grid': [{x: r[x] for x in ('split', 'L', 'lam', 'g')} | {'rmse': r['all']['rmse'], 'mae': r['all']['mae']} for r in res],
        'all': {'before': sc(o[ok], b[ok]), 'after': sc(o[ok], p[ok])}, 'area': {}, 'period': {}}
 for a in ('rural', 'suburban', 'urban'):
     m = ok & (ar == a)
@@ -121,7 +123,7 @@ for lo_, hi in ((1990, 1999), (2000, 2009), (2010, 2019), (2020, 2025)):
     rep['period'][f'{lo_}-{hi}'] = {'before': sc(o[m], b[m]), 'after': sc(o[m], p[m])}
 single = min([r for r in res if not r['split']], key=lambda r: r['all']['rmse'])
 rep['best_single_rmse'] = single['all']['rmse']
-json.dump(rep, open(f'/home/claude/work/na_cv_{k}{"_flat" if FLAT else ""}.json', 'w'), indent=1)
+json.dump(rep, open(f'/home/claude/work/na_cv_{k}{"_flat" if FLAT else ""}{os.environ.get("TAG", "")}.json', 'w'), indent=1)
 a = rep['all']
 print(k, rep['base'], rep['settings'], '| R2', a['before']['r2'], '->', a['after']['r2'], '| MAE', a['before']['mae'], '->', a['after']['mae'],
       '| bias%', a['before']['bias_pct'], '->', a['after']['bias_pct'], '| single-field RMSE', single['all']['rmse'], 'best', a['after']['rmse'], flush=True)

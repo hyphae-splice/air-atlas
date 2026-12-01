@@ -1,37 +1,37 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Ciudad Juárez,Mexico,31.69,-106.424,1990,10.2,reconstruction,59.6,estimated,36.1,derived from pm2.5,92.0,from monitors,45.8,from monitors,0.51,1101149,217,165,242,486,249,928
-Ciudad Juárez,Mexico,31.69,-106.424,1991,9.5,reconstruction,59.3,estimated,34.8,derived from pm2.5,89.6,from monitors,42.6,from monitors,0.44,1120702,180,137,201,486,249,929
-Ciudad Juárez,Mexico,31.69,-106.424,1992,9.0,reconstruction,56.4,estimated,37.0,derived from pm2.5,86.6,from monitors,38.3,from monitors,0.39,1140510,150,114,167,458,234,876
-Ciudad Juárez,Mexico,31.69,-106.424,1993,8.8,reconstruction,63.6,estimated,29.1,derived from pm2.5,83.0,from monitors,31.0,from monitors,0.37,1160108,144,109,161,542,278,1032
-Ciudad Juárez,Mexico,31.69,-106.424,1994,9.0,reconstruction,65.8,estimated,32.3,derived from pm2.5,96.8,from monitors,21.9,from monitors,0.39,1179426,171,130,192,569,292,1082
-Ciudad Juárez,Mexico,31.69,-106.424,1995,8.4,reconstruction,54.0,estimated,34.8,derived from pm2.5,101.7,from monitors,12.9,from monitors,0.33,1198656,135,103,151,447,228,858
-Ciudad Juárez,Mexico,31.69,-106.424,1996,9.0,reconstruction,39.3,estimated,41.7,derived from pm2.5,100.7,from monitors,13.4,from monitors,0.39,1217716,190,144,212,291,148,565
-Ciudad Juárez,Mexico,31.69,-106.424,1997,8.8,reconstruction,51.7,estimated,31.4,derived from pm2.5,100.4,from monitors,11.3,from monitors,0.37,1236752,167,127,187,428,218,822
-Ciudad Juárez,Mexico,31.69,-106.424,1998,10.5,satellite-based,56.7,estimated,35.0,derived from pm2.5,103.3,from monitors,12.8,from monitors,0.54,1255566,234,178,261,485,248,928
-Ciudad Juárez,Mexico,31.69,-106.424,1999,10.7,satellite-based,59.5,estimated,43.5,derived from pm2.5,98.3,from monitors,6.3,from monitors,0.56,1274238,282,214,315,520,266,993
-Ciudad Juárez,Mexico,31.69,-106.424,2000,9.6,satellite-based,56.3,estimated,39.0,derived from pm2.5,108.9,from monitors,5.2,from monitors,0.45,1292539,227,173,254,489,250,936
-Ciudad Juárez,Mexico,31.69,-106.424,2001,9.6,satellite-based,48.3,estimated,32.4,derived from pm2.5,105.5,from monitors,4.2,from monitors,0.45,1310100,222,169,248,403,206,777
-Ciudad Juárez,Mexico,31.69,-106.424,2002,10.7,satellite-based,54.9,estimated,46.3,derived from pm2.5,107.6,from monitors,4.0,from monitors,0.56,1327245,266,202,298,484,247,928
-Ciudad Juárez,Mexico,31.69,-106.424,2003,11.2,satellite-based,52.6,estimated,54.7,derived from pm2.5,104.0,from monitors,3.8,from monitors,0.61,1343987,286,218,320,463,236,888
-Ciudad Juárez,Mexico,31.69,-106.424,2004,9.1,satellite-based,39.9,estimated,41.7,derived from pm2.5,96.7,from monitors,3.6,from monitors,0.4,1360860,175,133,195,317,161,615
-Ciudad Juárez,Mexico,31.69,-106.424,2005,9.6,satellite-based,51.6,satellite-based,40.7,derived from pm2.5,100.7,from monitors,3.5,from monitors,0.45,1377766,201,152,224,463,236,890
-Ciudad Juárez,Mexico,31.69,-106.424,2006,9.8,satellite-based,53.0,satellite-based,44.0,derived from pm2.5,101.9,from monitors,3.2,from monitors,0.47,1395098,213,162,238,481,245,923
-Ciudad Juárez,Mexico,31.69,-106.424,2007,9.0,satellite-based,50.0,satellite-based,41.9,derived from pm2.5,100.0,from monitors,2.5,from monitors,0.39,1413165,170,129,191,460,234,884
-Ciudad Juárez,Mexico,31.69,-106.424,2008,10.0,satellite-based,50.9,satellite-based,45.2,derived from pm2.5,97.8,from monitors,2.6,from monitors,0.49,1432004,236,179,263,489,250,941
-Ciudad Juárez,Mexico,31.69,-106.424,2009,8.6,satellite-based,49.8,satellite-based,35.5,derived from pm2.5,94.5,from monitors,1.8,from monitors,0.35,1450856,152,116,171,455,232,876
-Ciudad Juárez,Mexico,31.69,-106.424,2010,7.9,satellite-based,43.3,satellite-based,37.3,derived from pm2.5,97.0,from monitors,1.7,from monitors,0.28,1469608,115,87,128,400,203,774
-Ciudad Juárez,Mexico,31.69,-106.424,2011,9.9,satellite-based,39.8,satellite-based,45.5,derived from pm2.5,101.6,from monitors,1.8,from monitors,0.48,1488135,266,202,297,367,187,712
-Ciudad Juárez,Mexico,31.69,-106.424,2012,10.1,satellite-based,45.6,satellite-based,43.3,derived from pm2.5,102.5,from monitors,1.6,from monitors,0.5,1506281,274,208,306,436,222,842
-Ciudad Juárez,Mexico,31.69,-106.424,2013,10.0,satellite-based,41.0,satellite-based,62.5,derived from pm2.5,96.4,from monitors,1.5,from monitors,0.49,1523817,264,201,295,398,203,772
-Ciudad Juárez,Mexico,31.69,-106.424,2014,8.8,satellite-based,37.7,satellite-based,41.6,derived from pm2.5,96.7,from monitors,1.6,from monitors,0.37,1540722,203,154,227,359,182,697
-Ciudad Juárez,Mexico,31.69,-106.424,2015,8.2,satellite-based,39.3,satellite-based,33.6,derived from pm2.5,101.4,from monitors,1.6,from monitors,0.31,1556202,147,112,165,384,195,744
-Ciudad Juárez,Mexico,31.69,-106.424,2016,8.6,satellite-based,34.8,satellite-based,35.0,derived from pm2.5,101.2,from monitors,1.5,from monitors,0.35,1570617,193,147,216,318,161,619
-Ciudad Juárez,Mexico,31.69,-106.424,2017,9.5,satellite-based,37.9,satellite-based,34.9,derived from pm2.5,103.9,from monitors,1.5,from monitors,0.44,1584391,238,181,266,374,190,726
-Ciudad Juárez,Mexico,31.69,-106.424,2018,8.8,satellite-based,40.7,satellite-based,34.0,derived from pm2.5,108.9,from monitors,,,0.37,1597988,218,166,244,431,219,835
-Ciudad Juárez,Mexico,31.69,-106.424,2019,8.7,satellite-based,30.7,satellite-based,36.2,derived from pm2.5,104.9,from monitors,,,0.36,1611455,201,152,224,284,144,554
-Ciudad Juárez,Mexico,31.69,-106.424,2020,9.1,satellite-based,36.4,satellite-based,40.2,derived from pm2.5,105.4,from monitors,1.2,from monitors,0.4,1623031,320,243,358,507,257,985
-Ciudad Juárez,Mexico,31.69,-106.424,2021,10.2,satellite-based,39.1,satellite-based,45.8,derived from pm2.5,103.7,from monitors,,,0.51,1631790,423,321,472,620,315,1202
-Ciudad Juárez,Mexico,31.69,-106.424,2022,9.4,satellite-based,37.4,satellite-based,40.9,derived from pm2.5,102.8,from monitors,1.2,from monitors,0.43,1643362,261,198,291,473,240,919
-Ciudad Juárez,Mexico,31.69,-106.424,2023,9.5,satellite-based,39.5,satellite-based,38.8,derived from pm2.5,104.1,from monitors,1.5,from monitors,0.44,1657551,234,178,262,471,240,913
-Ciudad Juárez,Mexico,31.69,-106.424,2024,11.5,satellite-based,36.0,satellite-based,61.7,derived from pm2.5,106.7,from monitors,1.2,from monitors,0.64,1672296,392,298,438,424,215,824
-Ciudad Juárez,Mexico,31.69,-106.424,2025,15.3,satellite-based,34.0,satellite-based,92.2,derived from pm2.5,100.9,from monitors,2.9,from monitors,1.01,1684881,684,522,764,393,199,764
+Ciudad Juárez,Mexico,31.69,-106.424,1990,10.0,reconstruction,59.5,estimated,36.1,derived from pm2.5,92.0,from monitors,38.6,from monitors,0.49,1101149,207,157,231,485,248,927
+Ciudad Juárez,Mexico,31.69,-106.424,1991,8.4,reconstruction,59.3,estimated,34.8,derived from pm2.5,89.7,from monitors,36.7,from monitors,0.33,1120702,125,95,140,486,249,930
+Ciudad Juárez,Mexico,31.69,-106.424,1992,8.6,reconstruction,56.4,estimated,37.0,derived from pm2.5,86.6,from monitors,28.8,from monitors,0.35,1140510,134,102,150,458,234,876
+Ciudad Juárez,Mexico,31.69,-106.424,1993,8.4,reconstruction,63.4,estimated,29.1,derived from pm2.5,83.1,from monitors,27.3,from monitors,0.33,1160108,127,96,142,540,277,1029
+Ciudad Juárez,Mexico,31.69,-106.424,1994,9.5,reconstruction,65.6,estimated,32.3,derived from pm2.5,96.9,from monitors,18.9,from monitors,0.44,1179426,184,140,205,566,291,1077
+Ciudad Juárez,Mexico,31.69,-106.424,1995,7.6,reconstruction,53.6,estimated,34.8,derived from pm2.5,101.8,from monitors,11.9,from monitors,0.25,1198656,94,71,105,443,226,849
+Ciudad Juárez,Mexico,31.69,-106.424,1996,8.7,reconstruction,39.2,estimated,41.7,derived from pm2.5,100.8,from monitors,12.3,from monitors,0.36,1217716,172,131,193,290,147,562
+Ciudad Juárez,Mexico,31.69,-106.424,1997,8.3,reconstruction,51.5,estimated,31.4,derived from pm2.5,100.5,from monitors,11.2,from monitors,0.32,1236752,138,105,155,425,217,818
+Ciudad Juárez,Mexico,31.69,-106.424,1998,9.6,satellite-based,56.4,estimated,35.0,derived from pm2.5,103.4,from monitors,12.5,from monitors,0.45,1255566,192,146,215,482,246,922
+Ciudad Juárez,Mexico,31.69,-106.424,1999,10.6,satellite-based,59.2,estimated,43.5,derived from pm2.5,98.4,from monitors,7.5,from monitors,0.55,1274238,264,200,294,517,264,987
+Ciudad Juárez,Mexico,31.69,-106.424,2000,9.6,satellite-based,56.1,estimated,39.0,derived from pm2.5,108.9,from monitors,5.7,from monitors,0.45,1292539,218,165,243,487,249,932
+Ciudad Juárez,Mexico,31.69,-106.424,2001,9.5,satellite-based,48.1,estimated,32.4,derived from pm2.5,105.6,from monitors,4.5,from monitors,0.44,1310100,210,160,235,401,204,772
+Ciudad Juárez,Mexico,31.69,-106.424,2002,10.6,satellite-based,54.8,estimated,46.3,derived from pm2.5,107.6,from monitors,4.0,from monitors,0.55,1327245,257,195,287,483,247,926
+Ciudad Juárez,Mexico,31.69,-106.424,2003,11.2,satellite-based,52.3,estimated,54.7,derived from pm2.5,104.0,from monitors,3.8,from monitors,0.61,1343987,281,214,314,459,234,882
+Ciudad Juárez,Mexico,31.69,-106.424,2004,9.1,satellite-based,39.8,estimated,41.7,derived from pm2.5,96.8,from monitors,3.6,from monitors,0.4,1360860,178,135,199,316,160,612
+Ciudad Juárez,Mexico,31.69,-106.424,2005,9.6,satellite-based,51.4,satellite-based,40.7,derived from pm2.5,100.8,from monitors,3.4,from monitors,0.45,1377766,198,150,221,461,235,886
+Ciudad Juárez,Mexico,31.69,-106.424,2006,9.6,satellite-based,52.8,satellite-based,44.0,derived from pm2.5,101.9,from monitors,3.0,from monitors,0.45,1395098,204,155,229,479,244,919
+Ciudad Juárez,Mexico,31.69,-106.424,2007,8.9,satellite-based,49.8,satellite-based,41.9,derived from pm2.5,100.1,from monitors,2.5,from monitors,0.38,1413165,165,125,184,457,233,880
+Ciudad Juárez,Mexico,31.69,-106.424,2008,9.9,satellite-based,50.7,satellite-based,45.2,derived from pm2.5,97.9,from monitors,2.7,from monitors,0.48,1432004,225,171,252,486,248,935
+Ciudad Juárez,Mexico,31.69,-106.424,2009,8.6,satellite-based,49.6,satellite-based,35.5,derived from pm2.5,94.5,from monitors,1.8,from monitors,0.35,1450856,146,111,164,452,230,871
+Ciudad Juárez,Mexico,31.69,-106.424,2010,8.0,satellite-based,42.8,satellite-based,37.3,derived from pm2.5,97.0,from monitors,1.6,from monitors,0.29,1469608,114,87,128,393,200,761
+Ciudad Juárez,Mexico,31.69,-106.424,2011,9.7,satellite-based,39.7,satellite-based,45.5,derived from pm2.5,101.7,from monitors,1.7,from monitors,0.46,1488135,250,190,280,366,186,710
+Ciudad Juárez,Mexico,31.69,-106.424,2012,10.2,satellite-based,45.0,satellite-based,43.3,derived from pm2.5,102.5,from monitors,1.5,from monitors,0.51,1506281,274,208,307,429,218,829
+Ciudad Juárez,Mexico,31.69,-106.424,2013,10.1,satellite-based,40.4,satellite-based,62.5,derived from pm2.5,96.4,from monitors,1.4,from monitors,0.5,1523817,263,200,293,391,199,757
+Ciudad Juárez,Mexico,31.69,-106.424,2014,8.6,satellite-based,37.4,satellite-based,41.6,derived from pm2.5,96.8,from monitors,1.5,from monitors,0.35,1540722,192,146,215,355,180,688
+Ciudad Juárez,Mexico,31.69,-106.424,2015,8.2,satellite-based,38.9,satellite-based,33.6,derived from pm2.5,101.4,from monitors,1.7,from monitors,0.31,1556202,145,110,162,379,192,735
+Ciudad Juárez,Mexico,31.69,-106.424,2016,8.5,satellite-based,34.7,satellite-based,35.0,derived from pm2.5,101.2,from monitors,1.5,from monitors,0.34,1570617,184,139,205,317,161,617
+Ciudad Juárez,Mexico,31.69,-106.424,2017,9.3,satellite-based,37.7,satellite-based,34.9,derived from pm2.5,103.9,from monitors,1.5,from monitors,0.42,1584391,225,171,252,372,189,722
+Ciudad Juárez,Mexico,31.69,-106.424,2018,8.7,satellite-based,40.6,satellite-based,34.0,derived from pm2.5,108.9,from monitors,,,0.36,1597988,208,158,233,430,218,832
+Ciudad Juárez,Mexico,31.69,-106.424,2019,8.6,satellite-based,30.5,satellite-based,36.2,derived from pm2.5,104.9,from monitors,,,0.35,1611455,182,138,204,282,143,551
+Ciudad Juárez,Mexico,31.69,-106.424,2020,9.1,satellite-based,36.1,satellite-based,40.2,derived from pm2.5,105.4,from monitors,1.2,from monitors,0.4,1623031,320,243,357,500,254,971
+Ciudad Juárez,Mexico,31.69,-106.424,2021,10.1,satellite-based,39.0,satellite-based,45.8,derived from pm2.5,103.7,from monitors,,,0.5,1631790,406,309,454,616,313,1195
+Ciudad Juárez,Mexico,31.69,-106.424,2022,9.4,satellite-based,37.2,satellite-based,40.9,derived from pm2.5,102.8,from monitors,1.2,from monitors,0.43,1643362,263,200,294,470,239,912
+Ciudad Juárez,Mexico,31.69,-106.424,2023,9.3,satellite-based,39.2,satellite-based,38.8,derived from pm2.5,104.1,from monitors,1.5,from monitors,0.42,1657551,220,167,246,466,237,903
+Ciudad Juárez,Mexico,31.69,-106.424,2024,11.2,satellite-based,36.1,satellite-based,61.7,derived from pm2.5,106.8,from monitors,1.2,from monitors,0.61,1672296,366,278,409,426,216,828
+Ciudad Juárez,Mexico,31.69,-106.424,2025,14.4,satellite-based,33.8,satellite-based,92.2,derived from pm2.5,100.9,from monitors,2.7,from monitors,0.92,1684881,595,453,664,389,197,757
