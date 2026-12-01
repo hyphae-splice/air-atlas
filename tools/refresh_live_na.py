@@ -9,13 +9,19 @@ LAT0, LON0, D, NY, NX = 15.5, -129.5, 1.0, 45, 70
 MASK = bytes.fromhex("00000000ffffe000080000000fffff400020000001fffe01c2138000000ffff8077ffc000000ffe7e00af800000003ff1fc07c200000001ff87f7fee000000007fe0fdffe00000003bff80e1fe00000001dfff000ff80000000ffffc007fc00000003ffff001fe00000003fffffe07f00000000ffffffe7f800000003ffffffffc00000001fffffffff800000007ffffffffe00000003fffffffffe0000003ffffffffffc000001fffffffffff800000ffffffffffff000003fffffffffffc00001ffffffffffff00000ffffffffffffe00003ffffffffffffe8001ffffffffffffffc007ffffffffffffff801fffffffffffffffc07fffffffffffffffc1ffffffffffffffff07fffffffffffffffc1ffffffffffffffff07fffffffffffffffc7ffffffffffffffff3ffffffffffffffffdffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc")
 pts = [(i, j) for i in range(NY) for j in range(NX) if MASK[(i * NX + j) >> 3] & (128 >> ((i * NX + j) & 7))]
 def get(url, tries=4):
-    for k in range(tries):
+    """Open-Meteo's free tier allows about 5,000 location-calls an hour, and the Europe and North America
+    forecasts together use ~5,500, so a 429 means waiting for the hourly window: 5-minute waits, up to ~75 min."""
+    k = busy = 0
+    while True:
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "airatlas.cc/1.0 (https://airatlas.cc)"})
             with urllib.request.urlopen(req, timeout=300) as r: return json.loads(r.read())
         except Exception as e:
-            print("retry", k, str(e)[:120], flush=True); time.sleep(30 * (k + 1))
-    raise RuntimeError(url[:120])
+            if getattr(e, "code", None) == 429 and busy < 15:
+                busy += 1; print("rate limited, waiting 5 min", busy, flush=True); time.sleep(300); continue
+            k += 1
+            if k >= tries: raise RuntimeError(url[:120])
+            print("retry", k, str(e)[:120], flush=True); time.sleep(30 * k)
 VARS = ["us_aqi", "pm2_5", "pm10", "nitrogen_dioxide", "ozone"]
 res = {v: [] for v in VARS}; days = None
 for s in range(0, len(pts), 100):

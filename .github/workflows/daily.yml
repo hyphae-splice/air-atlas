@@ -14,7 +14,7 @@ concurrency: { group: pages, cancel-in-progress: false }
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 120   # the forecasts may wait out Open-Meteo's hourly limit
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

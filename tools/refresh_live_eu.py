@@ -8,14 +8,20 @@ LAT0, LON0, D, NY, NX = 34.375, -24.625, 0.75, 48, 94
 MASK = bytes.fromhex("000001fffffffe00000cfffc000003fffffff803f039fff000000fffffffe01fecffffc00001ff8fffff00ffffffff000007ff803ffc07fffffffc00001fff801ffc3ffffffff00001ffffc1c0f8ffffffffc00003fffb8781ffffffffff00000ffff21e1ffffffffffc00001ffff039fffffffffff000007fffe0fffffff1fe0fc00003fffff3ffffffc0007f00000ffffff3ffffffc003fc00000f8fffffffffffd83ff00000007fffffffffffffffc0000003ffffffffffffffff0000001ffffffffffffffffc000003fffffffffffffffff000007fffffffffffffffffc0000fffffffffffffffffff00003ffffffffffffffffffc0000fffffffffffffffffff00023ffffffffffffffffffc001dfffffffffffffffffff0007fffffffffffffffffffc001ffffffffffffffffffff0003fffffffffffffffffffc0000fffffffffffffffffff00180ffffffffffffffffffc00f81ffffffffffffffffff000f07fffffffffffffffffc001c3ffffffffffffffffff000707fffffffffffffffffc000007fffffffffffffffff000080fffffffffffffffffc0003fffffffffffffffffff000007f3fffffffffffffffc00001fe3fffffffffffffffffe0ffe00fffffffffffffffffffe00003ffffffffffffffffff000007fffffffffffffffff800003fffffffffffffffffc000007ffffffffffffffffe000000fffffffffffff7ffc00000007fffffffffffc020000000007ffffffffffff800000000007ffffffffffffc00000000001ffffffffff")
 pts = [(i, j) for i in range(NY) for j in range(NX) if MASK[(i * NX + j) >> 3] & (128 >> ((i * NX + j) & 7))]
 def get(url, tries=4, raw=False):
-    for k in range(tries):
+    """Open-Meteo's free tier allows about 5,000 location-calls an hour, and the Europe and North America
+    forecasts together use ~5,500, so a 429 means waiting for the hourly window: 5-minute waits, up to ~75 min."""
+    k = busy = 0
+    while True:
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "air-atlas/1.0 (https://airatlas.cc)"})
             with urllib.request.urlopen(req, timeout=300) as r:
                 b = r.read(); return b if raw else json.loads(b)
         except Exception as e:
-            print("retry", k, str(e)[:120], flush=True); time.sleep(30 * (k + 1))
-    raise RuntimeError(url[:120])
+            if getattr(e, "code", None) == 429 and busy < 15:
+                busy += 1; print("rate limited, waiting 5 min", busy, flush=True); time.sleep(300); continue
+            k += 1
+            if k >= tries: raise RuntimeError(url[:120])
+            print("retry", k, str(e)[:120], flush=True); time.sleep(30 * k)
 VARS = ["european_aqi", "pm2_5", "pm10", "nitrogen_dioxide", "ozone"]
 res = {v: [] for v in VARS}; days = None
 for s in range(0, len(pts), 100):
