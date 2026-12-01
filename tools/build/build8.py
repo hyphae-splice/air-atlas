@@ -6,12 +6,19 @@ Writes: corrected fields (/home/claude/dl/fin_corr.npz), b/, d1/, d2/ PNGs, meta
 import json, os, numpy as np
 from PIL import Image
 from scipy.ndimage import map_coordinates, zoom
-S = '/home/claude/site5'; DL = '/home/claude/dl'; F = np.load(f'{DL}/fin_ext.npz'); Y = list(range(1990, 2026)); NY, NX = 360, 700
+S = os.environ.get('BUILD_S', '/home/claude/site5'); DL = '/home/claude/dl'; F = np.load(os.environ.get('FIN_EXT', f'{DL}/fin_ext.npz')); Y = list(range(1990, 2026)); NY, NX = 360, 700
+FINE_DIR = os.environ.get('FINE_DIR', f'{DL}/fine')   # CAMS option D: FIN_EXT=dl/fin_ext_cams.npz FINE_DIR=dl/fine_cams CAMS_A=dl/cams_A.npz (cams_blend.py)
+CA = np.load(os.environ['CAMS_A']) if os.environ.get('CAMS_A') else None
 M = json.load(open(f'{S}/meta.json')); Q = {l['id']: l['q'] for l in M['layers']}
 # always start from the original (uncorrected) city values, plus 2025 from ext2025.py, so re-running never corrects twice
 P0 = {c['n']: c for c in json.load(open('/home/claude/site5_bak_v7/meta.json'))['cities']}; C25 = json.load(open(f'{DL}/city2025.json'))
 for c in M['cities']:
     for k in ('pm', 'no2', 'pm10', 'o3', 'so2'): c['v'][k] = P0[c['n']]['v'][k][:35] + [C25[c['n']][k]]
+    if CA is not None:   # the city values start from the same blended starting map (A at the city), before the correction
+        ri, ci = int(round((c['lat'] - 34.05) / 0.1)), int(round((c['lon'] + 24.95) / 0.1))
+        for k in ('no2', 'pm10', 'o3', 'so2'):
+            if f'{k}_1990' not in CA.files: continue   # pollutants left out of the blend
+            c['v'][k] = [None if v is None else v * float(CA[f'{k}_{y}'][ri, ci]) for v, y in zip(c['v'][k], Y)]
 M['years'] = Y
 for L_ in M['layers']:
     L_['years'] = Y; src = L_.get('src', [])[:35]; L_['src'] = src + [('aqi' if L_['id'] == 'aqi' else 'emep')] * (len(Y) - len(src))
@@ -72,7 +79,7 @@ def aqi(pm, no2, pm10):
     st = np.stack([np.interp(np.nan_to_num(x, nan=-1), [0] + BP[k], IX) for k, x in (('pm', pm), ('no2', no2), ('pm10', pm10))])
     bad = ~(np.isfinite(pm) & np.isfinite(no2) & np.isfinite(pm10)); out = st.max(0).astype(np.float32); out[bad] = np.nan; return out
 for y in Y: FIN[('aqi', y)] = aqi(FIN[('pm', y)], FIN[('no2', y)], FIN[('pm10', y)])
-np.savez_compressed(f'{DL}/fin_corr.npz', **{f'{k}_{y}': a.astype(np.float16) for (k, y), a in FIN.items()}, **{f'R{j}_{k}_{y}': a.astype(np.float16) for (k, y), Rs in RF.items() for j, a in enumerate(Rs)})
+np.savez_compressed(os.environ.get('FIN_CORR_OUT', f'{DL}/fin_corr.npz'), **{f'{k}_{y}': a.astype(np.float16) for (k, y), a in FIN.items()}, **{f'R{j}_{k}_{y}': a.astype(np.float16) for (k, y), Rs in RF.items() for j, a in enumerate(Rs)})
 
 # ---------- map files ----------
 def q_log(v, k):
@@ -88,7 +95,7 @@ for k in ('pm', 'no2', 'pm10', 'o3', 'so2', 'aqi'):
     for j, y in enumerate(Y): a = c2(FIN[(k, y)]); a[~mask2] = np.nan; stack[j * 180:(j + 1) * 180] = q_log(a, k)
     png(stack, f'{S}/b/{k}.png')
 def fine(k, y):
-    p = f'{DL}/fine/{k}_{y}.npy'; return np.load(p).astype(np.float32) if os.path.exists(p) else None
+    p = f'{FINE_DIR}/{k}_{y}.npy'; return np.load(p).astype(np.float32) if os.path.exists(p) else None
 def block(a, f):
     with np.errstate(all='ignore'): return np.nanmean(a.reshape(a.shape[0] // f, f, a.shape[1] // f, f), axis=(1, 3))
 rep = lambda a, f: np.repeat(np.repeat(a, f, 0), f, 1)
@@ -172,5 +179,5 @@ for k, ch in CHOSEN.items():
     print(k, json.dumps({x: VAL[k][x] for x in ('all',)}), 'unc', UNC[k], flush=True)
 M['val'] = VAL; M['unc'] = UNC; M['corr'] = {k: {str(y): info[k][y] for y in Y} for k in info}
 json.dump(M, open(f'{S}/meta.json', 'w'), separators=(',', ':'))
-json.dump({'val': VAL, 'unc': UNC, 'chosen': CHOSEN}, open('/home/claude/work/validation_v8.json', 'w'), indent=1)
+json.dump({'val': VAL, 'unc': UNC, 'chosen': CHOSEN}, open(os.environ.get('VAL_OUT', '/home/claude/work/validation_v8.json'), 'w'), indent=1)
 print('done')

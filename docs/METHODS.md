@@ -320,7 +320,19 @@ CAMS (or the blend) is the better starting map for NO₂ and PM10 near monitors,
 | SO₂ 1995–2004 / 2005–2012 | 3.46 / 2.43 | **3.08 / 2.10** |
 | PM2.5 2000–2011 / 2012–2022 | **2.11** / 1.63 | 2.19 / **1.58** (fit weaker, bias −1 point) |
 
-Bias is unchanged within about a point except where noted. So for NO₂, PM10, ozone and SO₂, the blend from the CAMS years with its mean spatial adjustment applied to every earlier year is better in every period tested, and keeps one method across the series (no step at 2013). PM2.5 keeps the satellite-based maps. **Not adopted yet: waiting for a decision.**
+Bias is unchanged within about a point except where noted. So for NO₂, PM10, ozone and SO₂, the blend from the CAMS years with its mean spatial adjustment applied to every earlier year is better in every period tested, and keeps one method across the series (no step at 2013). PM2.5 keeps the satellite-based maps.
+
+**Adopted (1 Dec 2026), for NO₂, PM10 and ozone** (`tools/build/cams_blend.py`, then `build8.py` with `FIN_EXT=dl/fin_ext_cams.npz FINE_DIR=dl/fine_cams CAMS_A=dl/cams_A.npz`, `split_base.py`, `no2_sea_mask.py`, `health1km_r.py`, `popshare.py`). The starting map is F × A: in 2013–2025 A = √(CAMS / F); before 2013, A = the cell-by-cell mean of that over 2013–2017. The same A multiplies the city values' starting point and the 1 km NO₂ maps, before the station correction (settings unchanged). A first version smoothed the carried-back A over ~20 km; at the cities that left steps of 3–7 % in 2013, so the final version uses it unsmoothed. Held-out results of the full rebuild against the old method on the same stations (block cross-validation, MAE):
+
+| | 1990–1999 | 2000–2012 | 2013–2023 | 2024–2025 |
+|---|---|---|---|---|
+| NO₂ | 5.04 → **4.60** | 4.56 → **4.12** | 4.20 → **3.81** | 3.50 → **3.26** |
+| PM10 | 5.24 → **4.87** | 4.45 → **4.05** | 3.89 → **3.12** | 3.80 → **3.16** |
+| Ozone | 7.44 → **7.19** | 5.98 → **5.56** | 6.52 → **5.65** | 5.85 → **4.91** |
+
+Before 2013 every station is independent of CAMS; from 2013 CAMS has assimilated many of them, so those columns flatter it (the independent-station test above is the fair one there). Bias moves by at most two points (PM10 2000–2012: −2.9 % → −4.8 %). The change from 2012 to 2013 in the city averages is the same as before (NO₂ −3.4 % vs −3.9 %, PM10 −8.1 % vs −8.6 %, ozone −0.9 % vs −1.2 %): the blend shifts levels steadily (88-city PM10 about 13 % lower in every year, ozone about 3 % higher, NO₂ within 1–2 % until 2020 and up to 6 % higher in 2024–25) and leaves the trends as they were. Estimated early deaths linked to NO₂ change by −6 % to +3 % (2019: 107,100 → 100,900); PM2.5 results do not change.
+
+**SO₂ left out.** In the full rebuild the SO₂ blend lowered the error (2000–2012: 2.67 → 2.35) but pushed the bias the wrong way in both halves (1990s +10 % → +15 %, from 2013 −13 % → −21 %) and put a step into 2016, when CAMS SO₂ starts; for a trend map that is the worse trade. SO₂ keeps the old starting map.
 
 ## 20. City pages, translations, photos (1 Dec 2026)
 - **City pages** add a PM2.5 map snapshot around the city (latest year, the page's own layer and colours, Natural Earth 1:10m coast, lakes and borders; `tools/city_maps.py`, rerun when the maps change) and the country's emissions by sector for the latest CEDS year.

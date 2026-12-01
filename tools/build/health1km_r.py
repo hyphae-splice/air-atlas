@@ -23,7 +23,7 @@ def Rfine(k, y):
     return up(Rs[0], 20) if len(Rs) == 1 else (1 - U001) * up(Rs[0], 20) + U001 * up(Rs[1], 20)
 FIRST = {'pm': 1998, 'no2': 2005}
 def fine_corr(k, y):
-    p = f'{DL}/fine/{k}_{y}.npy'
+    p = f"{os.environ.get('FINE_DIR', DL + '/fine')}/{k}_{y}.npy"
     if os.path.exists(p): return np.nan_to_num(np.load(p).astype(np.float32) * np.exp(Rfine(k, y)), nan=0.0)
     y0 = FIRST[k]; base = fine_corr(k, y0)  # earlier years: first satellite year's 1 km pattern x corrected 0.1 deg change
     with np.errstate(all='ignore'): ch = np.nan_to_num(C[f'{k}_{y}'].astype(np.float32) / C[f'{k}_{y0}'].astype(np.float32), nan=1.0, posinf=1.0)
