@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <link rel="preload" href="meta.json" as="fetch" crossorigin>
 <link rel="preload" href="borders.topo.json" as="fetch" crossorigin>
-<script>(()=>{const h=location.hash.slice(1).toLowerCase().split('~')[0].split('-');let k=h[0]||'pm';if(k==='aqi')k='pm';const y=/^\d{4}$/.test(h[1]||'')?h[1]:'2025';/* latest year on the page */if(/^(pm|no2|pm10|o3|so2)$/.test(k)){const l=document.createElement('link');l.rel='preload';l.as='fetch';l.crossOrigin='anonymous';l.href='b/'+k+'/'+y+'.png';document.head.appendChild(l)}})()</script>
+<script>(()=>{if(/[?&]embed/.test(location.search))document.documentElement.classList.add('embed');const h=location.hash.slice(1).toLowerCase().split('~')[0].split('-');let k=h[0]||'pm';if(k==='aqi')k='pm';const y=/^\d{4}$/.test(h[1]||'')?h[1]:'2025';/* latest year on the page */if(/^(pm|no2|pm10|o3|so2)$/.test(k)){const l=document.createElement('link');l.rel='preload';l.as='fetch';l.crossOrigin='anonymous';l.href='b/'+k+'/'+y+'.png';document.head.appendChild(l)}})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--r:head--><title>North America’s air since 1990 · Air Atlas</title>
 <meta name="description" content="Interactive map of air pollution in the US, Canada and Mexico, 1990–2025: PM2.5, NO₂, PM10, ozone and SO₂, from satellites and 6,000+ monitoring stations.">
@@ -200,7 +200,7 @@ a{color:inherit;text-underline-offset:3px}
 .hbars .sk{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.2em;gap:8px;padding:5px 0}.hbars .sk i{height:12px;border-radius:2px;background:var(--rule);opacity:.6}
 .hbars .sk:nth-child(2n) i:nth-child(2){width:80%}.hbars .sk:nth-child(3n) i:nth-child(2){width:60%}.hbars .sk:nth-child(4n) i:nth-child(2){width:45%}
 @media(min-width:1061px){.mapbox{height:clamp(420px,calc(100vh - 150px),1000px)}}
-</style>
+html.embed body{overflow:hidden}html.embed #sitebar,html.embed .band:not(#explore),html.embed footer,html.embed .sitebar,html.embed #mast,html.embed .skip,html.embed #reads,html.embed .ctrl,html.embed .side,html.embed .main>div>:not(.mapbox){display:none!important}html.embed #explore{padding:0}html.embed #explore>.wrap{max-width:none}html.embed .main{display:block}html.embed .mapbox{height:100vh!important;height:100svh!important;min-height:0;border-radius:0;touch-action:pan-x pan-y}.embhint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45);color:#fff;font-size:15px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30;text-align:center;padding:0 20px}.embhint.on{opacity:1}.embfull{position:absolute;right:62px;top:12px;z-index:25;background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:999px;padding:5px 12px;font-size:13px;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.15)}</style>
 <script>
 document.querySelectorAll('link[media=print]').forEach(l=>{if(l.sheet)l.media='all';else l.addEventListener('load',()=>l.media='all')});new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <style>.zoom .bgb{display:grid;place-items:center;margin-top:4px}.zoom .bgb .lt{fill:currentColor;fill-opacity:.18}.zoom .bgb[data-bg=std] .lt{fill-opacity:.85}.zoom button:focus-visible{outline:2px solid #ff4f00;outline-offset:1px}</style>
@@ -357,6 +357,7 @@ const IND={
 const ORDER=['pm','no2','pm10','o3','so2','live'];
 const SRCL={sat:'Satellite-based estimate',emep:'Model estimate (EMEP, calibrated)'};const srcLabel=(t,y)=>!RG.src&&y>2024&&(ind==='pm'||ind==='no2')?'Model + 2024 satellite pattern, station-corrected':SRCL[t];
 const POLN={pm:'PM2.5',pm10:'PM10',no2:'NO₂'};
+const EMBED=document.documentElement.classList.contains('embed');   /* ?embed: the map alone, for city pages */
 let M,LIVE=null,BASE={},D1={},D2={},ST={},land,border,proj,zoomT=d3.zoomIdentity,ind='pm',frame=2025,tween=null,sel=null,lut={},playing=false,raf=0,ready=false;
 const cv=$('map'),MCTX=cv.getContext('2d'),box=$('mapbox'),tip=$('tip');let ctx=MCTX;
 /* low-res copy of the whole map at zoom 1, shown behind the map only while dragging, so edges never go blank */
@@ -607,7 +608,7 @@ function backFor(y){if(y==null||!TL.look)return null;const tier=playing?0:1,c=TL
  if(zoomT.k>=2.2&&!playing&&M.tlx){const dy=nearestOf(M.tlx.years,y),b=viewBox();if(b){for(const t of M.tlx.tiles){const [r,cc]=t.split('_').map(Number),x0=RG.tl0[0]+10*cc,y1=RG.tl0[1]-10*r;if(x0>b[1]||x0+10<b[0]||y1-10>b[3]||y1<b[2])continue;
    const ti=tileImg(`tlx/${dy}/${t}.${M.tlx.ext||'webp'}`);if(ti){warp(g,ti,{x0,x1:x0+10,y0:y1-10,y1,sx:0,sy:0,sw:ti.naturalWidth,sh:ti.naturalHeight});shown=dy}else done=false}}}
  if(zoomT.k>=8&&!playing&&M.tlc){const b=viewBox();if(b)for(const k in M.tlc.cities){const q=M.tlc.cities[k];if(q.lon0>b[1]||q.lon1<b[0]||q.lat0>b[3]||q.lat1<b[2])continue;
-   const cy=nearestOf(M.tlc.years||[M.tlc.year],y);let u=cy===M.tlc.year?`tlc/${q.f}`:`${IMG}tlc/${cy}/${k}.avif`,uy=cy;if(IMG&&TL.tile.get(u)?.err)u=`tlc/${cy}/${k}.avif`;if(TL.tile.get(u)?.err){u=`tlc/${q.f}`;uy=M.tlc.year}
+   const cy=IMG?nearestOf(M.tlc.years||[M.tlc.year],y):M.tlc.year;   /* the yearly windows live only on the photo host; the 2022 ones ship with the site */let u=cy===M.tlc.year?`tlc/${q.f}`:`${IMG}tlc/${cy}/${k}.avif`,uy=cy;if(IMG&&TL.tile.get(u)?.err)u=`tlc/${cy}/${k}.avif`;if(TL.tile.get(u)?.err){u=`tlc/${q.f}`;uy=M.tlc.year}
    const ti=tileImg(u);if(ti){warp(g,ti,{x0:q.lon0,x1:q.lon1,y0:q.lat0,y1:q.lat1,sx:q.ox,sy:q.oy,sw:q.nx,sh:q.ny});shown=uy}else done=false}}
  if(zoomT.k>=8&&!playing&&M.tlw&&M.tlw.years.length&&IMG){const b=viewBox();if(b){const cy0=nearestOf(M.tlw.years,y),cyC=M.tlw.cy?nearestOf(M.tlw.cy,y):cy0;M.tlw.w.forEach((q,k)=>{if(q[2]>b[1]||q[3]<b[0]||q[0]>b[3]||q[1]<b[2])return;
    const cy=k<(M.tlw.nc||0)?cyC:cy0,u=`${IMG}${RG.imgp||''}tlw/${cy}/${k}.avif`   /* city windows (k < nc) can have every year */,ti=tileImg(u);if(ti){warp(g,ti,{x0:q[2],x1:q[3],y0:q[0],y1:q[1],sx:0,sy:0,sw:834,sh:834});shown=cy}else if(!TL.tile.get(u)?.err)done=false})}}
@@ -869,7 +870,7 @@ async function init(){
  $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setInd(b.dataset.k)});
  aqiTable();
  const hs=readHash();sel=(hs&&hs.c)||M.cities.find(c=>c.n===(RG.city||'London'))||M.cities[0];
- const zb=d3.zoom().scaleExtent([1,400]).filter(e=>(!e.ctrlKey||e.type==='wheel')&&!e.button&&(e.target===cv||e.target===box)).on('start',e=>{const t=e.sourceEvent&&e.sourceEvent.type;if(t){stopGlide();VS.length=0;VS.k=zoomT.k}if(t==='mousedown'||t==='touchstart'||t==='pointerdown')dragging=true}).on('zoom',e=>{zoomT=e.transform;gesturing=true;lblPreconnect();const se=e.sourceEvent;if(se&&/move/.test(se.type)){VS.push([performance.now(),zoomT.x,zoomT.y,zoomT.k]);if(VS.length>6)VS.shift()}underT();const s=zoomT.k/rz.k;cv.style.transformOrigin='0 0';cv.style.transform=`translate(${zoomT.x-s*rz.x}px,${zoomT.y-s*rz.y}px) scale(${s})`;tip.style.display='none';
+ const zb=d3.zoom().scaleExtent([1,400]).filter(e=>(!e.ctrlKey||e.type==='wheel')&&!e.button&&(e.target===cv||e.target===box)&&(!EMBED||(e.type==='wheel'?e.ctrlKey||e.metaKey:!(e.type==='touchstart'&&e.touches.length<2)))).on('start',e=>{const t=e.sourceEvent&&e.sourceEvent.type;if(t){stopGlide();VS.length=0;VS.k=zoomT.k}if(t==='mousedown'||t==='touchstart'||t==='pointerdown')dragging=true}).on('zoom',e=>{zoomT=e.transform;gesturing=true;lblPreconnect();const se=e.sourceEvent;if(se&&/move/.test(se.type)){VS.push([performance.now(),zoomT.x,zoomT.y,zoomT.k]);if(VS.length>6)VS.shift()}underT();const s=zoomT.k/rz.k;cv.style.transformOrigin='0 0';cv.style.transform=`translate(${zoomT.x-s*rz.x}px,${zoomT.y-s*rz.y}px) scale(${s})`;tip.style.display='none';
   clearTimeout(zb._t);if(!dragging&&!GL)zb._t=setTimeout(settle,e.sourceEvent&&e.sourceEvent.type==='wheel'?160:60)}).on('end',e=>{dragging=false;clearTimeout(zb._t);if(GL)return;if(e.sourceEvent&&startGlide())return;zb._t=setTimeout(settle,30)});
  /* glide: after a quick drag the map keeps moving and eases to a stop (about 1/3 s), as on phones */
  let GL=0;const VS=[];const RM=matchMedia('(prefers-reduced-motion: reduce)');
@@ -933,9 +934,21 @@ async function init(){
  const cf=HASHFLAGS.find(f=>f.startsWith('cmp='));if(cf&&framesOf(ind).includes(+cf.slice(4)))setCmp(+cf.slice(4));
  const vf=HASHFLAGS.find(f=>f.startsWith('v='));if(vf){const [a,b,c]=vf.slice(2).split(',').map(Number);if([a,b,c].every(isFinite))viewTo(a,b,Math.max(1,Math.min(400,c)))}
  const idle=(f,t)=>window.requestIdleCallback?requestIdleCallback(f,{timeout:t}):setTimeout(f,t);
- if(FEAT.live){idle(()=>loadOfficial(),4000);idle(()=>loadLive().then(()=>{if(ind!=='live')readouts()}).catch(()=>{}),6000)}
+ if(EMBED)embedSetup(vf);
+ if(FEAT.live&&!EMBED){idle(()=>loadOfficial(),4000);idle(()=>loadLive().then(()=>{if(ind!=='live')readouts()}).catch(()=>{}),6000)}
  const hsec=FEAT.health?$('health'):null;if(!FEAT.health){const h=$('health');if(h)h.hidden=true}if(!hsec){}else if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();loadHealth()}},{rootMargin:'800px 0px'});io.observe(hsec)}else idle(()=>loadHealth(),5000);
 }
+function embedSetup(vf){
+ /* frame the chosen city: ~km= is the distance across the shorter side of the box (the map projection may not exist yet) */
+ const frame0=()=>{if(typeof proj!=='function'||!W||!H)return requestAnimationFrame(frame0);const km=+((HASHFLAGS.find(f=>f.startsWith('km='))||'km=20').slice(3))||20,q0=proj([sel.lon,sel.lat]),q1=proj([sel.lon,sel.lat+km/111]);
+  if(q0&&q1)viewTo(sel.lat,sel.lon,Math.max(1,Math.min(400,Math.min(W,H)/Math.hypot(q1[0]-q0[0],q1[1]-q0[1]))))};
+ if(!vf&&sel)frame0();
+ const hint=document.createElement('div');hint.className='embhint';hint.setAttribute('aria-hidden','true');box.appendChild(hint);let ht=0;
+ const show=t=>{hint.textContent=t;hint.classList.add('on');clearTimeout(ht);ht=setTimeout(()=>hint.classList.remove('on'),1200)};
+ box.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)show(/Mac|iPhone|iPad/.test(navigator.platform)?'Use ⌘ + scroll to zoom the map':'Use Ctrl + scroll to zoom the map')},{passive:true});
+ box.addEventListener('touchmove',e=>{if(e.touches.length===1)show('Use two fingers to move the map')},{passive:true});
+ const a=document.createElement('a');a.className='embfull';a.target='_top';a.textContent='Open the full map ↗';box.appendChild(a);
+ const upd=()=>a.href=location.pathname+location.hash;upd();addEventListener('hashchange',upd);setInterval(upd,1500)}
 if(/[?&]debug/.test(location.search))window.__dbg={zk:()=>zoomT.k,stdata:k=>ST[k],lbl:()=>({loads:LBL.loads,fails:LBL.fails,size:LBL.tile.size,key:LBL.key!==""}),lblCost:n=>{const t=performance.now();for(let i=0;i<n;i++){LBL.key="";labelsLayer()}return (performance.now()-t)/n},look:()=>TL.look.w+"x"+TL.look.h,st:()=>({gesturing,lid:TL.lid,under:UNDER,ready,look:!!look,k:zoomT.k,playing,miss:TL.miss||0,tf:cv.style.transform,ind,frame}),buildLook,draw,play,setFrame,pols:()=>POLS,openPol,fires:()=>({FIREY,FIREH,FIREN})};
 init().catch(err=>showLoad('Could not load the data files: '+err.message));
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

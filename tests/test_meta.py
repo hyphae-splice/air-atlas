@@ -1,5 +1,5 @@
 """Static checks on each region's meta.json against the files on disk (no browser needed).
-Catches a build step quietly overwriting a list, as happened to Europe's 1 km photo years (29 Nov - 1 Dec 2026).
+Catches a build step quietly overwriting a list, as happened to Europe's 1 km photo years and city photos (29 Nov - 2 Dec 2026).
 python3 tests/test_meta.py [site]"""
 import json, os, sys
 S = sys.argv[1] if len(sys.argv) > 1 else 'site'
@@ -17,6 +17,10 @@ for reg in ('europe', 'north-america'):
         chk(t['years'] == on_disk, f'{reg}: 1 km photo years in meta {t["years"][:3]}… match the folders {on_disk[:3]}…')
         ext = t.get('ext', 'webp')
         chk(all(os.path.exists(os.path.join(base, 'tlx', str(y), f'{x}.{ext}')) for y in t['years'] for x in t['tiles']), f'{reg}: every 1 km photo tile exists')
+    c = m.get('tlc')
+    if c:
+        chk(all(os.path.exists(os.path.join(base, 'tlc', q['f'])) for q in c['cities'].values()), f'{reg}: every 2022 city photo exists')
+        chk(len(c.get('years', [])) >= 30, f'{reg}: city photos list their years ({len(c.get("years", []))})')
     if 'd3' in m:
         chk(all(os.path.exists(os.path.join(base, 'd3', f'no2_{c["a"]}.png')) for c in m['d3']['cities'].values()), f'{reg}: street-level atlases exist')
         chk(len(os.listdir(os.path.join(base, 'sm'))) == len(m['d3']['cities']), f'{reg}: one street-level city picture per city')

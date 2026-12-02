@@ -4,7 +4,7 @@ import json, os, re, sys, urllib.request, xml.dom.minidom
 S = os.path.join(os.path.dirname(__file__), '..', 'site'); R = []
 def check(name, ok): R.append((name, ok)); print(("PASS " if ok else "FAIL ") + name)
 rd = open(f'{S}/_redirects').read()
-check("_redirects sends / to /europe/ with a real HTTP redirect", re.search(r'^/\s+/europe/\s+30[12]\s*$', rd, re.M) is not None)
+check("no fixed redirect for /: the root page picks the region by time zone (1 Dec 2026)", re.search(r'^/\s+\S+\s+30[12]\s*$', rd, re.M) is None and 'Intl.DateTimeFormat' in open(f'{S}/index.html').read())
 nf = open(f'{S}/404.html', encoding='utf8').read()
 check("404 page explains the error and links to the map, llms.txt and the sitemap", 'Page not found' in nf and all(x in nf for x in ('/europe/', '/llms.txt', '/sitemap.xml')))
 rb = open(f'{S}/robots.txt').read()
