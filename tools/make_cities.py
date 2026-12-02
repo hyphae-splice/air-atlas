@@ -167,7 +167,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:2px 0;curs
 th button:hover,th button:focus-visible{color:var(--ink)}th button::after{content:'↕';opacity:.35;font-size:.9em}
 th[aria-sort=ascending] button::after{content:'↑';opacity:1;color:var(--ptr)}th[aria-sort=descending] button::after{content:'↓';opacity:1;color:var(--ptr)}
 th[aria-sort] button{color:var(--ink)}details summary{cursor:pointer}.nod{color:var(--mute);font-size:14px}
-footer{max-width:calc(1440px + 2 * max(3vw,14px));margin:0 auto;padding:20px max(3vw,14px) 40px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--mute)}.sm{margin:0 0 8px}.sm img{display:block;width:100%;max-width:560px;height:auto;border-radius:8px;border:1px solid var(--rule)}.sm figcaption{max-width:560px;font-size:13px;color:var(--mute);margin-top:6px}.sm .key{height:8px;border-radius:4px}.sm .ticks{position:relative;height:16px;font-size:11px;margin-bottom:4px}.sm .ticks span{position:absolute;transform:translateX(-50%)}.sm .ticks span:first-child{transform:none}.sm .ticks span:last-child{transform:translateX(-100%)}.xpgo{position:relative;display:block;max-width:560px;border-radius:8px;text-decoration:none}.xpgo img{transition:filter .2s}.xpgo:hover img,.xpgo:focus-visible img{filter:brightness(.88)}.xpgo:focus-visible{outline:2px solid var(--ptr);outline-offset:3px}.xpl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--ink);color:var(--bg);border-radius:999px;padding:9px 16px;font-size:15px;font-weight:500;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.25)}.sm.live{display:block}.sm.live figcaption{max-width:75ch}.sm .xpz,.sm.live .xph,.sm.live .key,.sm.live .ticks{display:none}.sm.live .xpz{display:inline}.xpf{display:block;width:100%;height:clamp(420px,72vh,780px);border:1px solid var(--rule);border-radius:8px;background:var(--panel)}
+footer{max-width:calc(1440px + 2 * max(3vw,14px));margin:0 auto;padding:20px max(3vw,14px) 40px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--mute)}.sm{margin:0 0 8px}.sm img{display:block;width:100%;max-width:560px;height:auto;border-radius:8px;border:1px solid var(--rule)}.sm figcaption{max-width:560px;font-size:13px;color:var(--mute);margin-top:6px}.sm .key{height:8px;border-radius:4px}.sm .ticks{position:relative;height:16px;font-size:11px;margin-bottom:4px}.sm .ticks span{position:absolute;transform:translateX(-50%)}.sm .ticks span:first-child{transform:none}.sm .ticks span:last-child{transform:translateX(-100%)}.sm.live{display:block}.smd{max-width:75ch;margin-top:8px;font-size:13.5px;color:var(--mute)}.smd summary{cursor:pointer;color:var(--ink);font-weight:500;list-style:none;display:inline-flex;align-items:center;gap:8px;padding:2px 0}.smd summary::-webkit-details-marker{display:none}.smd summary::after{content:'';width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}.smd[open] summary::after{transform:translateY(2px) rotate(-135deg)}.smd summary:focus-visible{outline:2px solid var(--ptr);outline-offset:3px;border-radius:4px}.smd p{margin:6px 0 0}.xpf{display:block;width:100%;height:clamp(420px,72vh,780px);border:1px solid var(--rule);border-radius:8px;background:var(--panel)}
 @media(min-width:900px){.sm{display:grid;grid-template-columns:minmax(0,560px) minmax(0,46ch);gap:24px;align-items:end}.sm figcaption{margin:0}}@media(max-width:600px){.sbw{gap:8px;height:46px}.logo{font-size:15px}}@media(max-width:360px){.sitebar{padding:0 10px}}"""
 
 
@@ -304,7 +304,7 @@ def build(region):
 {street_html(base, s, cname, meta, i, rg, last)}<h2>Every pollutant since {years[0]}</h2><div class="grid">{''.join(cards)}</div>
 <p class="note">{' '.join(notes)} Values are for the area around the city centre, from the same station-corrected maps as the main page. Green dashed line: WHO 2021 guideline.{" Grey dotted line: US national standard (annual)." if R["std"] else ""}</p>
 {local_html(base, s, cname)}<h2>Year by year</h2><details><summary>Show all {len(years)} years</summary><div class="tw"><table><thead><tr><th>Year</th>{th}</tr></thead><tbody>{''.join(trs)}</tbody></table></div></details>
-<p class="note">µg/m³. Ozone is the summer peak-season mean of the daily 8-hour maximum. Life expectancy lost: 0.098 years per µg/m³ of PM2.5 above 5 (Air Quality Life Index, Ebenstein et al. 2017).</p><script src="../explore.js" defer></script>"""
+<p class="note">µg/m³. Ozone is the summer peak-season mean of the daily 8-hour maximum. Life expectancy lost: 0.098 years per µg/m³ of PM2.5 above 5 (Air Quality Life Index, Ebenstein et al. 2017).</p>"""
         desc = f'Air pollution in {cname}, {country}, every year {years[0]}–{last}: PM2.5, NO₂, PM10, ozone and SO₂ against WHO guidelines, life expectancy lost, free CSV.'
         ld = ld_dataset(f'Air quality in {cname}, {years[0]}–{last}', desc, canon, f'{ORIGIN}{rel}data/cities/{s}.csv', (cname, c['lat'], c['lon']))
         crumbs = f'<a href="../../">{esc(R["name"])}</a> › <a href="../">Cities</a> › {esc(cname)}'
@@ -332,18 +332,11 @@ def build(region):
     ld = ld_dataset(f'Air quality in {n} {R["name"]} cities, {years[0]}–{last}', desc, canon, f'{ORIGIN}{rel}data/cities.csv')
     crumbs = f'<a href="../">{esc(R["name"])}</a> › Cities'
     open(os.path.join(base, 'cities', 'sort.js'), 'w', encoding='utf8').write(SORT_JS)
-    open(os.path.join(base, 'cities', 'explore.js'), 'w', encoding='utf8').write(EXPLORE_JS)
     body += '<script src="sort.js" defer></script>'
     open(os.path.join(base, 'cities', 'index.html'), 'w', encoding='utf8').write(page(f'{R["name"]} cities: air quality since {years[0]} · Air Atlas', desc, canon, body, R['index'], crumbs, 1, ld))
     print(f'{region}: {n} city pages, {n} city CSVs, cities.csv ({os.path.getsize(os.path.join(base, "data/cities.csv")) // 1024} kB)')
     return [f'{ORIGIN}{rel}cities/'] + [f'{ORIGIN}{rel}cities/{s}/' for s in slugs] if R['index'] else []
 
-
-EXPLORE_JS = """/* city pages: the poster link becomes the embedded map in place (the region page with ?embed) */
-document.querySelectorAll('.xpgo').forEach(a=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();
- const f=document.createElement('iframe');f.className='xpf';f.src=a.dataset.src;f.title=a.dataset.title;f.allow='fullscreen';
- const fig=a.closest('figure');a.replaceWith(f);if(fig)fig.classList.add('live');f.focus()}));
-"""
 
 SORT_JS = r"""/* Sortable tables: turns each column heading into a button. Numbers sort by the cell's data-v; empty values go last. */
 document.querySelectorAll('table.sortable').forEach(t => {
@@ -373,35 +366,30 @@ document.querySelectorAll('table.sortable').forEach(t => {
 NO2_STOPS = [(0, '#1f7a55'), (10, '#5dbb6c'), (20, '#f6b93b'), (30, '#ec6b33'), (40, '#c92f3f'), (60, '#8c2b7c')]
 
 
-def explore_link(href, title, img, label):
-    """a link to the full map that explore.js turns into the embedded map (?embed) in place; without JavaScript it opens the map"""
-    return (f'<a class="xpgo" href="{href}" data-src="{href.replace("#", "?embed#", 1)}" data-title="{esc(title)}">{img}'
-            f'<span class="xpl" aria-hidden="true">{label} <span>▸</span></span></a>')
+def map_frame(href, title):
+    """the region map embedded in the page (?embed), framed on the city"""
+    return f'<iframe class="xpf" src="{href.replace("#", "?embed#", 1)}" title="{esc(title)}" loading="lazy" allow="fullscreen"></iframe>'
+
+
+def about(text):
+    return f'<details class="smd"><summary>About this map</summary><p>{text}</p></details>'
+
+
+ZOOM_HELP = 'Zoom with the + and − buttons, Ctrl or ⌘ + scroll, or two fingers.'
 
 
 def street_html(base, s, cname, meta=None, i=None, rg=None, last=None):
-    """the 100 m street-level NO2 estimate over the city's satellite photo (tools/street_maps.py), with a colour key; the picture opens
-    the interactive map at street level. Cities without street-level data get the interactive map behind their 2022 satellite photo."""
+    """the interactive map at the top of each city page: Europe's cities open on the 100 m street-level NO2 estimate,
+    others on their latest NO2 year at 1 km; what the map shows is in a closed "About this map" below it"""
     if not os.path.exists(os.path.join(base, 'sm', f'{s}.webp')):
         if i is None: return ''
-        img = (f'<img src="https://img.airatlas.cc/{(rg or {}).get("imgp", "")}tlw/2022/{i}.avif" width="560" height="560" loading="lazy" '
-               f'alt="Satellite photo of {esc(cname)}, 2022.">')
-        return (f'<h2>Explore the map</h2><figure class="sm xp">'
-                + explore_link(f'../../#no2-{last}-{s}~km=40', f'Interactive air quality map of {esc(cname)}', img, f'Explore {esc(cname)}')
-                + f'<figcaption>NO₂ in {last} at 1 km; every pollutant and year is on the full map.<span class="xph"> Select the photo to explore {esc(cname)} on the interactive map.</span>'
-                  f'<span class="xpz"> Zoom with the + and − buttons, Ctrl or ⌘ + scroll, or two fingers; zoom in for sharp satellite photos.</span></figcaption></figure>')
+        return (f'<h2>Explore the map</h2><figure class="sm xp live">' + map_frame(f'../../#no2-{last}-{s}~km=40', f'Interactive air quality map of {cname}')
+                + about(f'NO₂ in {last} at 1 km; every pollutant and year is on the full map. Zoom in for sharp satellite photos. {ZOOM_HELP}') + '</figure>')
     d3y = (meta or {}).get('d3', {}).get('year', 2024)
-    grad = ','.join(f'{c} {v / 60 * 100:.1f}%' for v, c in NO2_STOPS)
-    ticks = ''.join(f'<span style="left:{v / 60 * 100:.1f}%">{v}{"+" if v == 60 else ""}</span>' for v, _ in NO2_STOPS)
-    img = (f'<img src="../../sm/{s}.webp" width="560" height="560" loading="lazy" '
-           f'alt="Map of estimated NO₂ in {d3y} across central {esc(cname)} at 100 m: main roads show the highest levels.">')
-    return (f'<h2>NO₂ street by street</h2><figure class="sm xp">'
-            + explore_link(f'../../#no2-{d3y}-{s}~km=20', f'Interactive street-level NO₂ map of {esc(cname)}', img, 'Explore the streets')
-            + f'<figcaption>'
-            f'<div class="key" style="background:linear-gradient(90deg,{grad})"></div><div class="ticks">{ticks}</div>'
-            f'Estimated NO₂ in 2024, µg/m³, at 100 m across a 28 km square around the centre (WHO guideline: 10). '
-            f'A model of roads, buildings, green space and satellite NO₂, checked against monitors of every type: typical error about 7 µg/m³, '
-            f'and it reads low right beside the busiest roads. Background: 2022 satellite photo.<span class="xph"> Select the picture to explore the streets on the interactive map.</span><span class="xpz"> Zoom with the + and − buttons, Ctrl or ⌘ + scroll, or two fingers.</span></figcaption></figure>')
+    return (f'<h2>NO₂ street by street</h2><figure class="sm xp live">' + map_frame(f'../../#no2-{d3y}-{s}~km=20', f'Interactive street-level NO₂ map of {cname}')
+            + about(f'Estimated NO₂ in {d3y}, µg/m³, at 100 m across a 28 km square around the centre (WHO guideline: 10). '
+                    f'A model of roads, buildings, green space and satellite NO₂, checked against monitors of every type: typical error about 7 µg/m³, '
+                    f'and it reads low right beside the busiest roads. Background: satellite photo of the year. {ZOOM_HELP}') + '</figure>')
 
 
 def local_html(base, s, cname):

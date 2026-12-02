@@ -69,7 +69,7 @@ I_BG = ICON.format(l='background', p='<path d="M12 3.4 21 7.6 12 11.8 3 7.6Z"/><
 I_SH = ICON.format(l='share', p='<path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>')
 
 HOWTO = f'''<details class="howto" id="howto">
-  <summary><h2>How to read this map</h2></summary>
+  <summary><h2>How to read the map</h2></summary>
   <div class="cols c4">
    <p><b>Colours</b> show the yearly average: green meets the WHO guideline, then yellow, orange, red and purple as pollution rises. <b>Squares</b> are monitoring stations (US EPA, Environment Canada, Mexico's national network from 2016 and Mexico City's own from 1988) and <b>dots</b> are 80 large metro areas. Hover or tap anywhere to see the value.</p>
    <p><b>Detail</b>: the map is drawn in 10 km squares. Ozone and SO₂ come from monitors alone, so they are left blank more than 250 km from the nearest monitor, which leaves most of Mexico and the far north empty for those two. Canadian ozone monitors are included from 2005; before that, only areas near US monitors have ozone colour.</p>
