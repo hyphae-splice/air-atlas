@@ -529,42 +529,6 @@
  "north-america.lic": "Satellite PM2.5 and NO₂: Atmospheric Composition Analysis Group, Washington University in St. Louis (PM2.5 CC BY 4.0). PM2.5 1990–1997: Meng et al. 2019, CC BY 4.0. US monitor data: US Environmental Protection Agency, Air Quality System (public domain). Canadian monitor data: Environment and Climate Change Canada, National Air Pollution Surveillance programme, Open Government Licence – Canada. Population: GHSL (European Commission, JRC), CC BY 4.0. Contains modified Copernicus Atmosphere Monitoring Service information 2025 (used to test the ozone and SO₂ maps). Map and labels © <a href=\"https://carto.com/attributions\">CARTO</a>, © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors (ODbL). Natural Earth: public domain. Place search: Photon by komoot, data © OpenStreetMap contributors (ODbL). Emissions: Community Emissions Data System (CEDS v2024_07_08, Hoesly et al.), CC BY 4.0. Fire data: NASA FIRMS (VIIRS active fires) and MODIS MCD64A1 burned area (NASA LP DAAC), NASA open data. Canadian monitor data 1990–2004 are annual means computed from NAPS hourly files (stations with at least 75 % of hours). Mexico City monitor data 1988–2025: Secretaría del Medio Ambiente de la Ciudad de México (SEDEMA), Sistema de Monitoreo Atmosférico, RAMA network; annual means computed from the hourly files (at least 75 % of hours).",
  "north-america.__pol": [
   {
-   "id": "cdmx91",
-   "y": 1991,
-   "m": 3,
-   "t": "Mexico City shuts its refinery and fits catalytic converters",
-   "where": "Mexico City",
-   "pol": [
-    "so2",
-    "no2",
-    "pm10"
-   ],
-   "at": [
-    19.43,
-    -99.13,
-    9
-   ],
-   "what": "Under its first clean-air programme (PICCA), Mexico City closed the 18 de Marzo oil refinery in March 1991, required catalytic converters on new cars from the 1991 models and began removing lead and sulphur from fuels.",
-   "found": "In the decade after 1990, airborne lead in Mexico City fell 90% and sulphur dioxide 70%.",
-   "src": [
-    "Harvard Gazette, 2014 (Mexico City–Harvard Alliance for Air Quality and Health)",
-    "https://news.harvard.edu/gazette/story/2014/10/coming-up-for-air/"
-   ],
-   "where_m": "in Mexico City",
-   "x": {
-    "n": 7,
-    "b": 148.8,
-    "a": 41.9,
-    "pct": -72,
-    "pol": "so2",
-    "b0": 1988,
-    "b1": 1990,
-    "a0": 1996,
-    "a1": 1998,
-    "where": "in Mexico City"
-   }
-  },
-  {
    "id": "arp",
    "y": 1995,
    "m": 1,

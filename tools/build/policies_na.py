@@ -72,15 +72,8 @@ PORTS = [(49.29, -123.11, 25), (47.60, -122.34, 25), (33.75, -118.22, 25), (37.8
          (32.78, -79.93, 25), (39.90, -75.15, 25), (44.65, -63.57, 25), (45.27, -66.06, 25), (46.81, -71.20, 25)]
 ONTARIO = [(41.6, 47.0, -84.0, -74.4)]
 GREAT_LAKES_US = [(39.5, 45.5, -85.5, -73.5)]
-CDMX = [(19.43, -99.13, 40)]
 
 P = [
- dict(id='cdmx91', y=1991, m=3, t='Mexico City shuts its refinery and fits catalytic converters', where='Mexico City',
-      pol=['so2', 'no2', 'pm10'], at=[19.43, -99.13, 9],
-      what='Under its first clean-air programme (PICCA), Mexico City closed the 18 de Marzo oil refinery in March 1991, required catalytic converters on new cars from the 1991 models and began removing lead and sulphur from fuels.',
-      found='In the decade after 1990, airborne lead in Mexico City fell 90% and sulphur dioxide 70%.',
-      src=['Harvard Gazette, 2014 (Mexico City–Harvard Alliance for Air Quality and Health)', 'https://news.harvard.edu/gazette/story/2014/10/coming-up-for-air/'],
-      meas=dict(pol='so2', f=sel(CDMX), b=yrs(1988, 1990), a=yrs(1996, 1998)), where_m='in Mexico City'),
  dict(id='arp', y=1995, m=1, t='Acid Rain Program caps power-plant sulphur', where='United States', pol=['so2'], at=[39.0, -84.0, 2.2],
       what='The 1990 Clean Air Act Amendments created a national cap-and-trade programme for sulphur dioxide from power plants. Its first phase, covering the largest coal plants, began in January 1995.',
       found='Regional average SO₂ concentrations in the eastern US fell 95% from 1989–91 to 2020–22. The first year alone brought a 22% drop.',

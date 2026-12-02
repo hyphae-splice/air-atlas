@@ -180,11 +180,10 @@ NO₂ correction settings: with RAMA included, the block cross-validation switch
 
 ## Policy markers
 
-Seven laws and decisions are marked under the timeline, built by `tools/build/policies_na.py` into `tools/regions/na_policies.json` (loaded as `POLICIES` by `tools/regions/north_america.py`). Each card gives what the policy did, what a published study or official evaluation measured, and a before/after from our own stations, calculated as for Europe (METHODS.md §9): the same stations in both three-year periods (at least two years each), 2020 never used, and a comparison area over the same years.
+Six laws and decisions are marked under the timeline, built by `tools/build/policies_na.py` into `tools/regions/na_policies.json` (loaded as `POLICIES` by `tools/regions/north_america.py`). Each card gives what the policy did, what a published study or official evaluation measured, and a before/after from our own stations, calculated as for Europe (METHODS.md §9): the same stations in both three-year periods (at least two years each), 2020 never used, and a comparison area over the same years. The Mexico City 1991 marker (refinery closure and catalytic converters) was removed on 2 Dec 2026.
 
 | Year | Policy | Measured here | Comparison area | Published evidence |
 |---|---|---|---|---|
-| 1991 | Mexico City shuts its refinery and fits catalytic converters | SO2 1988–1990 → 1996–1998: 148.8 → 41.9 µg/m³, **-72%** (7 stations, Mexico City) | – | [Harvard Gazette, 2014 (Mexico City–Harvard Alliance for Air Quality and Health)](https://news.harvard.edu/gazette/story/2014/10/coming-up-for-air/) |
 | 1995 | Acid Rain Program caps power-plant sulphur | SO2 1992–1994 → 1996–1998: 29.8 → 22.7 µg/m³, **-24%** (357 stations, the eastern US) | -36% (the western US) | [US EPA, Power Sector Programs Progress Report](https://www.epa.gov/node/284904) |
 | 2003 | NOx SIP Call cuts summer smog emissions | NO2 2000–2002 → 2005–2007: 43.8 → 36.9 µg/m³, **-16%** (114 stations, the states covered) | -13% (the western US) | [US EPA, Evaluating Ozone Control Programs in the Eastern United States, 2005](https://www.epa.gov/sites/default/files/2015-08/documents/ozonenbp-2004.pdf) |
 | 2012 | California makes old diesel trucks clean up | NO2 2009–2011 → 2016–2018: 30.2 → 24.5 µg/m³, **-19%** (72 stations, California) | -14% (the other western states) | [Lawrence Berkeley National Laboratory, 2014](https://newscenter.lbl.gov/2014/12/11/air-pollution-down-thanks-to-californias-regulation-of-diesel-trucks/) |
