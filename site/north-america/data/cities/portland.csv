@@ -6,7 +6,7 @@ Portland,US,45.515,-122.679,1993,12.0,reconstruction,54.8,estimated,26.9,derived
 Portland,US,45.515,-122.679,1994,11.9,reconstruction,55.2,estimated,24.6,derived from pm2.5,75.6,from monitors,24.7,from monitors,0.68,953520,326,248,364,569,291,1086
 Portland,US,45.515,-122.679,1995,8.4,reconstruction,52.7,estimated,21.3,derived from pm2.5,72.4,from monitors,20.8,from monitors,0.33,964942,147,112,165,545,279,1043
 Portland,US,45.515,-122.679,1996,8.6,reconstruction,51.0,estimated,21.3,derived from pm2.5,75.4,from monitors,20.5,from monitors,0.35,976234,161,123,180,529,271,1014
-Portland,US,45.515,-122.679,1997,9.1,reconstruction,48.8,estimated,22.5,derived from pm2.5,69.8,from monitors,19.5,from monitors,0.4,988058,185,141,207,500,255,960
+Portland,US,45.515,-122.679,1997,9.1,reconstruction,48.8,estimated,22.5,derived from pm2.5,69.8,from monitors,,,0.4,988058,185,141,207,500,255,960
 Portland,US,45.515,-122.679,1998,6.9,satellite-based,50.5,estimated,18.2,derived from pm2.5,68.7,from monitors,17.3,from monitors,0.19,999644,110,83,123,523,267,1003
 Portland,US,45.515,-122.679,1999,8.2,satellite-based,50.9,estimated,18.3,derived from pm2.5,77.2,from monitors,,,0.31,1011189,180,136,201,534,273,1023
 Portland,US,45.515,-122.679,2000,9.8,satellite-based,48.0,estimated,19.7,derived from pm2.5,74.5,from monitors,,,0.47,1022504,280,213,313,495,253,951

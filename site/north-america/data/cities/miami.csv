@@ -1,5 +1,5 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Miami,US,25.762,-80.192,1990,10.8,reconstruction,23.8,estimated,17.7,derived from pm2.5,76.5,from monitors,13.0,from monitors,0.57,660979,418,319,466,485,249,923
+Miami,US,25.762,-80.192,1990,10.8,reconstruction,23.8,estimated,17.7,derived from pm2.5,76.5,from monitors,0.7,from monitors,0.57,660979,418,319,466,485,249,923
 Miami,US,25.762,-80.192,1991,9.2,reconstruction,20.6,estimated,18.1,derived from pm2.5,71.7,from monitors,10.4,from monitors,0.41,669871,329,251,367,414,212,793
 Miami,US,25.762,-80.192,1992,9.7,reconstruction,21.1,estimated,17.6,derived from pm2.5,73.1,from monitors,11.6,from monitors,0.46,679226,345,263,385,427,218,816
 Miami,US,25.762,-80.192,1993,9.7,reconstruction,21.0,estimated,16.2,derived from pm2.5,79.3,from monitors,12.0,from monitors,0.46,688242,367,280,409,447,229,855

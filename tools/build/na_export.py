@@ -5,6 +5,7 @@ Output (OUT, default site/north-america):
   meta.json   grid, years, layers (log-scale 8-bit ranges as Europe), 80 cities with yearly values,
               region means, share of people within the WHO guideline, held-out errors
   b/<k>/<y>.png  8-bit maps (row 0 = south), 0 = no data; ozone and SO2 blank more than 250 km from a monitor
+              (SO2: 60 km around a city whose monitors are the only ones within 250 km, from na_reach.py)
   st/<k>.json    monitors (as Europe: s = [lat, lon, source, type], v = {year: [[i, value]]})
 
 python3 na_export.py [OUT]
@@ -43,10 +44,14 @@ def src(k, y):
     return 'mon'
 
 
+REACH = np.load(f'{D}/reach.npz') if os.path.exists(f'{D}/reach.npz') else None   # na_reach.py: 60 km around isolated city networks
+
+
 def grid(k, y):
     a = F[f'{k}_{y}'].astype(np.float32).copy()
     if k in NEAR_KM and f'{k}_{y}' in N.files:
-        a[N[f'{k}_{y}'] > NEAR_KM[k]] = np.nan
+        lim = REACH[f'{k}_{y}'] if REACH is not None and f'{k}_{y}' in REACH.files else NEAR_KM[k]
+        a[N[f'{k}_{y}'] > lim] = np.nan
     return a
 
 

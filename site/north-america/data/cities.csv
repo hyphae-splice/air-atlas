@@ -251,7 +251,7 @@ Philadelphia,US,39.953,-75.165,2022,7.5,satellite-based,28.3,satellite-based,15.
 Philadelphia,US,39.953,-75.165,2023,10.0,satellite-based,28.7,satellite-based,18.4,derived from pm2.5,92.9,from monitors,1.0,from monitors,0.49,2092370,743,565,830,704,357,1372
 Philadelphia,US,39.953,-75.165,2024,7.2,satellite-based,25.2,satellite-based,14.3,derived from pm2.5,89.4,from monitors,0.9,from monitors,0.22,2112556,321,244,359,588,297,1148
 Philadelphia,US,39.953,-75.165,2025,7.6,satellite-based,25.1,satellite-based,14.3,derived from pm2.5,87.5,from monitors,1.0,from monitors,0.25,2123622,380,288,425,589,298,1150
-Miami,US,25.762,-80.192,1990,10.8,reconstruction,23.8,estimated,17.7,derived from pm2.5,76.5,from monitors,13.0,from monitors,0.57,660979,418,319,466,485,249,923
+Miami,US,25.762,-80.192,1990,10.8,reconstruction,23.8,estimated,17.7,derived from pm2.5,76.5,from monitors,0.7,from monitors,0.57,660979,418,319,466,485,249,923
 Miami,US,25.762,-80.192,1991,9.2,reconstruction,20.6,estimated,18.1,derived from pm2.5,71.7,from monitors,10.4,from monitors,0.41,669871,329,251,367,414,212,793
 Miami,US,25.762,-80.192,1992,9.7,reconstruction,21.1,estimated,17.6,derived from pm2.5,73.1,from monitors,11.6,from monitors,0.46,679226,345,263,385,427,218,816
 Miami,US,25.762,-80.192,1993,9.7,reconstruction,21.0,estimated,16.2,derived from pm2.5,79.3,from monitors,12.0,from monitors,0.46,688242,367,280,409,447,229,855
@@ -647,17 +647,17 @@ Tampa,US,27.951,-82.457,2022,8.6,satellite-based,16.4,satellite-based,20.2,deriv
 Tampa,US,27.951,-82.457,2023,8.2,satellite-based,16.8,satellite-based,19.6,derived from pm2.5,82.8,from monitors,2.5,from monitors,0.31,708336,204,155,229,43,22,85
 Tampa,US,27.951,-82.457,2024,8.3,satellite-based,17.0,satellite-based,20.3,derived from pm2.5,83.8,from monitors,2.4,from monitors,0.32,715170,187,142,209,42,21,83
 Tampa,US,27.951,-82.457,2025,8.0,satellite-based,18.2,satellite-based,19.6,derived from pm2.5,80.5,from monitors,2.6,from monitors,0.29,718916,173,131,193,53,27,104
-Denver,US,39.739,-104.99,1990,12.0,reconstruction,92.7,estimated,31.3,derived from pm2.5,90.3,from monitors,10.7,from monitors,0.69,1023357,295,224,329,796,413,1478
+Denver,US,39.739,-104.99,1990,12.0,reconstruction,92.7,estimated,31.3,derived from pm2.5,90.3,from monitors,,,0.69,1023357,295,224,329,796,413,1478
 Denver,US,39.739,-104.99,1991,10.2,reconstruction,100.3,estimated,33.0,derived from pm2.5,96.2,from monitors,10.5,from monitors,0.51,1037124,219,167,245,879,458,1623
-Denver,US,39.739,-104.99,1992,10.6,reconstruction,92.9,estimated,32.1,derived from pm2.5,91.9,from monitors,10.8,from monitors,0.55,1051608,237,180,265,812,422,1507
-Denver,US,39.739,-104.99,1993,10.9,reconstruction,80.0,estimated,30.9,derived from pm2.5,90.6,from monitors,10.6,from monitors,0.58,1065567,262,199,293,729,377,1366
+Denver,US,39.739,-104.99,1992,10.6,reconstruction,92.9,estimated,32.1,derived from pm2.5,91.9,from monitors,,,0.55,1051608,237,180,265,812,422,1507
+Denver,US,39.739,-104.99,1993,10.9,reconstruction,80.0,estimated,30.9,derived from pm2.5,90.6,from monitors,,,0.58,1065567,262,199,293,729,377,1366
 Denver,US,39.739,-104.99,1994,11.2,reconstruction,80.3,estimated,26.1,derived from pm2.5,96.6,from monitors,12.0,from monitors,0.61,1078714,284,216,317,742,384,1391
-Denver,US,39.739,-104.99,1995,8.4,reconstruction,92.8,estimated,23.1,derived from pm2.5,90.9,from monitors,11.6,from monitors,0.33,1091636,150,114,168,872,453,1619
-Denver,US,39.739,-104.99,1996,8.5,reconstruction,59.2,estimated,23.2,derived from pm2.5,93.8,from monitors,9.1,from monitors,0.34,1104410,157,119,175,535,274,1019
-Denver,US,39.739,-104.99,1997,9.1,reconstruction,60.1,estimated,21.2,derived from pm2.5,94.4,from monitors,7.6,from monitors,0.4,1117788,185,141,207,544,279,1035
-Denver,US,39.739,-104.99,1998,7.4,satellite-based,66.1,estimated,24.1,derived from pm2.5,106.3,from monitors,10.1,from monitors,0.24,1130894,96,73,108,607,312,1150
-Denver,US,39.739,-104.99,1999,7.4,satellite-based,65.3,estimated,22.4,derived from pm2.5,98.9,from monitors,8.7,from monitors,0.24,1143955,111,84,124,606,312,1150
-Denver,US,39.739,-104.99,2000,9.6,satellite-based,71.2,estimated,25.8,derived from pm2.5,101.4,from monitors,7.8,from monitors,0.45,1156756,215,164,241,666,343,1258
+Denver,US,39.739,-104.99,1995,8.4,reconstruction,92.8,estimated,23.1,derived from pm2.5,90.9,from monitors,,,0.33,1091636,150,114,168,872,453,1619
+Denver,US,39.739,-104.99,1996,8.5,reconstruction,59.2,estimated,23.2,derived from pm2.5,93.8,from monitors,,,0.34,1104410,157,119,175,535,274,1019
+Denver,US,39.739,-104.99,1997,9.1,reconstruction,60.1,estimated,21.2,derived from pm2.5,94.4,from monitors,,,0.4,1117788,185,141,207,544,279,1035
+Denver,US,39.739,-104.99,1998,7.4,satellite-based,66.1,estimated,24.1,derived from pm2.5,106.3,from monitors,,,0.24,1130894,96,73,108,607,312,1150
+Denver,US,39.739,-104.99,1999,7.4,satellite-based,65.3,estimated,22.4,derived from pm2.5,98.9,from monitors,,,0.24,1143955,111,84,124,606,312,1150
+Denver,US,39.739,-104.99,2000,9.6,satellite-based,71.2,estimated,25.8,derived from pm2.5,101.4,from monitors,,,0.45,1156756,215,164,241,666,343,1258
 Denver,US,39.739,-104.99,2001,10.6,satellite-based,72.0,estimated,29.6,derived from pm2.5,98.8,from monitors,,,0.55,1168262,267,203,298,677,349,1278
 Denver,US,39.739,-104.99,2002,9.4,satellite-based,77.3,estimated,29.9,derived from pm2.5,105.1,from monitors,12.5,from monitors,0.43,1179151,222,169,248,743,383,1395
 Denver,US,39.739,-104.99,2003,9.5,satellite-based,67.4,estimated,28.4,derived from pm2.5,107.7,from monitors,9.6,from monitors,0.44,1189330,221,168,247,632,325,1197
@@ -668,7 +668,7 @@ Denver,US,39.739,-104.99,2007,9.6,satellite-based,63.9,satellite-based,29.7,deri
 Denver,US,39.739,-104.99,2008,8.0,satellite-based,56.5,satellite-based,26.5,derived from pm2.5,109.2,from monitors,,,0.29,1246667,149,113,166,537,275,1025
 Denver,US,39.739,-104.99,2009,7.5,satellite-based,54.8,satellite-based,24.2,derived from pm2.5,99.1,from monitors,,,0.24,1257644,114,87,128,489,250,935
 Denver,US,39.739,-104.99,2010,8.1,satellite-based,57.0,satellite-based,26.4,derived from pm2.5,106.0,from monitors,,,0.3,1268330,141,107,158,514,263,983
-Denver,US,39.739,-104.99,2011,7.1,satellite-based,54.4,satellite-based,24.3,derived from pm2.5,110.2,from monitors,1.7,from monitors,0.21,1278420,99,75,111,502,257,960
+Denver,US,39.739,-104.99,2011,7.1,satellite-based,54.4,satellite-based,24.3,derived from pm2.5,110.2,from monitors,,,0.21,1278420,99,75,111,502,257,960
 Denver,US,39.739,-104.99,2012,7.2,satellite-based,50.2,satellite-based,25.0,derived from pm2.5,113.9,from monitors,1.6,from monitors,0.22,1288668,106,81,119,441,225,848
 Denver,US,39.739,-104.99,2013,7.7,satellite-based,53.7,satellite-based,26.0,derived from pm2.5,107.8,from monitors,1.5,from monitors,0.26,1298454,133,101,149,473,241,906
 Denver,US,39.739,-104.99,2014,7.7,satellite-based,46.3,satellite-based,26.7,derived from pm2.5,103.0,from monitors,2.9,from monitors,0.26,1308832,138,105,155,410,209,790
@@ -828,28 +828,28 @@ Charlotte,US,35.227,-80.843,2023,9.8,satellite-based,22.8,satellite-based,15.6,d
 Charlotte,US,35.227,-80.843,2024,8.1,satellite-based,21.6,satellite-based,14.9,derived from pm2.5,89.9,from monitors,1.2,from monitors,0.3,746681,150,114,167,111,56,218
 Charlotte,US,35.227,-80.843,2025,8.1,satellite-based,21.9,satellite-based,14.4,derived from pm2.5,84.7,from monitors,1.1,from monitors,0.3,750592,151,115,169,115,58,226
 San Antonio,US,29.424,-98.494,1990,16.7,reconstruction,37.9,estimated,25.4,derived from pm2.5,84.6,from monitors,11.0,from monitors,1.15,872582,431,330,480,252,128,488
-San Antonio,US,29.424,-98.494,1991,14.6,reconstruction,36.7,estimated,25.7,derived from pm2.5,82.2,from monitors,15.8,from monitors,0.94,884320,365,278,407,244,124,473
-San Antonio,US,29.424,-98.494,1992,14.9,reconstruction,43.1,estimated,25.3,derived from pm2.5,80.2,from monitors,15.3,from monitors,0.97,896670,370,283,413,303,155,585
-San Antonio,US,29.424,-98.494,1993,15.2,reconstruction,42.5,estimated,23.0,derived from pm2.5,78.0,from monitors,15.5,from monitors,1.0,908573,407,311,454,313,159,603
-San Antonio,US,29.424,-98.494,1994,16.3,reconstruction,41.4,estimated,23.3,derived from pm2.5,86.2,from monitors,15.1,from monitors,1.11,919783,447,342,498,306,156,589
+San Antonio,US,29.424,-98.494,1991,14.6,reconstruction,36.7,estimated,25.7,derived from pm2.5,82.2,from monitors,,,0.94,884320,365,278,407,244,124,473
+San Antonio,US,29.424,-98.494,1992,14.9,reconstruction,43.1,estimated,25.3,derived from pm2.5,80.2,from monitors,,,0.97,896670,370,283,413,303,155,585
+San Antonio,US,29.424,-98.494,1993,15.2,reconstruction,42.5,estimated,23.0,derived from pm2.5,78.0,from monitors,,,1.0,908573,407,311,454,313,159,603
+San Antonio,US,29.424,-98.494,1994,16.3,reconstruction,41.4,estimated,23.3,derived from pm2.5,86.2,from monitors,,,1.11,919783,447,342,498,306,156,589
 San Antonio,US,29.424,-98.494,1995,12.9,reconstruction,42.9,estimated,22.3,derived from pm2.5,103.3,from monitors,14.4,from monitors,0.77,930801,316,241,352,324,165,625
 San Antonio,US,29.424,-98.494,1996,12.8,reconstruction,39.9,estimated,19.9,derived from pm2.5,81.8,from monitors,10.4,from monitors,0.76,941694,311,237,347,297,151,574
-San Antonio,US,29.424,-98.494,1997,14.9,reconstruction,31.1,estimated,23.8,derived from pm2.5,86.0,from monitors,14.2,from monitors,0.97,953100,397,303,443,208,106,405
+San Antonio,US,29.424,-98.494,1997,14.9,reconstruction,31.1,estimated,23.8,derived from pm2.5,86.0,from monitors,,,0.97,953100,397,303,443,208,106,405
 San Antonio,US,29.424,-98.494,1998,13.3,satellite-based,31.2,estimated,27.6,derived from pm2.5,91.9,from monitors,9.2,from monitors,0.81,964275,370,282,412,210,107,409
 San Antonio,US,29.424,-98.494,1999,12.2,satellite-based,29.6,estimated,24.0,derived from pm2.5,92.8,from monitors,8.7,from monitors,0.71,975412,324,247,362,195,99,379
 San Antonio,US,29.424,-98.494,2000,11.6,satellite-based,32.5,estimated,24.0,derived from pm2.5,88.0,from monitors,8.1,from monitors,0.65,986327,298,227,332,225,114,438
-San Antonio,US,29.424,-98.494,2001,10.5,satellite-based,26.6,estimated,20.2,derived from pm2.5,84.9,from monitors,7.6,from monitors,0.54,996137,245,187,274,164,83,321
-San Antonio,US,29.424,-98.494,2002,11.7,satellite-based,29.1,estimated,21.7,derived from pm2.5,90.3,from monitors,6.2,from monitors,0.66,1005423,301,229,336,193,98,376
-San Antonio,US,29.424,-98.494,2003,11.3,satellite-based,29.8,estimated,23.7,derived from pm2.5,91.8,from monitors,7.3,from monitors,0.62,1014101,289,220,323,200,101,390
-San Antonio,US,29.424,-98.494,2004,10.2,satellite-based,28.9,estimated,20.8,derived from pm2.5,86.4,from monitors,7.2,from monitors,0.51,1023530,232,177,260,187,95,364
-San Antonio,US,29.424,-98.494,2005,10.9,satellite-based,30.2,satellite-based,21.2,derived from pm2.5,92.5,from monitors,6.6,from monitors,0.58,1033008,275,209,307,206,104,400
-San Antonio,US,29.424,-98.494,2006,10.2,satellite-based,28.2,satellite-based,22.0,derived from pm2.5,90.3,from monitors,4.5,from monitors,0.51,1043017,237,180,264,186,94,362
-San Antonio,US,29.424,-98.494,2007,10.2,satellite-based,27.9,satellite-based,21.8,derived from pm2.5,78.0,from monitors,4.1,from monitors,0.51,1052984,248,188,277,177,89,345
+San Antonio,US,29.424,-98.494,2001,10.5,satellite-based,26.6,estimated,20.2,derived from pm2.5,84.9,from monitors,,,0.54,996137,245,187,274,164,83,321
+San Antonio,US,29.424,-98.494,2002,11.7,satellite-based,29.1,estimated,21.7,derived from pm2.5,90.3,from monitors,,,0.66,1005423,301,229,336,193,98,376
+San Antonio,US,29.424,-98.494,2003,11.3,satellite-based,29.8,estimated,23.7,derived from pm2.5,91.8,from monitors,,,0.62,1014101,289,220,323,200,101,390
+San Antonio,US,29.424,-98.494,2004,10.2,satellite-based,28.9,estimated,20.8,derived from pm2.5,86.4,from monitors,,,0.51,1023530,232,177,260,187,95,364
+San Antonio,US,29.424,-98.494,2005,10.9,satellite-based,30.2,satellite-based,21.2,derived from pm2.5,92.5,from monitors,,,0.58,1033008,275,209,307,206,104,400
+San Antonio,US,29.424,-98.494,2006,10.2,satellite-based,28.2,satellite-based,22.0,derived from pm2.5,90.3,from monitors,,,0.51,1043017,237,180,264,186,94,362
+San Antonio,US,29.424,-98.494,2007,10.2,satellite-based,27.9,satellite-based,21.8,derived from pm2.5,78.0,from monitors,,,0.51,1052984,248,188,277,177,89,345
 San Antonio,US,29.424,-98.494,2008,10.2,satellite-based,28.8,satellite-based,20.0,derived from pm2.5,81.4,from monitors,3.4,from monitors,0.51,1062991,243,185,272,193,98,375
 San Antonio,US,29.424,-98.494,2009,10.0,satellite-based,26.0,satellite-based,18.2,derived from pm2.5,84.0,from monitors,2.5,from monitors,0.49,1072350,227,173,254,165,83,322
-San Antonio,US,29.424,-98.494,2010,9.5,satellite-based,22.3,satellite-based,16.7,derived from pm2.5,77.9,from monitors,2.8,from monitors,0.44,1081462,209,159,233,125,63,246
-San Antonio,US,29.424,-98.494,2011,10.1,satellite-based,21.0,satellite-based,19.3,derived from pm2.5,91.3,from monitors,2.1,from monitors,0.5,1090066,243,184,271,118,60,232
-San Antonio,US,29.424,-98.494,2012,9.3,satellite-based,24.1,satellite-based,20.4,derived from pm2.5,87.9,from monitors,1.5,from monitors,0.42,1098804,208,158,232,148,75,290
+San Antonio,US,29.424,-98.494,2010,9.5,satellite-based,22.3,satellite-based,16.7,derived from pm2.5,77.9,from monitors,,,0.44,1081462,209,159,233,125,63,246
+San Antonio,US,29.424,-98.494,2011,10.1,satellite-based,21.0,satellite-based,19.3,derived from pm2.5,91.3,from monitors,,,0.5,1090066,243,184,271,118,60,232
+San Antonio,US,29.424,-98.494,2012,9.3,satellite-based,24.1,satellite-based,20.4,derived from pm2.5,87.9,from monitors,,,0.42,1098804,208,158,232,148,75,290
 San Antonio,US,29.424,-98.494,2013,9.4,satellite-based,17.3,satellite-based,20.9,derived from pm2.5,84.5,from monitors,1.7,from monitors,0.43,1107148,205,156,229,72,36,141
 San Antonio,US,29.424,-98.494,2014,9.5,satellite-based,23.1,satellite-based,23.9,derived from pm2.5,78.6,from monitors,1.7,from monitors,0.44,1115997,227,173,254,141,71,275
 San Antonio,US,29.424,-98.494,2015,9.3,satellite-based,20.9,satellite-based,21.2,derived from pm2.5,80.2,from monitors,1.4,from monitors,0.42,1124937,220,167,245,118,60,232
@@ -870,7 +870,7 @@ Portland,US,45.515,-122.679,1993,12.0,reconstruction,54.8,estimated,26.9,derived
 Portland,US,45.515,-122.679,1994,11.9,reconstruction,55.2,estimated,24.6,derived from pm2.5,75.6,from monitors,24.7,from monitors,0.68,953520,326,248,364,569,291,1086
 Portland,US,45.515,-122.679,1995,8.4,reconstruction,52.7,estimated,21.3,derived from pm2.5,72.4,from monitors,20.8,from monitors,0.33,964942,147,112,165,545,279,1043
 Portland,US,45.515,-122.679,1996,8.6,reconstruction,51.0,estimated,21.3,derived from pm2.5,75.4,from monitors,20.5,from monitors,0.35,976234,161,123,180,529,271,1014
-Portland,US,45.515,-122.679,1997,9.1,reconstruction,48.8,estimated,22.5,derived from pm2.5,69.8,from monitors,19.5,from monitors,0.4,988058,185,141,207,500,255,960
+Portland,US,45.515,-122.679,1997,9.1,reconstruction,48.8,estimated,22.5,derived from pm2.5,69.8,from monitors,,,0.4,988058,185,141,207,500,255,960
 Portland,US,45.515,-122.679,1998,6.9,satellite-based,50.5,estimated,18.2,derived from pm2.5,68.7,from monitors,17.3,from monitors,0.19,999644,110,83,123,523,267,1003
 Portland,US,45.515,-122.679,1999,8.2,satellite-based,50.9,estimated,18.3,derived from pm2.5,77.2,from monitors,,,0.31,1011189,180,136,201,534,273,1023
 Portland,US,45.515,-122.679,2000,9.8,satellite-based,48.0,estimated,19.7,derived from pm2.5,74.5,from monitors,,,0.47,1022504,280,213,313,495,253,951
@@ -909,7 +909,7 @@ Sacramento,US,38.582,-121.494,1996,9.1,reconstruction,55.1,estimated,26.3,derive
 Sacramento,US,38.582,-121.494,1997,9.4,reconstruction,48.3,estimated,26.6,derived from pm2.5,88.6,from monitors,6.7,from monitors,0.43,740789,150,114,168,328,168,628
 Sacramento,US,38.582,-121.494,1998,10.8,satellite-based,50.9,estimated,26.1,derived from pm2.5,94.9,from monitors,7.4,from monitors,0.57,749475,212,161,237,349,179,667
 Sacramento,US,38.582,-121.494,1999,18.1,satellite-based,52.4,estimated,31.2,derived from pm2.5,96.6,from monitors,7.1,from monitors,1.28,758131,471,361,524,367,188,699
-Sacramento,US,38.582,-121.494,2000,13.9,satellite-based,50.4,estimated,24.9,derived from pm2.5,91.5,from monitors,6.1,from monitors,0.87,766614,323,247,361,349,179,667
+Sacramento,US,38.582,-121.494,2000,13.9,satellite-based,50.4,estimated,24.9,derived from pm2.5,91.5,from monitors,1.1,from monitors,0.87,766614,323,247,361,349,179,667
 Sacramento,US,38.582,-121.494,2001,14.4,satellite-based,48.2,estimated,26.2,derived from pm2.5,93.4,from monitors,5.8,from monitors,0.92,774240,328,250,366,334,171,640
 Sacramento,US,38.582,-121.494,2002,14.6,satellite-based,48.6,estimated,26.8,derived from pm2.5,97.4,from monitors,5.7,from monitors,0.94,781456,348,266,388,340,174,650
 Sacramento,US,38.582,-121.494,2003,12.1,satellite-based,46.3,estimated,23.3,derived from pm2.5,97.6,from monitors,5.0,from monitors,0.7,788202,256,195,285,319,163,611
@@ -933,8 +933,8 @@ Sacramento,US,38.582,-121.494,2020,13.0,satellite-based,25.3,satellite-based,26.
 Sacramento,US,38.582,-121.494,2021,9.4,satellite-based,20.8,satellite-based,20.6,derived from pm2.5,90.7,from monitors,1.5,from monitors,0.43,902292,236,180,264,134,68,262
 Sacramento,US,38.582,-121.494,2022,10.0,satellite-based,21.9,satellite-based,21.4,derived from pm2.5,88.3,from monitors,2.2,from monitors,0.49,907443,234,178,262,140,71,274
 Sacramento,US,38.582,-121.494,2023,8.5,satellite-based,18.4,satellite-based,19.0,derived from pm2.5,87.7,from monitors,1.5,from monitors,0.34,914939,167,127,186,90,45,177
-Sacramento,US,38.582,-121.494,2024,7.3,satellite-based,16.5,satellite-based,18.7,derived from pm2.5,96.4,from monitors,1.1,from monitors,0.23,923765,102,77,114,69,35,137
-Sacramento,US,38.582,-121.494,2025,7.6,satellite-based,14.0,satellite-based,17.4,derived from pm2.5,92.1,from monitors,1.0,from monitors,0.25,928604,114,86,127,40,20,80
+Sacramento,US,38.582,-121.494,2024,7.3,satellite-based,16.5,satellite-based,18.7,derived from pm2.5,96.4,from monitors,,,0.23,923765,102,77,114,69,35,137
+Sacramento,US,38.582,-121.494,2025,7.6,satellite-based,14.0,satellite-based,17.4,derived from pm2.5,92.1,from monitors,,,0.25,928604,114,86,127,40,20,80
 Pittsburgh,US,40.441,-79.996,1990,20.2,reconstruction,71.0,estimated,36.3,derived from pm2.5,89.2,from monitors,49.0,from monitors,1.49,595015,575,441,640,575,296,1084
 Pittsburgh,US,40.441,-79.996,1991,18.6,reconstruction,73.7,estimated,37.3,derived from pm2.5,105.7,from monitors,47.1,from monitors,1.33,603020,530,406,590,608,314,1143
 Pittsburgh,US,40.441,-79.996,1992,18.7,reconstruction,70.7,estimated,33.1,derived from pm2.5,89.2,from monitors,44.6,from monitors,1.34,611441,543,416,605,581,299,1095
@@ -973,7 +973,7 @@ Pittsburgh,US,40.441,-79.996,2024,8.7,satellite-based,19.7,satellite-based,17.4,
 Pittsburgh,US,40.441,-79.996,2025,9.6,satellite-based,20.9,satellite-based,18.2,derived from pm2.5,88.6,from monitors,2.4,from monitors,0.45,814698,231,176,259,150,76,295
 Austin,US,30.267,-97.743,1990,17.7,reconstruction,34.3,estimated,24.5,derived from pm2.5,87.8,from monitors,13.1,from monitors,1.24,720867,352,269,392,160,81,312
 Austin,US,30.267,-97.743,1991,15.5,reconstruction,33.4,estimated,27.9,derived from pm2.5,83.4,from monitors,17.4,from monitors,1.03,730565,300,229,334,156,79,303
-Austin,US,30.267,-97.743,1992,15.9,reconstruction,40.2,estimated,25.3,derived from pm2.5,83.2,from monitors,17.9,from monitors,1.07,740767,306,234,341,205,104,397
+Austin,US,30.267,-97.743,1992,15.9,reconstruction,40.2,estimated,25.3,derived from pm2.5,83.2,from monitors,,,1.07,740767,306,234,341,205,104,397
 Austin,US,30.267,-97.743,1993,16.4,reconstruction,39.3,estimated,22.0,derived from pm2.5,79.6,from monitors,16.8,from monitors,1.12,750600,344,263,383,209,106,404
 Austin,US,30.267,-97.743,1994,17.4,reconstruction,38.2,estimated,22.8,derived from pm2.5,88.2,from monitors,16.8,from monitors,1.22,759862,373,285,416,202,103,392
 Austin,US,30.267,-97.743,1995,14.1,reconstruction,40.4,estimated,24.5,derived from pm2.5,105.5,from monitors,15.2,from monitors,0.89,768964,272,208,304,222,113,429
@@ -1238,7 +1238,7 @@ San Jose,US,37.338,-121.886,2001,13.6,satellite-based,66.4,estimated,26.3,derive
 San Jose,US,37.338,-121.886,2002,14.5,satellite-based,67.0,estimated,26.0,derived from pm2.5,92.2,from monitors,5.7,from monitors,0.93,1301292,463,353,517,677,348,1285
 San Jose,US,37.338,-121.886,2003,11.6,satellite-based,60.4,estimated,24.0,derived from pm2.5,93.7,from monitors,5.1,from monitors,0.65,1312525,319,242,356,594,304,1132
 San Jose,US,37.338,-121.886,2004,11.9,satellite-based,57.1,estimated,23.1,derived from pm2.5,88.2,from monitors,5.2,from monitors,0.68,1324728,307,233,343,547,280,1046
-San Jose,US,37.338,-121.886,2005,11.7,satellite-based,56.3,satellite-based,21.8,derived from pm2.5,86.1,from monitors,5.0,from monitors,0.66,1336995,297,226,332,552,282,1055
+San Jose,US,37.338,-121.886,2005,11.7,satellite-based,56.3,satellite-based,21.8,derived from pm2.5,86.1,from monitors,0.9,from monitors,0.66,1336995,297,226,332,552,282,1055
 San Jose,US,37.338,-121.886,2006,11.7,satellite-based,55.6,satellite-based,23.3,derived from pm2.5,93.1,from monitors,4.8,from monitors,0.66,1349949,296,225,330,527,269,1009
 San Jose,US,37.338,-121.886,2007,11.0,satellite-based,54.3,satellite-based,21.8,derived from pm2.5,87.2,from monitors,4.1,from monitors,0.59,1362850,235,179,263,515,263,987
 San Jose,US,37.338,-121.886,2008,11.2,satellite-based,54.1,satellite-based,22.6,derived from pm2.5,93.2,from monitors,4.1,from monitors,0.61,1375801,279,212,311,522,267,1000
@@ -1903,7 +1903,7 @@ Fresno,US,36.738,-119.787,2018,15.6,satellite-based,32.5,satellite-based,43.5,de
 Fresno,US,36.738,-119.787,2019,10.6,satellite-based,28.5,satellite-based,39.6,derived from pm2.5,96.2,from monitors,1.2,from monitors,0.55,722520,165,126,185,141,72,276
 Fresno,US,36.738,-119.787,2020,19.2,satellite-based,32.0,satellite-based,52.8,derived from pm2.5,97.5,from monitors,1.3,from monitors,1.39,725478,530,406,590,201,102,391
 Fresno,US,36.738,-119.787,2021,15.2,satellite-based,27.7,satellite-based,46.0,derived from pm2.5,98.7,from monitors,1.3,from monitors,1.0,726620,390,298,434,166,84,324
-Fresno,US,36.738,-119.787,2022,13.3,satellite-based,27.5,satellite-based,47.3,derived from pm2.5,97.5,from monitors,1.5,from monitors,0.81,730768,282,215,314,155,79,303
+Fresno,US,36.738,-119.787,2022,13.3,satellite-based,27.5,satellite-based,47.3,derived from pm2.5,97.5,from monitors,,,0.81,730768,282,215,314,155,79,303
 Fresno,US,36.738,-119.787,2023,10.5,satellite-based,26.5,satellite-based,35.2,derived from pm2.5,94.3,from monitors,1.2,from monitors,0.54,736805,179,136,200,136,69,267
 Fresno,US,36.738,-119.787,2024,10.6,satellite-based,22.8,satellite-based,37.6,derived from pm2.5,102.7,from monitors,1.3,from monitors,0.55,743913,179,136,200,107,54,210
 Fresno,US,36.738,-119.787,2025,10.3,satellite-based,22.5,satellite-based,32.4,derived from pm2.5,96.9,from monitors,0.8,from monitors,0.52,747810,166,126,185,105,53,206
@@ -2000,7 +2000,7 @@ Omaha,US,41.257,-95.935,2007,11.0,satellite-based,33.6,satellite-based,29.3,deri
 Omaha,US,41.257,-95.935,2008,9.8,satellite-based,32.9,satellite-based,27.6,derived from pm2.5,81.4,from monitors,3.8,from monitors,0.47,532198,143,109,160,145,74,282
 Omaha,US,41.257,-95.935,2009,9.4,satellite-based,29.2,satellite-based,23.4,derived from pm2.5,80.7,from monitors,3.3,from monitors,0.43,536884,134,102,150,118,60,230
 Omaha,US,41.257,-95.935,2010,10.3,satellite-based,30.2,satellite-based,27.6,derived from pm2.5,83.1,from monitors,2.9,from monitors,0.52,541446,168,128,188,131,67,256
-Omaha,US,41.257,-95.935,2011,9.8,satellite-based,30.1,satellite-based,25.4,derived from pm2.5,84.6,from monitors,2.2,from monitors,0.47,545754,155,118,174,130,66,253
+Omaha,US,41.257,-95.935,2011,9.8,satellite-based,30.1,satellite-based,25.4,derived from pm2.5,84.6,from monitors,,,0.47,545754,155,118,174,130,66,253
 Omaha,US,41.257,-95.935,2012,9.5,satellite-based,27.2,satellite-based,31.1,derived from pm2.5,99.0,from monitors,3.2,from monitors,0.44,550128,145,110,162,113,57,220
 Omaha,US,41.257,-95.935,2013,9.4,satellite-based,25.8,satellite-based,24.3,derived from pm2.5,86.8,from monitors,2.3,from monitors,0.43,554306,144,110,161,103,52,202
 Omaha,US,41.257,-95.935,2014,9.1,satellite-based,27.0,satellite-based,23.6,derived from pm2.5,84.8,from monitors,2.6,from monitors,0.4,558736,129,98,145,107,54,210
@@ -2051,27 +2051,27 @@ Bakersfield,US,35.373,-119.019,2022,12.3,satellite-based,28.7,satellite-based,41
 Bakersfield,US,35.373,-119.019,2023,10.0,satellite-based,22.8,satellite-based,33.2,derived from pm2.5,99.0,from monitors,1.0,from monitors,0.49,658974,155,118,173,79,40,155
 Bakersfield,US,35.373,-119.019,2024,11.5,satellite-based,21.5,satellite-based,38.1,derived from pm2.5,105.2,from monitors,1.1,from monitors,0.64,665331,186,142,208,73,37,142
 Bakersfield,US,35.373,-119.019,2025,10.9,satellite-based,21.6,satellite-based,33.6,derived from pm2.5,99.2,from monitors,0.8,from monitors,0.58,668816,171,130,191,73,37,144
-Albuquerque,US,35.084,-106.65,1990,11.0,reconstruction,47.7,estimated,30.5,derived from pm2.5,98.5,from monitors,24.2,from monitors,0.59,547533,150,114,168,245,125,472
+Albuquerque,US,35.084,-106.65,1990,11.0,reconstruction,47.7,estimated,30.5,derived from pm2.5,98.5,from monitors,,,0.59,547533,150,114,168,245,125,472
 Albuquerque,US,35.084,-106.65,1991,9.2,reconstruction,40.3,estimated,26.6,derived from pm2.5,100.4,from monitors,14.7,from monitors,0.41,554898,103,78,115,199,101,385
 Albuquerque,US,35.084,-106.65,1992,9.5,reconstruction,34.6,estimated,25.0,derived from pm2.5,99.7,from monitors,14.4,from monitors,0.44,562648,108,82,121,159,81,309
 Albuquerque,US,35.084,-106.65,1993,9.5,reconstruction,53.6,estimated,24.1,derived from pm2.5,94.3,from monitors,14.1,from monitors,0.44,570116,117,89,131,304,155,582
 Albuquerque,US,35.084,-106.65,1994,10.0,reconstruction,45.8,estimated,24.2,derived from pm2.5,99.6,from monitors,13.8,from monitors,0.49,577151,132,100,147,251,128,483
-Albuquerque,US,35.084,-106.65,1995,7.8,reconstruction,44.7,estimated,25.1,derived from pm2.5,97.0,from monitors,14.2,from monitors,0.27,584064,68,52,76,246,125,474
-Albuquerque,US,35.084,-106.65,1996,8.1,reconstruction,34.9,estimated,27.4,derived from pm2.5,102.9,from monitors,11.2,from monitors,0.3,590899,82,62,91,175,89,340
-Albuquerque,US,35.084,-106.65,1997,8.2,reconstruction,40.6,estimated,23.5,derived from pm2.5,100.8,from monitors,14.5,from monitors,0.31,598056,82,63,92,218,111,421
-Albuquerque,US,35.084,-106.65,1998,6.5,satellite-based,39.6,estimated,18.4,derived from pm2.5,106.7,from monitors,15.5,from monitors,0.15,605069,37,28,41,211,107,408
-Albuquerque,US,35.084,-106.65,1999,7.3,satellite-based,37.6,estimated,25.2,derived from pm2.5,106.3,from monitors,13.9,from monitors,0.23,612057,65,50,73,198,100,383
-Albuquerque,US,35.084,-106.65,2000,6.7,satellite-based,37.1,estimated,23.8,derived from pm2.5,109.8,from monitors,8.8,from monitors,0.17,618906,54,41,61,193,98,375
-Albuquerque,US,35.084,-106.65,2001,7.1,satellite-based,38.8,estimated,24.5,derived from pm2.5,104.9,from monitors,8.8,from monitors,0.21,625062,53,40,60,209,106,404
-Albuquerque,US,35.084,-106.65,2002,7.3,satellite-based,43.7,estimated,30.4,derived from pm2.5,106.9,from monitors,7.4,from monitors,0.23,630888,62,47,69,248,126,479
-Albuquerque,US,35.084,-106.65,2003,7.3,satellite-based,32.6,estimated,33.8,derived from pm2.5,113.4,from monitors,2.2,from monitors,0.23,636334,62,47,69,162,82,316
+Albuquerque,US,35.084,-106.65,1995,7.8,reconstruction,44.7,estimated,25.1,derived from pm2.5,97.0,from monitors,,,0.27,584064,68,52,76,246,125,474
+Albuquerque,US,35.084,-106.65,1996,8.1,reconstruction,34.9,estimated,27.4,derived from pm2.5,102.9,from monitors,,,0.3,590899,82,62,91,175,89,340
+Albuquerque,US,35.084,-106.65,1997,8.2,reconstruction,40.6,estimated,23.5,derived from pm2.5,100.8,from monitors,,,0.31,598056,82,63,92,218,111,421
+Albuquerque,US,35.084,-106.65,1998,6.5,satellite-based,39.6,estimated,18.4,derived from pm2.5,106.7,from monitors,,,0.15,605069,37,28,41,211,107,408
+Albuquerque,US,35.084,-106.65,1999,7.3,satellite-based,37.6,estimated,25.2,derived from pm2.5,106.3,from monitors,,,0.23,612057,65,50,73,198,100,383
+Albuquerque,US,35.084,-106.65,2000,6.7,satellite-based,37.1,estimated,23.8,derived from pm2.5,109.8,from monitors,,,0.17,618906,54,41,61,193,98,375
+Albuquerque,US,35.084,-106.65,2001,7.1,satellite-based,38.8,estimated,24.5,derived from pm2.5,104.9,from monitors,,,0.21,625062,53,40,60,209,106,404
+Albuquerque,US,35.084,-106.65,2002,7.3,satellite-based,43.7,estimated,30.4,derived from pm2.5,106.9,from monitors,,,0.23,630888,62,47,69,248,126,479
+Albuquerque,US,35.084,-106.65,2003,7.3,satellite-based,32.6,estimated,33.8,derived from pm2.5,113.4,from monitors,,,0.23,636334,62,47,69,162,82,316
 Albuquerque,US,35.084,-106.65,2004,6.9,satellite-based,31.5,estimated,26.5,derived from pm2.5,108.0,from monitors,,,0.19,642250,51,39,57,151,76,293
-Albuquerque,US,35.084,-106.65,2005,6.7,satellite-based,38.7,satellite-based,29.4,derived from pm2.5,108.7,from monitors,5.4,from monitors,0.17,648197,42,31,46,210,107,407
-Albuquerque,US,35.084,-106.65,2006,6.9,satellite-based,39.2,satellite-based,31.0,derived from pm2.5,107.7,from monitors,4.7,from monitors,0.19,654478,48,36,54,214,109,414
-Albuquerque,US,35.084,-106.65,2007,6.8,satellite-based,36.5,satellite-based,27.9,derived from pm2.5,106.4,from monitors,4.1,from monitors,0.18,660732,41,31,46,195,99,379
-Albuquerque,US,35.084,-106.65,2008,7.0,satellite-based,32.7,satellite-based,23.7,derived from pm2.5,103.7,from monitors,3.2,from monitors,0.2,667011,45,34,50,175,89,341
-Albuquerque,US,35.084,-106.65,2009,6.1,satellite-based,31.8,satellite-based,24.9,derived from pm2.5,100.1,from monitors,3.2,from monitors,0.11,672884,20,15,22,162,82,315
-Albuquerque,US,35.084,-106.65,2010,6.2,satellite-based,30.2,satellite-based,30.1,derived from pm2.5,102.4,from monitors,2.6,from monitors,0.12,678602,18,14,20,157,79,305
+Albuquerque,US,35.084,-106.65,2005,6.7,satellite-based,38.7,satellite-based,29.4,derived from pm2.5,108.7,from monitors,,,0.17,648197,42,31,46,210,107,407
+Albuquerque,US,35.084,-106.65,2006,6.9,satellite-based,39.2,satellite-based,31.0,derived from pm2.5,107.7,from monitors,,,0.19,654478,48,36,54,214,109,414
+Albuquerque,US,35.084,-106.65,2007,6.8,satellite-based,36.5,satellite-based,27.9,derived from pm2.5,106.4,from monitors,,,0.18,660732,41,31,46,195,99,379
+Albuquerque,US,35.084,-106.65,2008,7.0,satellite-based,32.7,satellite-based,23.7,derived from pm2.5,103.7,from monitors,,,0.2,667011,45,34,50,175,89,341
+Albuquerque,US,35.084,-106.65,2009,6.1,satellite-based,31.8,satellite-based,24.9,derived from pm2.5,100.1,from monitors,,,0.11,672884,20,15,22,162,82,315
+Albuquerque,US,35.084,-106.65,2010,6.2,satellite-based,30.2,satellite-based,30.1,derived from pm2.5,102.4,from monitors,,,0.12,678602,18,14,20,157,79,305
 Albuquerque,US,35.084,-106.65,2011,7.1,satellite-based,32.6,satellite-based,27.1,derived from pm2.5,107.8,from monitors,2.1,from monitors,0.21,684001,57,43,63,182,92,353
 Albuquerque,US,35.084,-106.65,2012,7.0,satellite-based,29.7,satellite-based,24.6,derived from pm2.5,111.1,from monitors,2.2,from monitors,0.2,689483,55,42,62,157,80,307
 Albuquerque,US,35.084,-106.65,2013,6.8,satellite-based,26.2,satellite-based,23.0,derived from pm2.5,105.8,from monitors,1.9,from monitors,0.18,694720,47,35,52,129,65,252
@@ -2238,7 +2238,7 @@ Vancouver,Canada,49.283,-123.121,1993,11.8,reconstruction,39.2,estimated,24.9,de
 Vancouver,Canada,49.283,-123.121,1994,10.2,reconstruction,37.0,estimated,15.8,derived from pm2.5,61.7,from monitors,20.2,from monitors,0.51,803218,224,171,250,253,129,488
 Vancouver,Canada,49.283,-123.121,1995,6.9,reconstruction,36.3,estimated,15.0,derived from pm2.5,59.1,from monitors,17.2,from monitors,0.19,811573,110,83,123,252,128,487
 Vancouver,Canada,49.283,-123.121,1996,6.9,reconstruction,35.9,estimated,15.1,derived from pm2.5,60.8,from monitors,16.1,from monitors,0.19,820101,107,81,120,251,128,485
-Vancouver,Canada,49.283,-123.121,1997,6.9,reconstruction,36.2,estimated,14.9,derived from pm2.5,60.2,from monitors,15.2,from monitors,0.19,828292,99,75,111,257,131,497
+Vancouver,Canada,49.283,-123.121,1997,6.9,reconstruction,36.2,estimated,14.9,derived from pm2.5,60.2,from monitors,,,0.19,828292,99,75,111,257,131,497
 Vancouver,Canada,49.283,-123.121,1998,5.8,satellite-based,35.5,estimated,13.1,derived from pm2.5,62.1,from monitors,7.1,from monitors,0.08,835194,39,29,43,252,128,487
 Vancouver,Canada,49.283,-123.121,1999,6.6,satellite-based,33.7,estimated,12.5,derived from pm2.5,66.2,from monitors,4.8,from monitors,0.16,842011,69,52,77,236,120,457
 Vancouver,Canada,49.283,-123.121,2000,8.5,satellite-based,35.0,estimated,14.4,derived from pm2.5,61.0,from monitors,5.0,from monitors,0.34,849889,147,111,164,248,126,479
@@ -2591,35 +2591,35 @@ Guadalajara,Mexico,20.659,-103.35,2022,23.3,satellite-based,39.4,satellite-based
 Guadalajara,Mexico,20.659,-103.35,2023,23.3,satellite-based,39.1,satellite-based,53.5,derived from pm2.5,,,5.1,from monitors,1.79,3833353,2592,1992,2881,888,451,1722
 Guadalajara,Mexico,20.659,-103.35,2024,23.1,satellite-based,35.4,satellite-based,60.3,derived from pm2.5,,,4.5,from monitors,1.77,3866482,2604,2000,2895,755,383,1469
 Guadalajara,Mexico,20.659,-103.35,2025,25.6,satellite-based,42.6,satellite-based,57.0,derived from pm2.5,,,5.5,from monitors,2.02,3898566,2970,2286,3299,998,508,1933
-Puebla,Mexico,19.041,-98.206,1990,30.3,reconstruction,55.6,estimated,56.4,derived from pm2.5,136.6,from monitors,98.7,from monitors,2.48,1335017,1326,1026,1469,572,293,1092
-Puebla,Mexico,19.041,-98.206,1991,29.4,reconstruction,56.9,estimated,62.3,derived from pm2.5,,,89.1,from monitors,2.39,1360976,1284,993,1424,591,303,1126
-Puebla,Mexico,19.041,-98.206,1992,28.6,reconstruction,58.6,estimated,55.5,derived from pm2.5,,,76.0,from monitors,2.31,1386996,1246,962,1381,616,316,1173
-Puebla,Mexico,19.041,-98.206,1993,31.2,reconstruction,58.0,estimated,57.8,derived from pm2.5,172.1,from monitors,54.6,from monitors,2.57,1412932,1396,1081,1546,609,312,1159
-Puebla,Mexico,19.041,-98.206,1994,35.1,reconstruction,46.2,estimated,61.7,derived from pm2.5,186.8,from monitors,50.5,from monitors,2.95,1438810,1585,1232,1753,457,233,879
-Puebla,Mexico,19.041,-98.206,1995,23.9,reconstruction,38.4,estimated,61.2,derived from pm2.5,171.2,from monitors,44.0,from monitors,1.85,1464654,1033,795,1147,356,181,689
-Puebla,Mexico,19.041,-98.206,1996,25.1,reconstruction,40.8,estimated,66.9,derived from pm2.5,157.7,from monitors,41.0,from monitors,1.97,1490288,1102,849,1224,390,199,754
-Puebla,Mexico,19.041,-98.206,1997,27.1,reconstruction,38.9,estimated,69.8,derived from pm2.5,149.9,from monitors,35.3,from monitors,2.17,1515572,1212,936,1345,368,187,711
-Puebla,Mexico,19.041,-98.206,1998,19.5,satellite-based,33.0,estimated,66.1,derived from pm2.5,161.3,from monitors,34.4,from monitors,1.42,1540622,831,637,925,292,148,568
-Puebla,Mexico,19.041,-98.206,1999,15.1,satellite-based,32.2,estimated,48.6,derived from pm2.5,163.3,from monitors,34.0,from monitors,0.99,1565453,601,459,670,282,143,549
-Puebla,Mexico,19.041,-98.206,2000,22.5,satellite-based,33.7,estimated,51.5,derived from pm2.5,163.2,from monitors,43.9,from monitors,1.72,1589791,1032,794,1147,307,156,597
-Puebla,Mexico,19.041,-98.206,2001,20.2,satellite-based,30.0,estimated,44.6,derived from pm2.5,152.7,from monitors,37.6,from monitors,1.49,1613544,974,749,1083,259,131,505
-Puebla,Mexico,19.041,-98.206,2002,20.6,satellite-based,32.0,estimated,42.6,derived from pm2.5,148.0,from monitors,31.2,from monitors,1.53,1636909,983,755,1092,291,148,566
-Puebla,Mexico,19.041,-98.206,2003,21.9,satellite-based,35.4,estimated,51.6,derived from pm2.5,132.8,from monitors,31.0,from monitors,1.66,1659958,1068,821,1187,347,176,674
-Puebla,Mexico,19.041,-98.206,2004,22.6,satellite-based,34.2,estimated,43.8,derived from pm2.5,123.6,from monitors,31.3,from monitors,1.72,1682777,1132,871,1258,337,171,655
-Puebla,Mexico,19.041,-98.206,2005,24.5,satellite-based,34.0,satellite-based,48.6,derived from pm2.5,140.5,from monitors,27.7,from monitors,1.91,1705625,1234,950,1370,340,172,660
-Puebla,Mexico,19.041,-98.206,2006,22.9,satellite-based,33.6,satellite-based,44.4,derived from pm2.5,131.2,from monitors,18.1,from monitors,1.75,1728872,1164,895,1293,341,173,663
-Puebla,Mexico,19.041,-98.206,2007,22.7,satellite-based,34.0,satellite-based,42.6,derived from pm2.5,134.0,from monitors,16.9,from monitors,1.73,1753384,1165,896,1294,346,175,672
-Puebla,Mexico,19.041,-98.206,2008,22.0,satellite-based,33.7,satellite-based,45.8,derived from pm2.5,126.4,from monitors,15.6,from monitors,1.67,1779174,1167,898,1298,350,178,680
-Puebla,Mexico,19.041,-98.206,2009,20.5,satellite-based,31.7,satellite-based,43.4,derived from pm2.5,124.8,from monitors,13.6,from monitors,1.52,1805376,1067,819,1187,316,160,615
-Puebla,Mexico,19.041,-98.206,2010,19.6,satellite-based,33.4,satellite-based,43.6,derived from pm2.5,119.1,from monitors,13.1,from monitors,1.43,1831556,1057,811,1176,345,175,671
-Puebla,Mexico,19.041,-98.206,2011,21.5,satellite-based,36.4,satellite-based,46.7,derived from pm2.5,131.3,from monitors,13.0,from monitors,1.62,1857664,1190,914,1323,393,199,762
-Puebla,Mexico,19.041,-98.206,2012,20.5,satellite-based,30.4,satellite-based,40.0,derived from pm2.5,116.2,from monitors,11.4,from monitors,1.52,1883047,1171,900,1302,297,151,580
-Puebla,Mexico,19.041,-98.206,2013,21.9,satellite-based,27.1,satellite-based,41.3,derived from pm2.5,120.5,from monitors,10.8,from monitors,1.66,1907635,1254,964,1394,254,128,496
-Puebla,Mexico,19.041,-98.206,2014,19.7,satellite-based,26.3,satellite-based,37.4,derived from pm2.5,114.4,from monitors,9.7,from monitors,1.44,1930858,1058,811,1178,253,128,495
-Puebla,Mexico,19.041,-98.206,2015,20.1,satellite-based,28.9,satellite-based,36.5,derived from pm2.5,119.9,from monitors,9.1,from monitors,1.48,1951621,1150,883,1279,297,150,579
+Puebla,Mexico,19.041,-98.206,1990,30.3,reconstruction,55.6,estimated,56.4,derived from pm2.5,136.6,from monitors,,,2.48,1335017,1326,1026,1469,572,293,1092
+Puebla,Mexico,19.041,-98.206,1991,29.4,reconstruction,56.9,estimated,62.3,derived from pm2.5,,,,,2.39,1360976,1284,993,1424,591,303,1126
+Puebla,Mexico,19.041,-98.206,1992,28.6,reconstruction,58.6,estimated,55.5,derived from pm2.5,,,,,2.31,1386996,1246,962,1381,616,316,1173
+Puebla,Mexico,19.041,-98.206,1993,31.2,reconstruction,58.0,estimated,57.8,derived from pm2.5,172.1,from monitors,,,2.57,1412932,1396,1081,1546,609,312,1159
+Puebla,Mexico,19.041,-98.206,1994,35.1,reconstruction,46.2,estimated,61.7,derived from pm2.5,186.8,from monitors,,,2.95,1438810,1585,1232,1753,457,233,879
+Puebla,Mexico,19.041,-98.206,1995,23.9,reconstruction,38.4,estimated,61.2,derived from pm2.5,171.2,from monitors,,,1.85,1464654,1033,795,1147,356,181,689
+Puebla,Mexico,19.041,-98.206,1996,25.1,reconstruction,40.8,estimated,66.9,derived from pm2.5,157.7,from monitors,,,1.97,1490288,1102,849,1224,390,199,754
+Puebla,Mexico,19.041,-98.206,1997,27.1,reconstruction,38.9,estimated,69.8,derived from pm2.5,149.9,from monitors,,,2.17,1515572,1212,936,1345,368,187,711
+Puebla,Mexico,19.041,-98.206,1998,19.5,satellite-based,33.0,estimated,66.1,derived from pm2.5,161.3,from monitors,,,1.42,1540622,831,637,925,292,148,568
+Puebla,Mexico,19.041,-98.206,1999,15.1,satellite-based,32.2,estimated,48.6,derived from pm2.5,163.3,from monitors,,,0.99,1565453,601,459,670,282,143,549
+Puebla,Mexico,19.041,-98.206,2000,22.5,satellite-based,33.7,estimated,51.5,derived from pm2.5,163.2,from monitors,,,1.72,1589791,1032,794,1147,307,156,597
+Puebla,Mexico,19.041,-98.206,2001,20.2,satellite-based,30.0,estimated,44.6,derived from pm2.5,152.7,from monitors,,,1.49,1613544,974,749,1083,259,131,505
+Puebla,Mexico,19.041,-98.206,2002,20.6,satellite-based,32.0,estimated,42.6,derived from pm2.5,148.0,from monitors,,,1.53,1636909,983,755,1092,291,148,566
+Puebla,Mexico,19.041,-98.206,2003,21.9,satellite-based,35.4,estimated,51.6,derived from pm2.5,132.8,from monitors,,,1.66,1659958,1068,821,1187,347,176,674
+Puebla,Mexico,19.041,-98.206,2004,22.6,satellite-based,34.2,estimated,43.8,derived from pm2.5,123.6,from monitors,,,1.72,1682777,1132,871,1258,337,171,655
+Puebla,Mexico,19.041,-98.206,2005,24.5,satellite-based,34.0,satellite-based,48.6,derived from pm2.5,140.5,from monitors,,,1.91,1705625,1234,950,1370,340,172,660
+Puebla,Mexico,19.041,-98.206,2006,22.9,satellite-based,33.6,satellite-based,44.4,derived from pm2.5,131.2,from monitors,,,1.75,1728872,1164,895,1293,341,173,663
+Puebla,Mexico,19.041,-98.206,2007,22.7,satellite-based,34.0,satellite-based,42.6,derived from pm2.5,134.0,from monitors,,,1.73,1753384,1165,896,1294,346,175,672
+Puebla,Mexico,19.041,-98.206,2008,22.0,satellite-based,33.7,satellite-based,45.8,derived from pm2.5,126.4,from monitors,,,1.67,1779174,1167,898,1298,350,178,680
+Puebla,Mexico,19.041,-98.206,2009,20.5,satellite-based,31.7,satellite-based,43.4,derived from pm2.5,124.8,from monitors,,,1.52,1805376,1067,819,1187,316,160,615
+Puebla,Mexico,19.041,-98.206,2010,19.6,satellite-based,33.4,satellite-based,43.6,derived from pm2.5,119.1,from monitors,,,1.43,1831556,1057,811,1176,345,175,671
+Puebla,Mexico,19.041,-98.206,2011,21.5,satellite-based,36.4,satellite-based,46.7,derived from pm2.5,131.3,from monitors,,,1.62,1857664,1190,914,1323,393,199,762
+Puebla,Mexico,19.041,-98.206,2012,20.5,satellite-based,30.4,satellite-based,40.0,derived from pm2.5,116.2,from monitors,,,1.52,1883047,1171,900,1302,297,151,580
+Puebla,Mexico,19.041,-98.206,2013,21.9,satellite-based,27.1,satellite-based,41.3,derived from pm2.5,120.5,from monitors,,,1.66,1907635,1254,964,1394,254,128,496
+Puebla,Mexico,19.041,-98.206,2014,19.7,satellite-based,26.3,satellite-based,37.4,derived from pm2.5,114.4,from monitors,,,1.44,1930858,1058,811,1178,253,128,495
+Puebla,Mexico,19.041,-98.206,2015,20.1,satellite-based,28.9,satellite-based,36.5,derived from pm2.5,119.9,from monitors,,,1.48,1951621,1150,883,1279,297,150,579
 Puebla,Mexico,19.041,-98.206,2016,19.1,satellite-based,26.9,satellite-based,36.0,derived from pm2.5,130.5,from monitors,7.1,from monitors,1.38,1970626,1108,849,1233,273,138,534
-Puebla,Mexico,19.041,-98.206,2017,20.4,satellite-based,28.3,satellite-based,40.5,derived from pm2.5,122.6,from monitors,7.0,from monitors,1.51,1989143,1217,934,1354,311,157,607
-Puebla,Mexico,19.041,-98.206,2018,19.5,satellite-based,26.8,satellite-based,35.3,derived from pm2.5,118.0,from monitors,6.6,from monitors,1.42,2008061,1199,920,1334,297,150,581
+Puebla,Mexico,19.041,-98.206,2017,20.4,satellite-based,28.3,satellite-based,40.5,derived from pm2.5,122.6,from monitors,,,1.51,1989143,1217,934,1354,311,157,607
+Puebla,Mexico,19.041,-98.206,2018,19.5,satellite-based,26.8,satellite-based,35.3,derived from pm2.5,118.0,from monitors,,,1.42,2008061,1199,920,1334,297,150,581
 Puebla,Mexico,19.041,-98.206,2019,21.2,satellite-based,25.2,satellite-based,38.5,derived from pm2.5,116.5,from monitors,5.8,from monitors,1.59,2027232,1339,1028,1488,258,131,505
 Puebla,Mexico,19.041,-98.206,2020,18.4,satellite-based,23.6,satellite-based,34.8,derived from pm2.5,122.6,from monitors,5.6,from monitors,1.31,2043933,1533,1174,1707,335,169,656
 Puebla,Mexico,19.041,-98.206,2021,19.1,satellite-based,23.7,satellite-based,34.6,derived from pm2.5,118.4,from monitors,5.8,from monitors,1.38,2057620,1769,1356,1969,376,190,737
@@ -2627,10 +2627,10 @@ Puebla,Mexico,19.041,-98.206,2022,18.6,satellite-based,26.7,satellite-based,36.8
 Puebla,Mexico,19.041,-98.206,2023,19.7,satellite-based,26.3,satellite-based,41.0,derived from pm2.5,122.6,from monitors,5.4,from monitors,1.44,2091335,1238,949,1377,297,150,580
 Puebla,Mexico,19.041,-98.206,2024,21.2,satellite-based,26.2,satellite-based,39.1,derived from pm2.5,116.7,from monitors,5.1,from monitors,1.59,2109409,1428,1097,1588,302,153,591
 Puebla,Mexico,19.041,-98.206,2025,20.3,satellite-based,24.3,satellite-based,39.4,derived from pm2.5,124.7,from monitors,6.1,from monitors,1.5,2126914,1371,1052,1525,266,135,522
-Toluca,Mexico,19.283,-99.656,1990,22.7,reconstruction,57.3,estimated,42.4,derived from pm2.5,139.1,from monitors,100.6,from monitors,1.73,1057689,628,483,699,412,211,786
-Toluca,Mexico,19.283,-99.656,1991,22.7,reconstruction,58.5,estimated,48.1,derived from pm2.5,,,91.2,from monitors,1.73,1078256,643,494,715,425,218,809
-Toluca,Mexico,19.283,-99.656,1992,19.3,reconstruction,64.0,estimated,37.5,derived from pm2.5,,,78.5,from monitors,1.4,1098871,514,394,572,472,243,895
-Toluca,Mexico,19.283,-99.656,1993,21.9,reconstruction,62.0,estimated,40.6,derived from pm2.5,178.2,from monitors,55.3,from monitors,1.66,1119419,617,474,686,457,235,868
+Toluca,Mexico,19.283,-99.656,1990,22.7,reconstruction,57.3,estimated,42.4,derived from pm2.5,139.1,from monitors,96.5,from monitors,1.73,1057689,628,483,699,412,211,786
+Toluca,Mexico,19.283,-99.656,1991,22.7,reconstruction,58.5,estimated,48.1,derived from pm2.5,,,87.5,from monitors,1.73,1078256,643,494,715,425,218,809
+Toluca,Mexico,19.283,-99.656,1992,19.3,reconstruction,64.0,estimated,37.5,derived from pm2.5,,,73.7,from monitors,1.4,1098871,514,394,572,472,243,895
+Toluca,Mexico,19.283,-99.656,1993,21.9,reconstruction,62.0,estimated,40.6,derived from pm2.5,178.2,from monitors,53.0,from monitors,1.66,1119419,617,474,686,457,235,868
 Toluca,Mexico,19.283,-99.656,1994,26.1,reconstruction,46.2,estimated,46.0,derived from pm2.5,188.6,from monitors,50.8,from monitors,2.07,1139922,783,604,869,319,163,614
 Toluca,Mexico,19.283,-99.656,1995,18.0,reconstruction,38.2,estimated,45.8,derived from pm2.5,171.6,from monitors,44.1,from monitors,1.27,1160396,484,371,539,248,126,479
 Toluca,Mexico,19.283,-99.656,1996,19.5,reconstruction,41.8,estimated,52.4,derived from pm2.5,159.0,from monitors,41.1,from monitors,1.42,1180706,533,409,593,282,143,543
@@ -2735,35 +2735,35 @@ León,Mexico,21.122,-101.686,2022,17.9,satellite-based,24.0,satellite-based,45.6
 León,Mexico,21.122,-101.686,2023,18.3,satellite-based,25.1,satellite-based,44.7,derived from pm2.5,,,5.5,from monitors,1.3,1467773,832,638,927,201,102,394
 León,Mexico,21.122,-101.686,2024,18.8,satellite-based,20.9,satellite-based,52.4,derived from pm2.5,,,5.0,from monitors,1.35,1480458,874,669,972,151,76,297
 León,Mexico,21.122,-101.686,2025,18.0,satellite-based,22.7,satellite-based,44.3,derived from pm2.5,,,6.0,from monitors,1.27,1492743,841,644,937,181,91,354
-Querétaro,Mexico,20.588,-100.39,1990,21.5,reconstruction,41.2,estimated,40.2,derived from pm2.5,134.1,from monitors,92.8,from monitors,1.62,658542,396,304,440,189,96,363
-Querétaro,Mexico,20.588,-100.39,1991,19.6,reconstruction,41.8,estimated,41.6,derived from pm2.5,,,81.7,from monitors,1.43,671347,353,271,392,192,98,370
-Querétaro,Mexico,20.588,-100.39,1992,18.3,reconstruction,40.7,estimated,35.7,derived from pm2.5,,,68.0,from monitors,1.3,684183,326,250,363,186,95,358
-Querétaro,Mexico,20.588,-100.39,1993,18.8,reconstruction,41.3,estimated,35.0,derived from pm2.5,156.4,from monitors,52.6,from monitors,1.35,696977,339,260,377,190,97,366
-Querétaro,Mexico,20.588,-100.39,1994,22.6,reconstruction,38.3,estimated,39.8,derived from pm2.5,184.0,from monitors,50.3,from monitors,1.72,709742,405,311,450,175,89,337
-Querétaro,Mexico,20.588,-100.39,1995,14.3,reconstruction,34.4,estimated,35.3,derived from pm2.5,169.0,from monitors,43.7,from monitors,0.91,722490,233,178,260,152,77,294
-Querétaro,Mexico,20.588,-100.39,1996,16.5,reconstruction,34.1,estimated,41.2,derived from pm2.5,156.0,from monitors,40.8,from monitors,1.13,735135,285,218,318,150,76,291
-Querétaro,Mexico,20.588,-100.39,1997,18.8,reconstruction,32.6,estimated,44.3,derived from pm2.5,148.2,from monitors,35.4,from monitors,1.35,747607,328,251,365,142,72,276
-Querétaro,Mexico,20.588,-100.39,1998,16.0,satellite-based,30.1,estimated,46.1,derived from pm2.5,159.9,from monitors,34.7,from monitors,1.08,759964,273,208,304,130,66,252
-Querétaro,Mexico,20.588,-100.39,1999,13.5,satellite-based,30.2,estimated,36.5,derived from pm2.5,162.5,from monitors,34.1,from monitors,0.83,772213,217,166,242,132,67,255
-Querétaro,Mexico,20.588,-100.39,2000,17.9,satellite-based,29.4,estimated,38.4,derived from pm2.5,161.9,from monitors,43.9,from monitors,1.26,784218,328,251,365,127,65,248
-Querétaro,Mexico,20.588,-100.39,2001,18.0,satellite-based,27.7,estimated,39.2,derived from pm2.5,151.8,from monitors,37.8,from monitors,1.27,795935,330,253,367,117,60,228
-Querétaro,Mexico,20.588,-100.39,2002,17.8,satellite-based,28.3,estimated,35.8,derived from pm2.5,148.0,from monitors,31.4,from monitors,1.25,807461,337,258,375,123,62,240
-Querétaro,Mexico,20.588,-100.39,2003,17.3,satellite-based,28.4,estimated,39.2,derived from pm2.5,132.6,from monitors,31.3,from monitors,1.21,818831,320,245,356,126,64,244
-Querétaro,Mexico,20.588,-100.39,2004,18.6,satellite-based,27.1,estimated,36.1,derived from pm2.5,123.2,from monitors,31.3,from monitors,1.33,830087,359,275,400,119,60,232
-Querétaro,Mexico,20.588,-100.39,2005,18.6,satellite-based,27.0,satellite-based,37.4,derived from pm2.5,139.1,from monitors,28.1,from monitors,1.33,841357,378,290,420,120,61,234
-Querétaro,Mexico,20.588,-100.39,2006,18.1,satellite-based,28.3,satellite-based,36.8,derived from pm2.5,130.1,from monitors,18.5,from monitors,1.28,852825,366,281,407,127,64,247
-Querétaro,Mexico,20.588,-100.39,2007,17.3,satellite-based,27.4,satellite-based,33.6,derived from pm2.5,133.4,from monitors,17.3,from monitors,1.21,864916,347,266,387,124,63,241
-Querétaro,Mexico,20.588,-100.39,2008,16.5,satellite-based,28.1,satellite-based,34.6,derived from pm2.5,125.7,from monitors,15.9,from monitors,1.13,877638,341,261,380,133,67,259
-Querétaro,Mexico,20.588,-100.39,2009,15.9,satellite-based,25.4,satellite-based,34.2,derived from pm2.5,123.0,from monitors,14.0,from monitors,1.07,890563,325,249,363,117,59,228
-Querétaro,Mexico,20.588,-100.39,2010,15.3,satellite-based,26.2,satellite-based,33.4,derived from pm2.5,118.7,from monitors,13.5,from monitors,1.01,903477,332,254,370,125,63,244
-Querétaro,Mexico,20.588,-100.39,2011,17.9,satellite-based,24.2,satellite-based,38.8,derived from pm2.5,130.3,from monitors,13.0,from monitors,1.26,916356,383,293,426,109,55,212
-Querétaro,Mexico,20.588,-100.39,2012,16.6,satellite-based,22.1,satellite-based,33.5,derived from pm2.5,115.7,from monitors,11.5,from monitors,1.14,928877,377,289,420,92,47,181
-Querétaro,Mexico,20.588,-100.39,2013,16.1,satellite-based,20.2,satellite-based,31.2,derived from pm2.5,119.7,from monitors,10.7,from monitors,1.09,941006,358,274,399,79,40,155
-Querétaro,Mexico,20.588,-100.39,2014,15.3,satellite-based,21.7,satellite-based,29.5,derived from pm2.5,113.1,from monitors,9.8,from monitors,1.01,952461,339,259,378,90,46,176
-Querétaro,Mexico,20.588,-100.39,2015,16.7,satellite-based,22.8,satellite-based,31.4,derived from pm2.5,118.8,from monitors,9.0,from monitors,1.15,962703,384,294,428,99,50,195
+Querétaro,Mexico,20.588,-100.39,1990,21.5,reconstruction,41.2,estimated,40.2,derived from pm2.5,134.1,from monitors,,,1.62,658542,396,304,440,189,96,363
+Querétaro,Mexico,20.588,-100.39,1991,19.6,reconstruction,41.8,estimated,41.6,derived from pm2.5,,,,,1.43,671347,353,271,392,192,98,370
+Querétaro,Mexico,20.588,-100.39,1992,18.3,reconstruction,40.7,estimated,35.7,derived from pm2.5,,,,,1.3,684183,326,250,363,186,95,358
+Querétaro,Mexico,20.588,-100.39,1993,18.8,reconstruction,41.3,estimated,35.0,derived from pm2.5,156.4,from monitors,,,1.35,696977,339,260,377,190,97,366
+Querétaro,Mexico,20.588,-100.39,1994,22.6,reconstruction,38.3,estimated,39.8,derived from pm2.5,184.0,from monitors,,,1.72,709742,405,311,450,175,89,337
+Querétaro,Mexico,20.588,-100.39,1995,14.3,reconstruction,34.4,estimated,35.3,derived from pm2.5,169.0,from monitors,,,0.91,722490,233,178,260,152,77,294
+Querétaro,Mexico,20.588,-100.39,1996,16.5,reconstruction,34.1,estimated,41.2,derived from pm2.5,156.0,from monitors,,,1.13,735135,285,218,318,150,76,291
+Querétaro,Mexico,20.588,-100.39,1997,18.8,reconstruction,32.6,estimated,44.3,derived from pm2.5,148.2,from monitors,,,1.35,747607,328,251,365,142,72,276
+Querétaro,Mexico,20.588,-100.39,1998,16.0,satellite-based,30.1,estimated,46.1,derived from pm2.5,159.9,from monitors,,,1.08,759964,273,208,304,130,66,252
+Querétaro,Mexico,20.588,-100.39,1999,13.5,satellite-based,30.2,estimated,36.5,derived from pm2.5,162.5,from monitors,,,0.83,772213,217,166,242,132,67,255
+Querétaro,Mexico,20.588,-100.39,2000,17.9,satellite-based,29.4,estimated,38.4,derived from pm2.5,161.9,from monitors,,,1.26,784218,328,251,365,127,65,248
+Querétaro,Mexico,20.588,-100.39,2001,18.0,satellite-based,27.7,estimated,39.2,derived from pm2.5,151.8,from monitors,,,1.27,795935,330,253,367,117,60,228
+Querétaro,Mexico,20.588,-100.39,2002,17.8,satellite-based,28.3,estimated,35.8,derived from pm2.5,148.0,from monitors,,,1.25,807461,337,258,375,123,62,240
+Querétaro,Mexico,20.588,-100.39,2003,17.3,satellite-based,28.4,estimated,39.2,derived from pm2.5,132.6,from monitors,,,1.21,818831,320,245,356,126,64,244
+Querétaro,Mexico,20.588,-100.39,2004,18.6,satellite-based,27.1,estimated,36.1,derived from pm2.5,123.2,from monitors,,,1.33,830087,359,275,400,119,60,232
+Querétaro,Mexico,20.588,-100.39,2005,18.6,satellite-based,27.0,satellite-based,37.4,derived from pm2.5,139.1,from monitors,,,1.33,841357,378,290,420,120,61,234
+Querétaro,Mexico,20.588,-100.39,2006,18.1,satellite-based,28.3,satellite-based,36.8,derived from pm2.5,130.1,from monitors,,,1.28,852825,366,281,407,127,64,247
+Querétaro,Mexico,20.588,-100.39,2007,17.3,satellite-based,27.4,satellite-based,33.6,derived from pm2.5,133.4,from monitors,,,1.21,864916,347,266,387,124,63,241
+Querétaro,Mexico,20.588,-100.39,2008,16.5,satellite-based,28.1,satellite-based,34.6,derived from pm2.5,125.7,from monitors,,,1.13,877638,341,261,380,133,67,259
+Querétaro,Mexico,20.588,-100.39,2009,15.9,satellite-based,25.4,satellite-based,34.2,derived from pm2.5,123.0,from monitors,,,1.07,890563,325,249,363,117,59,228
+Querétaro,Mexico,20.588,-100.39,2010,15.3,satellite-based,26.2,satellite-based,33.4,derived from pm2.5,118.7,from monitors,,,1.01,903477,332,254,370,125,63,244
+Querétaro,Mexico,20.588,-100.39,2011,17.9,satellite-based,24.2,satellite-based,38.8,derived from pm2.5,130.3,from monitors,,,1.26,916356,383,293,426,109,55,212
+Querétaro,Mexico,20.588,-100.39,2012,16.6,satellite-based,22.1,satellite-based,33.5,derived from pm2.5,115.7,from monitors,,,1.14,928877,377,289,420,92,47,181
+Querétaro,Mexico,20.588,-100.39,2013,16.1,satellite-based,20.2,satellite-based,31.2,derived from pm2.5,119.7,from monitors,,,1.09,941006,358,274,399,79,40,155
+Querétaro,Mexico,20.588,-100.39,2014,15.3,satellite-based,21.7,satellite-based,29.5,derived from pm2.5,113.1,from monitors,,,1.01,952461,339,259,378,90,46,176
+Querétaro,Mexico,20.588,-100.39,2015,16.7,satellite-based,22.8,satellite-based,31.4,derived from pm2.5,118.8,from monitors,,,1.15,962703,384,294,428,99,50,195
 Querétaro,Mexico,20.588,-100.39,2016,16.2,satellite-based,20.0,satellite-based,37.9,derived from pm2.5,128.7,from monitors,7.2,from monitors,1.1,972078,376,287,418,77,39,152
-Querétaro,Mexico,20.588,-100.39,2017,15.1,satellite-based,20.6,satellite-based,30.4,derived from pm2.5,121.4,from monitors,7.0,from monitors,0.99,981212,365,279,407,84,43,165
-Querétaro,Mexico,20.588,-100.39,2018,16.4,satellite-based,21.2,satellite-based,30.6,derived from pm2.5,117.2,from monitors,6.5,from monitors,1.12,990544,409,313,455,92,46,180
+Querétaro,Mexico,20.588,-100.39,2017,15.1,satellite-based,20.6,satellite-based,30.4,derived from pm2.5,121.4,from monitors,,,0.99,981212,365,279,407,84,43,165
+Querétaro,Mexico,20.588,-100.39,2018,16.4,satellite-based,21.2,satellite-based,30.6,derived from pm2.5,117.2,from monitors,,,1.12,990544,409,313,455,92,46,180
 Querétaro,Mexico,20.588,-100.39,2019,16.9,satellite-based,22.9,satellite-based,43.9,derived from pm2.5,115.7,from monitors,6.1,from monitors,1.17,1000001,435,333,485,107,54,209
 Querétaro,Mexico,20.588,-100.39,2020,15.2,satellite-based,20.1,satellite-based,39.9,derived from pm2.5,121.1,from monitors,5.9,from monitors,1.0,1008239,490,375,546,123,62,242
 Querétaro,Mexico,20.588,-100.39,2021,15.7,satellite-based,20.9,satellite-based,42.1,derived from pm2.5,117.4,from monitors,5.9,from monitors,1.05,1014991,586,448,653,138,70,271
@@ -2852,7 +2852,7 @@ San Juan,Puerto Rico,18.466,-66.106,1995,7.2,reconstruction,13.1,estimated,25.0,
 San Juan,Puerto Rico,18.466,-66.106,1996,7.4,reconstruction,12.6,estimated,24.1,derived from pm2.5,,,17.4,from monitors,0.24,,,,,,,
 San Juan,Puerto Rico,18.466,-66.106,1997,8.4,reconstruction,12.2,estimated,30.7,derived from pm2.5,39.4,from monitors,15.3,from monitors,0.33,,,,,,,
 San Juan,Puerto Rico,18.466,-66.106,1998,6.8,satellite-based,12.5,estimated,28.8,derived from pm2.5,,,15.7,from monitors,0.18,,,,,,,
-San Juan,Puerto Rico,18.466,-66.106,1999,9.1,satellite-based,12.6,estimated,30.7,derived from pm2.5,63.8,from monitors,6.9,from monitors,0.4,,,,,,,
+San Juan,Puerto Rico,18.466,-66.106,1999,9.1,satellite-based,12.6,estimated,30.7,derived from pm2.5,63.8,from monitors,,,0.4,,,,,,,
 San Juan,Puerto Rico,18.466,-66.106,2000,7.5,satellite-based,14.6,estimated,28.2,derived from pm2.5,66.0,from monitors,10.8,from monitors,0.24,,,,,,,
 San Juan,Puerto Rico,18.466,-66.106,2001,7.8,satellite-based,11.8,estimated,26.0,derived from pm2.5,47.2,from monitors,11.8,from monitors,0.27,,,,,,,
 San Juan,Puerto Rico,18.466,-66.106,2002,7.8,satellite-based,11.8,estimated,29.5,derived from pm2.5,69.4,from monitors,12.1,from monitors,0.27,,,,,,,
@@ -2871,7 +2871,7 @@ San Juan,Puerto Rico,18.466,-66.106,2014,6.9,satellite-based,4.8,satellite-based
 San Juan,Puerto Rico,18.466,-66.106,2015,6.2,satellite-based,4.8,satellite-based,26.1,derived from pm2.5,38.9,from monitors,2.8,from monitors,0.12,,,,,,,
 San Juan,Puerto Rico,18.466,-66.106,2016,7.2,satellite-based,6.5,satellite-based,21.1,derived from pm2.5,37.0,from monitors,,,0.22,,,,,,,
 San Juan,Puerto Rico,18.466,-66.106,2017,8.3,satellite-based,4.8,satellite-based,18.2,derived from pm2.5,35.7,from monitors,,,0.32,,,,,,,
-San Juan,Puerto Rico,18.466,-66.106,2018,9.5,satellite-based,4.6,satellite-based,23.1,derived from pm2.5,,,5.0,from monitors,0.44,,,,,,,
+San Juan,Puerto Rico,18.466,-66.106,2018,9.5,satellite-based,4.6,satellite-based,23.1,derived from pm2.5,,,4.0,from monitors,0.44,,,,,,,
 San Juan,Puerto Rico,18.466,-66.106,2019,7.6,satellite-based,5.1,satellite-based,26.2,derived from pm2.5,27.2,from monitors,4.6,from monitors,0.25,,,,,,,
 San Juan,Puerto Rico,18.466,-66.106,2020,9.3,satellite-based,4.3,satellite-based,24.9,derived from pm2.5,35.3,from monitors,1.5,from monitors,0.42,,,,,,,
 San Juan,Puerto Rico,18.466,-66.106,2021,8.7,satellite-based,4.9,satellite-based,18.9,derived from pm2.5,52.1,from monitors,2.5,from monitors,0.36,,,,,,,

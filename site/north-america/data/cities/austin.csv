@@ -1,7 +1,7 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
 Austin,US,30.267,-97.743,1990,17.7,reconstruction,34.3,estimated,24.5,derived from pm2.5,87.8,from monitors,13.1,from monitors,1.24,720867,352,269,392,160,81,312
 Austin,US,30.267,-97.743,1991,15.5,reconstruction,33.4,estimated,27.9,derived from pm2.5,83.4,from monitors,17.4,from monitors,1.03,730565,300,229,334,156,79,303
-Austin,US,30.267,-97.743,1992,15.9,reconstruction,40.2,estimated,25.3,derived from pm2.5,83.2,from monitors,17.9,from monitors,1.07,740767,306,234,341,205,104,397
+Austin,US,30.267,-97.743,1992,15.9,reconstruction,40.2,estimated,25.3,derived from pm2.5,83.2,from monitors,,,1.07,740767,306,234,341,205,104,397
 Austin,US,30.267,-97.743,1993,16.4,reconstruction,39.3,estimated,22.0,derived from pm2.5,79.6,from monitors,16.8,from monitors,1.12,750600,344,263,383,209,106,404
 Austin,US,30.267,-97.743,1994,17.4,reconstruction,38.2,estimated,22.8,derived from pm2.5,88.2,from monitors,16.8,from monitors,1.22,759862,373,285,416,202,103,392
 Austin,US,30.267,-97.743,1995,14.1,reconstruction,40.4,estimated,24.5,derived from pm2.5,105.5,from monitors,15.2,from monitors,0.89,768964,272,208,304,222,113,429

@@ -1,15 +1,15 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Denver,US,39.739,-104.99,1990,12.0,reconstruction,92.7,estimated,31.3,derived from pm2.5,90.3,from monitors,10.7,from monitors,0.69,1023357,295,224,329,796,413,1478
+Denver,US,39.739,-104.99,1990,12.0,reconstruction,92.7,estimated,31.3,derived from pm2.5,90.3,from monitors,,,0.69,1023357,295,224,329,796,413,1478
 Denver,US,39.739,-104.99,1991,10.2,reconstruction,100.3,estimated,33.0,derived from pm2.5,96.2,from monitors,10.5,from monitors,0.51,1037124,219,167,245,879,458,1623
-Denver,US,39.739,-104.99,1992,10.6,reconstruction,92.9,estimated,32.1,derived from pm2.5,91.9,from monitors,10.8,from monitors,0.55,1051608,237,180,265,812,422,1507
-Denver,US,39.739,-104.99,1993,10.9,reconstruction,80.0,estimated,30.9,derived from pm2.5,90.6,from monitors,10.6,from monitors,0.58,1065567,262,199,293,729,377,1366
+Denver,US,39.739,-104.99,1992,10.6,reconstruction,92.9,estimated,32.1,derived from pm2.5,91.9,from monitors,,,0.55,1051608,237,180,265,812,422,1507
+Denver,US,39.739,-104.99,1993,10.9,reconstruction,80.0,estimated,30.9,derived from pm2.5,90.6,from monitors,,,0.58,1065567,262,199,293,729,377,1366
 Denver,US,39.739,-104.99,1994,11.2,reconstruction,80.3,estimated,26.1,derived from pm2.5,96.6,from monitors,12.0,from monitors,0.61,1078714,284,216,317,742,384,1391
-Denver,US,39.739,-104.99,1995,8.4,reconstruction,92.8,estimated,23.1,derived from pm2.5,90.9,from monitors,11.6,from monitors,0.33,1091636,150,114,168,872,453,1619
-Denver,US,39.739,-104.99,1996,8.5,reconstruction,59.2,estimated,23.2,derived from pm2.5,93.8,from monitors,9.1,from monitors,0.34,1104410,157,119,175,535,274,1019
-Denver,US,39.739,-104.99,1997,9.1,reconstruction,60.1,estimated,21.2,derived from pm2.5,94.4,from monitors,7.6,from monitors,0.4,1117788,185,141,207,544,279,1035
-Denver,US,39.739,-104.99,1998,7.4,satellite-based,66.1,estimated,24.1,derived from pm2.5,106.3,from monitors,10.1,from monitors,0.24,1130894,96,73,108,607,312,1150
-Denver,US,39.739,-104.99,1999,7.4,satellite-based,65.3,estimated,22.4,derived from pm2.5,98.9,from monitors,8.7,from monitors,0.24,1143955,111,84,124,606,312,1150
-Denver,US,39.739,-104.99,2000,9.6,satellite-based,71.2,estimated,25.8,derived from pm2.5,101.4,from monitors,7.8,from monitors,0.45,1156756,215,164,241,666,343,1258
+Denver,US,39.739,-104.99,1995,8.4,reconstruction,92.8,estimated,23.1,derived from pm2.5,90.9,from monitors,,,0.33,1091636,150,114,168,872,453,1619
+Denver,US,39.739,-104.99,1996,8.5,reconstruction,59.2,estimated,23.2,derived from pm2.5,93.8,from monitors,,,0.34,1104410,157,119,175,535,274,1019
+Denver,US,39.739,-104.99,1997,9.1,reconstruction,60.1,estimated,21.2,derived from pm2.5,94.4,from monitors,,,0.4,1117788,185,141,207,544,279,1035
+Denver,US,39.739,-104.99,1998,7.4,satellite-based,66.1,estimated,24.1,derived from pm2.5,106.3,from monitors,,,0.24,1130894,96,73,108,607,312,1150
+Denver,US,39.739,-104.99,1999,7.4,satellite-based,65.3,estimated,22.4,derived from pm2.5,98.9,from monitors,,,0.24,1143955,111,84,124,606,312,1150
+Denver,US,39.739,-104.99,2000,9.6,satellite-based,71.2,estimated,25.8,derived from pm2.5,101.4,from monitors,,,0.45,1156756,215,164,241,666,343,1258
 Denver,US,39.739,-104.99,2001,10.6,satellite-based,72.0,estimated,29.6,derived from pm2.5,98.8,from monitors,,,0.55,1168262,267,203,298,677,349,1278
 Denver,US,39.739,-104.99,2002,9.4,satellite-based,77.3,estimated,29.9,derived from pm2.5,105.1,from monitors,12.5,from monitors,0.43,1179151,222,169,248,743,383,1395
 Denver,US,39.739,-104.99,2003,9.5,satellite-based,67.4,estimated,28.4,derived from pm2.5,107.7,from monitors,9.6,from monitors,0.44,1189330,221,168,247,632,325,1197
@@ -20,7 +20,7 @@ Denver,US,39.739,-104.99,2007,9.6,satellite-based,63.9,satellite-based,29.7,deri
 Denver,US,39.739,-104.99,2008,8.0,satellite-based,56.5,satellite-based,26.5,derived from pm2.5,109.2,from monitors,,,0.29,1246667,149,113,166,537,275,1025
 Denver,US,39.739,-104.99,2009,7.5,satellite-based,54.8,satellite-based,24.2,derived from pm2.5,99.1,from monitors,,,0.24,1257644,114,87,128,489,250,935
 Denver,US,39.739,-104.99,2010,8.1,satellite-based,57.0,satellite-based,26.4,derived from pm2.5,106.0,from monitors,,,0.3,1268330,141,107,158,514,263,983
-Denver,US,39.739,-104.99,2011,7.1,satellite-based,54.4,satellite-based,24.3,derived from pm2.5,110.2,from monitors,1.7,from monitors,0.21,1278420,99,75,111,502,257,960
+Denver,US,39.739,-104.99,2011,7.1,satellite-based,54.4,satellite-based,24.3,derived from pm2.5,110.2,from monitors,,,0.21,1278420,99,75,111,502,257,960
 Denver,US,39.739,-104.99,2012,7.2,satellite-based,50.2,satellite-based,25.0,derived from pm2.5,113.9,from monitors,1.6,from monitors,0.22,1288668,106,81,119,441,225,848
 Denver,US,39.739,-104.99,2013,7.7,satellite-based,53.7,satellite-based,26.0,derived from pm2.5,107.8,from monitors,1.5,from monitors,0.26,1298454,133,101,149,473,241,906
 Denver,US,39.739,-104.99,2014,7.7,satellite-based,46.3,satellite-based,26.7,derived from pm2.5,103.0,from monitors,2.9,from monitors,0.26,1308832,138,105,155,410,209,790

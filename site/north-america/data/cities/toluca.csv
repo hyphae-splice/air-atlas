@@ -1,8 +1,8 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Toluca,Mexico,19.283,-99.656,1990,22.7,reconstruction,57.3,estimated,42.4,derived from pm2.5,139.1,from monitors,100.6,from monitors,1.73,1057689,628,483,699,412,211,786
-Toluca,Mexico,19.283,-99.656,1991,22.7,reconstruction,58.5,estimated,48.1,derived from pm2.5,,,91.2,from monitors,1.73,1078256,643,494,715,425,218,809
-Toluca,Mexico,19.283,-99.656,1992,19.3,reconstruction,64.0,estimated,37.5,derived from pm2.5,,,78.5,from monitors,1.4,1098871,514,394,572,472,243,895
-Toluca,Mexico,19.283,-99.656,1993,21.9,reconstruction,62.0,estimated,40.6,derived from pm2.5,178.2,from monitors,55.3,from monitors,1.66,1119419,617,474,686,457,235,868
+Toluca,Mexico,19.283,-99.656,1990,22.7,reconstruction,57.3,estimated,42.4,derived from pm2.5,139.1,from monitors,96.5,from monitors,1.73,1057689,628,483,699,412,211,786
+Toluca,Mexico,19.283,-99.656,1991,22.7,reconstruction,58.5,estimated,48.1,derived from pm2.5,,,87.5,from monitors,1.73,1078256,643,494,715,425,218,809
+Toluca,Mexico,19.283,-99.656,1992,19.3,reconstruction,64.0,estimated,37.5,derived from pm2.5,,,73.7,from monitors,1.4,1098871,514,394,572,472,243,895
+Toluca,Mexico,19.283,-99.656,1993,21.9,reconstruction,62.0,estimated,40.6,derived from pm2.5,178.2,from monitors,53.0,from monitors,1.66,1119419,617,474,686,457,235,868
 Toluca,Mexico,19.283,-99.656,1994,26.1,reconstruction,46.2,estimated,46.0,derived from pm2.5,188.6,from monitors,50.8,from monitors,2.07,1139922,783,604,869,319,163,614
 Toluca,Mexico,19.283,-99.656,1995,18.0,reconstruction,38.2,estimated,45.8,derived from pm2.5,171.6,from monitors,44.1,from monitors,1.27,1160396,484,371,539,248,126,479
 Toluca,Mexico,19.283,-99.656,1996,19.5,reconstruction,41.8,estimated,52.4,derived from pm2.5,159.0,from monitors,41.1,from monitors,1.42,1180706,533,409,593,282,143,543
