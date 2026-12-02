@@ -9,7 +9,7 @@ years = sorted(int(y) for y in os.listdir(X) if len(glob.glob(f'{X}/{y}/*.webp')
 if mode == 'lite': years = [2022]
 tiles = sorted(os.path.basename(f)[:-5] for f in glob.glob(f'{X}/2022/*.webp'))
 for y in years: shutil.copytree(f'{X}/{y}', f'{S}/tlx/{y}')
-M['tlx'] = dict(years=years, tiles=tiles)
+M['tlx'] = dict(years=years, tiles=tiles, **({'r2': M['tlx']['r2']} if (M.get('tlx') or {}).get('r2') else {}))   # r2: years served from the image host (2 Dec 2026)
 os.makedirs(f'{S}/tlc'); cities = {}
 def geo(i):
     g = json.load(open(f'{L}/out_{i}.json')); ny, nx = g['shape']

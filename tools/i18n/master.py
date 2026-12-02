@@ -79,6 +79,7 @@ S = [
     "Canton of Zürich · measurements and modelled pollution maps",
     # region notes
     "Baseline death rates by state and province: CDC (US), Statistics Canada, INEGI (Mexico).",
+    "Baseline death rates: World Bank by country, spread over regions with Eurostat rates. Risk per 10 µg/m³: Chen & Hoek 2020 (PM2.5), Huangfu & Atkinson 2020 (NO₂).",
 ]
 
 # ---------- patterns (checked in this order, after the exact strings) ----------

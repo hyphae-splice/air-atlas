@@ -163,6 +163,7 @@
 "City of Vienna · modelled annual NO₂ maps": "Miasto Wiedeń · modelowane roczne mapy NO₂",
 "Canton of Zürich · measurements and modelled pollution maps": "Kanton Zurych · pomiary i modelowane mapy zanieczyszczeń",
 "Baseline death rates by state and province: CDC (US), Statistics Canada, INEGI (Mexico).": "Bazowe wskaźniki umieralności według stanów i prowincji: CDC (USA), Statistics Canada, INEGI (Meksyk).",
+"Baseline death rates: World Bank by country, spread over regions with Eurostat rates. Risk per 10 µg/m³: Chen & Hoek 2020 (PM2.5), Huangfu & Atkinson 2020 (NO₂).": "Bazowe wskaźniki umieralności: Bank Światowy według krajów, rozdzielone na regiony według wskaźników Eurostatu. Ryzyko na 10 µg/m³: Chen i Hoek 2020 (PM2.5), Huangfu i Atkinson 2020 (NO₂).",
 "Moscow": "Moskwa",
 "St Petersburg": "Petersburg",
 "Athens": "Ateny",

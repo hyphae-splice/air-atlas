@@ -101,7 +101,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ptr);outline-of
 .pcard[hidden]{display:none}.pcard .ph1{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.pcard .pd{font-size:12px;color:var(--mute);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
 .pcard h4{margin:2px 0 6px;font-size:16px;font-weight:600;line-height:1.25}.pcard p{margin:0 0 7px}.pcard .px{background:color-mix(in srgb,var(--ptr) 10%,transparent);border-radius:6px;padding:7px 9px}
 .pcard .pbtn{display:flex;gap:4px;flex:none}.pcard .pbtn button{border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:6px;min-width:30px;height:30px;cursor:pointer;font-size:15px}
-.pcard .psrc{font-size:12px;color:var(--mute)}.pcard .psrc a{color:inherit}.pcard .pbar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.4em;gap:6px;align-items:center;font-size:12.5px;margin:3px 0}
+.pcard .psrc{font-size:12px;color:var(--mute)}#citysvg{cursor:pointer;touch-action:pan-y}#citysvg:focus-visible{outline:2px solid #ff4f00;outline-offset:2px;border-radius:4px}#citysvg:focus:not(:focus-visible){outline:none}.pcard p.psrc{margin-top:-3px}.pcard>:last-child{margin-bottom:0}.pcard .psrc a{color:inherit}.pcard .pbar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.4em;gap:6px;align-items:center;font-size:12.5px;margin:3px 0}
 .pcard .pbar i{display:block;height:9px;border-radius:2px;background:var(--ink)}.pcard .pbar i.r{background:var(--mute);opacity:.6}.pcard .pbar span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 .scale svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .note{font-size:13px;color:var(--mute);margin:6px 0 0}
@@ -261,7 +261,7 @@ html.fs-lock,html.fs-lock body{overflow:hidden}
 
   </div>
   <div class="side">
-   <div class="card"><h2 id="cityname"><a href="cities/newyork/">New York</a></h2><div class="sub" id="citysub"></div><div id="cityfig"><svg id="citysvg" role="img" aria-describedby="citysub"></svg></div><div class="days" id="days" hidden></div>
+   <div class="card"><h2 id="cityname"><a href="cities/newyork/">New York</a></h2><div class="sub" id="citysub"></div><div id="cityfig"><svg id="citysvg" role="img" tabindex="0" aria-describedby="citysub"></svg></div><div class="days" id="days" hidden></div>
     <div class="emis" id="emis"><div class="emh"><span id="emtitle">What the country emits</span><div class="seg" id="emsp" role="group" aria-label="Pollutant emitted">
       <button data-s="nox">NOₓ</button><button data-s="so2">SO₂</button><button data-s="nh3" title="Ammonia (NH₃), mostly from farming">NH₃</button><button data-s="bc">Soot</button></div></div>
      <div id="emfig"><svg id="emsvg" role="img" aria-label="Emissions by sector"></svg></div><p class="note" id="emnote"></p></div></div>
@@ -628,14 +628,14 @@ function backFor(y){if(y==null||!TL.look)return null;const tier=playing?0:1,c=TL
  const im=TL.img[y];if(!im)return null;const L=TL.look,cv2=document.createElement('canvas');cv2.width=L.w;cv2.height=L.h;const g=cv2.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
  const TB=M.tlbox||[-32,62,30,74];warp(g,im,{x0:TB[0],x1:TB[1],y0:TB[2],y1:TB[3],sx:0,sy:0,sw:im.naturalWidth,sh:im.naturalHeight});let shown=y,done=true;
  if(zoomT.k>=2.2&&!playing&&M.tlx){const dy=nearestOf(M.tlx.years,y),b=viewBox();if(b){for(const t of M.tlx.tiles){const [r,cc]=t.split('_').map(Number),x0=RG.tl0[0]+10*cc,y1=RG.tl0[1]-10*r;if(x0>b[1]||x0+10<b[0]||y1-10>b[3]||y1<b[2])continue;
-   const ti=tileImg(`tlx/${dy}/${t}.${M.tlx.ext||'webp'}`);if(ti){warp(g,ti,{x0,x1:x0+10*1.001,y0:y1-10*1.001,y1,sx:0,sy:0,sw:ti.naturalWidth,sh:ti.naturalHeight});shown=dy}else done=false}}}
+   const ti=tileImg(`${(M.tlx.r2||[]).includes(dy)?IMG+(RG.imgp||''):''}tlx/${dy}/${t}.${M.tlx.ext||'webp'}`);   /* years in tlx.r2 come from the image host */if(ti){warp(g,ti,{x0,x1:x0+10*1.001,y0:y1-10*1.001,y1,sx:0,sy:0,sw:ti.naturalWidth,sh:ti.naturalHeight});shown=dy}else done=false}}}
  if(!playing&&M.tlm&&IMG){const b=viewBox();if(b){   /* 250 m photos once a 1 km pixel would be bigger than ~1.3 screen pixels */
   const c=[(b[0]+b[1])/2,(b[2]+b[3])/2],p0=proj(c),p1=proj([c[0]+1,c[1]]),ppd=p0&&p1?Math.hypot(p1[0]-p0[0],p1[1]-p0[1])*zoomT.k:0;
   const my=nearestOf(M.tlm.years,y);   /* not when the 1 km layer has this very year and the 250 m one only an older one (2023–25) */
   if(ppd*0.01>1.3&&(my===y||!(M.tlx&&M.tlx.years.includes(y)))){for(const t of M.tlm.tiles){const [r,cc]=t.split('_').map(Number),x0=RG.tl0[0]+2.5*cc,y1=RG.tl0[1]-2.5*r;if(x0>b[1]||x0+2.5<b[0]||y1-2.5>b[3]||y1<b[2])continue;
    const u=`${IMG}${RG.imgp||''}tlm/${my}/${t}.avif`,ti=tileImg(u);if(ti){warp(g,ti,{x0,x1:x0+2.5*1.002,y0:y1-2.5*1.002,y1,sx:0,sy:0,sw:ti.naturalWidth,sh:ti.naturalHeight});shown=my}else if(!TL.tile.get(u)?.err)done=false}}}}
  if(zoomT.k>=8&&!playing&&M.tlc){const b=viewBox();if(b)for(const k in M.tlc.cities){const q=M.tlc.cities[k];if(q.lon0>b[1]||q.lon1<b[0]||q.lat0>b[3]||q.lat1<b[2])continue;
-   const cy=IMG?nearestOf(M.tlc.years||[M.tlc.year],y):M.tlc.year;   /* the yearly windows live only on the photo host; the 2022 ones ship with the site */let u=cy===M.tlc.year?`tlc/${q.f}`:`${IMG}tlc/${cy}/${k}.avif`,uy=cy;if(IMG&&TL.tile.get(u)?.err)u=`tlc/${cy}/${k}.avif`;if(TL.tile.get(u)?.err){u=`tlc/${q.f}`;uy=M.tlc.year}
+   const cy=IMG?nearestOf(M.tlc.years||[M.tlc.year],y):M.tlc.year;   /* the yearly windows live only on the photo host; the 2022 ones ship with the site */let u=cy===M.tlc.year?`tlc/${q.f}`:`${IMG}tlc/${cy}/${k}.avif`,uy=cy;if(TL.tile.get(u)?.err){u=`tlc/${q.f}`;uy=M.tlc.year}
    const ti=tileImg(u);if(ti){warp(g,ti,{x0:q.lon0,x1:q.lon1,y0:q.lat0,y1:q.lat1,sx:q.ox,sy:q.oy,sw:q.nx,sh:q.ny});shown=uy}else done=false}}
  if(zoomT.k>=8&&!playing&&M.tlw&&M.tlw.years.length&&IMG){const b=viewBox();if(b){const cy0=nearestOf(M.tlw.years,y),cyC=M.tlw.cy?nearestOf(M.tlw.cy,y):cy0;M.tlw.w.forEach((q,k)=>{if(q[2]>b[1]||q[3]<b[0]||q[0]>b[3]||q[1]<b[2])return;
    const cy=k<(M.tlw.nc||0)?cyC:cy0,u=`${IMG}${RG.imgp||''}tlw/${cy}/${k}.avif`   /* city windows (k < nc) can have every year */,ti=tileImg(u);if(ti){warp(g,ti,{x0:q[2],x1:q[3],y0:q[0],y1:q[1],sx:0,sy:0,sw:834,sh:834});shown=cy}else if(!TL.tile.get(u)?.err)done=false})}}
@@ -652,7 +652,7 @@ function paintBack(pa){if(BG!=='sat'){ctx.fillStyle=BGD()?'#2c2d30':'#e8e8e6';ct
  if(A){ctx.drawImage(A.cv,0,0,W,H);if(B&&t>0){ctx.globalAlpha=t;ctx.drawImage(B.cv,0,0,W,H);ctx.globalAlpha=1}if(TL.shown!==A.shown){TL.shown=A.shown;updChip()}return}
  ctx.fillStyle=cssc('--land');ctx.fill(look.landP)}
 /* place and street labels: CARTO Voyager label tiles (needs the hosted site; a sandboxed preview blocks outside images) */
-const IMG=/(^|\.)airmaps\.earth$/.test(location.hostname)?'https://img.airmaps.earth/':/(^|\.)airatlas\.cc$|github\.io$|workers\.dev$/.test(location.hostname)?'https://img.airatlas.cc/':'';
+const IMG=/(^|\.)airmaps\.earth$/.test(location.hostname)?'https://img.airmaps.earth/':'https://img.airatlas.cc/';   /* photos live on the image host (R2) for every copy of the site, local test servers included */
 const CARTO_KEY='cb1_5h9h_1_e4e7efc82f5afd211a128aad',LBL={tile:new Map(),cv:null,key:'',fails:0,loads:0},BASEL={cv:null,key:''};
 let BG='std';try{if(localStorage.getItem('bg')==='sat')BG='sat'}catch(e){}if(!FEAT.photos)BG='std';   /* standard map unless the visitor picked the satellite photo */
 const DARK=matchMedia('(prefers-color-scheme: dark)'),BGD=()=>BG==='std'&&DARK.matches;
@@ -750,9 +750,19 @@ function cityChart(){const c=sel;if(!c)return;emChart();healthAll();const P=IND[
  const isM=i=>ind==='aqi'?EST.has(M.lsrc.pm[i]):EST.has(M.lsrc[ind][i]),ln=d3.line().defined(d=>d[1]!=null).x(d=>xS(d[0])).y(d=>yS(d[1]));
  h+=`<path d="${ln(fs.map((y,i)=>[y,(isM(i)||(i>0&&isM(i-1))||(i<fs.length-1&&isM(i+1)))?vals[i]:null]))||''}" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="3 3"/><path d="${ln(fs.map((y,i)=>[y,!isM(i)?vals[i]:null]))||''}" fill="none" stroke="var(--ink)" stroke-width="2.2"/>`;
  fs.filter(y=>y%10===0).forEach(y=>{const xx=xS(y);h+=`<text x="${xx}" y="${Hd-5}" font-size="11" text-anchor="${xx<18?'start':xx>Wd-18?'end':'middle'}" fill="var(--mute)">${y}</text>`});
- const vi=vals[fs.indexOf(frame)];h+=`<line x1="${xS(frame)}" x2="${xS(frame)}" y1="${T}" y2="${Hd-B}" stroke="#ff4f00" stroke-width="1.5"/>`;if(vi!=null)h+=`<circle cx="${xS(frame)}" cy="${yS(vi)}" r="4.5" fill="#ff4f00"/>`;s.innerHTML=h;s.setAttribute('aria-label',`${c.n}: ${P.long} by year`);
- let sub;if(P.aqi){const d=c.dom[fs.indexOf(frame)];sub=`${frame}: index ${fmt(vi,ind)}, ${aqCat(vi)}${d?`, driven mainly by ${POLN[d]}`:''}`}else{sub=`${frame}: ${fmt(vi,ind)} ${P.unit}`;if(P.who.length&&vi!=null){const g=Math.min(...P.who.map(t=>t.v));sub+=vi<=g?` · within the WHO guideline (${g})`:` · ${(vi/g).toFixed(1)}× the WHO guideline`}}
- const first=vals.findIndex(v=>v!=null),last=vals[vals.length-1];if(first>=0&&last!=null)sub+=P.aqi?`. Since ${fs[first]}: ${sgn(Math.round(last-vals[first]))} points`:`. ${fs[first]}–${fs[fs.length-1]}: ${sgn(Math.round((last/vals[first]-1)*100))}%`;$('citysub').textContent=sub}
+ const vi=vals[fs.indexOf(frame)];h+=`<line class="cur" x1="${xS(frame)}" x2="${xS(frame)}" y1="${T}" y2="${Hd-B}" stroke="#ff4f00" stroke-width="1.5"/><circle class="curd" cx="${xS(frame)}" cy="${vi!=null?yS(vi):0}" r="${vi!=null?4.5:0}" fill="#ff4f00"/>`;s.innerHTML=h;s.setAttribute('aria-label',`${c.n}: ${P.long} by year`);
+ const subFor=yr=>{const k=fs.indexOf(yr),v=vals[k];let sub;if(P.aqi){const d=c.dom[k];sub=`${yr}: index ${fmt(v,ind)}, ${aqCat(v)}${d?`, driven mainly by ${POLN[d]}`:''}`}else{sub=`${yr}: ${fmt(v,ind)} ${P.unit}`;if(P.who.length&&v!=null){const g=Math.min(...P.who.map(t=>t.v));sub+=v<=g?` · within the WHO guideline (${g})`:` · ${(v/g).toFixed(1)}× the WHO guideline`}}
+  const first=vals.findIndex(v=>v!=null),last=vals[vals.length-1];if(first>=0&&last!=null)sub+=P.aqi?`. Since ${fs[first]}: ${sgn(Math.round(last-vals[first]))} points`:`. ${fs[first]}–${fs[fs.length-1]}: ${sgn(Math.round((last/vals[first]-1)*100))}%`;return sub};
+ s._c={xS,yS,fs,vals,subFor};$('citysub').textContent=subFor(frame);cityChartWire(s)}
+/* the city chart: hovering moves the year line to that year and shows its value; leaving shows the map's year again;
+   a click (or ← → Home End when the chart has focus) shows that year on the map */
+function cityChartWire(s){if(s._wired)return;s._wired=1;
+ const yearAt=e=>{const C=s._c,r=s.getBoundingClientRect();if(!C||!r.width)return null;const y=Math.round(C.xS.invert(e.clientX-r.left));return Math.max(C.fs[0],Math.min(C.fs[C.fs.length-1],y))};
+ const show=yr=>{const C=s._c;if(!C)return;const k=C.fs.indexOf(yr);if(k<0)return;const x=C.xS(yr),v=C.vals[k],l=s.querySelector('.cur'),d=s.querySelector('.curd');if(l){l.setAttribute('x1',x);l.setAttribute('x2',x)}if(d){d.setAttribute('cx',x);d.setAttribute('cy',v!=null?C.yS(v):0);d.setAttribute('r',v!=null?4.5:0)}$('citysub').textContent=C.subFor(yr)};
+ s.addEventListener('pointermove',e=>{if(ind==='live')return;const y=yearAt(e);if(y!=null)show(y)});
+ s.addEventListener('pointerleave',()=>{if(ind!=='live')show(frame)});
+ s.addEventListener('click',e=>{if(ind==='live')return;const y=yearAt(e);if(y!=null&&y!==frame)setFrame(y)});
+ s.addEventListener('keydown',e=>{if(ind==='live'||!s._c)return;const F=s._c.fs,i=F.indexOf(frame),j={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:F.length-1}[e.key];if(j==null)return;e.preventDefault();setFrame(F[Math.max(0,Math.min(F.length-1,j))])})}
 function aqiTable(){const t=$('aqitable');if(!t)return;t.innerHTML=AQC.map((n,i)=>{const c=colorFor('aqi',i*50+25);return `<tr><td style="white-space:nowrap">${i*50+(i?1:0)}–${i<5?(i+1)*50:'300+'}</td><td><span style="background:${c};color:${txtOn(c)};padding:2px 8px;border-radius:4px;white-space:nowrap">${n}</span></td><td style="white-space:normal;text-align:left">${AQM[i]}</td></tr>`}).join('')}
 function scaleNote(){const e=$('scalenote');if(!e)return;e.textContent=ind==='live'?`Bars: average of ${M.cities.length} cities for each day. Refreshed every morning.`:`Bars: average of ${M.cities.length} cities. Striped years come from a model rather than satellites. Drag along the bars or use the ← → keys. ◆ marks a law or decision that changed the air: click it.`}
 
@@ -773,7 +783,7 @@ function polText(p){const x=p.x;if(!x)return p.note?`<p class="px">${esc(p.note)
  return `<div class="px"><p style="margin:0 0 4px">${t}</p>${polBars(x)}</div>`+(p.note?`<p class="psrc">${esc(p.note)}</p>`:'')}
 function openPol(p,nofly){if(!p)return;PSEL=p;const L=polsFor(ind).length?polsFor(ind):POLS,i=L.indexOf(p),c=$('pcard');
  c.innerHTML=`<div class="ph1"><div><div class="pd">${MON[p.m-1]} ${p.y} · ${esc(p.where)}</div><h4>${esc(p.t)}</h4></div><div class="pbtn"><button data-d="-1" aria-label="Previous policy"${i<=0?' disabled':''}>‹</button><button data-d="1" aria-label="Next policy"${i<0||i>=L.length-1?' disabled':''}>›</button><button data-d="x" aria-label="Close">×</button></div></div>
- <p>${esc(p.what)}</p><p><b>What studies found:</b> ${esc(p.found)}</p>${polText(p)}<p class="psrc">Source: <a href="${esc(p.src[1])}" target="_blank" rel="noopener">${esc(p.src[0])}</a>.</p>`;
+ <p>${esc(p.what)}</p><p><b>What studies found:</b> ${esc(p.found)}</p><p class="psrc">Source: <a href="${esc(p.src[1])}" target="_blank" rel="noopener">${esc(p.src[0])}</a>.</p>${polText(p)}`;
  c.hidden=false;const want=p.x?p.x.pol:p.pol[0];
  const go=()=>{setFrame(Math.min(p.y,M.years[M.years.length-1]));if(!nofly){if(p.at)flyTo({lat:p.at[0],lon:p.at[1]},p.at[2]);else $('zreset').click()}};
  const rel=(PIND[ind]||[]).some(q=>p.pol.includes(q)),tgt=p.x?want:(rel?ind:want);if(tgt!==ind)setInd(tgt).then(go);else go()}

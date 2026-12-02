@@ -1,0 +1,61 @@
+{
+ "100 m cells": {
+  "n": 77284,
+  "ours": 21.2,
+  "laei": 22.2,
+  "bias": -1.0,
+  "rmse": 2.6,
+  "r": 0.784,
+  "r_log": 0.789
+ },
+ "1 km squares": {
+  "n": 729,
+  "ours": 21.3,
+  "laei": 22.3,
+  "bias": -1.0,
+  "rmse": 2.0,
+  "r": 0.826,
+  "r_log": 0.822
+ },
+ "street-scale detail (cell minus 1 km mean)": {
+  "r": 0.689,
+  "sd_ours": 2.0,
+  "sd_laei": 1.6
+ },
+ "LAEI below 20": {
+  "n": 19309,
+  "ours": 17.5,
+  "laei": 18.8,
+  "bias": -1.4,
+  "rmse": 2.3,
+  "r": 0.504,
+  "r_log": 0.507
+ },
+ "LAEI 20-30": {
+  "n": 55931,
+  "ours": 22.2,
+  "laei": 22.9,
+  "bias": -0.7,
+  "rmse": 2.5,
+  "r": 0.658,
+  "r_log": 0.652
+ },
+ "LAEI 30-40": {
+  "n": 1987,
+  "ours": 29.0,
+  "laei": 32.5,
+  "bias": -3.5,
+  "rmse": 4.9,
+  "r": 0.2,
+  "r_log": 0.2
+ },
+ "LAEI 40 and above": {
+  "n": 57,
+  "ours": 32.3,
+  "laei": 43.5,
+  "bias": -11.1,
+  "rmse": 11.8,
+  "r": 0.224,
+  "r_log": 0.229
+ }
+}

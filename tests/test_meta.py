@@ -14,9 +14,9 @@ for reg in ('europe', 'north-america'):
     t = m.get('tlx')
     if t:
         on_disk = sorted(int(d) for d in os.listdir(os.path.join(base, 'tlx')) if d.isdigit())
-        chk(t['years'] == on_disk, f'{reg}: 1 km photo years in meta {t["years"][:3]}… match the folders {on_disk[:3]}…')
+        chk([y for y in t['years'] if y not in t.get('r2', [])] == on_disk, f'{reg}: 1 km photo years not on the image host {t["years"][:3]}… match the folders {on_disk[:3]}…')
         ext = t.get('ext', 'webp')
-        chk(all(os.path.exists(os.path.join(base, 'tlx', str(y), f'{x}.{ext}')) for y in t['years'] for x in t['tiles']), f'{reg}: every 1 km photo tile exists')
+        chk(all(os.path.exists(os.path.join(base, 'tlx', str(y), f'{x}.{ext}')) for y in t['years'] if y not in t.get('r2', []) for x in t['tiles']), f'{reg}: every 1 km photo tile not on the image host exists in the repo')
     c = m.get('tlc')
     if c:
         chk(all(os.path.exists(os.path.join(base, 'tlc', q['f'])) for q in c['cities'].values()), f'{reg}: every 2022 city photo exists')
