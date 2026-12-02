@@ -1,0 +1,817 @@
+{
+ "europe.intro": "35 years of air quality, mapped from space and 5,000+ monitoring stations.",
+ "europe.howto": "<p><b>Colours</b> are yearly averages. Green meets the WHO guideline; yellow, orange, red and purple mean more pollution. <b>Squares</b> are official monitoring stations and <b>dots</b> are the 88 cities. Hover or tap anywhere for the value, and pick a city to see its trend since 1990.</p>\n   <p><b>Zoom in</b> for detail: 20 km squares across Europe, 5–10 km closer in. 2024 is mapped at 1 km, and NO₂ around the 88 cities at 100 m, street by street. The label at the bottom right shows the detail on screen.</p>\n   <p><b>Years</b>: press ▶ to play from 1990, drag along the bars or use the ← → keys. Striped bars are years estimated from a model rather than satellites. Each ◆ marks a law or decision that changed the air: click it to see what it did and what our monitors measured.</p>\n   <p><b>Tools</b>: {svg0} switches between the standard map and a satellite photo of the year on screen, sharp down to individual streets around the 88 cities from 2017. {svg1} shows wildfires and {svg2} goes full screen. Next to the timeline, {svg3} compares two years side by side and {svg4} shares this view.</p>",
+ "europe.wia": "<div>\n   <h3>PM2.5: fine particles</h3>\n   <p>Specks of soot, dust and droplets smaller than 2.5 thousandths of a millimetre, about thirty times thinner than a hair. In Europe they come mostly from wood and coal stoves, traffic, industry and farming (ammonia from manure and fertiliser turns into particles in the air).</p>\n   <p class=\"why\"><b>Why it's harmful:</b> they're small enough to get deep into the lungs and into the blood. Breathing them for years raises the risk of heart attacks, strokes, lung cancer and lung disease. It's the air pollutant that causes the most early deaths in Europe.</p>\n  </div>\n  <div>\n   <h3>NO₂: nitrogen dioxide</h3>\n   <p>A gas made when fuel burns hot, above all in diesel engines, so it's highest along busy roads and in city centres. Power plants and industry add more.</p>\n   <p class=\"why\"><b>Why it's harmful:</b> it irritates and inflames the airways, makes asthma worse and is linked to children developing asthma. It also helps form fine particles and ozone. Because it drops off quickly away from roads, it varies street by street.</p>\n  </div>\n  <div>\n   <h3>PM10, ozone and SO₂</h3>\n   <p><b>PM10</b> is PM2.5 plus coarser dust, pollen, sea salt and wear from brakes, tyres and roads, up to 10 thousandths of a millimetre.</p>\n   <p><b>Ozone</b> isn't released directly: sunlight turns traffic and industry gases into it, so it peaks in summer and often downwind of cities, in the countryside. The map shows the WHO's peak-season measure, the average of each day's highest 8 hours over the six worst months.</p>\n   <p><b>SO₂</b> comes from burning coal and oil that contain sulphur. It was Europe's biggest air problem in 1990 and has fallen by about 85% in the cities since. The WHO sets only a daily level for it, so the map uses the EU's limit for protecting nature (20 µg/m³).</p>\n     </div>\n  <div>\n   <h3>How much is too much</h3>\n   <p>The WHO's 2021 guidelines say yearly averages should stay below <b>5 µg/m³</b> for PM2.5 and <b>10 µg/m³</b> for NO₂ (µg/m³: micrograms, or millionths of a gram, in each cubic metre of air). There's no level known to be completely safe; those are the points where clear harm shows up in studies.</p>\n   <p>The EU's own limits are looser: 25 for PM2.5 and 40 for NO₂ today, tightening to 10 and 20 in 2030. On this map, green means a place meets the WHO guideline.</p>\n   <p>The marks on the legend's colour bar come from the same WHO guidelines. <b>AQG</b> is the guideline itself. <b>IT‑1 to IT‑4</b> are interim targets: steps towards the guideline for places still far above it. IT‑1 is the loosest (35 µg/m³ for PM2.5, 40 for NO₂) and each step after it is stricter. PM10 and ozone are marked the same way.</p>\n  </div>",
+ "europe.hlede": "Estimated early deaths each year from long-term exposure above the WHO guideline levels, using the same method as the European Environment Agency. The shaded band is the uncertainty range. These are statistical estimates of deaths brought forward by pollution, not deaths recorded as caused by it.",
+ "europe.lic": "<b>Licences.</b> Air quality data © European Environment Agency, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. Model data based on data from MET Norway (EMEP MSC-W), CC BY 4.0. Satellite PM2.5 and NO₂: Atmospheric Composition Analysis Group, Washington University in St. Louis (PM2.5 CC BY 4.0). Contains modified Copernicus Atmosphere Monitoring Service information 2025 and modified Copernicus Sentinel data 2023–2025; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains. UK data © Crown copyright, Open Government Licence v3.0. OpenAQ data: licences vary by provider. Sensor.Community data: ODbL. Forecast via Open-Meteo, CC BY 4.0. Population: GHSL (European Commission, JRC) and World Bank, CC BY 4.0. Regional death rates and boundaries: Eurostat / GISCO, © EuroGeographics, CC BY 4.0. Emissions: CEDS. Map and labels © <a href=\"https://carto.com/attributions\">CARTO</a>, © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors (ODbL). Satellite photos: Google Earth Timelapse (Google, Landsat, Copernicus), CC BY 4.0; 2023–25 photos contain modified Copernicus Sentinel data. Natural Earth: public domain. Place search: Photon by komoot, data © OpenStreetMap contributors (ODbL). Fire data: NASA FIRMS (VIIRS active fires) and MODIS MCD64A1 burned area (NASA LP DAAC), NASA open data. Irish station data: Environmental Protection Agency, Ireland (airquality.ie). Irish PM2.5 2003–2019: EPA, “EPA Ireland Archive of PM 2.5 Monitoring Data”, Secure Archive For Environmental Research Data (<a href=\"https://eparesearch.epa.ie/safer/iso19115/display?isoID=77\">SAFER</a>), Environmental Protection Agency Ireland.",
+ "europe.__pol": [
+  {
+   "id": "dublin",
+   "y": 1990,
+   "m": 9,
+   "t": "Dublin bans smoky coal",
+   "where": "Dublin",
+   "pol": [
+    "pm",
+    "pm10",
+    "so2"
+   ],
+   "at": [
+    53.35,
+    -6.26,
+    7
+   ],
+   "what": "Ireland banned the sale of bituminous (\"smoky\") coal in Dublin after years of winter smog. The ban was later extended to the whole country.",
+   "found": "In the six years after the ban, black smoke in Dublin was about 70% lower than in the six years before, and death rates from heart and lung disease fell.",
+   "src": [
+    "The Lancet, 2002 (Clancy et al.), via Harvard Gazette",
+    "https://news.harvard.edu/gazette/story/2002/10/report-clears-the-air-on-coal-ban-in-dublin"
+   ],
+   "note": "Our records start in 1990, so there is no \"before\" to compare here."
+  },
+  {
+   "id": "catalyst",
+   "y": 1993,
+   "m": 1,
+   "t": "Catalytic converters on all new petrol cars",
+   "where": "EU",
+   "pol": [
+    "no2"
+   ],
+   "at": null,
+   "what": "From the start of 1993 every new petrol car sold in the EU had to meet limits that, in practice, required a three-way catalytic converter (the first \"Euro\" standard).",
+   "found": "The EEA reports that road transport NOx emissions have fallen by 40% since 1990, mainly thanks to three-way catalytic converters in cars and stricter rules for lorries.",
+   "src": [
+    "European Environment Agency, EU emission inventory report",
+    "https://www.eea.europa.eu/ds_resolveuid/b99badca3b565a9b948545e788b8b964"
+   ],
+   "where_m": "across Europe",
+   "x": {
+    "n": 236,
+    "b": 34.4,
+    "a": 25.9,
+    "pct": -25,
+    "pol": "no2",
+    "b0": 1990,
+    "b1": 1992,
+    "a0": 2000,
+    "a1": 2002,
+    "where": "across Europe"
+   }
+  },
+  {
+   "id": "gothenburg",
+   "y": 1999,
+   "m": 12,
+   "t": "Gothenburg Protocol: national caps on emissions",
+   "where": "Europe",
+   "pol": [
+    "so2",
+    "no2",
+    "pm",
+    "pm10"
+   ],
+   "at": null,
+   "what": "European countries agreed binding ceilings on sulphur dioxide, nitrogen oxides, VOCs and ammonia. The EU wrote the same caps into law in 2001 (National Emission Ceilings Directive).",
+   "found": "Sulphur oxide emissions across Europe fell 82% between 1990 and 2010, though 11 countries still missed at least one of their 2010 ceilings.",
+   "src": [
+    "European Environment Agency, 2012",
+    "https://www.eea.europa.eu/highlights/eleven-member-states-exceed-air"
+   ],
+   "where_m": "across Europe",
+   "x": {
+    "n": 146,
+    "b": 17.2,
+    "a": 3.2,
+    "pct": -82,
+    "pol": "so2",
+    "b0": 1990,
+    "b1": 1992,
+    "a0": 2008,
+    "a1": 2010,
+    "where": "across Europe"
+   }
+  },
+  {
+   "id": "lcpd",
+   "y": 2001,
+   "m": 10,
+   "t": "Large Combustion Plant Directive tightened",
+   "where": "EU",
+   "pol": [
+    "so2",
+    "pm",
+    "pm10"
+   ],
+   "at": null,
+   "what": "Stricter limits on sulphur dioxide, nitrogen oxides and dust from power stations and big industrial boilers, applying in full from 2008. Replaced in 2010 by the Industrial Emissions Directive.",
+   "found": "From 2004 to 2015, SO₂ from large combustion plants fell 81% and dust 77%; the EEA found the directive was the main reason.",
+   "src": [
+    "European Environment Agency, Report 7/2019",
+    "https://www.eea.europa.eu/publications/effectiveness-of-eu-policy-on"
+   ],
+   "where_m": "across Europe",
+   "x": {
+    "n": 166,
+    "b": 7.7,
+    "a": 2.8,
+    "pct": -63,
+    "pol": "so2",
+    "b0": 2004,
+    "b1": 2006,
+    "a0": 2014,
+    "a1": 2016,
+    "where": "across Europe"
+   }
+  },
+  {
+   "id": "umweltzone",
+   "y": 2008,
+   "m": 1,
+   "t": "Germany’s first low-emission zones",
+   "where": "Berlin, Cologne, Hanover",
+   "pol": [
+    "pm10",
+    "no2"
+   ],
+   "at": [
+    52.52,
+    13.4,
+    8
+   ],
+   "what": "Berlin, Cologne and Hanover barred the oldest diesel and petrol vehicles from their centres. Dozens of German cities followed.",
+   "found": "Not every policy shows up clearly: a study of 19 German cities found the first-stage zones cut PM10 by 1% or less.",
+   "src": [
+    "Morfeld et al., 2014, Pneumologie",
+    "https://thieme-connect.de/products/all/doi/10.1055/s-0033-1359180"
+   ],
+   "where_m": "in Berlin",
+   "x": {
+    "n": 12,
+    "b": 29.0,
+    "a": 27.1,
+    "pct": -7,
+    "pol": "pm10",
+    "b0": 2005,
+    "b1": 2007,
+    "a0": 2009,
+    "a1": 2011,
+    "where": "in Berlin",
+    "ref": {
+     "n": 48,
+     "b": 23.7,
+     "a": 22.5,
+     "pct": -5
+    },
+    "refl": "the area 30–200 km around Berlin"
+   }
+  },
+  {
+   "id": "ukcoal",
+   "y": 2013,
+   "m": 4,
+   "t": "UK carbon price floor squeezes out coal",
+   "where": "Great Britain",
+   "pol": [
+    "so2",
+    "pm"
+   ],
+   "at": [
+    53.5,
+    -2.0,
+    4
+   ],
+   "what": "An extra carbon tax on power stations made coal more expensive than gas. Coal went from almost 40% of British electricity in 2012 to 2% in 2019, and the last coal plant, Ratcliffe-on-Soar, closed in September 2024.",
+   "found": "Ember found the carbon price floor had a significant effect, driving a sharp fall in coal generation.",
+   "src": [
+    "Ember, The UK’s journey to a coal power phase-out, 2024",
+    "https://ember-energy.org/latest-insights/the-uks-journey-to-a-coal-power-phase-out"
+   ],
+   "where_m": "in Great Britain",
+   "x": {
+    "n": 0,
+    "src": "map",
+    "b": 1.0,
+    "a": 0.5,
+    "pct": -52,
+    "pol": "so2",
+    "b0": 2010,
+    "b1": 2012,
+    "a0": 2016,
+    "a1": 2018,
+    "where": "in Great Britain",
+    "ref": {
+     "n": 0,
+     "src": "map",
+     "b": 1.1,
+     "a": 0.8,
+     "pct": -25
+    },
+    "refl": "the rest of Europe"
+   }
+  },
+  {
+   "id": "seca",
+   "y": 2015,
+   "m": 1,
+   "t": "Low-sulphur ship fuel in the North Sea and Baltic",
+   "where": "North Sea, Baltic, Channel",
+   "pol": [
+    "so2"
+   ],
+   "at": [
+    56.0,
+    9.0,
+    4
+   ],
+   "what": "Ships in the North Sea, Baltic and English Channel had to switch to fuel with 0.1% sulphur, down from 1%.",
+   "found": "A study for NABU found SO₂ concentrations near shipping lanes fell by 50% or more.",
+   "src": [
+    "CE Delft for NABU, 2016",
+    "https://en.nabu.de/topics/traffic/25234.html"
+   ],
+   "where_m": "around the North Sea and Baltic",
+   "x": {
+    "n": 35,
+    "b": 3.3,
+    "a": 2.8,
+    "pct": -13,
+    "pol": "so2",
+    "b0": 2012,
+    "b1": 2014,
+    "a0": 2015,
+    "a1": 2017,
+    "where": "around the North Sea and Baltic",
+    "ref": {
+     "n": 159,
+     "b": 3.6,
+     "a": 3.2,
+     "pct": -9
+    },
+    "refl": "the rest of Europe"
+   }
+  },
+  {
+   "id": "ied",
+   "y": 2016,
+   "m": 1,
+   "t": "Stricter limits for power stations and large plants",
+   "where": "EU",
+   "pol": [
+    "so2",
+    "pm",
+    "pm10"
+   ],
+   "at": null,
+   "what": "The Industrial Emissions Directive’s tighter emission limits for large combustion plants became binding at the start of 2016, replacing the older Large Combustion Plant rules.",
+   "found": "The EEA reports that between 2004 and 2024 emissions from large combustion plants fell by more than 94% for SO₂ and dust and by 73% for NOx; since 2016 mainly through this directive.",
+   "src": [
+    "European Environment Agency, emissions from large combustion plants",
+    "https://www.eea.europa.eu/ims/emissions-and-energy-use-in"
+   ],
+   "where_m": "across Europe",
+   "x": {
+    "n": 187,
+    "b": 4.5,
+    "a": 3.8,
+    "pct": -15,
+    "pol": "so2",
+    "b0": 2013,
+    "b1": 2015,
+    "a0": 2017,
+    "a1": 2019,
+    "where": "across Europe"
+   }
+  },
+  {
+   "id": "rde",
+   "y": 2017,
+   "m": 9,
+   "t": "Real-world emissions test for new cars",
+   "where": "EU",
+   "pol": [
+    "no2"
+   ],
+   "at": null,
+   "what": "After the diesel emissions scandal, new car models had to pass an on-road test as well as the lab test, with all new cars covered from 2019.",
+   "found": "Roadside measurements in Brussels found NOₓ from diesel cars approved under the on-road test (Euro 6d-TEMP and 6d) was 63% and 74% lower than from earlier Euro 6 diesels.",
+   "src": [
+    "ICCT TRUE Initiative, Brussels study, 2021",
+    "https://theicct.org/wp-content/uploads/2021/12/TRUE-Brussels-report-2021-11-19.pdf"
+   ],
+   "where_m": "across Europe",
+   "note": "Cars, buses, heating and industry all changed over these years, so this is the combined change.",
+   "x": {
+    "n": 1907,
+    "b": 23.1,
+    "a": 15.8,
+    "pct": -32,
+    "pol": "no2",
+    "b0": 2014,
+    "b1": 2016,
+    "a0": 2022,
+    "a1": 2024,
+    "where": "across Europe"
+   }
+  },
+  {
+   "id": "madrid",
+   "y": 2018,
+   "m": 11,
+   "t": "Madrid Central low-emission zone",
+   "where": "Madrid",
+   "pol": [
+    "no2"
+   ],
+   "at": [
+    40.42,
+    -3.7,
+    9
+   ],
+   "what": "Madrid closed its historic centre to most polluting through-traffic.",
+   "found": "Studies of the Plaza del Carmen monitor found NO₂ fell significantly, without pushing pollution into nearby streets.",
+   "src": [
+    "Lebrusán & Toutouh, 2021, Air Quality, Atmosphere & Health",
+    "https://dspace.mit.edu/handle/1721.1/132013"
+   ],
+   "where_m": "in central Madrid",
+   "x": {
+    "n": 24,
+    "b": 39.8,
+    "a": 28.8,
+    "pct": -28,
+    "pol": "no2",
+    "b0": 2016,
+    "b1": 2018,
+    "a0": 2021,
+    "a1": 2023,
+    "where": "in central Madrid",
+    "ref": {
+     "n": 31,
+     "b": 14.6,
+     "a": 11.7,
+     "pct": -20
+    },
+    "refl": "the area 30–200 km around Madrid"
+   }
+  },
+  {
+   "id": "ulez",
+   "y": 2019,
+   "m": 4,
+   "t": "London Ultra Low Emission Zone",
+   "where": "London",
+   "pol": [
+    "no2",
+    "pm"
+   ],
+   "at": [
+    51.51,
+    -0.13,
+    8
+   ],
+   "what": "Older petrol and diesel vehicles had to pay a daily charge to enter central London. The zone grew to the North and South Circular roads in 2021 and to all of London in 2023.",
+   "found": "NO₂ at roadside sites in central London fell by about 20% within three months. A follow-up found no detectable extra effect from the 2023 expansion, as most vehicles already complied.",
+   "src": [
+    "University of Birmingham study, 2025",
+    "https://www.birmingham.ac.uk/news/2025/londons-ulez-cut-air-pollution-high-vehicle-compliance-left-little-room-for-post-expansion-gains"
+   ],
+   "where_m": "in London",
+   "x": {
+    "n": 8,
+    "b": 43.7,
+    "a": 24.2,
+    "pct": -45,
+    "pol": "no2",
+    "b0": 2016,
+    "b1": 2018,
+    "a0": 2021,
+    "a1": 2023,
+    "where": "in London",
+    "ref": {
+     "n": 66,
+     "b": 23.8,
+     "a": 16.9,
+     "pct": -29
+    },
+    "refl": "the area 40–250 km around London"
+   }
+  },
+  {
+   "id": "krakow",
+   "y": 2019,
+   "m": 9,
+   "t": "Kraków bans coal and wood heating",
+   "where": "Kraków",
+   "pol": [
+    "pm",
+    "pm10"
+   ],
+   "at": [
+    50.06,
+    19.94,
+    9
+   ],
+   "what": "Kraków became the first Polish city to ban burning coal and wood for heating, after replacing more than 25,000 old stoves and boilers.",
+   "found": "PM2.5 and PM10 in the 2019/20 heating season were about 45% lower than in 2012/13, a much bigger improvement than in the rest of the province.",
+   "src": [
+    "AGH University for Kraków Smog Alert, via Notes from Poland",
+    "https://notesfrompoland.com/2021/01/28/pioneering-anti-smog-measures-improve-air-in-one-of-polands-most-polluted-cities/"
+   ],
+   "where_m": "in Kraków",
+   "x": {
+    "n": 4,
+    "b": 46.9,
+    "a": 31.4,
+    "pct": -33,
+    "pol": "pm10",
+    "b0": 2016,
+    "b1": 2018,
+    "a0": 2021,
+    "a1": 2023,
+    "where": "in Kraków",
+    "ref": {
+     "n": 31,
+     "b": 36.2,
+     "a": 25.8,
+     "pct": -29
+    },
+    "refl": "the area 25–150 km around Kraków"
+   }
+  },
+  {
+   "id": "imo2020",
+   "y": 2020,
+   "m": 1,
+   "t": "Global cap on sulphur in ship fuel",
+   "where": "All seas",
+   "pol": [
+    "so2"
+   ],
+   "at": [
+    39.0,
+    12.0,
+    3
+   ],
+   "what": "Outside the special control areas, ships worldwide had to cut the sulphur in their fuel from 3.5% to 0.5%.",
+   "found": "The IMO says the cap cut sulphur oxide emissions from shipping by 70%.",
+   "src": [
+    "International Maritime Organization, 2025",
+    "https://www.imo.org/en/mediacentre/pages/whatsnew-2254.aspx"
+   ],
+   "where_m": "in Mediterranean port cities",
+   "x": {
+    "n": 41,
+    "b": 4.1,
+    "a": 3.1,
+    "pct": -23,
+    "pol": "so2",
+    "b0": 2017,
+    "b1": 2019,
+    "a0": 2021,
+    "a1": 2023,
+    "where": "in Mediterranean port cities",
+    "ref": {
+     "n": 734,
+     "b": 4.9,
+     "a": 4.2,
+     "pct": -14
+    },
+    "refl": "the rest of Europe"
+   }
+  },
+  {
+   "id": "escoal",
+   "y": 2020,
+   "m": 6,
+   "t": "Spain shuts half its coal plants",
+   "where": "Spain",
+   "pol": [
+    "so2"
+   ],
+   "at": [
+    41.5,
+    -4.5,
+    5
+   ],
+   "what": "Seven coal power stations closed on 30 June 2020, the deadline to meet EU industrial emission limits, rather than pay for cleaner equipment.",
+   "found": "Spain’s national inventory shows sulphur oxide emissions fell 24% in 2020, driven by a sharp drop in coal burning that cut power-sector emissions by 55%. The COVID-19 lockdowns also played a part that year.",
+   "src": [
+    "Spanish national emissions inventory (MITECO), via Energías Renovables, 2021",
+    "https://www.energias-renovables.com/panorama/espana-ha-reducido-sus-emisiones-apenas-cinco-20211223"
+   ],
+   "where_m": "within 40 km of the closed plants",
+   "x": {
+    "n": 27,
+    "b": 4.9,
+    "a": 3.6,
+    "pct": -27,
+    "pol": "so2",
+    "b0": 2017,
+    "b1": 2019,
+    "a0": 2021,
+    "a1": 2023,
+    "where": "within 40 km of the closed plants",
+    "ref": {
+     "n": 748,
+     "b": 4.8,
+     "a": 4.2,
+     "pct": -14
+    },
+    "refl": "the rest of Europe"
+   }
+  }
+ ],
+ "north-america.intro": "35 years of air quality in the US, Canada and Mexico, mapped from space and 6,000+ monitoring stations.",
+ "north-america.howto": "<p><b>Colours</b> are yearly averages. Green meets the WHO guideline; yellow, orange, red and purple mean more pollution. <b>Squares</b> are monitoring stations (US EPA, Environment Canada, Mexico's national network from 2016 and Mexico City's own from 1988) and <b>dots</b> are 80 large metro areas. Hover or tap anywhere for the value, and pick a city to see its trend since 1990.</p>\n   <p><b>Detail</b>: the map is drawn in 10 km squares. Ozone and SO₂ come from monitors alone, so they're left blank far from a monitor: beyond 250 km, or beyond 60 km where one city's monitors are the only ones around. That leaves most of Mexico and the far north empty for those two. Canadian ozone monitors are included from 2005.</p>\n   <p><b>Years</b>: press ▶ to play from 1990, drag along the bars or use the ← → keys. Striped bars are years reconstructed before satellite data (PM2.5 before 1998, NO₂ before 2005). Each ◆ marks a law or decision that changed the air: click it to see what it did and what our monitors measured.</p>\n   <p><b>Tools</b>: {svg0} switches between the standard map and a satellite photo of the year on screen, sharper around 433 cities and towns and down to individual streets around the 80 largest from 2017. {svg1} shows wildfires and {svg2} goes full screen. Next to the timeline, {svg3} compares two years side by side and {svg4} shares this view. <b>Today &amp; forecast</b> shows the US Air Quality Index from the CAMS global forecast.</p>",
+ "north-america.wia": "<div>\n   <h3>PM2.5: fine particles</h3>\n   <p>Specks of soot, dust and droplets smaller than 2.5 thousandths of a millimetre, about thirty times thinner than a hair. In North America they come from traffic, power plants, industry, wood burning, farming and, more and more, wildfire smoke, which can push a whole year's average up across large areas (as in 2023).</p>\n   <p class=\"why\"><b>Why it's harmful:</b> they're small enough to get deep into the lungs and into the blood. Breathing them for years raises the risk of heart attacks, strokes, lung cancer and lung disease. It's the air pollutant that causes the most early deaths.</p>\n  </div>\n  <div>\n   <h3>NO₂: nitrogen dioxide</h3>\n   <p>A gas made when fuel burns hot, above all in vehicle engines, so it's highest along busy roads and in city centres. Power plants and industry add more.</p>\n   <p class=\"why\"><b>Why it's harmful:</b> it irritates and inflames the airways, makes asthma worse and is linked to children developing asthma. It also helps form fine particles and ozone. Because it drops off quickly away from roads, it varies street by street.</p>\n  </div>\n  <div>\n   <h3>PM10, ozone and SO₂</h3>\n   <p><b>PM10</b> is PM2.5 plus coarser dust, pollen, sea salt and wear from brakes, tyres and roads, up to 10 thousandths of a millimetre. Dry regions of the West and Mexico get a lot of wind-blown dust.</p>\n   <p><b>Ozone</b> isn't released directly: sunlight turns traffic and industry gases into it, so it peaks in summer, in sunny places and downwind of cities. The map shows the WHO's peak-season measure, the average of each day's highest 8 hours over the six worst months.</p>\n   <p><b>SO₂</b> comes from burning coal and oil that contain sulphur. Coal power plants made it a major problem in the eastern US in 1990 (acid rain); it has fallen by more than 90% since. The WHO sets only a daily level for it (40 µg/m³), so the map uses 20 µg/m³ as its yearly level, as on the Europe page.</p>\n  </div>\n  <div>\n   <h3>How much is too much</h3>\n   <p>The WHO's 2021 guidelines say yearly averages should stay below <b>5 µg/m³</b> for PM2.5 and <b>10 µg/m³</b> for NO₂ (µg/m³: micrograms, or millionths of a gram, in each cubic metre of air). There's no level known to be completely safe; those are the points where clear harm shows up in studies.</p>\n   <p>The US yearly standard for PM2.5 is 9 µg/m³ (since 2024; 12 before) and 53 ppb for NO₂ (about 100 µg/m³). Canada's 2025 standards are 8.8 µg/m³ for PM2.5 and 17 ppb for NO₂. On this map, green means a place meets the WHO guideline; the black mark on the legend shows the US standard.</p>\n   <p>The marks on the legend's colour bar come from the same WHO guidelines. <b>AQG</b> is the guideline itself. <b>IT‑1 to IT‑4</b> are interim targets: steps towards the guideline for places still far above it. IT‑1 is the loosest (35 µg/m³ for PM2.5, 40 for NO₂) and each step after it is stricter.</p>\n  </div>",
+ "north-america.hlede": "Estimated early deaths each year from long-term exposure above the WHO guideline levels, using the same method as the European Environment Agency. The shaded band is the uncertainty range. These are statistical estimates of deaths brought forward by pollution, not deaths recorded as caused by it.",
+ "north-america.lic": "Satellite PM2.5 and NO₂: Atmospheric Composition Analysis Group, Washington University in St. Louis (PM2.5 CC BY 4.0). PM2.5 1990–1997: Meng et al. 2019, CC BY 4.0. US monitor data: US Environmental Protection Agency, Air Quality System (public domain). Canadian monitor data: Environment and Climate Change Canada, National Air Pollution Surveillance programme, Open Government Licence – Canada. Population: GHSL (European Commission, JRC), CC BY 4.0. Contains modified Copernicus Atmosphere Monitoring Service information 2025 (used to test the ozone and SO₂ maps). Map and labels © <a href=\"https://carto.com/attributions\">CARTO</a>, © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors (ODbL). Natural Earth: public domain. Place search: Photon by komoot, data © OpenStreetMap contributors (ODbL). Emissions: Community Emissions Data System (CEDS v2024_07_08, Hoesly et al.), CC BY 4.0. Fire data: NASA FIRMS (VIIRS active fires) and MODIS MCD64A1 burned area (NASA LP DAAC), NASA open data. Canadian monitor data 1990–2004 are annual means computed from NAPS hourly files (stations with at least 75 % of hours). Mexico City monitor data 1988–2025: Secretaría del Medio Ambiente de la Ciudad de México (SEDEMA), Sistema de Monitoreo Atmosférico, RAMA network; annual means computed from the hourly files (at least 75 % of hours).",
+ "north-america.__pol": [
+  {
+   "id": "cdmx91",
+   "y": 1991,
+   "m": 3,
+   "t": "Mexico City shuts its refinery and fits catalytic converters",
+   "where": "Mexico City",
+   "pol": [
+    "so2",
+    "no2",
+    "pm10"
+   ],
+   "at": [
+    19.43,
+    -99.13,
+    9
+   ],
+   "what": "Under its first clean-air programme (PICCA), Mexico City closed the 18 de Marzo oil refinery in March 1991, required catalytic converters on new cars from the 1991 models and began removing lead and sulphur from fuels.",
+   "found": "In the decade after 1990, airborne lead in Mexico City fell 90% and sulphur dioxide 70%.",
+   "src": [
+    "Harvard Gazette, 2014 (Mexico City–Harvard Alliance for Air Quality and Health)",
+    "https://news.harvard.edu/gazette/story/2014/10/coming-up-for-air/"
+   ],
+   "where_m": "in Mexico City",
+   "x": {
+    "n": 7,
+    "b": 148.8,
+    "a": 41.9,
+    "pct": -72,
+    "pol": "so2",
+    "b0": 1988,
+    "b1": 1990,
+    "a0": 1996,
+    "a1": 1998,
+    "where": "in Mexico City"
+   }
+  },
+  {
+   "id": "arp",
+   "y": 1995,
+   "m": 1,
+   "t": "Acid Rain Program caps power-plant sulphur",
+   "where": "United States",
+   "pol": [
+    "so2"
+   ],
+   "at": [
+    39.0,
+    -84.0,
+    2.2
+   ],
+   "what": "The 1990 Clean Air Act Amendments created a national cap-and-trade programme for sulphur dioxide from power plants. Its first phase, covering the largest coal plants, began in January 1995.",
+   "found": "Regional average SO₂ concentrations in the eastern US fell 95% from 1989–91 to 2020–22. The first year alone brought a 22% drop.",
+   "src": [
+    "US EPA, Power Sector Programs Progress Report",
+    "https://www.epa.gov/node/284904"
+   ],
+   "where_m": "in the eastern US",
+   "x": {
+    "n": 357,
+    "b": 29.8,
+    "a": 22.7,
+    "pct": -24,
+    "pol": "so2",
+    "b0": 1992,
+    "b1": 1994,
+    "a0": 1996,
+    "a1": 1998,
+    "where": "in the eastern US",
+    "ref": {
+     "n": 75,
+     "b": 16.2,
+     "a": 10.4,
+     "pct": -36
+    },
+    "refl": "the western US"
+   }
+  },
+  {
+   "id": "noxsip",
+   "y": 2003,
+   "m": 5,
+   "t": "NOx SIP Call cuts summer smog emissions",
+   "where": "Eastern US",
+   "pol": [
+    "no2"
+   ],
+   "at": [
+    39.0,
+    -82.0,
+    2.4
+   ],
+   "what": "Power plants and large boilers in about 20 eastern states and Washington, DC had to cut nitrogen oxide emissions during the summer ozone season, through a cap-and-trade programme starting in 2003–04.",
+   "found": "In 2004, summer NOₓ emissions from the covered plants were 30% lower than in 2003 and 50% lower than in 2000. After weather adjustment, ozone fell more than twice as fast as before.",
+   "src": [
+    "US EPA, Evaluating Ozone Control Programs in the Eastern United States, 2005",
+    "https://www.epa.gov/sites/default/files/2015-08/documents/ozonenbp-2004.pdf"
+   ],
+   "where_m": "in the states covered",
+   "note": "Most NO₂ at monitors comes from traffic, so cuts at power plants show up more in ozone than here.",
+   "x": {
+    "n": 114,
+    "b": 43.8,
+    "a": 36.9,
+    "pct": -16,
+    "pol": "no2",
+    "b0": 2000,
+    "b1": 2002,
+    "a0": 2005,
+    "a1": 2007,
+    "where": "in the states covered",
+    "ref": {
+     "n": 122,
+     "b": 43.4,
+     "a": 37.8,
+     "pct": -13
+    },
+    "refl": "the western US"
+   }
+  },
+  {
+   "id": "carbtruck",
+   "y": 2012,
+   "m": 1,
+   "t": "California makes old diesel trucks clean up",
+   "where": "California",
+   "pol": [
+    "no2",
+    "pm"
+   ],
+   "at": [
+    36.5,
+    -119.5,
+    3.5
+   ],
+   "what": "California’s Truck and Bus Regulation, after a 2010 rule for port trucks, required diesel trucks and buses to fit particle filters and then newer engines, starting in 2012. By 2023 nearly all had to have 2010-standard engines.",
+   "found": "At the Port of Oakland, average truck emissions fell 76% for black carbon and 53% for NOₓ between 2009 and 2013. The particle filters raised directly emitted NO₂, though.",
+   "src": [
+    "Lawrence Berkeley National Laboratory, 2014",
+    "https://newscenter.lbl.gov/2014/12/11/air-pollution-down-thanks-to-californias-regulation-of-diesel-trucks/"
+   ],
+   "where_m": "in California",
+   "x": {
+    "n": 72,
+    "b": 30.2,
+    "a": 24.5,
+    "pct": -19,
+    "pol": "no2",
+    "b0": 2009,
+    "b1": 2011,
+    "a0": 2016,
+    "a1": 2018,
+    "where": "in California",
+    "ref": {
+     "n": 54,
+     "b": 21.3,
+     "a": 18.2,
+     "pct": -14
+    },
+    "refl": "the other western states"
+   }
+  },
+  {
+   "id": "ontcoal",
+   "y": 2014,
+   "m": 4,
+   "t": "Ontario closes its last coal power plant",
+   "where": "Ontario",
+   "pol": [
+    "so2",
+    "pm"
+   ],
+   "at": [
+    43.7,
+    -79.4,
+    5
+   ],
+   "what": "Ontario phased out coal-fired electricity between 2005 and 2014, replacing it mainly with nuclear, gas and renewables. The last coal plant, Thunder Bay, burned its final coal in April 2014.",
+   "found": "Not every policy shows up clearly: a Fraser Institute study linked the phase-out to 6–12% lower urban PM2.5, not statistically significant in Toronto or Hamilton, and found falling US emissions mattered more.",
+   "src": [
+    "Fraser Institute, via Fraser Forum",
+    "https://fraserinstitute.org/node/11466"
+   ],
+   "where_m": "in southern Ontario",
+   "x": {
+    "n": 6,
+    "b": 9.0,
+    "a": 3.3,
+    "pct": -63,
+    "pol": "so2",
+    "b0": 2003,
+    "b1": 2005,
+    "a0": 2015,
+    "a1": 2017,
+    "where": "in southern Ontario",
+    "ref": {
+     "n": 58,
+     "b": 26.0,
+     "a": 4.1,
+     "pct": -84
+    },
+    "refl": "the neighbouring US states"
+   }
+  },
+  {
+   "id": "naeca",
+   "y": 2015,
+   "m": 1,
+   "t": "Low-sulphur ship fuel off North American coasts",
+   "where": "US and Canadian coasts",
+   "pol": [
+    "so2"
+   ],
+   "at": [
+    42.0,
+    -95.0,
+    1
+   ],
+   "what": "Within 200 nautical miles of the US and Canadian coasts, ships had to burn fuel with at most 1% sulphur from August 2012 and 0.1% from January 2015, down from 3.5%.",
+   "found": "At Canadian port cities, hourly SO₂ fell 28% to 83%, with the biggest drops in coastal cities once the 0.1% limit took effect.",
+   "src": [
+    "Anastasopolos et al., Environment and Climate Change Canada, 2021",
+    "https://science.gc.ca/site/science/en/node/875"
+   ],
+   "where_m": "within 25 km of 15 major ports",
+   "x": {
+    "n": 35,
+    "b": 6.4,
+    "a": 2.1,
+    "pct": -67,
+    "pol": "so2",
+    "b0": 2009,
+    "b1": 2011,
+    "a0": 2016,
+    "a1": 2018,
+    "where": "within 25 km of 15 major ports",
+    "ref": {
+     "n": 302,
+     "b": 7.6,
+     "a": 3.3,
+     "pct": -57
+    },
+    "refl": "the rest of North America"
+   }
+  },
+  {
+   "id": "mats",
+   "y": 2015,
+   "m": 4,
+   "t": "Power-plant toxics and cross-state rules take effect",
+   "where": "United States",
+   "pol": [
+    "so2"
+   ],
+   "at": [
+    39.0,
+    -84.0,
+    2.2
+   ],
+   "what": "The Mercury and Air Toxics Standards (from April 2015) and the Cross-State Air Pollution Rule (from 2015) pushed coal plants to fit scrubbers or close.",
+   "found": "Average SO₂ concentrations in the eastern US fell 23% from 2014 to 2015, one of the three largest one-year drops since 1995.",
+   "src": [
+    "US EPA, Power Sector Programs Progress Report",
+    "https://www.epa.gov/node/284904"
+   ],
+   "where_m": "in the eastern US",
+   "x": {
+    "n": 210,
+    "b": 6.2,
+    "a": 2.8,
+    "pct": -54,
+    "pol": "so2",
+    "b0": 2012,
+    "b1": 2014,
+    "a0": 2016,
+    "a1": 2018,
+    "where": "in the eastern US",
+    "ref": {
+     "n": 60,
+     "b": 4.4,
+     "a": 3.3,
+     "pct": -25
+    },
+    "refl": "the western US"
+   }
+  }
+ ]
+}

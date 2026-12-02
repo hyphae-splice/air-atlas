@@ -23,7 +23,7 @@ REGION = {
     "std": {"pm": {"v": 9, "l": "US standard 9", "s": "US 9"}, "no2": {"v": 101, "l": "US yearly standard: 101", "s": "US 101"},
             "so2": {"v": 27, "l": "US standard 27", "s": "US 27"}},
     "feat": {"live": True, "fires": True, "health": True, "photos": True, "emis": True, "regions": True},
-    "langs": ["en", "es", "fr"],
+    "langs": ["en", "de", "fr", "es", "it", "pl"],
     "aqi": "us", "liveSt": False, "imgp": "north-america/",
     "hnote": " Baseline death rates by state and province: CDC (US), Statistics Canada, INEGI (Mexico).",
     "cn": {"US": "the US", "CA": "Canada", "MX": "Mexico", "PR": "Puerto Rico"},
@@ -57,7 +57,7 @@ HEAD = ('<title>North America’s air since 1990 · Air Atlas</title>\n'
            '\n<script type="application/ld+json">' + json.dumps(LD, ensure_ascii=False, separators=(',', ':')) + '</script>'))
 
 MAST = ('<h1 class="brand"><span class="ttl">North America’s air since 1990</span></h1>\n'
-        ' <p class="intro">35 years of air quality in the US, Canada and Mexico, mapped from space and 6,000+ monitoring stations.'
+        ' <p class="intro" data-i18n="intro">35 years of air quality in the US, Canada and Mexico, mapped from space and 6,000+ monitoring stations.'
         + (' <b>Preview</b>: being checked before launch.' if PREVIEW else ''))   # the page closes the </p>
 
 ICON = '<svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px" role="img" aria-label="{l}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">{p}</svg>'
@@ -69,7 +69,7 @@ I_SH = ICON.format(l='share', p='<path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v
 
 HOWTO = f'''<details class="howto" id="howto">
   <summary><h2>Using the map</h2></summary>
-  <div class="cols c4">
+  <div class="cols c4" data-i18n="howto">
    <p><b>Colours</b> are yearly averages. Green meets the WHO guideline; yellow, orange, red and purple mean more pollution. <b>Squares</b> are monitoring stations (US EPA, Environment Canada, Mexico's national network from 2016 and Mexico City's own from 1988) and <b>dots</b> are 80 large metro areas. Hover or tap anywhere for the value, and pick a city to see its trend since 1990.</p>
    <p><b>Detail</b>: the map is drawn in 10 km squares. Ozone and SO₂ come from monitors alone, so they're left blank far from a monitor: beyond 250 km, or beyond 60 km where one city's monitors are the only ones around. That leaves most of Mexico and the far north empty for those two. Canadian ozone monitors are included from 2005.</p>
    <p><b>Years</b>: press ▶ to play from 1990, drag along the bars or use the ← → keys. Striped bars are years reconstructed before satellite data (PM2.5 before 1998, NO₂ before 2005). Each ◆ marks a law or decision that changed the air: click it to see what it did and what our monitors measured.</p>
@@ -78,7 +78,7 @@ HOWTO = f'''<details class="howto" id="howto">
 </details>'''
 
 POLLUTANTS = '''<h2>What's in the air</h2>
- <div class="cols c4 wia">
+ <div class="cols c4 wia" data-i18n="wia">
   <div>
    <h3>PM2.5: fine particles</h3>
    <p>Specks of soot, dust and droplets smaller than 2.5 thousandths of a millimetre, about thirty times thinner than a hair. In North America they come from traffic, power plants, industry, wood burning, farming and, more and more, wildfire smoke, which can push a whole year's average up across large areas (as in 2023).</p>
@@ -119,7 +119,7 @@ REFS = '''<h2>References</h2>
 
 FOOT = '''<h2>Data, sources and code</h2>
  <p class="links"><a href="https://sites.wustl.edu/acag/datasets/">ACAG</a> · <a href="https://www.epa.gov/aqs">US EPA Air Quality System</a> · <a href="https://www.canada.ca/en/environment-climate-change/services/air-pollution/monitoring-networks-data/national-air-pollution-program.html">Canada NAPS</a> · <a href="http://www.aire.cdmx.gob.mx/">Mexico City SIMAT</a> · <a href="https://ads.atmosphere.copernicus.eu/">CAMS reanalysis</a> · <a href="https://human-settlement.emergency.copernicus.eu/">GHSL population (JRC)</a> · <a href="https://www.pnnl.gov/projects/ceds">CEDS emissions</a> · <a href="https://firms.modaps.eosdis.nasa.gov/">NASA FIRMS</a> · <a href="https://lpdaac.usgs.gov/products/mcd64a1v061/">MODIS burned area (MCD64A1)</a> · <a href="https://www.naturalearthdata.com/">Natural Earth</a> · <a href="https://www.who.int/publications/i/item/9789240034228">WHO guidelines 2021</a> · <a href="https://github.com/hyphae-splice/air-atlas">GitHub</a></p>
- <p class="lic">Satellite PM2.5 and NO₂: Atmospheric Composition Analysis Group, Washington University in St. Louis (PM2.5 CC BY 4.0). PM2.5 1990–1997: Meng et al. 2019, CC BY 4.0. US monitor data: US Environmental Protection Agency, Air Quality System (public domain). Canadian monitor data: Environment and Climate Change Canada, National Air Pollution Surveillance programme, Open Government Licence – Canada. Population: GHSL (European Commission, JRC), CC BY 4.0. Contains modified Copernicus Atmosphere Monitoring Service information 2025 (used to test the ozone and SO₂ maps). Map and labels © <a href="https://carto.com/attributions">CARTO</a>, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL). Natural Earth: public domain. Place search: Photon by komoot, data © OpenStreetMap contributors (ODbL). Emissions: Community Emissions Data System (CEDS v2024_07_08, Hoesly et al.), CC BY 4.0. Fire data: NASA FIRMS (VIIRS active fires) and MODIS MCD64A1 burned area (NASA LP DAAC), NASA open data. Canadian monitor data 1990–2004 are annual means computed from NAPS hourly files (stations with at least 75 % of hours). Mexico City monitor data 1988–2025: Secretaría del Medio Ambiente de la Ciudad de México (SEDEMA), Sistema de Monitoreo Atmosférico, RAMA network; annual means computed from the hourly files (at least 75 % of hours).</p>
+ <p class="lic" data-i18n="lic">Satellite PM2.5 and NO₂: Atmospheric Composition Analysis Group, Washington University in St. Louis (PM2.5 CC BY 4.0). PM2.5 1990–1997: Meng et al. 2019, CC BY 4.0. US monitor data: US Environmental Protection Agency, Air Quality System (public domain). Canadian monitor data: Environment and Climate Change Canada, National Air Pollution Surveillance programme, Open Government Licence – Canada. Population: GHSL (European Commission, JRC), CC BY 4.0. Contains modified Copernicus Atmosphere Monitoring Service information 2025 (used to test the ozone and SO₂ maps). Map and labels © <a href="https://carto.com/attributions">CARTO</a>, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL). Natural Earth: public domain. Place search: Photon by komoot, data © OpenStreetMap contributors (ODbL). Emissions: Community Emissions Data System (CEDS v2024_07_08, Hoesly et al.), CC BY 4.0. Fire data: NASA FIRMS (VIIRS active fires) and MODIS MCD64A1 burned area (NASA LP DAAC), NASA open data. Canadian monitor data 1990–2004 are annual means computed from NAPS hourly files (stations with at least 75 % of hours). Mexico City monitor data 1988–2025: Secretaría del Medio Ambiente de la Ciudad de México (SEDEMA), Sistema de Monitoreo Atmosférico, RAMA network; annual means computed from the hourly files (at least 75 % of hours).</p>
 '''
 
 # timeline policy markers: built by tools/build/policies_na.py (evidence + our monitors' before/after)
