@@ -1,0 +1,53 @@
+name: Make 2023-25 1 km photos from HLS (run by hand)
+
+# Runs tools/build/recent_hls.py on GitHub's machines: NASA Harmonized Landsat Sentinel-2 summer composites for 2023-2025,
+# coloured like Google Earth Timelapse 2022 (colour conversion learned from 2022, saved in data/hls_qmap_<region>.npz).
+# One job per region and year; the 1 km tiles are kept as artifacts (they live in the repo, under site/<region>/tlx/<y>/)
+# and committed from there. Needs EE_SERVICE_ACCOUNT_KEY.
+on:
+  workflow_dispatch:
+    inputs:
+      years:
+        description: "Years as a JSON list"
+        default: "[2023, 2024, 2025]"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  tiles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        region: [europe, north-america]
+        year: ${{ fromJSON(inputs.years) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/build/recent_hls.py
+            data/hls_qmap_europe.npz
+            data/hls_qmap_north-america.npz
+            site/europe/meta.json
+            site/north-america/meta.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install earthengine-api "pillow>=11.3" numpy scipy
+      - name: Make the tiles
+        env:
+          EE_KEY: ${{ secrets.EE_SERVICE_ACCOUNT_KEY }}
+        run: |
+          printf '%s' "$EE_KEY" > /tmp/ee.json
+          EE_KEY_FILE=/tmp/ee.json HLS_CACHE=/tmp/hls HLS_MODE=contrast \
+            python tools/build/recent_hls.py tlx ${{ matrix.region }} ${{ matrix.year }} 2>&1 | grep -v -i warn
+          rm -f /tmp/ee.json
+          n=$(ls site/${{ matrix.region }}/tlx/${{ matrix.year }} | wc -l); echo "$n tiles"; echo "### ${{ matrix.region }} ${{ matrix.year }}: $n tiles" >> $GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tlx-${{ matrix.region }}-${{ matrix.year }}
+          path: site/${{ matrix.region }}/tlx/${{ matrix.year }}/
+          retention-days: 14
