@@ -206,7 +206,7 @@ document.querySelectorAll('link[media=print]').forEach(l=>{if(l.sheet)l.media='a
 <style>.zoom .bgb{display:grid;place-items:center;margin-top:4px}.zoom .bgb .lt{fill:currentColor;fill-opacity:.18}.zoom .bgb[data-bg=std] .lt{fill-opacity:.85}.zoom button:focus-visible{outline:2px solid #ff4f00;outline-offset:1px}</style>
 <style>
 .mast .intro{margin:8px 0 0;max-width:62ch;color:var(--mute);font-size:15px;line-height:1.45}
-.howto{margin-top:18px}.howto h2{font-size:15px;margin:0 0 6px}.howto .cols p{margin:0;font-size:14px;line-height:1.5;color:var(--ink)}
+.howto{margin-top:18px}.howto h2{font-size:15px;margin:0}.howto summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:9px;padding:4px 0}.howto summary::-webkit-details-marker{display:none}.howto summary::after{content:'';width:7px;height:7px;border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}.howto[open] summary::after{transform:translateY(2px) rotate(-135deg)}.howto summary:focus-visible{outline:2px solid var(--ptr);outline-offset:3px;border-radius:4px}.howto[open] .cols{margin-top:8px}.howto .cols p{margin:0;font-size:14px;line-height:1.5;color:var(--ink)}
 @media(min-width:1061px){.mapbox{height:clamp(420px,calc(100vh - 150px),1000px)}}
 .zoom .bgb+.bgb{margin-top:0}.zoom #fsb{margin-top:4px}.zoom .fs-out{display:none}.main.fs .zoom .fs-in{display:none}.main.fs .zoom .fs-out{display:inline}
 .zoom .fsonly{display:none}.main.fs .zoom .fsonly{display:grid}.main.fs.side-off #sidetog{color:var(--mute)}
@@ -268,8 +268,8 @@ html.fs-lock,html.fs-lock body{overflow:hidden}
    <div class="card rank"><h2 id="ranktitle">Cities ranked</h2><input id="q" type="search" placeholder="Find a city or place" aria-label="Find a city or place" autocomplete="off"><ul class="list places" id="places" hidden></ul><ul class="list" id="list"></ul></div>
   </div>
  </div>
- <!--r:howto--><div class="howto" id="howto">
-  <h2>Reading the map</h2>
+ <!--r:howto--><details class="howto" id="howto">
+  <summary><h2>How to read this map</h2></summary>
   <div class="cols c4">
    <p><b>Colours</b> show the yearly average: green meets the WHO guideline, then yellow, orange, red and purple as pollution rises. <b>Squares</b> are monitoring stations (US EPA, Environment Canada and, from 2016, Mexico's national network) and <b>dots</b> are 80 large metro areas. Hover or tap anywhere to see the value.</p>
    <p><b>Detail</b>: the map is drawn in 10 km squares. Ozone and SO₂ come from monitors alone, so they are left blank more than 250 km from the nearest monitor, which leaves most of Mexico and the far north empty for those two. Canadian ozone monitors are included from 2005; before that, only areas near US monitors have ozone colour.</p>
@@ -277,7 +277,7 @@ html.fs-lock,html.fs-lock body{overflow:hidden}
    <p><b>The background</b> is a satellite photo of the year on screen; zoom in for sharper photos around the 80 metro areas. <b>Today &amp; forecast</b> shows the US Air Quality Index (EPA scale) from the CAMS global forecast. On the map: <svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px" role="img" aria-label="full screen" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg> full screen, <svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px" role="img" aria-label="background" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.4 21 7.6 12 11.8 3 7.6Z"/><path d="M5.6 10.2 3 11.4l9 4.2 9-4.2-2.6-1.2"/></svg> plain map. Next to the timeline: <svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px" role="img" aria-label="compare" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M12 3v18"/><path d="M8 10l-2 2 2 2M16 10l2 2-2 2"/></svg> compare two years and <svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px" role="img" aria-label="share" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg> share this view.</p>
   </div>
  </div>
-</div><!--/r:howto--></section>
+</details><!--/r:howto--></section>
 
 <section class="band" style="border-top:1px solid var(--rule)" id="pollutants"><div class="wrap">
  <!--r:pollutants--><h2>What's in the air</h2>
