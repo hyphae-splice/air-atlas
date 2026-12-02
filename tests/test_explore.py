@@ -1,5 +1,5 @@
 """City pages: the region map is embedded (?embed) and shown straight away, framed on the city, at full content width;
-"About this map" is a closed dropdown below it; the embedded page shows only the map.
+there is no "About this map" text below it; the embedded page shows only the map, on the standard background.
 python3 tests/test_explore.py   (repo site served on :8770)"""
 import asyncio
 from playwright.async_api import async_playwright
@@ -27,13 +27,11 @@ async def main():
                 vis = await fr.evaluate("['sitebar','mast'].map(id=>{const e=document.getElementById(id)||document.querySelector('.'+id);return e?getComputedStyle(e).display:'none'})")
                 chk(vis == ['none', 'none'], f'{w} {u}: embedded page shows only the map ({vis})')
                 chk(await fr.evaluate("!!document.querySelector('.embfull')"), f'{w} {u}: link to the full map inside the embed')
-                d = await pg.query_selector('details.smd')
-                chk(d is not None and not await d.evaluate('e=>e.open') and (await d.inner_text()).strip().startswith('About this map'), f'{w} {u}: "About this map" dropdown, closed')
-                await pg.click('details.smd summary'); await pg.wait_for_timeout(300)
-                chk('Zoom with' in await d.inner_text(), f'{w} {u}: dropdown opens with the explanation')
+                chk(await pg.query_selector('details.smd') is None and 'About this map' not in await pg.inner_text('main'), f'{w} {u}: no "About this map" section')
+                chk(await fr.evaluate("document.getElementById('bgsw').dataset.bg") == 'std', f'{w} {u}: embedded map opens on the standard background')
                 btns = await pg.evaluate("[...document.querySelectorAll('.btns a')].map(a=>a.textContent)")
                 chk(btns == ['Download CSV'] and await pg.evaluate("document.querySelector('.btns').nextElementSibling.tagName==='DETAILS'"), f'{w} {u}: only the CSV button, just above "Show all years" ({btns})')
-                await pg.click('details:not(.smd) summary'); await pg.wait_for_timeout(300)
+                await pg.click('main details summary'); await pg.wait_for_timeout(300)
                 first = lambda: pg.evaluate("document.querySelector('table.sortable tbody tr td').textContent")
                 y0 = await first(); await pg.click('table.sortable th:first-child button'); await pg.wait_for_timeout(200); y1 = await first()
                 chk(y0 > y1, f'{w} {u}: year table sorts by clicking a heading ({y0} -> {y1})')

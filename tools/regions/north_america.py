@@ -63,18 +63,18 @@ MAST = ('<h1 class="brand"><span class="ttl">North America’s air since 1990</s
 ICON = '<svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px" role="img" aria-label="{l}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">{p}</svg>'
 I_FS = ICON.format(l='full screen', p='<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')
 I_CMP = ICON.format(l='compare', p='<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M12 3v18"/><path d="M8 10l-2 2 2 2M16 10l2 2-2 2"/>')
-I_BG = ICON.format(l='background', p='<path d="M12 3.4 21 7.6 12 11.8 3 7.6Z"/><path d="M5.6 10.2 3 11.4l9 4.2 9-4.2-2.6-1.2"/>')
+I_FIRE = ICON.format(l='wildfires', p='<path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.4 2.4-5.4 3.9-8.3.4 1.9 1.5 3 2.6 3.4-.2-2.6.9-4.9 3-6.9.3 3.3 4.5 5.7 4.5 10.6 0 4.3-3.1 7.4-7.5 7.4Z"/>')
+I_BG = ICON.format(l='background map', p='<path d="M12 3.4 21 7.6 12 11.8 3 7.6Z"/><path d="M5.6 10.2 3 11.4l9 4.2 9-4.2-2.6-1.2"/>')
 I_SH = ICON.format(l='share', p='<path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>')
 
 HOWTO = f'''<details class="howto" id="howto">
-  <summary><h2>How to read the map</h2></summary>
+  <summary><h2>Using the map</h2></summary>
   <div class="cols c4">
-   <p><b>Colours</b> show the yearly average: green meets the WHO guideline, then yellow, orange, red and purple as pollution rises. <b>Squares</b> are monitoring stations (US EPA, Environment Canada, Mexico's national network from 2016 and Mexico City's own from 1988) and <b>dots</b> are 80 large metro areas. Hover or tap anywhere to see the value.</p>
-   <p><b>Detail</b>: the map is drawn in 10 km squares. Ozone and SO₂ come from monitors alone, so they are left blank more than 250 km from the nearest monitor, which leaves most of Mexico and the far north empty for those two. Canadian ozone monitors are included from 2005; before that, only areas near US monitors have ozone colour.</p>
-   <p><b>The timeline</b>: press ▶ to play the years, or pick a year. Striped bars are years reconstructed before satellite data (PM2.5 before 1998, NO₂ before 2005).</p>
-   <p><b>The background</b> is a satellite photo of the year on screen; zoom in for sharper photos around 433 cities and towns, down to individual streets around the 80 largest from 2017. <b>Today &amp; forecast</b> shows the US Air Quality Index (EPA scale) from the CAMS global forecast. On the map: {I_FS} full screen, {I_BG} plain map. Next to the timeline: {I_CMP} compare two years and {I_SH} share this view.</p>
+   <p><b>Colours</b> are yearly averages. Green meets the WHO guideline; yellow, orange, red and purple mean more pollution. <b>Squares</b> are monitoring stations (US EPA, Environment Canada, Mexico's national network from 2016 and Mexico City's own from 1988) and <b>dots</b> are 80 large metro areas. Hover or tap anywhere for the value, and pick a city to see its trend since 1990.</p>
+   <p><b>Detail</b>: the map is drawn in 10 km squares. Ozone and SO₂ come from monitors alone, so they're left blank far from a monitor: beyond 250 km, or beyond 60 km where one city's monitors are the only ones around. That leaves most of Mexico and the far north empty for those two. Canadian ozone monitors are included from 2005.</p>
+   <p><b>Years</b>: press ▶ to play from 1990, drag along the bars or use the ← → keys. Striped bars are years reconstructed before satellite data (PM2.5 before 1998, NO₂ before 2005). Each ◆ marks a law or decision that changed the air: click it to see what it did and what our monitors measured.</p>
+   <p><b>Tools</b>: {I_BG} switches between the standard map and a satellite photo of the year on screen, sharper around 433 cities and towns and down to individual streets around the 80 largest from 2017. {I_FIRE} shows wildfires and {I_FS} goes full screen. Next to the timeline, {I_CMP} compares two years side by side and {I_SH} shares this view. <b>Today &amp; forecast</b> shows the US Air Quality Index from the CAMS global forecast.</p>
   </div>
- </div>
 </details>'''
 
 POLLUTANTS = '''<h2>What's in the air</h2>

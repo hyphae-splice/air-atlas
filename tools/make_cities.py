@@ -172,7 +172,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:2px 0;curs
 th button:hover,th button:focus-visible{color:var(--ink)}th button::after{content:'↕';opacity:.35;font-size:.9em}
 th[aria-sort=ascending] button::after{content:'↑';opacity:1;color:var(--ptr)}th[aria-sort=descending] button::after{content:'↓';opacity:1;color:var(--ptr)}
 th[aria-sort] button{color:var(--ink)}details summary{cursor:pointer}.nod{color:var(--mute);font-size:14px}
-footer{max-width:calc(1440px + 2 * max(3vw,14px));margin:0 auto;padding:20px max(3vw,14px) 40px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--mute)}.sm{margin:0 0 8px}.sm img{display:block;width:100%;max-width:560px;height:auto;border-radius:8px;border:1px solid var(--rule)}.sm figcaption{max-width:560px;font-size:13px;color:var(--mute);margin-top:6px}.sm .key{height:8px;border-radius:4px}.sm .ticks{position:relative;height:16px;font-size:11px;margin-bottom:4px}.sm .ticks span{position:absolute;transform:translateX(-50%)}.sm .ticks span:first-child{transform:none}.sm .ticks span:last-child{transform:translateX(-100%)}.sm.live{display:block}.smd{max-width:75ch;margin-top:8px;font-size:13.5px;color:var(--mute)}.smd summary{cursor:pointer;color:var(--ink);font-weight:500;list-style:none;display:inline-flex;align-items:center;gap:8px;padding:2px 0}.smd summary::-webkit-details-marker{display:none}.smd summary::after{content:'';width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}.smd[open] summary::after{transform:translateY(2px) rotate(-135deg)}.smd summary:focus-visible{outline:2px solid var(--ptr);outline-offset:3px;border-radius:4px}.smd p{margin:6px 0 0}.xpf{display:block;width:100%;height:clamp(420px,72vh,780px);border:1px solid var(--rule);border-radius:8px;background:var(--panel)}
+footer{max-width:calc(1440px + 2 * max(3vw,14px));margin:0 auto;padding:20px max(3vw,14px) 40px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--mute)}.sm{margin:0 0 8px}.sm img{display:block;width:100%;max-width:560px;height:auto;border-radius:8px;border:1px solid var(--rule)}.sm figcaption{max-width:560px;font-size:13px;color:var(--mute);margin-top:6px}.sm .key{height:8px;border-radius:4px}.sm .ticks{position:relative;height:16px;font-size:11px;margin-bottom:4px}.sm .ticks span{position:absolute;transform:translateX(-50%)}.sm .ticks span:first-child{transform:none}.sm .ticks span:last-child{transform:translateX(-100%)}.sm.live{display:block}.xpf{display:block;width:100%;height:clamp(420px,72vh,780px);border:1px solid var(--rule);border-radius:8px;background:var(--panel)}
 @media(min-width:900px){.sm{display:grid;grid-template-columns:minmax(0,560px) minmax(0,46ch);gap:24px;align-items:end}.sm figcaption{margin:0}}@media(max-width:600px){.sbw{gap:8px;height:46px}.logo{font-size:15px}}@media(max-width:360px){.sitebar{padding:0 10px}}"""
 
 
@@ -373,25 +373,14 @@ def map_frame(href, title):
     return f'<iframe class="xpf" src="{href.replace("#", "?embed#", 1)}" title="{esc(title)}" loading="lazy" allow="fullscreen"></iframe>'
 
 
-def about(text):
-    return f'<details class="smd"><summary>About this map</summary><p>{text}</p></details>'
-
-
-ZOOM_HELP = 'Zoom with the + and − buttons, Ctrl or ⌘ + scroll, or two fingers.'
-
-
 def street_html(base, s, cname, meta=None, i=None, rg=None, last=None):
     """the interactive map at the top of each city page: Europe's cities open on the 100 m street-level NO2 estimate,
-    others on their latest NO2 year at 1 km; what the map shows is in a closed "About this map" below it"""
+    others on their latest NO2 year at 1 km"""
     if not os.path.exists(os.path.join(base, 'sm', f'{s}.webp')):
         if i is None: return ''
-        return (f'<figure class="sm xp live">' + map_frame(f'../../#no2-{last}-{s}~km=40', f'Interactive air quality map of {cname}')
-                + about(f'NO₂ in {last} at 1 km; every pollutant and year is on the full map. Zoom in for sharp satellite photos. {ZOOM_HELP}') + '</figure>')
+        return (f'<figure class="sm xp live">' + map_frame(f'../../#no2-{last}-{s}~km=40', f'Interactive air quality map of {cname}') + '</figure>')
     d3y = (meta or {}).get('d3', {}).get('year', 2024)
-    return (f'<figure class="sm xp live">' + map_frame(f'../../#no2-{d3y}-{s}~km=20', f'Interactive street-level NO₂ map of {cname}')
-            + about(f'Estimated NO₂ in {d3y}, µg/m³, at 100 m across a 28 km square around the centre (WHO guideline: 10). '
-                    f'A model of roads, buildings, green space and satellite NO₂, checked against monitors of every type: typical error about 7 µg/m³, '
-                    f'and it reads low right beside the busiest roads. Background: satellite photo of the year. {ZOOM_HELP}') + '</figure>')
+    return (f'<figure class="sm xp live">' + map_frame(f'../../#no2-{d3y}-{s}~km=20', f'Interactive street-level NO₂ map of {cname}') + '</figure>')
 
 
 def local_html(base, s, cname):
