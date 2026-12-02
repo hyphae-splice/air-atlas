@@ -42,7 +42,7 @@ t, n = re.subn(r'(<script type="application/json" id="region">).*?(</script>)',
                lambda m: m.group(1) + json.dumps(R.REGION, ensure_ascii=False, separators=(',', ':')) + m.group(2), t, count=1, flags=re.S)
 if n != 1:
     sys.exit('region settings not found')
-t, n = re.subn(r'(<script type="application/json" id="poldata">).*?(</script>)', lambda m: m.group(1) + json.dumps(getattr(R, 'POLICIES', [])) + m.group(2), t, count=1, flags=re.S)
+t, n = re.subn(r'(<script type="application/json" id="poldata">).*?(</script>)', lambda m: m.group(1) + json.dumps(getattr(R, 'POLICIES', []), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + m.group(2), t, count=1, flags=re.S)
 if n != 1:
     sys.exit('policy markers not found')
 swap('aria-label="Heat map of air pollution in Europe"', f'aria-label="Heat map of air pollution in {R.NAME}"')

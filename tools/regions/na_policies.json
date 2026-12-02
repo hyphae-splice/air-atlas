@@ -1,0 +1,287 @@
+[
+ {
+  "id": "cdmx91",
+  "y": 1991,
+  "m": 3,
+  "t": "Mexico City shuts its refinery and fits catalytic converters",
+  "where": "Mexico City",
+  "pol": [
+   "so2",
+   "no2",
+   "pm10"
+  ],
+  "at": [
+   19.43,
+   -99.13,
+   9
+  ],
+  "what": "Under its first clean-air programme (PICCA), Mexico City closed the 18 de Marzo oil refinery in March 1991, required catalytic converters on new cars from the 1991 models and began removing lead and sulphur from fuels.",
+  "found": "In the decade after 1990, airborne lead in Mexico City fell 90% and sulphur dioxide 70%.",
+  "src": [
+   "Harvard Gazette, 2014 (Mexico City–Harvard Alliance for Air Quality and Health)",
+   "https://news.harvard.edu/gazette/story/2014/10/coming-up-for-air/"
+  ],
+  "where_m": "in Mexico City",
+  "x": {
+   "n": 7,
+   "b": 148.8,
+   "a": 41.9,
+   "pct": -72,
+   "pol": "so2",
+   "b0": 1988,
+   "b1": 1990,
+   "a0": 1996,
+   "a1": 1998,
+   "where": "in Mexico City"
+  }
+ },
+ {
+  "id": "arp",
+  "y": 1995,
+  "m": 1,
+  "t": "Acid Rain Program caps power-plant sulphur",
+  "where": "United States",
+  "pol": [
+   "so2"
+  ],
+  "at": [
+   39.0,
+   -84.0,
+   2.2
+  ],
+  "what": "The 1990 Clean Air Act Amendments created a national cap-and-trade programme for sulphur dioxide from power plants. Its first phase, covering the largest coal plants, began in January 1995.",
+  "found": "Regional average SO₂ concentrations in the eastern US fell 95% from 1989–91 to 2020–22. The first year alone brought a 22% drop.",
+  "src": [
+   "US EPA, Power Sector Programs Progress Report",
+   "https://www.epa.gov/node/284904"
+  ],
+  "where_m": "in the eastern US",
+  "x": {
+   "n": 357,
+   "b": 29.8,
+   "a": 22.7,
+   "pct": -24,
+   "pol": "so2",
+   "b0": 1992,
+   "b1": 1994,
+   "a0": 1996,
+   "a1": 1998,
+   "where": "in the eastern US",
+   "ref": {
+    "n": 75,
+    "b": 16.2,
+    "a": 10.4,
+    "pct": -36
+   },
+   "refl": "the western US"
+  }
+ },
+ {
+  "id": "noxsip",
+  "y": 2003,
+  "m": 5,
+  "t": "NOx SIP Call cuts summer smog emissions",
+  "where": "Eastern US",
+  "pol": [
+   "no2"
+  ],
+  "at": [
+   39.0,
+   -82.0,
+   2.4
+  ],
+  "what": "Power plants and large boilers in about 20 eastern states and Washington, DC had to cut nitrogen oxide emissions during the summer ozone season, through a cap-and-trade programme starting in 2003–04.",
+  "found": "In 2004, summer NOₓ emissions from the covered plants were 30% lower than in 2003 and 50% lower than in 2000. After weather adjustment, ozone fell more than twice as fast as before.",
+  "src": [
+   "US EPA, Evaluating Ozone Control Programs in the Eastern United States, 2005",
+   "https://www.epa.gov/sites/default/files/2015-08/documents/ozonenbp-2004.pdf"
+  ],
+  "where_m": "in the states covered",
+  "note": "Most NO₂ at monitors comes from traffic, so cuts at power plants show up more in ozone than here.",
+  "x": {
+   "n": 114,
+   "b": 43.8,
+   "a": 36.9,
+   "pct": -16,
+   "pol": "no2",
+   "b0": 2000,
+   "b1": 2002,
+   "a0": 2005,
+   "a1": 2007,
+   "where": "in the states covered",
+   "ref": {
+    "n": 122,
+    "b": 43.4,
+    "a": 37.8,
+    "pct": -13
+   },
+   "refl": "the western US"
+  }
+ },
+ {
+  "id": "carbtruck",
+  "y": 2012,
+  "m": 1,
+  "t": "California makes old diesel trucks clean up",
+  "where": "California",
+  "pol": [
+   "no2",
+   "pm"
+  ],
+  "at": [
+   36.5,
+   -119.5,
+   3.5
+  ],
+  "what": "California’s Truck and Bus Regulation, after a 2010 rule for port trucks, required diesel trucks and buses to fit particle filters and then newer engines, starting in 2012. By 2023 nearly all had to have 2010-standard engines.",
+  "found": "At the Port of Oakland, average truck emissions fell 76% for black carbon and 53% for NOₓ between 2009 and 2013. The particle filters raised directly emitted NO₂, though.",
+  "src": [
+   "Lawrence Berkeley National Laboratory, 2014",
+   "https://newscenter.lbl.gov/2014/12/11/air-pollution-down-thanks-to-californias-regulation-of-diesel-trucks/"
+  ],
+  "where_m": "in California",
+  "x": {
+   "n": 72,
+   "b": 30.2,
+   "a": 24.5,
+   "pct": -19,
+   "pol": "no2",
+   "b0": 2009,
+   "b1": 2011,
+   "a0": 2016,
+   "a1": 2018,
+   "where": "in California",
+   "ref": {
+    "n": 54,
+    "b": 21.3,
+    "a": 18.2,
+    "pct": -14
+   },
+   "refl": "the other western states"
+  }
+ },
+ {
+  "id": "ontcoal",
+  "y": 2014,
+  "m": 4,
+  "t": "Ontario closes its last coal power plant",
+  "where": "Ontario",
+  "pol": [
+   "so2",
+   "pm"
+  ],
+  "at": [
+   43.7,
+   -79.4,
+   5
+  ],
+  "what": "Ontario phased out coal-fired electricity between 2005 and 2014, replacing it mainly with nuclear, gas and renewables. The last coal plant, Thunder Bay, burned its final coal in April 2014.",
+  "found": "Not every policy shows up clearly: a Fraser Institute study linked the phase-out to 6–12% lower urban PM2.5, not statistically significant in Toronto or Hamilton, and found falling US emissions mattered more.",
+  "src": [
+   "Fraser Institute, via Fraser Forum",
+   "https://fraserinstitute.org/node/11466"
+  ],
+  "where_m": "in southern Ontario",
+  "x": {
+   "n": 6,
+   "b": 9.0,
+   "a": 3.3,
+   "pct": -63,
+   "pol": "so2",
+   "b0": 2003,
+   "b1": 2005,
+   "a0": 2015,
+   "a1": 2017,
+   "where": "in southern Ontario",
+   "ref": {
+    "n": 58,
+    "b": 26.0,
+    "a": 4.1,
+    "pct": -84
+   },
+   "refl": "the neighbouring US states"
+  }
+ },
+ {
+  "id": "naeca",
+  "y": 2015,
+  "m": 1,
+  "t": "Low-sulphur ship fuel off North American coasts",
+  "where": "US and Canadian coasts",
+  "pol": [
+   "so2"
+  ],
+  "at": [
+   42.0,
+   -95.0,
+   1
+  ],
+  "what": "Within 200 nautical miles of the US and Canadian coasts, ships had to burn fuel with at most 1% sulphur from August 2012 and 0.1% from January 2015, down from 3.5%.",
+  "found": "At Canadian port cities, hourly SO₂ fell 28% to 83%, with the biggest drops in coastal cities once the 0.1% limit took effect.",
+  "src": [
+   "Anastasopolos et al., Environment and Climate Change Canada, 2021",
+   "https://science.gc.ca/site/science/en/node/875"
+  ],
+  "where_m": "within 25 km of 15 major ports",
+  "x": {
+   "n": 35,
+   "b": 6.4,
+   "a": 2.1,
+   "pct": -67,
+   "pol": "so2",
+   "b0": 2009,
+   "b1": 2011,
+   "a0": 2016,
+   "a1": 2018,
+   "where": "within 25 km of 15 major ports",
+   "ref": {
+    "n": 302,
+    "b": 7.6,
+    "a": 3.3,
+    "pct": -57
+   },
+   "refl": "the rest of North America"
+  }
+ },
+ {
+  "id": "mats",
+  "y": 2015,
+  "m": 4,
+  "t": "Power-plant toxics and cross-state rules take effect",
+  "where": "United States",
+  "pol": [
+   "so2"
+  ],
+  "at": [
+   39.0,
+   -84.0,
+   2.2
+  ],
+  "what": "The Mercury and Air Toxics Standards (from April 2015) and the Cross-State Air Pollution Rule (from 2015) pushed coal plants to fit scrubbers or close.",
+  "found": "Average SO₂ concentrations in the eastern US fell 23% from 2014 to 2015, one of the three largest one-year drops since 1995.",
+  "src": [
+   "US EPA, Power Sector Programs Progress Report",
+   "https://www.epa.gov/node/284904"
+  ],
+  "where_m": "in the eastern US",
+  "x": {
+   "n": 210,
+   "b": 6.2,
+   "a": 2.8,
+   "pct": -54,
+   "pol": "so2",
+   "b0": 2012,
+   "b1": 2014,
+   "a0": 2016,
+   "a1": 2018,
+   "where": "in the eastern US",
+   "ref": {
+    "n": 60,
+    "b": 4.4,
+    "a": 3.3,
+    "pct": -25
+   },
+   "refl": "the western US"
+  }
+ }
+]

@@ -127,7 +127,6 @@ Still to do for the page:
 ## Stage 3: the page
 - Region settings: projection (Albers equal-area), borders, the largest ~80 metro areas, the satellite photo windows.
 - Health toll: county death rates (CDC WONDER), Statistics Canada and INEGI for Mexico, GHSL population.
-- Policy markers: Clean Air Act Amendments (1990) and the Acid Rain Program (1995), the NOx SIP Call (2003–04), Tier 2 vehicles and ultra-low-sulphur diesel (2004–07), the Mercury and Air Toxics Standards (2015–16), Ontario's coal phase-out (2014).
 - Today tab: CAMS global forecast via Open-Meteo, EPA AirNow for current station readings (free key).
 - Satellite photos: Timelapse covers the region; Sentinel-2 windows for the metro areas as for Europe.
 
@@ -179,3 +178,18 @@ NO₂ correction settings: with RAMA included, the block cross-validation switch
 - `na_photos.py meta` lists the town windows and 10 m years only once every file is on R2 (`R2_KEYS=<list of keys>`), so the page never asks for a missing photo. The page's 10 m layer reads North America's tiles from its city windows (`tlh.src = 'tlw'`).
 - **City windows every year:** the 80 city windows are also exported for every Timelapse year between the anchors (1991–2021, `tlwc` in `photos-ee.yml`; about 2,080 files, 200 MB), like Europe's city windows. The page reads them from `tlw.cy` (years the city windows have) and `tlw.nc` (the first 80 windows are cities); towns keep the anchor years.
 
+## Policy markers
+
+Seven laws and decisions are marked under the timeline, built by `tools/build/policies_na.py` into `tools/regions/na_policies.json` (loaded as `POLICIES` by `tools/regions/north_america.py`). Each card gives what the policy did, what a published study or official evaluation measured, and a before/after from our own stations, calculated as for Europe (METHODS.md §9): the same stations in both three-year periods (at least two years each), 2020 never used, and a comparison area over the same years.
+
+| Year | Policy | Measured here | Comparison area | Published evidence |
+|---|---|---|---|---|
+| 1991 | Mexico City shuts its refinery and fits catalytic converters | SO2 1988–1990 → 1996–1998: 148.8 → 41.9 µg/m³, **-72%** (7 stations, Mexico City) | – | [Harvard Gazette, 2014 (Mexico City–Harvard Alliance for Air Quality and Health)](https://news.harvard.edu/gazette/story/2014/10/coming-up-for-air/) |
+| 1995 | Acid Rain Program caps power-plant sulphur | SO2 1992–1994 → 1996–1998: 29.8 → 22.7 µg/m³, **-24%** (357 stations, the eastern US) | -36% (the western US) | [US EPA, Power Sector Programs Progress Report](https://www.epa.gov/node/284904) |
+| 2003 | NOx SIP Call cuts summer smog emissions | NO2 2000–2002 → 2005–2007: 43.8 → 36.9 µg/m³, **-16%** (114 stations, the states covered) | -13% (the western US) | [US EPA, Evaluating Ozone Control Programs in the Eastern United States, 2005](https://www.epa.gov/sites/default/files/2015-08/documents/ozonenbp-2004.pdf) |
+| 2012 | California makes old diesel trucks clean up | NO2 2009–2011 → 2016–2018: 30.2 → 24.5 µg/m³, **-19%** (72 stations, California) | -14% (the other western states) | [Lawrence Berkeley National Laboratory, 2014](https://newscenter.lbl.gov/2014/12/11/air-pollution-down-thanks-to-californias-regulation-of-diesel-trucks/) |
+| 2014 | Ontario closes its last coal power plant | SO2 2003–2005 → 2015–2017: 9.0 → 3.3 µg/m³, **-63%** (6 stations, southern Ontario) | -84% (the neighbouring US states) | [Fraser Institute, via Fraser Forum](https://fraserinstitute.org/node/11466) |
+| 2015 | Low-sulphur ship fuel off North American coasts | SO2 2009–2011 → 2016–2018: 6.4 → 2.1 µg/m³, **-67%** (35 stations, 25 km of 15 major ports) | -57% (the rest of North America) | [Anastasopolos et al., Environment and Climate Change Canada, 2021](https://science.gc.ca/site/science/en/node/875) |
+| 2015 | Power-plant toxics and cross-state rules take effect | SO2 2012–2014 → 2016–2018: 6.2 → 2.8 µg/m³, **-54%** (210 stations, the eastern US) | -25% (the western US) | [US EPA, Power Sector Programs Progress Report](https://www.epa.gov/node/284904) |
+
+Ontario is measured with SO₂, not PM2.5: Canada's NAPS network changed PM2.5 instruments around 2010–13, which raised readings and makes a before/after across those years unreliable (Ontario PM2.5 rose 15% from 2010–12 to 2015–17 while neighbouring US states fell 18%). Not added: Tier 2 vehicle standards (2004–09) and the 2007 heavy-duty diesel rule, which have no single start date or area to compare.

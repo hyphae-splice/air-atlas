@@ -147,7 +147,7 @@ The 2025 rise follows the measurements: at 850 background stations reporting in 
 
 Fourteen laws and decisions are marked under the timeline, filtered to the pollutant on screen. Each card gives what the policy did, what a published study or official evaluation found, and a before/after comparison from this project's own data.
 
-**Measured change.** The same background stations are averaged over three years before and three years after the policy. A station counts only if it has at least two of the three years in both periods. The year 2020 is never used, because of COVID lockdowns. The same calculation is repeated for a comparison area over the same years: a ring around the city for local policies (for example 40–250 km around London), or the rest of Europe for national and sea-area policies. Europe-wide policies have no comparison area.
+**Measured change.** The same monitoring stations (every type: background, traffic and industrial) are averaged over three years before and three years after the policy. A station counts only if it has at least two of the three years in both periods. The year 2020 is never used, because of COVID lockdowns. The same calculation is repeated for a comparison area over the same years: a ring around the city for local policies (for example 40–250 km around London), or the rest of Europe for national and sea-area policies. Europe-wide policies have no comparison area.
 
 **Map fallback.** UK SO₂ stations change identifiers between the EEA (before 2013) and DEFRA (from 2015) records, so no station appears in both periods. For that card only, the change is the average of the corrected map over a box around Great Britain, compared with the rest of the map.
 
