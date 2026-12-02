@@ -624,7 +624,8 @@ function backFor(y){if(y==null||!TL.look)return null;const tier=playing?0:1,c=TL
    const ti=tileImg(`tlx/${dy}/${t}.${M.tlx.ext||'webp'}`);if(ti){warp(g,ti,{x0,x1:x0+10*1.001,y0:y1-10*1.001,y1,sx:0,sy:0,sw:ti.naturalWidth,sh:ti.naturalHeight});shown=dy}else done=false}}}
  if(!playing&&M.tlm&&IMG){const b=viewBox();if(b){   /* 250 m photos once a 1 km pixel would be bigger than ~1.3 screen pixels */
   const c=[(b[0]+b[1])/2,(b[2]+b[3])/2],p0=proj(c),p1=proj([c[0]+1,c[1]]),ppd=p0&&p1?Math.hypot(p1[0]-p0[0],p1[1]-p0[1])*zoomT.k:0;
-  if(ppd*0.01>1.3){const my=nearestOf(M.tlm.years,y);for(const t of M.tlm.tiles){const [r,cc]=t.split('_').map(Number),x0=RG.tl0[0]+2.5*cc,y1=RG.tl0[1]-2.5*r;if(x0>b[1]||x0+2.5<b[0]||y1-2.5>b[3]||y1<b[2])continue;
+  const my=nearestOf(M.tlm.years,y);   /* not when the 1 km layer has this very year and the 250 m one only an older one (2023–25) */
+  if(ppd*0.01>1.3&&(my===y||!(M.tlx&&M.tlx.years.includes(y)))){for(const t of M.tlm.tiles){const [r,cc]=t.split('_').map(Number),x0=RG.tl0[0]+2.5*cc,y1=RG.tl0[1]-2.5*r;if(x0>b[1]||x0+2.5<b[0]||y1-2.5>b[3]||y1<b[2])continue;
    const u=`${IMG}${RG.imgp||''}tlm/${my}/${t}.avif`,ti=tileImg(u);if(ti){warp(g,ti,{x0,x1:x0+2.5*1.002,y0:y1-2.5*1.002,y1,sx:0,sy:0,sw:ti.naturalWidth,sh:ti.naturalHeight});shown=my}else if(!TL.tile.get(u)?.err)done=false}}}}
  if(zoomT.k>=8&&!playing&&M.tlc){const b=viewBox();if(b)for(const k in M.tlc.cities){const q=M.tlc.cities[k];if(q.lon0>b[1]||q.lon1<b[0]||q.lat0>b[3]||q.lat1<b[2])continue;
    const cy=IMG?nearestOf(M.tlc.years||[M.tlc.year],y):M.tlc.year;   /* the yearly windows live only on the photo host; the 2022 ones ship with the site */let u=cy===M.tlc.year?`tlc/${q.f}`:`${IMG}tlc/${cy}/${k}.avif`,uy=cy;if(IMG&&TL.tile.get(u)?.err)u=`tlc/${cy}/${k}.avif`;if(TL.tile.get(u)?.err){u=`tlc/${q.f}`;uy=M.tlc.year}
