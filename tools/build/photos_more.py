@@ -97,7 +97,9 @@ def ref30(y, c):
         f = f'{DL}/tlw/{y}/{c}.avif'
         if not os.path.exists(f) and have(f) and os.environ.get('PHOTO_URL'):
             import urllib.request; os.makedirs(os.path.dirname(f), exist_ok=True)
-            urllib.request.urlretrieve(f"{os.environ['PHOTO_URL']}tlw/{y}/{c}.avif", f)
+            # the photo host refuses Python's default User-Agent (HTTP 403), so name the build
+            q = urllib.request.Request(f"{os.environ['PHOTO_URL']}tlw/{y}/{c}.avif", headers={'User-Agent': 'airatlas-build/1.0 (+https://airatlas.cc)'})
+            open(f + '.tmp', 'wb').write(urllib.request.urlopen(q, timeout=120).read()); os.replace(f + '.tmp', f)
         if os.path.exists(f): return np.asarray(Image.open(f).convert('RGB')).astype(float)
         w = WIN[int(c)]; dx = (w['lon1'] - w['lon0']) / 834; dy = (w['lat1'] - w['lat0']) / 834
         return pixels(vis('tl', min(y, 2022)), w['lon0'], w['lat1'], dx, dy, 834, 834)[..., :3]   # not saved: tlw keeps its anchor years
