@@ -1,6 +1,6 @@
 # Air Atlas
 
-**Interactive maps of outdoor air pollution since 1990: PM2.5, NO₂, PM10, ozone and SO₂, for Europe and North America. Built from satellites, chemistry models and 11,000+ official monitoring stations, the estimated health toll, city pages with CSV downloads and a daily forecast.**
+**Interactive maps of outdoor air pollution since 1990: PM2.5, NO₂, PM10, ozone and SO₂, for Europe and North America. Built from satellites, chemistry models and 11,000+ official monitoring stations. Includes the estimated health toll, city pages with CSV downloads and a daily forecast.**
 
 Live site: https://airatlas.cc ([Europe](https://airatlas.cc/europe/) · [North America](https://airatlas.cc/north-america/)) · Methods and validation: [docs/METHODS.md](docs/METHODS.md) · North America notes: [docs/NORTH_AMERICA.md](docs/NORTH_AMERICA.md)
 
