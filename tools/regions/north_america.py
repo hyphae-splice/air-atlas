@@ -74,7 +74,7 @@ HOWTO = f'''<details class="howto" id="howto">
    <p><b>Colours</b> show the yearly average: green meets the WHO guideline, then yellow, orange, red and purple as pollution rises. <b>Squares</b> are monitoring stations (US EPA, Environment Canada, Mexico's national network from 2016 and Mexico City's own from 1988) and <b>dots</b> are 80 large metro areas. Hover or tap anywhere to see the value.</p>
    <p><b>Detail</b>: the map is drawn in 10 km squares. Ozone and SO₂ come from monitors alone, so they are left blank more than 250 km from the nearest monitor, which leaves most of Mexico and the far north empty for those two. Canadian ozone monitors are included from 2005; before that, only areas near US monitors have ozone colour.</p>
    <p><b>The timeline</b>: press ▶ to play the years, or pick a year. Striped bars are years reconstructed before satellite data (PM2.5 before 1998, NO₂ before 2005).</p>
-   <p><b>The background</b> is a satellite photo of the year on screen; zoom in for sharper photos around the 80 metro areas. <b>Today &amp; forecast</b> shows the US Air Quality Index (EPA scale) from the CAMS global forecast. On the map: {I_FS} full screen, {I_BG} plain map. Next to the timeline: {I_CMP} compare two years and {I_SH} share this view.</p>
+   <p><b>The background</b> is a satellite photo of the year on screen; zoom in for sharper photos around 433 cities and towns, down to individual streets around the 80 largest from 2017. <b>Today &amp; forecast</b> shows the US Air Quality Index (EPA scale) from the CAMS global forecast. On the map: {I_FS} full screen, {I_BG} plain map. Next to the timeline: {I_CMP} compare two years and {I_SH} share this view.</p>
   </div>
  </div>
 </details>'''
