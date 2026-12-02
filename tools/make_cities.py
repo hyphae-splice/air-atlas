@@ -175,7 +175,7 @@ a{color:inherit;text-underline-offset:3px}.sitebar{padding:0 max(3vw,14px);borde
 .sbw{max-width:1440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px;height:50px}
 .logo{display:flex;align-items:center;gap:8px;flex:none;font-weight:600;font-size:16px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}.logo .mk{width:17px;height:17px;flex:none;display:block}footer a{color:inherit}
 .crumb{font-size:13.5px;color:var(--mute);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sbr{display:flex;align-items:center;gap:12px;min-width:0}.lang{font:inherit;font-size:12.5px;font-weight:600;letter-spacing:.03em;border:1px solid var(--rule);border-radius:999px;padding:4px 8px;background:transparent;color:var(--mute);cursor:pointer;line-height:1.4;flex:none}.lang:hover{color:var(--ink)}main{max-width:calc(1440px + 2 * max(3vw,14px));margin:0 auto;padding:28px max(3vw,14px) 60px}
-h1{font-weight:500;font-size:clamp(28px,4vw,44px);line-height:1.08;margin:0 0 14px}h1 .cc{color:var(--mute);font-size:.5em;font-weight:400;margin-left:.3em;white-space:nowrap}h2{font-weight:500;font-size:22px;margin:40px 0 12px}
+h1{font-weight:500;font-size:clamp(28px,4vw,44px);line-height:1.08;margin:0 0 14px}h1 .cc{color:var(--mute);font-size:.5em;font-weight:400;margin-left:.45em;white-space:nowrap}h2{font-weight:500;font-size:22px;margin:40px 0 12px}
 .sub{color:var(--mute);margin:0 0 22px}.lead{font-size:18px;max-width:68ch}.btns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
 .btn{display:inline-block;padding:8px 14px;border:1px solid var(--rule);border-radius:999px;background:var(--panel);text-decoration:none;font-size:14.5px}.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:22px 0}
@@ -328,12 +328,12 @@ def build(region):
         notes = []
         if estn: notes.append(T('est_' + region.replace('-', '_') + ('_all' if allest else ''), f'Dashed lines and * in the table: {R["est_note"]}' + (f' (every year for {", ".join(allest)})' if allest else '') + '.', l_all=allest))
         canon = f'{ORIGIN}{rel}cities/{s}/'
-        body = f"""<h1>{esc(cname)} <span class="cc" data-cc="{c['c']}">{esc(country)}</span></h1>
+        body = f"""<h1>{esc(cname)}<span class="cc" data-cc="{c['c']}">{esc(country)}</span></h1>
 <p class="lead">{' '.join(txt)}</p>
 <div class="stats">{''.join(f'<div class="stat"><b>{a}</b><span>{esc(b)}</span></div>' for a, b in stats)}</div>
 {street_html(base, s, cname, meta, i, rg, last)}<h2>Every pollutant since {years[0]}</h2><div class="grid">{''.join(cards)}</div>
 <p class="note">{' '.join(notes)} <span>Values are for the area around the city centre, from the same station-corrected maps as the main page.</span> <span>Green dashed line: WHO 2021 guideline.</span>{" <span>Grey dotted line: US national standard (annual).</span>" if R["std"] else ""}</p>
-{local_html(base, s, cname)}<div class="btns"><a class="btn" href="../../data/cities/{s}.csv" download>Download CSV</a></div><details><summary>Show all {len(years)} years</summary><div class="tw"><table class="sortable"><caption class="vh">Every year. Select a column heading to sort.</caption><thead><tr><th scope="col" data-type="num" aria-sort="descending">Year</th>{th}</tr></thead><tbody>{''.join(trs)}</tbody></table></div></details>
+{local_html(base, s, cname, has100(meta, i))}<div class="btns"><a class="btn" href="../../data/cities/{s}.csv" download>Download CSV</a></div><details><summary>Show all {len(years)} years</summary><div class="tw"><table class="sortable"><caption class="vh">Every year. Select a column heading to sort.</caption><thead><tr><th scope="col" data-type="num" aria-sort="descending">Year</th>{th}</tr></thead><tbody>{''.join(trs)}</tbody></table></div></details>
 <p class="note">µg/m³. <span>Ozone is the summer peak-season mean of the daily 8-hour maximum.</span> <span>Life expectancy lost: 0.098 years per µg/m³ of PM2.5 above 5 (Air Quality Life Index, Ebenstein et al. 2017).</span></p><script src="../sort.js" defer></script>"""
         desc = f'Air pollution in {cname}, {country}, every year {years[0]}–{last}: PM2.5, NO₂, PM10, ozone and SO₂ against WHO guidelines, life expectancy lost, free CSV.'
         ld = ld_dataset(f'Air quality in {cname}, {years[0]}–{last}', desc, canon, f'{ORIGIN}{rel}data/cities/{s}.csv', (cname, c['lat'], c['lon']))
@@ -410,20 +410,24 @@ def map_frame(href, title):
     return f'<iframe class="xpf" src="{href.replace("#", "?embed#", 1)}" title="{esc(title)}" loading="lazy" allow="fullscreen"></iframe>'
 
 
+def has100(meta, i):
+    """does the region map have a 100 m street-level NO2 window for city i?"""
+    return i is not None and str(i) in (meta or {}).get('d3', {}).get('cities', {})
+
+
 def street_html(base, s, cname, meta=None, i=None, rg=None, last=None):
-    """the interactive map at the top of each city page: Europe's cities open on the 100 m street-level NO2 estimate,
-    others on their latest NO2 year at 1 km"""
-    if not os.path.exists(os.path.join(base, 'sm', f'{s}.webp')):
+    """the interactive map at the top of each city page: cities with a 100 m window open on the street-level NO2
+    estimate of its latest year, others on their latest NO2 year at 1 km"""
+    if not has100(meta, i):
         if i is None: return ''
         return (f'<figure class="sm xp live">' + map_frame(f'../../#no2-{last}-{s}~km=40', f'Interactive air quality map of {cname}') + '</figure>')
-    d3y = (meta or {}).get('d3', {}).get('year', 2024)
+    d3 = meta['d3']; d3y = max(d3.get('years') or [d3.get('year', 2024)])
     return (f'<figure class="sm xp live">' + map_frame(f'../../#no2-{d3y}-{s}~km=20', f'Interactive street-level NO₂ map of {cname}') + '</figure>')
 
 
-def local_html(base, s, cname):
+def local_html(base, s, cname, has=False):
     if s not in LOCAL: return ''
     name, url, what = LOCAL[s]
-    has = os.path.exists(os.path.join(base, 'sm', f'{s}.webp'))
     return (('' if has else '<h2>Street by street</h2>') + f'<p class="note">{"" if has else T("local_1km", f"This page and the map show {esc(cname)} at 1–10 km, the same way for every city.", t_city=cname) + " "}'
             f'<span>For measured detail on individual streets, see the city\'s own official map:</span> '
             f'<a href="{esc(url)}" rel="noopener">{esc(name)}</a>. <span>{esc(what)}</span>.</p>')

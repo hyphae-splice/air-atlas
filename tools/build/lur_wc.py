@@ -1,15 +1,16 @@
-"""ESA WorldCover 2021 around each city on a 20 m local grid: built-up fraction and green (tree+grass+crop) fraction, uint8 0-100."""
-import ee,json,math,os,numpy as np
+"""ESA WorldCover 2021 around each 100 m window (python3 lur_wc.py [europe|north-america]) on a 20 m local grid: built-up fraction and green (tree+grass+crop) fraction, uint8 0-100."""
+import ee,json,math,os,sys,numpy as np
+from lur_windows import windows,DIRS
 from concurrent.futures import ThreadPoolExecutor
 k=json.load(open('/home/claude/secrets/ee.json'));ee.Initialize(ee.ServiceAccountCredentials(k['client_email'],'/home/claude/secrets/ee.json'),project=k['project_id'])
-C=json.load(open('/home/claude/site5/meta.json'))['cities']
+REG=sys.argv[1] if len(sys.argv)>1 else 'europe'; C=windows(REG); D=DIRS[REG]
 wc=ee.ImageCollection('ESA/WorldCover/v200').first()
 img=ee.Image.cat(wc.eq(50).rename('b'),wc.eq(10).Or(wc.eq(30)).Or(wc.eq(40)).rename('g')).multiply(100)
 def grid(c):
     hy=0.125+0.016; dy=20/111320; dx=dy/math.cos(math.radians(c['lat'])); hx=hy/math.cos(math.radians(c['lat']))
     nx=int(round(2*hx/dx)); ny=int(round(2*hy/dy)); return c['lon']-hx,c['lat']+hy,dx,dy,nx,ny
 def job(i):
-    out=f'/home/claude/dl/lur/wc_{i}.npz'
+    out=f'{D}/wc_{i}.npz'
     if os.path.exists(out): return i
     x0,y0,dx,dy,nx,ny=grid(C[i]); im=img.reduceResolution(ee.Reducer.mean(),False,64).reproject(crs='EPSG:4326',crsTransform=[dx,0,x0,0,-dy,y0]).toUint8()
     B=np.zeros((ny,nx),np.uint8);G=np.zeros((ny,nx),np.uint8);T=800

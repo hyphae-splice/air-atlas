@@ -1,0 +1,16 @@
+"""The 28 km windows that get a 100 m NO2 map, per region.
+Europe: the 88 city-page cities (ids 0-87, same order as meta.json) and 36 more large cities without a city page
+(ids 88+, data/lur_extra_europe.json). North America: the 80 city-page cities (ids 0-79).
+Inputs and outputs live in /home/claude/dl/lur (Europe) and /home/claude/dl/lur_na (North America)."""
+import json, os
+REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+DIRS = {'europe': '/home/claude/dl/lur', 'north-america': '/home/claude/dl/lur_na'}
+HALF = 0.125   # window half-height in degrees of latitude (about 14 km)
+
+
+def windows(region):
+    meta = '/home/claude/site5/meta.json' if region == 'europe' else os.path.join(REPO, 'site', region, 'meta.json')
+    W = [dict(n=c['n'], c=c['c'], lat=c['lat'], lon=c['lon'], page=True) for c in json.load(open(meta))['cities']]
+    extra = os.path.join(REPO, 'data', f'lur_extra_{region}.json')
+    if os.path.exists(extra): W += [dict(p, page=False) for p in json.load(open(extra))]
+    return W

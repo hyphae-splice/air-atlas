@@ -43,7 +43,7 @@ async def run():
         await pg.click(".chip[data-k=no2]"); await pg.wait_for_timeout(3500); res = await pg.text_content("#res"); check("1 km or 100 m street detail on NO₂ tab", "1 km" in res or "100 m" in res, res)
         await pg.screenshot(path="/home/claude/work/t5_zoom16_no2.png")
         await pg.focus("#yr"); await pg.keyboard.press("ArrowLeft"); await pg.wait_for_timeout(2500); res = await pg.text_content("#res")
-        check("2023 at high zoom falls back to 5 km", "5 km" in res, res)
+        check("2023 at high zoom: 100 m around a city window, else 5 km", "5 km" in res or "100 m" in res, res)
         await pg.click(".chip[data-k=o3]"); await pg.wait_for_timeout(2500); res = await pg.text_content("#res"); check("ozone detail is 10 km", "10 km" in res, res)
         await pg.click("#zreset"); await pg.wait_for_timeout(800)
         # each historic tab

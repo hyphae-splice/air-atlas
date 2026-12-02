@@ -22,7 +22,9 @@ for reg in ('europe', 'north-america'):
         chk(all(os.path.exists(os.path.join(base, 'tlc', q['f'])) for q in c['cities'].values()), f'{reg}: every 2022 city photo exists')
         chk(len(c.get('years', [])) >= 30, f'{reg}: city photos list their years ({len(c.get("years", []))})')
     if 'd3' in m:
-        chk(all(os.path.exists(os.path.join(base, 'd3', f'no2_{c["a"]}.png')) for c in m['d3']['cities'].values()), f'{reg}: street-level atlases exist')
-        chk(len(os.listdir(os.path.join(base, 'sm'))) == len(m['d3']['cities']), f'{reg}: one street-level city picture per city')
+        d = m['d3']; ys = d.get('years', []); A = {c['a'] for c in d['cities'].values()}
+        chk(ys and ys == list(range(ys[0], ys[-1] + 1)), f'{reg}: 100 m NO2 for a run of years ({ys[:1]}–{ys[-1:]})')
+        chk(all(os.path.exists(os.path.join(base, 'd3', str(y), f'no2_{a}.png')) for y in ys for a in A), f'{reg}: every year has every 100 m atlas')
+        chk(all(k.isdigit() and int(k) < len(m['cities']) or (k.startswith('x') and c.get('n')) for k, c in d['cities'].items()), f'{reg}: 100 m windows are city-page cities or named extra windows')
     chk(not os.path.exists(os.path.join(base, 'cm')), f'{reg}: old map snapshots removed')
 print(f'{ok}/{ok + len(bad)} checks passed'); [print('FAIL', x) for x in bad]; sys.exit(1 if bad else 0)

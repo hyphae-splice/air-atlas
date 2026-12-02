@@ -1,25 +1,41 @@
-"""Street-level NO2 for the 88 city windows: a land-use regression (LUR) at 20 m, aggregated to 100 m.
-Predictors: road length by class in 25-1000 m buffers and distance to major roads (Overture/OpenStreetMap),
-built-up and green fraction (ESA WorldCover 2021), and the 1 km satellite NO2 (ACAG SatNO2) of the same year.
-Target: annual mean NO2 at EEA stations of every type (traffic, background, industrial), 2021-2023.
-Model: gradient boosting on log NO2, checked with cross-validation that holds out whole cities.
-Run: python3 lur_build.py fit   -> features + CV report;   python3 lur_build.py predict -> /home/claude/dl/lur/out_<i>.npy"""
+"""Street-level (100 m) NO2 for every year 2005-2025 in each region's 100 m windows (lur_windows.py): a land-use
+regression (LUR) at 20 m, averaged to 100 m.
+Predictors: road length by class in 25-1000 m buffers and distance to major roads (Overture/OpenStreetMap, 2026),
+built-up and green fraction (ESA WorldCover 2021), the 1 km NO2 of the same year (Europe: the site's 1 km NO2 field,
+dl/fine; North America: ACAG SatNO2 annual means, dl/lur_na/sat.npz), the year, and location.
+Target: annual mean NO2 at every monitoring station inside a window (the site's station files, all station types),
+2005-2024. Model: gradient boosting on log NO2. Cross-validation holds out whole windows (cities).
+    python3 lur_build.py <region> fit       -> train_<region>.parquet + cv.json
+    python3 lur_build.py <region> predict   -> <dir>/y/<year>/<i>.npy (uint8, the page's log scale) + <dir>/y/geo.json
+Environment: LUR_SHARD=k/n to split the windows over processes."""
 import json, math, sys, os, numpy as np, pandas as pd, shapely
 from scipy.signal import fftconvolve
 from scipy.ndimage import distance_transform_edt, map_coordinates
-D = '/home/claude/dl/lur'; C = json.load(open('/home/claude/site5/meta.json'))['cities']
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lur_windows import windows, DIRS, HALF, REPO
+REG = sys.argv[1] if len(sys.argv) > 2 else 'europe'
+D = DIRS[REG]; C = windows(REG)
+TRAIN_YEARS = range(2005, 2025); PRED_YEARS = range(2005, 2026); Y0 = 2015
 GROUPS = {'H': ('motorway', 'trunk'), 'M': ('primary', 'secondary'), 'T': ('tertiary',), 'L': ('residential', 'unclassified', 'living_street')}
 RAD = {'H': (25, 50, 100, 300, 1000), 'M': (25, 50, 100, 300, 1000), 'T': (50, 100, 300), 'L': (100, 300, 1000)}
 LURAD = (300, 1000); PX = 20.0
-FINE = {}
+HGB = dict(max_iter=250, learning_rate=0.08, max_leaf_nodes=15, min_samples_leaf=20, l2_regularization=1.0)
+_SAT = {}
 
-def fine(y):
-    if y not in FINE: FINE[y] = np.load(f'/home/claude/dl/fine/no2_{y}.npy', mmap_mode='r')
-    return FINE[y]
+def satgrid(y, i):
+    """(array, row0, col0) on a 0.01 deg grid; row r = lat0 + 0.01 r, col c = lon0 + 0.01 c (lat0, lon0 in SATORIGIN)."""
+    if REG == 'europe':
+        if y not in _SAT: _SAT[y] = np.load(f'/home/claude/dl/fine/no2_{y}.npy', mmap_mode='r')
+        return _SAT[y], 0, 0
+    if 'na' not in _SAT: _SAT['na'] = np.load(f'{D}/sat.npz')
+    z = _SAT['na']; k = list(z['years']).index(y); g = z[f'g{i}']
+    if ('na', i) not in _SAT: _SAT.clear(); _SAT['na'] = z; _SAT[('na', i)] = z[f's{i}']
+    return _SAT[('na', i)][k], int(g[0]), int(g[1])
+SATORIGIN = {'europe': (34.005, -24.995), 'north-america': (15.005, -129.995)}[REG]
 
-def sat(y, lat, lon, smooth=0):
-    a = fine(y); r = (np.asarray(lat) - 34.005) / 0.01; c = (np.asarray(lon) + 24.995) / 0.01
-    r0, r1, c0, c1 = int(r.min()) - 30, int(r.max()) + 31, int(c.min()) - 30, int(c.max()) + 31
+def sat(y, lat, lon, i, smooth=0):
+    a, R0, C0 = satgrid(y, i); r = (np.asarray(lat) - SATORIGIN[0]) / 0.01 - R0; c = (np.asarray(lon) - SATORIGIN[1]) / 0.01 - C0
+    r0, r1, c0, c1 = max(int(r.min()) - 30, 0), int(r.max()) + 31, max(int(c.min()) - 30, 0), int(c.max()) + 31
     sub = np.asarray(a[r0:r1, c0:c1], np.float32); sub = np.where(np.isfinite(sub), sub, np.nanmean(sub))
     if smooth: k = np.ones((smooth, smooth), np.float32) / smooth**2; sub = fftconvolve(np.pad(sub, smooth, mode='edge'), k, mode='same')[smooth:-smooth, smooth:-smooth]
     return map_coordinates(sub, [r - r0, c - c0], order=1, mode='nearest')
@@ -58,68 +74,91 @@ NAMES = None
 def stack(F, sel):
     global NAMES; NAMES = sorted(F); return np.stack([F[k][sel] for k in NAMES], 1)
 
-def add_sat(X, y, lat, lon):
-    s1 = sat(y, lat, lon); s5 = sat(y, lat, lon, smooth=5)
-    return np.column_stack([X, np.log(np.maximum(s1, 1)), np.log(np.maximum(s5, 1)), np.log(np.maximum(s1, 1)) - np.log(np.maximum(s5, 1))])
+def add_sat(X, y, lat, lon, i):
+    l1 = np.log(np.maximum(sat(y, lat, lon, i), 1)); l5 = np.log(np.maximum(sat(y, lat, lon, i, smooth=5), 1))
+    return np.column_stack([X, l1, l5, l1 - l5])
+
+def kind(t):
+    return 'traffic' if 'traffic' in t else 'industrial' if 'industrial' in t else 'background'
+
+def stations():
+    """Station-years from the site's station file, each station assigned to the first window whose 20 m grid holds it."""
+    st = json.load(open(os.path.join(REPO, 'site', REG, 'st', 'no2.json'))); S = st['s']; home = {}
+    for k, s_ in enumerate(S):
+        for i, c in enumerate(C):
+            hy = HALF + 0.012; hx = hy / math.cos(math.radians(c['lat']))
+            if abs(s_[0] - c['lat']) < hy and abs(s_[1] - c['lon']) < hx: home[k] = i; break
+    rows = [(home[k], k, int(y), S[k][0], S[k][1], kind(S[k][3]), S[k][3], v) for y, L in st['v'].items() if int(y) in TRAIN_YEARS
+            for k, v in L if k in home and v is not None and v > 0]
+    return pd.DataFrame(rows, columns=['city', 'code', 'year', 'lat', 'lon', 'type', 'area', 'no2'])
 
 def fit():
-    a = pd.read_parquet('/home/claude/dl/eea/annual_2015_2023.parquet')
-    a = a[(a.year >= 2021) & a.NO2.notna() & (a['cov.year.NO2'] >= 0.75)]
-    rows = []
-    for i, c in enumerate(C):
-        if not (os.path.exists(f'{D}/wc_{i}.npz') and os.path.exists(f'{D}/roads_{i}.parquet')): continue
-        hy = 0.125; hx = hy / math.cos(math.radians(c['lat']))
-        s = a[(abs(a.Latitude - c['lat']) < hy) & (abs(a.Longitude - c['lon']) < hx)]
-        if s.empty: continue
+    a = stations(); rows = []
+    for i, g in a.groupby('city'):
+        if not (os.path.exists(f'{D}/wc_{i}.npz') and os.path.exists(f'{D}/roads_{i}.parquet')): print('no inputs for', i); continue
         F, lat, lon = city_features(i); dy = lat[0] - lat[1]; dx = lon[1] - lon[0]
-        r = np.clip(((lat[0] - s.Latitude.values) / dy).round().astype(int), 0, len(lat) - 1); q = np.clip(((s.Longitude.values - lon[0]) / dx).round().astype(int), 0, len(lon) - 1)
-        X = stack(F, (r, q))
-        for j, (_, st) in enumerate(s.iterrows()):
-            rows.append([i, st['Air.Quality.Station.EoI.Code'], int(st.year), st['Station.Type'], st['Station.Area'], st.Latitude, st.Longitude, st.NO2, *X[j]])
-        print('features', i, c['n'], len(s), flush=True)
-    df = pd.DataFrame(rows, columns=['city', 'code', 'year', 'type', 'area', 'lat', 'lon', 'no2', *NAMES])
-    S = [add_sat(np.zeros((len(g), 0)), y, g.lat.values, g.lon.values) for y, g in df.groupby('year')]
-    df = df.sort_values('year', kind='stable').reset_index(drop=True); S = np.vstack(S)
-    df['ls1'], df['ls5'], df['lsd'] = S[:, 0], S[:, 1], S[:, 2]
-    df.to_parquet(f'{D}/train.parquet'); print('rows', len(df), 'stations', df.code.nunique(), 'cities', df.city.nunique())
+        r = np.clip(((lat[0] - g.lat.values) / dy).round().astype(int), 0, len(lat) - 1); q = np.clip(((g.lon.values - lon[0]) / dx).round().astype(int), 0, len(lon) - 1)
+        X = stack(F, (r, q)); g = g.copy()
+        for k, nm in enumerate(NAMES): g[nm] = X[:, k]
+        S = np.zeros((len(g), 3))
+        for y, gy in g.groupby('year'): S[(g.year == y).values] = add_sat(np.zeros((len(gy), 0)), int(y), gy.lat.values, gy.lon.values, i)
+        g['ls1'], g['ls5'], g['lsd'] = S[:, 0], S[:, 1], S[:, 2]; rows.append(g)
+        print('features', i, C[i]['n'], len(g), 'station-years', flush=True)
+    df = pd.concat(rows, ignore_index=True); df.to_parquet(f'{D}/train.parquet')
+    print('rows', len(df), 'stations', df.code.nunique(), 'windows', df.city.nunique())
     cv(df)
 
 def FEATS(df):
-    df['yr'] = df.year - 2022; df['lat_'] = df.lat; df['lon_'] = df.lon
+    df['yr'] = df.year - Y0; df['lat_'] = df.lat; df['lon_'] = df.lon
     return [c for c in df.columns if c not in ('city', 'code', 'year', 'type', 'area', 'lat', 'lon', 'no2', 'yr', 'lat_', 'lon_')] + ['yr', 'lat_', 'lon_']
 
+def score(o, p):
+    e = p - o; return dict(n=int(len(o)), rmse=round(float(np.sqrt((e**2).mean())), 2), bias=round(float(e.mean()), 2),
+                           r2=round(float(1 - (e**2).sum() / ((o - o.mean())**2).sum()), 3) if len(o) > 1 else None)
+
 def cv(df):
+    """Five folds of whole windows. Also: the 1 km input alone (calibrated), and a model trained on 2021-23 only (the
+    first version of this layer), to show what training on every year changes for the early years."""
     from sklearn.ensemble import HistGradientBoostingRegressor
     from sklearn.linear_model import LinearRegression
     from sklearn.model_selection import GroupKFold
-    y = np.log(df.no2.values); X = df[FEATS(df)].values; P = np.zeros_like(y); B = np.zeros_like(y)
+    y = np.log(df.no2.values); fe = FEATS(df); X = df[fe].values; P = np.zeros_like(y); B = np.zeros_like(y); R = np.zeros_like(y)
     for tr, te in GroupKFold(5).split(X, y, df.city.values):
-        m = HistGradientBoostingRegressor(max_iter=400, learning_rate=0.04, max_leaf_nodes=15, min_samples_leaf=20, l2_regularization=1.0).fit(X[tr], y[tr]); P[te] = m.predict(X[te])
-        b = LinearRegression().fit(df[['ls1']].values[tr], y[tr]); B[te] = b.predict(df[['ls1']].values[te])
-    o = np.exp(y); rep = {}
-    for nm, p in (('1 km satellite only (calibrated)', np.exp(B)), ('street-level model', np.exp(P))):
-        for grp, m in (('all', np.ones(len(o), bool)), ('traffic', df.type.values == 'traffic'), ('background', df.type.values == 'background')):
-            e = p[m] - o[m]; rep[f'{nm} | {grp}'] = dict(n=int(m.sum()), rmse=round(float(np.sqrt((e**2).mean())), 2), bias=round(float(e.mean()), 2), r2=round(float(1 - (e**2).sum() / ((o[m] - o[m].mean())**2).sum()), 3))
+        P[te] = HistGradientBoostingRegressor(**HGB).fit(X[tr], y[tr]).predict(X[te])
+        rec = tr[(df.year.values[tr] >= 2021) & (df.year.values[tr] <= 2023)]; R[te] = HistGradientBoostingRegressor(**HGB).fit(X[rec], y[rec]).predict(np.column_stack([X[te][:, :-3], np.clip(X[te][:, -3], 2021 - Y0, 2023 - Y0), X[te][:, -2:]]))
+        sat_te = df[['ls1', 'yr']].values; B[te] = LinearRegression().fit(sat_te[tr], y[tr]).predict(sat_te[te])
+    o = df.no2.values; rep = {}
+    groups = [('all', np.ones(len(o), bool)), ('traffic', df.type.values == 'traffic'), ('background', df.type.values == 'background')]
+    groups += [(f'{a}-{b}', (df.year.values >= a) & (df.year.values <= b)) for a, b in ((2005, 2009), (2010, 2014), (2015, 2019), (2020, 2024))]
+    groups += [(f'traffic {a}-{b}', (df.type.values == 'traffic') & (df.year.values >= a) & (df.year.values <= b)) for a, b in ((2005, 2009), (2020, 2024))]
+    for nm, p in (('1 km input only (calibrated)', np.exp(B)), ('street-level, trained on 2021-23 only', np.exp(R)), ('street-level model', np.exp(P))):
+        for grp, m in groups:
+            if m.sum(): rep[f'{nm} | {grp}'] = score(o[m], p[m])
     for k, v in rep.items(): print(k, v)
+    rep['_'] = dict(rows=int(len(df)), stations=int(df.code.nunique()), windows=int(df.city.nunique()), years=[int(df.year.min()), int(df.year.max())])
     json.dump(rep, open(f'{D}/cv.json', 'w'), indent=1)
 
 def predict():
+    """Every year in PRED_YEARS for every window; 2025 uses the 2024 year term (no 2025 stations in training)."""
     from sklearn.ensemble import HistGradientBoostingRegressor
     df = pd.read_parquet(f'{D}/train.parquet'); fe = FEATS(df)
-    m = HistGradientBoostingRegressor(max_iter=400, learning_rate=0.04, max_leaf_nodes=15, min_samples_leaf=20, l2_regularization=1.0).fit(df[fe].values, np.log(df.no2.values))
-    YEAR = int(os.environ.get('LUR_YEAR', 2024)); out = {}
-    k, n = map(int, os.environ.get('LUR_SHARD', '0/1').split('/'))
+    m = HistGradientBoostingRegressor(**HGB).fit(df[fe].values, np.log(df.no2.values))
+    meta = '/home/claude/site5/meta.json' if REG == 'europe' else os.path.join(REPO, 'site', REG, 'meta.json')
+    lo, hi = dict((l['id'], l['q']) for l in json.load(open(meta))['layers'])['no2']
+    q = lambda v: np.clip(np.round(1 + 254 * np.log(np.maximum(v, lo) / lo) / math.log(hi / lo)), 1, 255).astype(np.uint8)
+    k, n = map(int, os.environ.get('LUR_SHARD', '0/1').split('/')); os.makedirs(f'{D}/y', exist_ok=True)
     for i, c in enumerate(C):
-        o = f'{D}/out_{i}.npy'
-        if os.path.exists(o) or i % n != k: continue
-        F, lat, lon = city_features(i); hy = 0.125; hx = hy / math.cos(math.radians(c['lat']))
-        ri = np.where(abs(lat - c['lat']) < hy)[0]; ci = np.where(abs(lon - c['lon']) < hx)[0]
+        if i % n != k or os.path.exists(f'{D}/y/g{i}.json') or not os.path.exists(f'{D}/wc_{i}.npz'): continue
+        F, lat, lon = city_features(i); hx = HALF / math.cos(math.radians(c['lat']))
+        ri = np.where(abs(lat - c['lat']) < HALF)[0]; ci = np.where(abs(lon - c['lon']) < hx)[0]
         ri = ri[:len(ri) // 5 * 5]; ci = ci[:len(ci) // 5 * 5]; rs = np.sort(np.r_[ri[1::5], ri[3::5]]); cs = np.sort(np.r_[ci[1::5], ci[3::5]]); RR, CC = np.meshgrid(rs, cs, indexing='ij')
-        X = stack(F, (RR.ravel(), CC.ravel())); X = add_sat(X, YEAR, lat[RR.ravel()], lon[CC.ravel()]); X = np.column_stack([X, np.full(len(X), min(YEAR, 2023) - 2022), lat[RR.ravel()], lon[CC.ravel()]])
-        p = np.exp(m.predict(X)).reshape(RR.shape).astype(np.float32)
-        p = p.reshape(len(ri) // 5, 2, len(ci) // 5, 2).mean((1, 3))  # 100 m cells (mean of 4 points at 20 m)
-        np.save(o, p); out[i] = dict(lat0=float(lat[ri[0]] + (lat[0] - lat[1]) / 2), lon0=float(lon[ci[0]] - (lon[1] - lon[0]) / 2), dlat=float((lat[0] - lat[1]) * 5), dlon=float((lon[1] - lon[0]) * 5), shape=p.shape)
-        json.dump(out[i], open(f'{D}/out_{i}.json', 'w'))
-        print('pred', i, c['n'], p.shape, round(float(p.mean()), 1), round(float(p.max()), 1), flush=True)
+        X0 = stack(F, (RR.ravel(), CC.ravel())); del F; la, lo_ = lat[RR.ravel()], lon[CC.ravel()]; means = {}
+        for y in PRED_YEARS:
+            X = add_sat(X0, y, la, lo_, i); X = np.column_stack([X, np.full(len(X), min(y, max(TRAIN_YEARS)) - Y0), la, lo_])
+            p = np.exp(m.predict(X)).reshape(RR.shape).astype(np.float32).reshape(len(ri) // 5, 2, len(ci) // 5, 2).mean((1, 3))   # 100 m cells
+            os.makedirs(f'{D}/y/{y}', exist_ok=True); np.save(f'{D}/y/{y}/{i}.npy', q(p)); means[y] = round(float(p.mean()), 1)
+        g = dict(lat0=float(lat[ri[0]] + (lat[0] - lat[1]) / 2), lon0=float(lon[ci[0]] - (lon[1] - lon[0]) / 2), dlat=float((lat[0] - lat[1]) * 5), dlon=float((lon[1] - lon[0]) * 5), shape=p.shape, mean=means)
+        json.dump(g, open(f'{D}/y/g{i}.json', 'w'))
+        print('pred', i, c['n'], p.shape, means[2005], '->', means[2024], flush=True)
 
-if __name__ == '__main__': {'fit': fit, 'cv': lambda: cv(pd.read_parquet(f'{D}/train.parquet')), 'predict': predict}[sys.argv[1]]()
+if __name__ == '__main__': {'fit': fit, 'cv': lambda: cv(pd.read_parquet(f'{D}/train.parquet')), 'predict': predict}[sys.argv[-1]]()

@@ -14,7 +14,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
         for w, h in ((1440, 900), (390, 844)):
-            for u, frag in (('/europe/cities/paris/', 'no2-2024-paris~km=20'), ('/north-america/cities/chicago/', 'no2-2025-chicago~km=40')):
+            for u, frag in (('/europe/cities/paris/', 'no2-2025-paris~km=20'), ('/north-america/cities/chicago/', 'no2-2025-chicago~km=20')):
                 pg = await b.new_page(viewport={'width': w, 'height': h}); errs = []; badr = []
                 pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('response', lambda r: badr.append(r.url) if r.status >= 400 else None)
                 await pg.goto(B + u); await pg.wait_for_timeout(1000)
@@ -30,6 +30,7 @@ async def main():
                 chk(await pg.query_selector('details.smd') is None and 'About this map' not in await pg.inner_text('main'), f'{w} {u}: no "About this map" section')
                 chk(await fr.evaluate("document.getElementById('bgsw').dataset.bg") == 'std', f'{w} {u}: embedded map opens on the standard background')
                 chk(await fr.evaluate("getComputedStyle(document.getElementById('yearbig')).display") == 'none', f'{w} {u}: no year label on the embedded map')
+                chk(await fr.evaluate("getComputedStyle(document.getElementById('res')).display") == 'none', f'{w} {u}: no resolution label on the embedded map')
                 btns = await pg.evaluate("[...document.querySelectorAll('.btns a')].map(a=>a.textContent)")
                 chk(btns == ['Download CSV'] and await pg.evaluate("document.querySelector('.btns').nextElementSibling.tagName==='DETAILS'"), f'{w} {u}: only the CSV button, just above "Show all years" ({btns})')
                 await pg.click('main details summary'); await pg.wait_for_timeout(300)

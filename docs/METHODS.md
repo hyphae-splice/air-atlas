@@ -79,18 +79,73 @@ Same data and block cross-validation, single correction, best settings of each m
 
 The three are within about 2% of each other. The kernel method is never the worst and is the most robust, so it is kept.
 
-## 5. Street-level NO₂ (100 m, 88 cities, 2024)
+## 5. Street-level NO₂ (100 m, 2005–2025, 124 windows in Europe and 80 in North America)
 
-Gradient-boosted land-use regression on log NO₂ at 20 m, averaged to 100 m (cf. Vienneau et al. 2013; de Hoogh et al. 2016). Predictors: road length by class within 25–1000 m and distance to the nearest major road (Overture Maps / OpenStreetMap), built-up and green fraction within 300 m and 1 km (ESA WorldCover 2021), satellite NO₂ at 1 and 5 km, location and year. Trained on EEA stations of every type 2021–2023; five-fold CV holding out whole cities:
+A 28 km square (±0.125° of latitude) around each window gets NO₂ at 100 m for every year from 2005 to 2025. Europe: the 88 city-page cities plus 36 more large cities without a city page (`data/lur_extra_europe.json`: cities of at least 345,000 people more than 24 km from an existing window, and in Türkiye and European Russia only cities of at least 1.2 million). North America: the 80 city-page cities. Window list: `tools/build/lur_windows.py`.
 
-| | n | RMSE (µg/m³) | Bias | R² |
-|---|---|---|---|---|
-| 1 km satellite only (calibrated) | all | 1,691 | 9.33 | -1.76 | 0.205 |
-| 1 km satellite only (calibrated) | traffic | 669 | 12.34 | -7.74 | -0.273 |
-| 1 km satellite only (calibrated) | background | 892 | 6.85 | +2.3 | 0.27 |
-| street-level model | all | 1,691 | 7.02 | -0.74 | 0.55 |
-| street-level model | traffic | 669 | 8.64 | -2.47 | 0.377 |
-| street-level model | background | 892 | 5.63 | +0.73 | 0.507 |
+**Model.** Gradient-boosted land-use regression on log NO₂ at 20 m, averaged to 100 m (4 points per cell; cf. Vienneau et al. 2013; de Hoogh et al. 2016). Predictors: road length by class within 25–1000 m and distance to the nearest major road (Overture Maps / OpenStreetMap, release 2026-11-18), built-up and green fraction within 300 m and 1 km (ESA WorldCover 2021), the year's 1 km NO₂ at 1 and 5 km (Europe: the site's 1 km NO₂ field, `dl/fine`; North America: ACAG SatNO2 V4.GL.01 annual means of the monthly 0.01° files), the year, and location. One model per region (scikit-learn HistGradientBoosting, 250 trees, learning rate 0.08, 15 leaves).
+
+**Training.** Every monitoring station inside a window, all station types, from the region's station file (the same yearly values the map shows), 2005–2024: Europe 9,830 station-years at 1,116 stations in 113 windows; North America 3,430 station-years at 329 stations in 72 windows. 2025 is predicted with the 2024 year term and that year's 1 km NO₂ (in Europe the 2024 satellite pattern carried forward; in North America the 2024 ACAG field × the 0.1° change of the site's 2025 map).
+
+**Why every year needed retraining.** The first version (Nov 2026) was trained on 2021–23 only. Applied to earlier years it badly under-reads, because roads and land cover are fixed and the only thing that changes is the 1 km input; it misses that NO₂ next to roads fell faster than background NO₂ (newer cars). Training on all years lets the model learn that the road effect shrinks over time. The second row of each table below is that first approach, tested the same way.
+
+**Cross-validation:** five folds, each holding out whole windows (cities), so every number is for cities the model never saw.
+
+Europe
+
+| Model | Stations | n | RMSE (µg/m³) | Bias | R² |
+|---|---|---|---|---|---|
+| 1 km input only (calibrated) | all | 9,830 | 12.57 | -2.25 | 0.299 |
+| 1 km input only (calibrated) | traffic | 3,521 | 18.35 | -12.29 | -0.214 |
+| 1 km input only (calibrated) | background | 5,409 | 7.82 | +3.42 | 0.375 |
+| 1 km input only (calibrated) | 2005–2009 | 1,653 | 15.17 | -0.48 | 0.188 |
+| 1 km input only (calibrated) | 2020–2024 | 3,238 | 9.31 | -0.55 | 0.3 |
+| 1 km input only (calibrated) | traffic 2005–2009 | 579 | 22.22 | -14.66 | -0.524 |
+| 1 km input only (calibrated) | traffic 2020–2024 | 1,098 | 12.62 | -7.0 | -0.074 |
+| street-level, trained on 2021–23 only | all | 9,830 | 12.52 | -5.72 | 0.304 |
+| street-level, trained on 2021–23 only | traffic | 3,521 | 18.72 | -11.85 | -0.264 |
+| street-level, trained on 2021–23 only | background | 5,409 | 6.83 | -1.95 | 0.523 |
+| street-level, trained on 2021–23 only | 2005–2009 | 1,653 | 17.19 | -10.12 | -0.042 |
+| street-level, trained on 2021–23 only | 2020–2024 | 3,238 | 7.39 | -0.66 | 0.56 |
+| street-level, trained on 2021–23 only | traffic 2005–2009 | 579 | 26.65 | -20.32 | -1.191 |
+| street-level, trained on 2021–23 only | traffic 2020–2024 | 1,098 | 9.8 | -3.09 | 0.352 |
+| street-level model | all | 9,830 | 9.57 | -1.08 | 0.593 |
+| street-level model | traffic | 3,521 | 13.59 | -5.4 | 0.333 |
+| street-level model | background | 5,409 | 6.36 | +1.57 | 0.587 |
+| street-level model | 2005–2009 | 1,653 | 12.74 | -1.55 | 0.428 |
+| street-level model | 2020–2024 | 3,238 | 6.89 | -0.51 | 0.617 |
+| street-level model | traffic 2005–2009 | 579 | 18.84 | -8.57 | -0.095 |
+| street-level model | traffic 2020–2024 | 1,098 | 9.16 | -3.25 | 0.434 |
+
+North America
+
+| Model | Stations | n | RMSE (µg/m³) | Bias | R² |
+|---|---|---|---|---|---|
+| 1 km input only (calibrated) | all | 3,430 | 9.15 | -1.9 | 0.581 |
+| 1 km input only (calibrated) | traffic | 868 | 11.07 | -4.63 | 0.263 |
+| 1 km input only (calibrated) | background | 2,539 | 8.4 | -1.06 | 0.665 |
+| 1 km input only (calibrated) | 2005–2009 | 765 | 9.55 | -2.5 | 0.56 |
+| 1 km input only (calibrated) | 2020–2024 | 994 | 8.95 | -2.41 | 0.422 |
+| 1 km input only (calibrated) | traffic 2005–2009 | 113 | 10.85 | -0.92 | 0.352 |
+| 1 km input only (calibrated) | traffic 2020–2024 | 325 | 11.36 | -6.2 | 0.12 |
+| street-level, trained on 2021–23 only | all | 3,430 | 10.33 | -4.11 | 0.466 |
+| street-level, trained on 2021–23 only | traffic | 868 | 9.47 | -2.9 | 0.461 |
+| street-level, trained on 2021–23 only | background | 2,539 | 10.65 | -4.56 | 0.461 |
+| street-level, trained on 2021–23 only | 2005–2009 | 765 | 13.88 | -8.7 | 0.07 |
+| street-level, trained on 2021–23 only | 2020–2024 | 994 | 7.2 | -1.56 | 0.625 |
+| street-level, trained on 2021–23 only | traffic 2005–2009 | 113 | 13.4 | -6.08 | 0.011 |
+| street-level, trained on 2021–23 only | traffic 2020–2024 | 325 | 7.65 | -2.17 | 0.601 |
+| street-level model | all | 3,430 | 7.15 | -0.77 | 0.745 |
+| street-level model | traffic | 868 | 8.28 | -0.79 | 0.588 |
+| street-level model | background | 2,539 | 6.74 | -0.76 | 0.784 |
+| street-level model | 2005–2009 | 765 | 7.41 | -0.67 | 0.735 |
+| street-level model | 2020–2024 | 994 | 6.65 | -1.21 | 0.68 |
+| street-level model | traffic 2005–2009 | 113 | 9.58 | +1.05 | 0.494 |
+| street-level model | traffic 2020–2024 | 325 | 7.67 | -1.66 | 0.599 |
+
+**Reading the numbers.** The model explains about 60% of the variation between held-out European stations and 75% in North America, and is right on average in every period (bias within ±1.6 µg/m³ except at traffic sites). Traffic stations sit at the kerb; a 100 m square averages over pavements, buildings and back streets, so the map reads lower than kerbside monitors, most of all in the 2000s when kerbside NO₂ in European cities was often 60–100 µg/m³ (Europe 2005–09: −8.6 µg/m³ at traffic sites). Treat the map as the typical level along a street, not the kerbside peak. Weak spots: roads and land cover are 2021–26 snapshots, so a road built in 2015 appears in 2005 too; the 1 km input before about 2010 rests on the coarser OMI satellite; windows without a monitor (11 in Europe, 8 in North America) depend entirely on what the model learned elsewhere.
+
+**On the page.** Zoomed in (scale ≥ 10) on NO₂ in a year from 2005 to 2025, the windows replace the coarser map and fade into it over their outer 4 km (into the 1 km map in 2024, the 5–10 km map in other years). Cells that are mostly open water (ESA WorldCover class 80, `lur_water.py`) are left to the coarser map: the land-use model has no roads or land cover to work with there and would only repeat the noise of the 1 km input (it showed as stripes on Lake Michigan). Atlases: `<region>/d3/<year>/no2_<a>.png`, 9 windows each, 8-bit on the page's log scale; `meta.json` → `d3` lists the years and where each window sits (`x<i>` keys are the windows without a city page). City pages with a window open their map on its latest year at 20 km across. Build: `lur_roads.py`, `lur_wc.py`, `lur_sat_na.py` (North America), `lur_build.py <region> fit|predict`, `lur_water.py <region>`, `lur_pack.py <region>`.
 
 ## 6. OpenAQ
 
@@ -335,7 +390,7 @@ Before 2013 every station is independent of CAMS; from 2013 CAMS has assimilated
 **SO₂ left out.** In the full rebuild the SO₂ blend lowered the error (2000–2012: 2.67 → 2.35) but pushed the bias the wrong way in both halves (1990s +10 % → +15 %, from 2013 −13 % → −21 %) and put a step into 2016, when CAMS SO₂ starts; for a trend map that is the worse trade. SO₂ keeps the old starting map.
 
 ## 20. City pages, translations, photos (1 Dec 2026)
-- **City pages** show the street-level NO₂ estimate (section 5: 2024, 100 m, 28 km square) over the city's 2022 satellite photo window, right under the headline figures, with the page's NO₂ colours, a 5 km scale bar and the model's typical error (`tools/street_maps.py` → `site/<region>/sm/<slug>.webp`, about 50 kB each; Europe's 88 cities, the only ones with street-level data). The PM2.5 map snapshot and the country's emissions mix added on 1 Dec were removed the same day.
+- **City pages** show the street-level NO₂ estimate (section 5: 100 m, 28 km square; until 2 Dec 2026 a still picture of 2024 over the city's 2022 satellite photo window, now the interactive map), right under the headline figures, with the page's NO₂ colours, a 5 km scale bar and the model's typical error (`tools/street_maps.py` → `site/<region>/sm/<slug>.webp`, about 50 kB each; Europe's 88 cities, the only ones with street-level data). The PM2.5 map snapshot and the country's emissions mix added on 1 Dec were removed the same day.
 - **Translations**: every page (not the docs) in English, German, French, Spanish, Italian and Polish. The language is `?lang=xx` if given, else the one picked in the EN/DE/FR/ES/IT/PL menu at the top right (kept in localStorage, shared by region and city pages), else the browser's. `site/i18n/<lang>.json` holds the strings and templates and is fetched only for a language other than English. Country names come from the browser (Intl.DisplayNames).
 - **Photos as AVIF**: the yearly photos are WebP at quality 72 and the originals were not kept. Re-encoding the WebP files as AVIF saves only 25–30 % at the same visual quality and loses detail; doing it properly means rebuilding each year's photo from Earth Engine and encoding AVIF from the original. Not done yet.
 - **1 km photos for every year restored (1 Dec 2026).** Europe's 1 km photo tiles exist for every year 1990–2022 (`site/europe/tlx/<year>/`), but from 29 Nov the page's settings listed only 2022, so every year showed the 2022 photo when zoomed in. The year list is back to 1990–2022 (2023–25 use 2022) and `tests/test_meta.py` now checks it against the folders. North America's 1 km layer was only exported for 2022 until 1 Dec 2026; it now has every year 1990–2022 too (`TLX_YEARS=1990-2022 python3 tools/build/na_photos.py tlx meta`, 30 AVIF tiles a year, about 4 MB a year, in the repo).
@@ -350,6 +405,8 @@ Before 2013 every station is independent of CAMS; from 2013 CAMS has assimilated
 - **Standard map by default (2 Dec 2026).** Region pages and the maps on city pages open on the standard (light or dark) map; the satellite photo is one click away (the layers button) and the choice is remembered. City pages no longer have the "About this map" dropdown. "How to read the map" is now "Using the map": four short notes on colours, detail, years and the map tools. The Europe loading picture shows the new default (NO₂ on the standard map).
 - **More satellite photo years (2 Dec 2026).** The 250 m photo layer (`tlm`, 2.5° tiles on R2) is live for 1990–2022 in both regions (286 tiles a year in Europe, 389 in North America); for 2023–25 the page skips it and shows that year's 1 km photo instead of an older 250 m one. The 1 km layer (`tlx`) now runs to 2025: 2023–25 come from Harmonized Landsat Sentinel-2 (`recent_hls.py`, contrast mode, matched to the 2022 Timelapse photo), since Timelapse stops at 2022. North America's 10 m tiles cover the 80 largest cities for every year 2017–2025, and its 80 city windows (30 m) have every year 1990–2025; the 353 town windows have the anchor years.
 - **Every page in six languages (2 Dec 2026).** The Europe and North America pages, their policy markers, all city pages and the city lists are translated into German, French, Spanish, Italian and Polish (the docs stay in English). The browser's language picks one (`?lang=de` etc. forces it). Sources: `tools/i18n/<lang>.json` (exact strings, sentence patterns, city-page templates, whole paragraphs, policy markers), checked against the list of everything to translate in `tools/i18n/master.py` by `python3 tools/i18n/build.py site`, which fails on anything missing or on a placeholder that does not match and writes `site/i18n/<lang>.json`. City pages mark their sentences with `data-t` (template + arguments) and load `/i18n.js`; numbers are written the local way (8,0 · 1.954), and country names come from the browser. When page text changes, add the new English to master.py and the translations to the five files, then rebuild. City pages: the country now sits beside the city name, and the “· air quality 1990–2025” line is gone.
+- **Street-level NO₂ for every year, more cities, and North America (2 Dec 2026).** The 100 m NO₂ layer now covers every year 2005–2025 instead of 2024 only, 36 more European cities (124 windows), and North America's 80 cities. Both regional models are retrained on 2005–2024 station data; see section 5 for why and how accurate it is.
+- **Smaller page fixes (2 Dec 2026).** City-page maps no longer show the resolution label ("100 m street-level estimate"); the legend no longer shows "… µg/m³, beyond this scale" when a standard lies off the colour scale (the US NO₂ standard of 101 µg/m³); the country code sits closer to the city name in page titles and the side panel; the North America page no longer has blank space below the footer (screen-reader labels in the scrolling health list were positioned against the page).
 - **Language menu back; city list A–Z (2 Dec 2026).** A small EN/DE/FR/ES/IT/PL menu sits at the top right of every page; the choice is remembered and the page reloads in that language (same map view). The maps embedded in city pages no longer show the big year label. The city lists open sorted A–Z by city name, and re-sort in the reader's language after translation (Athen, Belgrad …).
 - **City page buttons (2 Dec 2026):** the "Open … on the map" and "All … cities" buttons are gone (the map is on the page; the breadcrumb links to the list); "Download CSV" sits just above "Show all years", and the year-by-year table sorts by any column like the city list (`cities/sort.js`). The city list page likewise has only its CSV download, below the table.
 
