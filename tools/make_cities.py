@@ -63,6 +63,11 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
+def dv(x):
+    """sort value for a table cell (data-v); empty when there is no value"""
+    return '' if x is None else f'{x:g}'
+
+
 def num(v):
     if v is None: return '–'
     return f'{v:.0f}' if abs(v) >= 10 else f'{v:.1f}'
@@ -284,27 +289,25 @@ def build(region):
             if k == 'so2': sub += ' · WHO sets only a 24-hour level (40)'
             elif v is not None and p['aqg']: sub += f' · {v / p["aqg"]:.1f}× the WHO guideline'
             cards.append(f'<div class="card"><h3>{esc(p["long"])}</h3><p>{sub}</p>{chart(years, V[k], SRC[k], R["est"], p, R["std"].get(k), mark)}</div>')
-        th = ''.join(f'<th>{esc(POL[k]["name"])}</th>' for k in keys) + '<th>Life exp. lost (yrs)</th>' + ('<th>Early deaths (PM2.5)</th>' if h else '')
+        th = ''.join(f'<th scope="col" data-type="num">{esc(POL[k]["name"])}</th>' for k in keys) + '<th scope="col" data-type="num">Life exp. lost (yrs)</th>' + ('<th scope="col" data-type="num">Early deaths (PM2.5)</th>' if h else '')
         trs = []
         for j in range(len(years) - 1, -1, -1):
-            y = years[j]; tds = ''.join(f'<td>{num(V[k][j])}{"*" if V[k][j] is not None and SRC[k][j] in R["est"] else ""}</td>' for k in keys)
-            pmj = V['pm'][j]; tds += f'<td>{max(0, pmj - 5) * LE_PER_UG:.1f}</td>' if pmj is not None else '<td>–</td>'
-            if h: tds += f'<td>{fmtk(h["pm"][hy.index(y)][0]) if y in hy else "–"}</td>'
-            trs.append(f'<tr><td>{y}</td>{tds}</tr>')
+            y = years[j]; tds = ''.join(f'<td data-v="{dv(V[k][j])}">{num(V[k][j])}{"*" if V[k][j] is not None and SRC[k][j] in R["est"] else ""}</td>' for k in keys)
+            pmj = V['pm'][j]; tds += f'<td data-v="{dv(round(max(0, pmj - 5) * LE_PER_UG, 3))}">{max(0, pmj - 5) * LE_PER_UG:.1f}</td>' if pmj is not None else '<td data-v="">–</td>'
+            if h: tds += (f'<td data-v="{h["pm"][hy.index(y)][0]}">{fmtk(h["pm"][hy.index(y)][0])}</td>' if y in hy else '<td data-v="">–</td>')
+            trs.append(f'<tr><td data-v="{y}">{y}</td>{tds}</tr>')
         estn = [POL[k]['name'] for k in keys if any(s_ in R['est'] for s_ in SRC[k])]
         allest = [POL[k]['name'] for k in keys if all(s_ in R['est'] for s_ in SRC[k])]
         notes = []
         if estn: notes.append(f'Dashed lines and * in the table: {R["est_note"]}' + (f' (every year for {", ".join(allest)})' if allest else '') + '.')
         canon = f'{ORIGIN}{rel}cities/{s}/'
-        mapl = f'../../#pm-{last}-{s}'
         body = f"""<h1>{esc(cname)}</h1><p class="sub">{esc(country)} · air quality {years[0]}–{last}</p>
 <p class="lead">{' '.join(txt)}</p>
-<div class="btns"><a class="btn pri" href="{mapl}">Open {esc(cname)} on the map</a><a class="btn" href="../../data/cities/{s}.csv" download>Download CSV</a><a class="btn" href="../">All {n} cities</a></div>
 <div class="stats">{''.join(f'<div class="stat"><b>{a}</b><span>{esc(b)}</span></div>' for a, b in stats)}</div>
 {street_html(base, s, cname, meta, i, rg, last)}<h2>Every pollutant since {years[0]}</h2><div class="grid">{''.join(cards)}</div>
 <p class="note">{' '.join(notes)} Values are for the area around the city centre, from the same station-corrected maps as the main page. Green dashed line: WHO 2021 guideline.{" Grey dotted line: US national standard (annual)." if R["std"] else ""}</p>
-{local_html(base, s, cname)}<h2>Year by year</h2><details><summary>Show all {len(years)} years</summary><div class="tw"><table><thead><tr><th>Year</th>{th}</tr></thead><tbody>{''.join(trs)}</tbody></table></div></details>
-<p class="note">µg/m³. Ozone is the summer peak-season mean of the daily 8-hour maximum. Life expectancy lost: 0.098 years per µg/m³ of PM2.5 above 5 (Air Quality Life Index, Ebenstein et al. 2017).</p>"""
+{local_html(base, s, cname)}<h2>Year by year</h2><div class="btns"><a class="btn" href="../../data/cities/{s}.csv" download>Download CSV</a></div><details><summary>Show all {len(years)} years</summary><div class="tw"><table class="sortable"><caption class="vh">Every year. Select a column heading to sort.</caption><thead><tr><th scope="col" data-type="num" aria-sort="descending">Year</th>{th}</tr></thead><tbody>{''.join(trs)}</tbody></table></div></details>
+<p class="note">µg/m³. Ozone is the summer peak-season mean of the daily 8-hour maximum. Life expectancy lost: 0.098 years per µg/m³ of PM2.5 above 5 (Air Quality Life Index, Ebenstein et al. 2017).</p><script src="../sort.js" defer></script>"""
         desc = f'Air pollution in {cname}, {country}, every year {years[0]}–{last}: PM2.5, NO₂, PM10, ozone and SO₂ against WHO guidelines, life expectancy lost, free CSV.'
         ld = ld_dataset(f'Air quality in {cname}, {years[0]}–{last}', desc, canon, f'{ORIGIN}{rel}data/cities/{s}.csv', (cname, c['lat'], c['lon']))
         crumbs = f'<a href="../../">{esc(R["name"])}</a> › <a href="../">Cities</a> › {esc(cname)}'
@@ -320,14 +323,13 @@ def build(region):
         a = next((j for j, v in enumerate(V['pm']) if v is not None), None)
         if a is not None and pm is not None and a < j_last: pc = round((pm / V['pm'][a] - 1) * 100)
         no2 = V['no2'][j_last]; le = max(0, pm - 5) * LE_PER_UG if pm is not None else None
-        dv = lambda x: '' if x is None else f'{x:g}'
         trs.append(f'<tr><td><a href="{slugs[i]}/">{esc(c["n"])}</a></td><td>{esc(CN.get(c["c"], c["c"]))}</td><td data-v="{dv(pm)}">{num(pm)}</td><td data-v="{dv(no2)}">{num(no2)}</td>'
                    f'<td data-v="{dv(pc)}">{"–" if pc is None else ("+" if pc > 0 else "−" if pc < 0 else "") + str(abs(pc)) + "%"}</td><td data-v="{dv(round(le, 3) if le is not None else None)}">{(le_text(le) or "none") if le is not None else "–"}</td></tr>')
     canon = f'{ORIGIN}{rel}cities/'
     desc = f'Air quality in {n} {R["name"]} cities, {years[0]}–{last}: PM2.5, NO₂, PM10, ozone and SO₂ year by year, with free CSV downloads.'
     body = f"""<h1>{n} cities, {years[0]}–{last}</h1><p class="sub">{esc(R['name'])} · yearly air quality for each city, with a page and a CSV for every one</p>
-<div class="btns"><a class="btn pri" href="../">Open the map</a><a class="btn" href="../data/cities.csv" download>Download all cities (CSV)</a></div>
 <div class="tw"><table class="ci sortable"><caption class="vh">{n} cities. Select a column heading to sort.</caption><thead><tr><th scope="col">City</th><th scope="col" aria-sort="ascending">Country</th><th scope="col" data-type="num">PM2.5 {last}</th><th scope="col" data-type="num">NO₂ {last}</th><th scope="col" data-type="num">PM2.5 since {years[0]}</th><th scope="col" data-type="num">Life exp. lost</th></tr></thead><tbody>{''.join(trs)}</tbody></table></div>
+<div class="btns"><a class="btn" href="../data/cities.csv" download>Download all cities (CSV)</a></div>
 <p class="note">µg/m³. WHO 2021 guidelines: PM2.5 5, NO₂ 10. The CSV has every year and pollutant, how each value was made{", and the health estimates" if health else ""}. Column names are in the first row; empty cells mean no value.</p>"""
     ld = ld_dataset(f'Air quality in {n} {R["name"]} cities, {years[0]}–{last}', desc, canon, f'{ORIGIN}{rel}data/cities.csv')
     crumbs = f'<a href="../">{esc(R["name"])}</a> › Cities'
