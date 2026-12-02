@@ -7,7 +7,7 @@ def chk(n,c):
 with sync_playwright() as p:
     b=p.chromium.launch(); pg=b.new_page(viewport={'width':1440,'height':950}); errs=[]
     pg.on('pageerror',lambda e:errs.append(str(e)))
-    pg.goto('http://localhost:8769/index.html?debug'); pg.wait_for_timeout(4500)
+    pg.goto('http://localhost:8769/index.html?debug#pm-2025'); pg.wait_for_timeout(4500)
     n=pg.locator('#scalesvg .pk').count(); chk(f'PM2.5 timeline shows policy markers ({n})', n>=4)
     chk('map source chip gone', pg.locator('#srcchip').count()==0)
     chk('side-panel health line gone', pg.locator('#cityhealth').count()==0)
@@ -32,7 +32,7 @@ with sync_playwright() as p:
     pg.locator('#scale').screenshot(path='/home/claude/shot_scale.png')
     chk('no script errors', not errs); print(errs[:3])
     m=b.new_page(viewport={'width':390,'height':844}); m.on('pageerror',lambda e:errs.append(str(e)))
-    m.goto('http://localhost:8769/index.html?debug'); m.wait_for_timeout(4000)
+    m.goto('http://localhost:8769/index.html?debug#pm-2025'); m.wait_for_timeout(4000)
     m.evaluate("__dbg.openPol(__dbg.pols().find(p=>p.id==='ulez'))"); m.wait_for_timeout(2500)
     chk('mobile: card fits width', m.evaluate("document.getElementById('pcard').getBoundingClientRect().right<=390"))
     chk('mobile: no sideways scroll', m.evaluate('document.documentElement.scrollWidth<=390'))

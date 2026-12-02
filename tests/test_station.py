@@ -2,7 +2,7 @@
 Also checks that the station files hold one value per station per year."""
 import asyncio, json, os, collections
 from playwright.async_api import async_playwright
-URL = "http://localhost:8769/index.html?debug"; R = []
+URL = "http://localhost:8769/index.html?debug#pm-2025"; R = []   # PM2.5: the station checks use its monitors
 ST = os.environ.get('ST_DIR', '/home/claude/site5/st')
 def check(name, ok): R.append((name, ok)); print(("PASS " if ok else "FAIL ") + name)
 for k in ('pm', 'pm10', 'no2', 'o3', 'so2'):

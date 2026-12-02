@@ -16,7 +16,7 @@ async def run():
         check("map drawn and placeholder removed (local)", time.time() - t0 < 8, f"{time.time()-t0:.1f}s"); await ready(pg)
         tr = await pg.evaluate("performance.getEntriesByType('resource').map(e=>[e.name.split('/').slice(-2).join('/'),e.transferSize||e.encodedBodySize])")
         kb = sum(s for _, s in tr if "cdnjs" not in _ and "jsdelivr" not in _ and "lib/" not in _ and "fonts" not in _) / 1024
-        check("first-view data under 2.5 MB", kb < 2500, f"{kb:.0f} KB: " + ", ".join(f"{n} {s//1024}KB" for n, s in tr if s > 50000))
+        check("first-view data under 3 MB (uncompressed; NO2, the default since 2 Dec 2026, has the largest monitor file: 223 kB compressed)", kb < 3000, f"{kb:.0f} KB: " + ", ".join(f"{n} {s//1024}KB" for n, s in tr if s > 50000))
         chips = await pg.eval_on_selector_all(".chip", "e=>e.map(x=>x.textContent)")
         check("six tabs incl. Today & forecast, no air quality index", chips[-1] == "Today & forecast" and len(chips) == 6 and "Air quality index" not in chips, str(chips))
         # PNG decode fidelity: compare browser-decoded per-year PM2.5 2025 base values with Python
@@ -25,7 +25,7 @@ async def run():
         check("image-packed data decodes exactly in the browser", js == py, f"{len(js)} samples, {sum(a!=b for a,b in zip(js,py))} differ")
         # hash written
         await pg.fill("#q", "krak"); await pg.locator("#list li button").first.click(); await pg.fill("#q", "")
-        h = await pg.evaluate("location.hash"); check("address follows the view", h == "#pm-2025-krakow", h)
+        h = await pg.evaluate("location.hash"); check("address follows the view", h == "#no2-2025-krakow", h)
         # zoom levels
         async def zoom_to(k, lon, lat):
             await pg.evaluate(f"""(()=>{{const cv=document.getElementById('map');const s=d3.select(cv);const z=d3.zoomTransform(cv);}})()""")
@@ -38,7 +38,7 @@ async def run():
         for _ in range(2): await pg.click("#zin"); await pg.wait_for_timeout(400)
         await pg.wait_for_timeout(2500); res = await pg.text_content("#res"); check("zoom ×4 loads 5 km detail", "5 km" in res, res)
         for _ in range(2): await pg.click("#zin"); await pg.wait_for_timeout(400)
-        await pg.wait_for_timeout(3500); res = await pg.text_content("#res"); check("zoom ×16 loads 1 km detail (2024)", "1 km" in res, res)
+        await pg.wait_for_timeout(3500); res = await pg.text_content("#res"); check("zoom ×16 loads finer detail (2024: 1 km, or NO2 at 100 m around the cities)", "1 km" in res or "100 m" in res, res)
         await pg.screenshot(path="/home/claude/work/t5_zoom16.png")
         await pg.click(".chip[data-k=no2]"); await pg.wait_for_timeout(3500); res = await pg.text_content("#res"); check("1 km or 100 m street detail on NO₂ tab", "1 km" in res or "100 m" in res, res)
         await pg.screenshot(path="/home/claude/work/t5_zoom16_no2.png")

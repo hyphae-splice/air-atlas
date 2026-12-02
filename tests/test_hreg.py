@@ -1,4 +1,5 @@
-"""North America health chart: Countries / States & provinces switch; Europe has none."""
+"""North America health chart: Countries / States & provinces switch; Europe has none. The pollutant buttons at the top
+switch the health toll (PM2.5 / NO2)."""
 import asyncio, sys
 from playwright.async_api import async_playwright
 B=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8770'
@@ -28,6 +29,13 @@ async def main():
         e=await b.new_page(viewport={'width':1280,'height':900}); e.on('pageerror',lambda x:errs.append(str(x)))
         await e.goto(B+'/europe/'); await e.wait_for_timeout(2500); await e.evaluate("document.getElementById('health').scrollIntoView()"); await e.wait_for_timeout(2500)
         chk(not await e.evaluate("!!document.getElementById('hlev')"),'no switch on Europe')
+        # the pollutant buttons at the top drive the health chart (2 Dec 2026); NO2 is the default
+        hp=lambda: e.evaluate("document.querySelector('#hsp [aria-pressed=true]').dataset.s")
+        chk(await hp()=='no2' and await e.evaluate("location.hash.startsWith('#no2')"),'NO2 is the default, map and health toll')
+        await e.click('.chip[data-k="pm"]'); await e.wait_for_timeout(2500); chk(await hp()=='pm','PM2.5 button switches the health toll')
+        await e.click('.chip[data-k="o3"]'); await e.wait_for_timeout(2500); chk(await hp()=='pm','ozone (no health toll) leaves it on the last one')
+        await e.click('.chip[data-k="no2"]'); await e.wait_for_timeout(2500); chk(await hp()=='no2','NO2 button switches it back')
+        await e.click('#hsp button[data-s="pm"]'); await e.wait_for_timeout(800); chk(await hp()=='pm' and await e.evaluate("location.hash.startsWith('#no2')"),'the chart\'s own buttons still work alone')
         chk(not errs,f'errors {errs}')
         await b.close()
 asyncio.run(main())
