@@ -306,7 +306,7 @@ def build(region):
 <div class="stats">{''.join(f'<div class="stat"><b>{a}</b><span>{esc(b)}</span></div>' for a, b in stats)}</div>
 {street_html(base, s, cname, meta, i, rg, last)}<h2>Every pollutant since {years[0]}</h2><div class="grid">{''.join(cards)}</div>
 <p class="note">{' '.join(notes)} Values are for the area around the city centre, from the same station-corrected maps as the main page. Green dashed line: WHO 2021 guideline.{" Grey dotted line: US national standard (annual)." if R["std"] else ""}</p>
-{local_html(base, s, cname)}<h2>Year by year</h2><div class="btns"><a class="btn" href="../../data/cities/{s}.csv" download>Download CSV</a></div><details><summary>Show all {len(years)} years</summary><div class="tw"><table class="sortable"><caption class="vh">Every year. Select a column heading to sort.</caption><thead><tr><th scope="col" data-type="num" aria-sort="descending">Year</th>{th}</tr></thead><tbody>{''.join(trs)}</tbody></table></div></details>
+{local_html(base, s, cname)}<div class="btns"><a class="btn" href="../../data/cities/{s}.csv" download>Download CSV</a></div><details><summary>Show all {len(years)} years</summary><div class="tw"><table class="sortable"><caption class="vh">Every year. Select a column heading to sort.</caption><thead><tr><th scope="col" data-type="num" aria-sort="descending">Year</th>{th}</tr></thead><tbody>{''.join(trs)}</tbody></table></div></details>
 <p class="note">µg/m³. Ozone is the summer peak-season mean of the daily 8-hour maximum. Life expectancy lost: 0.098 years per µg/m³ of PM2.5 above 5 (Air Quality Life Index, Ebenstein et al. 2017).</p><script src="../sort.js" defer></script>"""
         desc = f'Air pollution in {cname}, {country}, every year {years[0]}–{last}: PM2.5, NO₂, PM10, ozone and SO₂ against WHO guidelines, life expectancy lost, free CSV.'
         ld = ld_dataset(f'Air quality in {cname}, {years[0]}–{last}', desc, canon, f'{ORIGIN}{rel}data/cities/{s}.csv', (cname, c['lat'], c['lon']))
@@ -385,10 +385,10 @@ def street_html(base, s, cname, meta=None, i=None, rg=None, last=None):
     others on their latest NO2 year at 1 km; what the map shows is in a closed "About this map" below it"""
     if not os.path.exists(os.path.join(base, 'sm', f'{s}.webp')):
         if i is None: return ''
-        return (f'<h2>Explore the map</h2><figure class="sm xp live">' + map_frame(f'../../#no2-{last}-{s}~km=40', f'Interactive air quality map of {cname}')
+        return (f'<figure class="sm xp live">' + map_frame(f'../../#no2-{last}-{s}~km=40', f'Interactive air quality map of {cname}')
                 + about(f'NO₂ in {last} at 1 km; every pollutant and year is on the full map. Zoom in for sharp satellite photos. {ZOOM_HELP}') + '</figure>')
     d3y = (meta or {}).get('d3', {}).get('year', 2024)
-    return (f'<h2>NO₂ street by street</h2><figure class="sm xp live">' + map_frame(f'../../#no2-{d3y}-{s}~km=20', f'Interactive street-level NO₂ map of {cname}')
+    return (f'<figure class="sm xp live">' + map_frame(f'../../#no2-{d3y}-{s}~km=20', f'Interactive street-level NO₂ map of {cname}')
             + about(f'Estimated NO₂ in {d3y}, µg/m³, at 100 m across a 28 km square around the centre (WHO guideline: 10). '
                     f'A model of roads, buildings, green space and satellite NO₂, checked against monitors of every type: typical error about 7 µg/m³, '
                     f'and it reads low right beside the busiest roads. Background: satellite photo of the year. {ZOOM_HELP}') + '</figure>')
