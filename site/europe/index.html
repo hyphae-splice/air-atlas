@@ -322,10 +322,10 @@ html.fs-lock,html.fs-lock body{overflow:hidden}
  <div>
   <div>
    <ol class="refs">
-    <li>Shen S, Li C, van Donkelaar A, Jacobs N, Wang C, Martin RV (2024). Enhancing global estimation of fine particulate matter concentrations by including geophysical a priori information in deep learning. <i>ACS ES&amp;T Air</i>. <a href="https://doi.org/10.1021/acsestair.3c00054">doi:10.1021/acsestair.3c00054</a> (method of the SatPM2.5 V6 maps)</li>
-    <li>Cooper MJ, Martin RV, Hammer MS et al. (2022). Global fine-scale changes in ambient NO₂ during COVID-19 lockdowns. <i>Nature</i> 601, 380–387. <a href="https://doi.org/10.1038/s41586-021-04229-0">doi:10.1038/s41586-021-04229-0</a> (method of the satellite NO₂ maps)</li>
+    <li>Shen S, Li C, van Donkelaar A, Jacobs N, Wang C, Martin RV (2024). Enhancing global estimation of fine particulate matter concentrations by including geophysical a priori information in deep learning. <i>ACS ES&amp;T Air</i>. <a href="https://doi.org/10.1021/acsestair.3c00054">doi:10.1021/acsestair.3c00054</a></li>
+    <li>Cooper MJ, Martin RV, Hammer MS et al. (2022). Global fine-scale changes in ambient NO₂ during COVID-19 lockdowns. <i>Nature</i> 601, 380–387. <a href="https://doi.org/10.1038/s41586-021-04229-0">doi:10.1038/s41586-021-04229-0</a></li>
     <li>Simpson D et al. (2012). The EMEP MSC-W chemical transport model – technical description. <i>Atmos. Chem. Phys.</i> 12, 7825–7865. <a href="https://doi.org/10.5194/acp-12-7825-2012">doi:10.5194/acp-12-7825-2012</a></li>
-    <li>Horálek J et al. European air quality maps (annual ETC reports), regression – interpolation – merging mapping, e.g. <a href="https://www.eionet.europa.eu/etcs/etc-he/products/etc-he-products/etc-he-reports/etc-he-report-2024-4-air-quality-maps-of-eea-member-and-cooperating-countries-for-2022-pm10-pm2-5-o3-no2-nox-and-bap-spatial-estimates-and-their-uncertainties">ETC HE Report 2024/4</a> (maps for 2022)</li>
+    <li>Horálek J et al. European air quality maps (annual ETC reports), regression – interpolation – merging mapping, e.g. <a href="https://www.eionet.europa.eu/etcs/etc-he/products/etc-he-products/etc-he-reports/etc-he-report-2024-4-air-quality-maps-of-eea-member-and-cooperating-countries-for-2022-pm10-pm2-5-o3-no2-nox-and-bap-spatial-estimates-and-their-uncertainties">ETC HE Report 2024/4</a></li>
     <li>Roberts DR et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. <i>Ecography</i> 40, 913–929. <a href="https://doi.org/10.1111/ecog.02881">doi:10.1111/ecog.02881</a></li>
     <li>Vienneau D et al. (2013). Western European land use regression incorporating satellite- and ground-based measurements of NO₂ and PM10. <i>Environ. Sci. Technol.</i> 47, 13555–13564. <a href="https://doi.org/10.1021/es403089q">doi:10.1021/es403089q</a></li>
     <li>de Hoogh K et al. (2016). Development of West-European PM2.5 and NO₂ land use regression models incorporating satellite-derived and chemical transport modelling data. <i>Environ. Res.</i> 151, 1–10. <a href="https://doi.org/10.1016/j.envres.2016.07.005">doi:10.1016/j.envres.2016.07.005</a></li>
@@ -490,15 +490,14 @@ function healthAll(){healthCity();if(!HEALTH)return;{const l=$('hload');if(l)l.r
   .on('pointermove',show).on('pointerdown',show).on('pointerleave',hide).on('pointercancel',hide).on('click',ev=>pick(yrAt(ev)));
  $('hsvg').setAttribute('tabindex','0');$('hsvg').onkeydown=e=>{const d=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:e.key==='Home'?-1e3:e.key==='End'?1e3:0;if(!d)return;e.preventDefault();pick(Y[Math.max(0,Math.min(Y.length-1,j+d))])};
  const nm=sp==='pm'?'PM2.5':'NO₂';$('htitle').textContent=`${RG.name}: early deaths linked to ${nm}, ${Y[0]}–${Y[Y.length-1]}`;
- const nc=Object.keys(H.countries).length;
  /* by country, or (where the region has them) by state and province */
  let hlv=$('hlev');if(H.regions&&!hlv){hlv=document.createElement('div');hlv.className='seg';hlv.id='hlev';hlv.setAttribute('role','group');hlv.setAttribute('aria-label','Break down by');
   hlv.innerHTML='<button data-l="c">Countries</button><button data-l="r">States &amp; provinces</button>';$('hbtitle').after(hlv);
   hlv.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;HLEV=b.dataset.l;healthAll()})}
  const lev=H.regions?HLEV:'c';if(hlv)hlv.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lev));
  const SRC=lev==='r'?H.regions:H.countries,cname=c=>esc(CN2[c]||(CN[c]||c).replace(/^the /,'').replace(/^./,m=>m.toUpperCase()));
- function paint(k){const ky=Y[k],ch=E[0][0]>E[k][0]?'down from':'up from';
-  $('hnote').textContent=`${ky}: about ${fmtK(E[k][0])} (range ${fmtK(E[k][1])}–${fmtK(E[k][2])}) across ${nc===3?'the three countries':nc+' countries'}${ky!==Y[0]?`, ${ch} ${fmtK(E[0][0])} in ${Y[0]}`:''}.`+(RG.hnote||'');
+ function paint(k){const ky=Y[k];
+  {const hn=$('hnote'),t=(RG.hnote||'').trim();hn.textContent=t;hn.hidden=!t;if(t)$('hsvg').setAttribute('aria-describedby','hnote');else $('hsvg').removeAttribute('aria-describedby')}
   const rows=Object.entries(SRC).map(([c,r])=>[c,r[sp][k][0]/Math.max(r.pop[k],1)*1e5,r[sp][k][0],r.c]).sort((a,b)=>b[1]-a[1]),mx=rows[0]&&rows[0][1]>0?rows[0][1]:1;
  $('hbtitle').textContent=`Early deaths per 100,000 people, ${ky}`;
  $('hbars').classList.toggle('long',lev==='r');

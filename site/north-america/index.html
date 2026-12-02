@@ -481,15 +481,14 @@ function healthAll(){healthCity();if(!HEALTH)return;{const l=$('hload');if(l)l.r
   .on('pointermove',show).on('pointerdown',show).on('pointerleave',hide).on('pointercancel',hide).on('click',ev=>pick(yrAt(ev)));
  $('hsvg').setAttribute('tabindex','0');$('hsvg').onkeydown=e=>{const d=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:e.key==='Home'?-1e3:e.key==='End'?1e3:0;if(!d)return;e.preventDefault();pick(Y[Math.max(0,Math.min(Y.length-1,j+d))])};
  const nm=sp==='pm'?'PM2.5':'NO₂';$('htitle').textContent=`${RG.name}: early deaths linked to ${nm}, ${Y[0]}–${Y[Y.length-1]}`;
- const nc=Object.keys(H.countries).length;
  /* by country, or (where the region has them) by state and province */
  let hlv=$('hlev');if(H.regions&&!hlv){hlv=document.createElement('div');hlv.className='seg';hlv.id='hlev';hlv.setAttribute('role','group');hlv.setAttribute('aria-label','Break down by');
   hlv.innerHTML='<button data-l="c">Countries</button><button data-l="r">States &amp; provinces</button>';$('hbtitle').after(hlv);
   hlv.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;HLEV=b.dataset.l;healthAll()})}
  const lev=H.regions?HLEV:'c';if(hlv)hlv.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lev));
  const SRC=lev==='r'?H.regions:H.countries,cname=c=>esc(CN2[c]||(CN[c]||c).replace(/^the /,'').replace(/^./,m=>m.toUpperCase()));
- function paint(k){const ky=Y[k],ch=E[0][0]>E[k][0]?'down from':'up from';
-  $('hnote').textContent=`${ky}: about ${fmtK(E[k][0])} (range ${fmtK(E[k][1])}–${fmtK(E[k][2])}) across ${nc===3?'the three countries':nc+' countries'}${ky!==Y[0]?`, ${ch} ${fmtK(E[0][0])} in ${Y[0]}`:''}.`+(RG.hnote||'');
+ function paint(k){const ky=Y[k];
+  {const hn=$('hnote'),t=(RG.hnote||'').trim();hn.textContent=t;hn.hidden=!t;if(t)$('hsvg').setAttribute('aria-describedby','hnote');else $('hsvg').removeAttribute('aria-describedby')}
   const rows=Object.entries(SRC).map(([c,r])=>[c,r[sp][k][0]/Math.max(r.pop[k],1)*1e5,r[sp][k][0],r.c]).sort((a,b)=>b[1]-a[1]),mx=rows[0]&&rows[0][1]>0?rows[0][1]:1;
  $('hbtitle').textContent=`Early deaths per 100,000 people, ${ky}`;
  $('hbars').classList.toggle('long',lev==='r');
