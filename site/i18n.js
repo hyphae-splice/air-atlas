@@ -1,10 +1,21 @@
-/* Air Atlas city pages in other languages. The browser's language (or ?lang=xx) picks /i18n/<lang>.json:
+/* Air Atlas city pages in other languages. ?lang=xx, then the language picked in the menu (#lang, kept in
+   localStorage), then the browser's language picks /i18n/<lang>.json:
    sentences marked data-t are rebuilt from its templates (c), other text is swapped by exact match (s) or by
    pattern (p), and country names (data-cc) come from the browser (Intl.DisplayNames). English needs nothing. */
 (() => {
   const LANGS = ['de', 'fr', 'es', 'it', 'pl'], q = new URLSearchParams(location.search).get('lang');
-  let lang = q && (LANGS.includes(q) || q === 'en') ? q : '';
+  const ok = l => l === 'en' || LANGS.includes(l);
+  let lang = ok(q) ? q : '';
+  if (!lang) try { const v = localStorage.getItem('lang'); if (ok(v)) lang = v; } catch (e) { }
   if (!lang) lang = (navigator.languages || [navigator.language || 'en']).map(l => String(l).slice(0, 2).toLowerCase()).find(l => LANGS.includes(l) || l === 'en') || 'en';
+  const sel = document.getElementById('lang');
+  if (sel) {
+    sel.value = lang;
+    sel.addEventListener('change', () => {
+      try { localStorage.setItem('lang', sel.value); } catch (e) { }
+      const u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); location.replace(u.href); } else location.reload();
+    });
+  }
   if (lang === 'en') return;
   fetch('/i18n/' + lang + '.json').then(r => r.json()).then(j => {
     const S = j.s, C = j.c || {}, P = j.p.map(([a, b]) => [new RegExp(a), b]);
@@ -39,11 +50,12 @@
     if (dn) document.querySelectorAll('[data-cc]').forEach(e => { try { e.textContent = dn.of(e.dataset.cc); } catch (x) { } });
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
     while ((n = w.nextNode())) {
-      if (n.parentNode.closest('script,style,[data-t],[data-cc]')) continue;
+      if (n.parentNode.closest('script,style,[data-t],[data-cc],#lang')) continue;
       const r = trS(n.nodeValue); if (r != null) n.nodeValue = r;
     }
     for (const e of document.querySelectorAll('[aria-label],[title]')) for (const a of ['aria-label', 'title']) { const v = e.getAttribute(a); if (v) { const r = trS(v); if (r != null) e.setAttribute(a, r); } }
     { const r = trS(document.title); if (r != null) document.title = r; }
+    document.dispatchEvent(new Event('i18n'));
     /* a language picked with ?lang= also goes to the embedded map (otherwise it follows the browser by itself) */
     if (q) document.querySelectorAll('iframe').forEach(f => { const u = new URL(f.getAttribute('src'), location.href); u.searchParams.set('lang', lang); f.src = u.href; });
   }).catch(() => { });

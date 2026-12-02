@@ -163,7 +163,7 @@ a{color:inherit;text-underline-offset:3px}
 .logo{display:flex;align-items:center;gap:8px;flex:none;font-weight:600;font-size:16px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
 .logo .mk{width:17px;height:17px;flex:none;display:block}.foot .own{margin:18px 0 0;font-size:13px;color:var(--mute)}.foot .own a{color:inherit}
 .logo:hover{text-decoration:underline;text-underline-offset:4px}
-.regions{display:flex;gap:6px;flex:none;font-size:13.5px}.sbr{display:flex;align-items:center;gap:8px;flex:none}
+.regions{display:flex;gap:6px;flex:none;font-size:13.5px}.sbr{display:flex;align-items:center;gap:8px;flex:none}.lang{font:inherit;font-size:12.5px;font-weight:600;letter-spacing:.03em;border:1px solid var(--rule);border-radius:999px;padding:4px 8px;background:transparent;color:var(--mute);cursor:pointer;line-height:1.4}.lang:hover{color:var(--ink)}
 .regions a{padding:4px 12px;border-radius:999px;border:1px solid var(--rule);color:var(--mute);text-decoration:none;white-space:nowrap;line-height:1.4}
 .regions a[aria-current=page]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .sitebar a:focus-visible{outline:2px solid var(--ptr);outline-offset:2px}
@@ -175,7 +175,7 @@ a{color:inherit;text-underline-offset:3px}
 @media(max-width:600px){.sbw{gap:8px;height:46px}.logo{font-size:15px}
  .regions{gap:4px;font-size:12.5px}.regions a{padding:3px 9px}
  @media(max-width:420px){.logo{font-size:13.5px;gap:6px}.logo .mk{width:15px;height:15px}.regions{font-size:12px;gap:3px}.regions a{padding:3px 7px}}
- @media(max-width:360px){.sitebar{padding:0 10px}.logo{font-size:14px;gap:5px}.regions a{padding:3px 6px}}
+ @media(max-width:360px){.sitebar{padding:0 10px}.logo{font-size:14px;gap:5px}.regions a{padding:3px 6px}.lang{padding:3px 4px}}
  .mast.v3{padding-top:14px}.v3 .ttl{font-size:31px}.v3 .mwrap{padding-bottom:10px}.mast .intro{font-size:14px;margin-top:6px}
  .read b{font-size:21px}.read span{font-size:12.5px;line-height:1.35;min-height:2.7em}.read{padding-top:8px}
  .ctrl{margin:12px 0 8px}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * max(3vw,14px));padding:0 max(3vw,14px);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent)}.chips::-webkit-scrollbar{display:none}.chip{flex:none}
@@ -200,7 +200,7 @@ a{color:inherit;text-underline-offset:3px}
 .hbars .sk{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.2em;gap:8px;padding:5px 0}.hbars .sk i{height:12px;border-radius:2px;background:var(--rule);opacity:.6}
 .hbars .sk:nth-child(2n) i:nth-child(2){width:80%}.hbars .sk:nth-child(3n) i:nth-child(2){width:60%}.hbars .sk:nth-child(4n) i:nth-child(2){width:45%}
 @media(min-width:1061px){.mapbox{height:clamp(420px,calc(100vh - 150px),1000px)}}
-html.embed body{overflow:hidden}html.embed #sitebar,html.embed .band:not(#explore),html.embed footer,html.embed .sitebar,html.embed #mast,html.embed .skip,html.embed #reads,html.embed .ctrl,html.embed .side,html.embed .main>div>:not(.mapbox){display:none!important}html.embed #explore{padding:0}html.embed #explore>.wrap{max-width:none}html.embed .main{display:block}html.embed .mapbox{height:100vh!important;height:100svh!important;min-height:0;border-radius:0;touch-action:pan-x pan-y}.embhint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45);color:#fff;font-size:15px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30;text-align:center;padding:0 20px}.embhint.on{opacity:1}.embfull{position:absolute;right:62px;top:12px;z-index:25;background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:999px;padding:5px 12px;font-size:13px;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.15)}</style>
+html.embed body{overflow:hidden}html.embed #yearbig{display:none!important}html.embed #sitebar,html.embed .band:not(#explore),html.embed footer,html.embed .sitebar,html.embed #mast,html.embed .skip,html.embed #reads,html.embed .ctrl,html.embed .side,html.embed .main>div>:not(.mapbox){display:none!important}html.embed #explore{padding:0}html.embed #explore>.wrap{max-width:none}html.embed .main{display:block}html.embed .mapbox{height:100vh!important;height:100svh!important;min-height:0;border-radius:0;touch-action:pan-x pan-y}.embhint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45);color:#fff;font-size:15px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30;text-align:center;padding:0 20px}.embhint.on{opacity:1}.embfull{position:absolute;right:62px;top:12px;z-index:25;background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:999px;padding:5px 12px;font-size:13px;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.15)}</style>
 <script>
 document.querySelectorAll('link[media=print]').forEach(l=>{if(l.sheet)l.media='all';else l.addEventListener('load',()=>l.media='all')});new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <style>.zoom .bgb{display:grid;place-items:center;margin-top:4px}.zoom .bgb .lt{fill:currentColor;fill-opacity:.18}.zoom .bgb[data-bg=std] .lt{fill-opacity:.85}.zoom button:focus-visible{outline:2px solid #ff4f00;outline-offset:1px}</style>
@@ -227,7 +227,7 @@ html.fs-lock,html.fs-lock body{overflow:hidden}
 <body><a class="skip" href="#main">Skip to the map</a><div class="sr" id="srstat" role="status" aria-live="polite"></div>
 <header class="sitebar" id="sitebar"><div class="sbw">
  <a class="logo" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="mk" aria-hidden="true"><defs><clipPath id="ck"><circle cx="32" cy="32" r="29.35"/></clipPath><filter id="bk" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3.6"/></filter></defs><g clip-path="url(#ck)"><g filter="url(#bk)" transform="rotate(30 32 32)"><rect x="-8" y="-8" width="80" height="80" fill="#1f7a55"/><circle cx="32" cy="27.20" r="25.20" fill="#5dbb6c"/><circle cx="32" cy="23.00" r="21.00" fill="#d4d64a"/><circle cx="32" cy="18.80" r="16.80" fill="#f6b93b"/><circle cx="32" cy="14.60" r="12.60" fill="#ec6b33"/><circle cx="32" cy="10.40" r="8.40" fill="#c92f3f"/><circle cx="32" cy="6.20" r="4.20" fill="#8c2b7c"/></g></g><circle cx="32" cy="32" r="29.35" fill="none" stroke="#111" stroke-width="1.3"/></svg>airatlas.cc</a>
- <div class="sbr"><nav class="regions" aria-label="Regions"><a href="/europe/">Europe</a><a href="/north-america/" aria-current="page">North America</a></nav></div>
+ <div class="sbr"><nav class="regions" aria-label="Regions"><a href="/europe/">Europe</a><a href="/north-america/" aria-current="page">North America</a></nav><select id="lang" class="lang" aria-label="Language" hidden></select></div>
 </div></header>
 <main id="main">
 <div class="mast v3" id="mast"><div class="mwrap">
@@ -424,7 +424,8 @@ const FEAT=Object.assign({live:true,fires:true,health:true,photos:true,emis:true
    English is chosen. Exact English strings are swapped, plus a few templates for labels with numbers or names; a
    MutationObserver translates labels the page writes later. Country names come from the browser (Intl.DisplayNames). */
 const LANGS=RG.langs||['en','de','fr','es','it','pl'],LNAME={en:'English',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',pl:'Polski'};
-let LANG=new URLSearchParams(location.search).get('lang')||'';   // browser language decides; ?lang=xx overrides (no selector until translations are complete)
+let LANG=new URLSearchParams(location.search).get('lang')||'';   // ?lang=xx, then the language picked in the menu, then the browser's
+if(!LANGS.includes(LANG))try{LANG=localStorage.getItem('lang')||''}catch(e){}
 if(!LANGS.includes(LANG))LANG=(navigator.languages||[navigator.language||'en']).map(l=>String(l).slice(0,2).toLowerCase()).find(l=>LANGS.includes(l))||'en';
 const LOC=LANG==='en'?'en-GB':LANG;let I18=null;
 let CNV=new Set();   /* country names as written on the page, filled once the data has loaded */
@@ -434,10 +435,12 @@ function locNum(g){const m=/^([−+-]?)(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?$/.ex
 function trS(s){if(!I18||!s)return null;const k=s.trim();if(!k||k.length>3000)return null;const o=I18.s[k];if(o)return s.replace(k,o);if(!CNV.size&&typeof CN==='object')for(const c in CN){CNV.add(CN[c]);CNV.add(String(CN[c]).replace(/^the /,''))}if(CNV.has(k))return s.replace(k,cnTr(k));if(/^[−+-]?\d[\d,]*\.\d+$|^[−+-]?\d{1,3}(,\d{3})+$/.test(k))return s.replace(k,locNum(k));
  for(const [re,rep] of I18.p){const m=k.match(re);if(m)return s.replace(k,rep.replace(/\{(t|c)?(\d)\}/g,(_,f,n)=>{const g=m[+n]||'';return f==='t'?(I18.s[g]||I18.s[g.charAt(0).toUpperCase()+g.slice(1)]||g):f==='c'?cnTr(g):locNum(g)}))}return null}
 function trEl(n){for(const a of ['aria-label','title','placeholder']){const v=n.getAttribute(a);if(v){const r=trS(v);if(r!=null&&r!==v)n.setAttribute(a,r)}}}
-function trNode(root){if(!I18)return;if(root.nodeType===3){if(root.parentNode&&root.parentNode.closest&&root.parentNode.closest('script,style'))return;const r=trS(root.nodeValue);if(r!=null&&r!==root.nodeValue)root.nodeValue=r;return}
- if(root.nodeType!==1||root.closest('script,style'))return;trEl(root);const w=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);let n;
- while((n=w.nextNode())){if(n.nodeType===3){if(n.parentNode.closest('script,style'))continue;const r=trS(n.nodeValue);if(r!=null&&r!==n.nodeValue)n.nodeValue=r}else trEl(n)}}
+function trNode(root){if(!I18)return;if(root.nodeType===3){if(root.parentNode&&root.parentNode.closest&&root.parentNode.closest('script,style,#lang'))return;const r=trS(root.nodeValue);if(r!=null&&r!==root.nodeValue)root.nodeValue=r;return}
+ if(root.nodeType!==1||root.closest('script,style,#lang'))return;trEl(root);const w=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);let n;
+ while((n=w.nextNode())){if(n.nodeType===3){if(n.parentNode.closest('script,style,#lang'))continue;const r=trS(n.nodeValue);if(r!=null&&r!==n.nodeValue)n.nodeValue=r}else trEl(n)}}
 
+{const sel=$('lang');if(sel&&LANGS.length>1){sel.innerHTML=LANGS.map(l=>`<option value="${l}" lang="${l}" title="${LNAME[l]}"${l===LANG?' selected':''}>${l.toUpperCase()}</option>`).join('');sel.hidden=false;
+ sel.addEventListener('change',()=>{try{localStorage.setItem('lang',sel.value)}catch(e){}const u=new URL(location.href);if(u.searchParams.has('lang')){u.searchParams.delete('lang');location.replace(u.href)}else location.reload()})}}
 if(LANG!=='en'){document.documentElement.lang=LANG;fetch('/i18n/'+LANG+'.json').then(r=>r.json()).then(j=>{I18={s:j.s,p:j.p.map(([a,b])=>[new RegExp(a),b])};
  /* whole paragraphs: elements marked data-i18n get the translated HTML (keyed by region, then shared); {svg0}… are the element's own icons */
  document.querySelectorAll('[data-i18n]').forEach(e=>{const h=j.h&&(j.h[RG.id+'.'+e.dataset.i18n]||j.h[e.dataset.i18n]);if(!h)return;const sv=[...e.querySelectorAll('svg')].map(x=>x.outerHTML);e.innerHTML=h.replace(/\{svg(\d)\}/g,(_,i)=>sv[+i]||'')});

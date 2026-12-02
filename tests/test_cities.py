@@ -39,5 +39,8 @@ for region, cfg in REGIONS.items():
     check(f'{region}: the map links to the city pages', 'id="cityname"><a href="cities/' in m)
     ix = open(os.path.join(base, 'cities', 'index.html'), encoding='utf8').read()
     check(f'{region}: cities table is sortable (script file, numeric sort keys)', 'class="ci sortable"' in ix and '<script src="sort.js"' in ix and os.path.exists(os.path.join(base, 'cities', 'sort.js')) and ix.count('data-v=') == 4 * len(cities))
+    import html as _h, unicodedata as _u
+    _names = [''.join(ch for ch in _u.normalize('NFD', _h.unescape(x).lower().replace('ł', 'l')) if not _u.combining(ch)) for x in re.findall(r'<tr><td><a href="[^"]*">([^<]*)</a>', ix)]
+    check(f'{region}: cities listed A–Z by name, City column marked as the sort', _names == sorted(_names) and '<th scope="col" aria-sort="ascending">City</th>' in ix)
     check(f'{region}: no "1 years"', ' 1 years' not in ix and all(' 1 years' not in open(p, encoding='utf8').read() for p in pages))
 print(f"{sum(ok for _, ok in R)}/{len(R)} checks passed")

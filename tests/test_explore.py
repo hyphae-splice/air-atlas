@@ -29,6 +29,7 @@ async def main():
                 chk(await fr.evaluate("!!document.querySelector('.embfull')"), f'{w} {u}: link to the full map inside the embed')
                 chk(await pg.query_selector('details.smd') is None and 'About this map' not in await pg.inner_text('main'), f'{w} {u}: no "About this map" section')
                 chk(await fr.evaluate("document.getElementById('bgsw').dataset.bg") == 'std', f'{w} {u}: embedded map opens on the standard background')
+                chk(await fr.evaluate("getComputedStyle(document.getElementById('yearbig')).display") == 'none', f'{w} {u}: no year label on the embedded map')
                 btns = await pg.evaluate("[...document.querySelectorAll('.btns a')].map(a=>a.textContent)")
                 chk(btns == ['Download CSV'] and await pg.evaluate("document.querySelector('.btns').nextElementSibling.tagName==='DETAILS'"), f'{w} {u}: only the CSV button, just above "Show all years" ({btns})')
                 await pg.click('main details summary'); await pg.wait_for_timeout(300)

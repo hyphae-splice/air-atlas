@@ -59,6 +59,12 @@ def slug(s):
     return re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFD', s.lower()))
 
 
+def fold(s):
+    """A sort key that ignores case and accents (Łódź sorts with L, Málaga with M)."""
+    s = unicodedata.normalize('NFD', s.lower().replace('ł', 'l').replace('ø', 'o').replace('ß', 'ss'))
+    return ''.join(ch for ch in s if not unicodedata.combining(ch))
+
+
 def esc(s):
     return html.escape(str(s), quote=True)
 
@@ -168,7 +174,7 @@ CSS = """@font-face{font-family:Geist;src:url(../../lib/geist.woff2) format("wof
 a{color:inherit;text-underline-offset:3px}.sitebar{padding:0 max(3vw,14px);border-bottom:1px solid var(--rule)}
 .sbw{max-width:1440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px;height:50px}
 .logo{display:flex;align-items:center;gap:8px;flex:none;font-weight:600;font-size:16px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}.logo .mk{width:17px;height:17px;flex:none;display:block}footer a{color:inherit}
-.crumb{font-size:13.5px;color:var(--mute)}main{max-width:calc(1440px + 2 * max(3vw,14px));margin:0 auto;padding:28px max(3vw,14px) 60px}
+.crumb{font-size:13.5px;color:var(--mute);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sbr{display:flex;align-items:center;gap:12px;min-width:0}.lang{font:inherit;font-size:12.5px;font-weight:600;letter-spacing:.03em;border:1px solid var(--rule);border-radius:999px;padding:4px 8px;background:transparent;color:var(--mute);cursor:pointer;line-height:1.4;flex:none}.lang:hover{color:var(--ink)}main{max-width:calc(1440px + 2 * max(3vw,14px));margin:0 auto;padding:28px max(3vw,14px) 60px}
 h1{font-weight:500;font-size:clamp(28px,4vw,44px);line-height:1.08;margin:0 0 14px}h1 .cc{color:var(--mute);font-size:.5em;font-weight:400;margin-left:.3em;white-space:nowrap}h2{font-weight:500;font-size:22px;margin:40px 0 12px}
 .sub{color:var(--mute);margin:0 0 22px}.lead{font-size:18px;max-width:68ch}.btns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
 .btn{display:inline-block;padding:8px 14px;border:1px solid var(--rule);border-radius:999px;background:var(--panel);text-decoration:none;font-size:14.5px}.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -199,7 +205,7 @@ def page(title, desc, canon, body, robots, crumbs, depth, ld):
 <link rel="canonical" href="{canon}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canon}"><meta property="og:type" content="website"><meta property="og:site_name" content="Air Atlas">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Cdefs%3E%3CclipPath%20id='cL'%3E%3Ccircle%20cx='32'%20cy='32'%20r='29.35'/%3E%3C/clipPath%3E%3Cfilter%20id='bL'%20x='-10%25'%20y='-10%25'%20width='120%25'%20height='120%25'%3E%3CfeGaussianBlur%20stdDeviation='3.6'/%3E%3C/filter%3E%3C/defs%3E%3Cg%20clip-path='url(%23cL)'%3E%3Cg%20filter='url(%23bL)'%20transform='rotate(30%2032%2032)'%3E%3Crect%20x='-8'%20y='-8'%20width='80'%20height='80'%20fill='%231f7a55'/%3E%3Ccircle%20cx='32'%20cy='27.20'%20r='25.20'%20fill='%235dbb6c'/%3E%3Ccircle%20cx='32'%20cy='23.00'%20r='21.00'%20fill='%23d4d64a'/%3E%3Ccircle%20cx='32'%20cy='18.80'%20r='16.80'%20fill='%23f6b93b'/%3E%3Ccircle%20cx='32'%20cy='14.60'%20r='12.60'%20fill='%23ec6b33'/%3E%3Ccircle%20cx='32'%20cy='10.40'%20r='8.40'%20fill='%23c92f3f'/%3E%3Ccircle%20cx='32'%20cy='6.20'%20r='4.20'%20fill='%238c2b7c'/%3E%3C/g%3E%3C/g%3E%3Ccircle%20cx='32'%20cy='32'%20r='29.35'%20fill='none'%20stroke='%23111'%20stroke-width='1.3'/%3E%3C/svg%3E"><style>{CSS.replace('../../lib/', up + 'lib/')}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(',', ':'))}</script>
-</head><body><header class="sitebar"><div class="sbw"><a class="logo" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="mk" aria-hidden="true"><defs><clipPath id="ck"><circle cx="32" cy="32" r="29.35"/></clipPath><filter id="bk" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3.6"/></filter></defs><g clip-path="url(#ck)"><g filter="url(#bk)" transform="rotate(30 32 32)"><rect x="-8" y="-8" width="80" height="80" fill="#1f7a55"/><circle cx="32" cy="27.20" r="25.20" fill="#5dbb6c"/><circle cx="32" cy="23.00" r="21.00" fill="#d4d64a"/><circle cx="32" cy="18.80" r="16.80" fill="#f6b93b"/><circle cx="32" cy="14.60" r="12.60" fill="#ec6b33"/><circle cx="32" cy="10.40" r="8.40" fill="#c92f3f"/><circle cx="32" cy="6.20" r="4.20" fill="#8c2b7c"/></g></g><circle cx="32" cy="32" r="29.35" fill="none" stroke="#111" stroke-width="1.3"/></svg>airatlas.cc</a><nav class="crumb" aria-label="Breadcrumb">{crumbs}</nav></div></header>
+</head><body><header class="sitebar"><div class="sbw"><a class="logo" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="mk" aria-hidden="true"><defs><clipPath id="ck"><circle cx="32" cy="32" r="29.35"/></clipPath><filter id="bk" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3.6"/></filter></defs><g clip-path="url(#ck)"><g filter="url(#bk)" transform="rotate(30 32 32)"><rect x="-8" y="-8" width="80" height="80" fill="#1f7a55"/><circle cx="32" cy="27.20" r="25.20" fill="#5dbb6c"/><circle cx="32" cy="23.00" r="21.00" fill="#d4d64a"/><circle cx="32" cy="18.80" r="16.80" fill="#f6b93b"/><circle cx="32" cy="14.60" r="12.60" fill="#ec6b33"/><circle cx="32" cy="10.40" r="8.40" fill="#c92f3f"/><circle cx="32" cy="6.20" r="4.20" fill="#8c2b7c"/></g></g><circle cx="32" cy="32" r="29.35" fill="none" stroke="#111" stroke-width="1.3"/></svg>airatlas.cc</a><div class="sbr"><nav class="crumb" aria-label="Breadcrumb">{crumbs}</nav>{LANG_MENU}</div></div></header>
 <main id="main">{body}</main>
 <footer>© 2026 airatlas.cc</footer><script src="/i18n.js" defer></script>
 </body></html>
@@ -336,7 +342,7 @@ def build(region):
         open(os.path.join(base, 'cities', s, 'index.html'), 'w', encoding='utf8').write(
             page(f'{cname} air quality since {years[0]} · Air Atlas', desc, canon, body, R['index'], crumbs, 2, ld))
     # ---------- index ----------
-    order = sorted(range(n), key=lambda i: (CN.get(cities[i]['c'], ''), cities[i]['n']))
+    order = sorted(range(n), key=lambda i: (fold(cities[i]['n']), CN.get(cities[i]['c'], '')))   # A–Z by city
     trs = []
     for i in order:
         c = cities[i]; V = c['v']; pm = V['pm'][j_last]
@@ -349,7 +355,7 @@ def build(region):
     canon = f'{ORIGIN}{rel}cities/'
     desc = f'Air quality in {n} {R["name"]} cities, {years[0]}–{last}: PM2.5, NO₂, PM10, ozone and SO₂ year by year, with free CSV downloads.'
     body = f"""<h1>{n} cities, {years[0]}–{last}</h1><p class="sub">{esc(R['name'])} · yearly air quality for each city, with a page and a CSV for every one</p>
-<div class="tw"><table class="ci sortable"><caption class="vh">{n} cities. Select a column heading to sort.</caption><thead><tr><th scope="col">City</th><th scope="col" aria-sort="ascending">Country</th><th scope="col" data-type="num">PM2.5 {last}</th><th scope="col" data-type="num">NO₂ {last}</th><th scope="col" data-type="num">PM2.5 since {years[0]}</th><th scope="col" data-type="num">Life exp. lost</th></tr></thead><tbody>{''.join(trs)}</tbody></table></div>
+<div class="tw"><table class="ci sortable"><caption class="vh">{n} cities. Select a column heading to sort.</caption><thead><tr><th scope="col" aria-sort="ascending">City</th><th scope="col">Country</th><th scope="col" data-type="num">PM2.5 {last}</th><th scope="col" data-type="num">NO₂ {last}</th><th scope="col" data-type="num">PM2.5 since {years[0]}</th><th scope="col" data-type="num">Life exp. lost</th></tr></thead><tbody>{''.join(trs)}</tbody></table></div>
 <div class="btns"><a class="btn" href="../data/cities.csv" download>Download all cities (CSV)</a></div>
 <p class="note">µg/m³. WHO 2021 guidelines: PM2.5 5, NO₂ 10. The CSV has every year and pollutant, how each value was made{", and the health estimates" if health else ""}. Column names are in the first row; empty cells mean no value.</p>"""
     ld = ld_dataset(f'Air quality in {n} {R["name"]} cities, {years[0]}–{last}', desc, canon, f'{ORIGIN}{rel}data/cities.csv')
@@ -361,27 +367,37 @@ def build(region):
     return [f'{ORIGIN}{rel}cities/'] + [f'{ORIGIN}{rel}cities/{s}/' for s in slugs] if R['index'] else []
 
 
-SORT_JS = r"""/* Sortable tables: turns each column heading into a button. Numbers sort by the cell's data-v; empty values go last. */
+LANGS = [("en", "English"), ("de", "Deutsch"), ("fr", "Français"), ("es", "Español"), ("it", "Italiano"), ("pl", "Polski")]
+# the language menu: i18n.js marks the current language and reloads the page when another is picked
+LANG_MENU = '<select id="lang" class="lang" aria-label="Language">' + ''.join(f'<option value="{c}" lang="{c}" title="{n}">{c.upper()}</option>' for c, n in LANGS) + '</select>'
+
+SORT_JS = r"""/* Sortable tables: turns each column heading into a button. Numbers sort by the cell's data-v; empty values go last.
+   Names sort in the page's language, and again after the page has been translated (event 'i18n'). */
 document.querySelectorAll('table.sortable').forEach(t => {
   const hs = [...t.tHead.rows[0].cells], body = t.tBodies[0];
+  const cmp = (a, b) => a.localeCompare(b, document.documentElement.lang || 'en', { sensitivity: 'base' });
+  const sortBy = (i, dir) => {
+      const th = hs[i], num = th.dataset.type === 'num';
+      hs.forEach(h => h.removeAttribute('aria-sort')); th.setAttribute('aria-sort', dir);
+      const key = r => { const c = r.cells[i]; if (!num) return c.textContent.trim(); return c.dataset.v === '' ? null : +c.dataset.v; };
+      const name = r => r.cells[0].textContent.trim();
+      [...body.rows].sort((a, z) => {
+        const x = key(a), y = key(z);
+        if (x === null || y === null) return x === y ? cmp(name(a), name(z)) : x === null ? 1 : -1;
+        const d = num ? x - y : cmp(x, y);
+        return (dir === 'ascending' ? d : -d) || cmp(name(a), name(z));
+      }).forEach(r => body.appendChild(r));
+  };
   hs.forEach((th, i) => {
     const b = document.createElement('button'); b.type = 'button';
     while (th.firstChild) b.appendChild(th.firstChild);
     th.appendChild(b);
     b.addEventListener('click', () => {
       const num = th.dataset.type === 'num', cur = th.getAttribute('aria-sort');
-      const dir = cur === 'descending' ? 'ascending' : cur === 'ascending' ? 'descending' : (num ? 'descending' : 'ascending');
-      hs.forEach(h => h.removeAttribute('aria-sort')); th.setAttribute('aria-sort', dir);
-      const key = r => { const c = r.cells[i]; if (!num) return c.textContent.trim(); return c.dataset.v === '' ? null : +c.dataset.v; };
-      const name = r => r.cells[0].textContent.trim();
-      [...body.rows].sort((a, z) => {
-        const x = key(a), y = key(z);
-        if (x === null || y === null) return x === y ? name(a).localeCompare(name(z)) : x === null ? 1 : -1;
-        const d = num ? x - y : x.localeCompare(y);
-        return (dir === 'ascending' ? d : -d) || name(a).localeCompare(name(z));
-      }).forEach(r => body.appendChild(r));
+      sortBy(i, cur === 'descending' ? 'ascending' : cur === 'ascending' ? 'descending' : (num ? 'descending' : 'ascending'));
     });
   });
+  document.addEventListener('i18n', () => { const i = hs.findIndex(h => h.hasAttribute('aria-sort')); if (i >= 0 && !hs[i].dataset.type) sortBy(i, hs[i].getAttribute('aria-sort')); });
 });
 """
 
