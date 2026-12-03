@@ -25,11 +25,11 @@ async def main():
             if today.isoformat() in days:
                 chk(big == 'Today', f"{reg} ({tz}, {today}): #live opens on Today ({big!r})")
                 tom = today + datetime.timedelta(days=1)
-                await pg.goto(f'{B}/{reg}/'); await pg.goto(f'{B}/{reg}/#live-plus1'); await pg.wait_for_timeout(4000)
+                await pg.goto(f'{B}/{reg}/'); await pg.wait_for_timeout(3000); await pg.goto(f'{B}/{reg}/#live-plus1'); await pg.wait_for_timeout(4000)
                 big = await pg.locator('#yearbig').inner_text()
                 if tom.isoformat() in days:
                     chk(big == tom.strftime('%A'), f'{reg}: #live-plus1 opens tomorrow, {tom.strftime("%A")} ({big!r})')
-                await pg.goto(f'{B}/{reg}/'); await pg.goto(f'{B}/{reg}/#live-yesterday'); await pg.wait_for_timeout(4000)
+                await pg.goto(f'{B}/{reg}/'); await pg.wait_for_timeout(3000); await pg.goto(f'{B}/{reg}/#live-yesterday'); await pg.wait_for_timeout(4000)
                 big = await pg.locator('#yearbig').inner_text()
                 chk(big == 'Yesterday', f'{reg}: #live-yesterday opens Yesterday ({big!r})')
             else:
