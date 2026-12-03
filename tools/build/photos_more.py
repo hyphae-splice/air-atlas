@@ -5,7 +5,9 @@
        colour-matched to the same year's 30 m window, so zooming in keeps the colours. North America: PHOTO_TLH_N=80
        uses the first 80 windows of PHOTO_WINDOWS (its city windows) instead of the Europe city-window layer.
 Output: /home/claude/dl/tlw/<year>/<k>.avif and /home/claude/dl/tlh/<year>/<k>_<row><col>.avif
-Usage: python photos_more.py [max_minutes] [--only tlw:1990,1995 tlh:2018 tlwc:1991,1992]
+  tlhx: 10 m tiles on the extra 100 m NO₂ windows (PHOTO_TLHX=data/tlhx_<region>.json), 2017-2025, colour-matched to
+        that year's Timelapse photo (2022 for 2023-25). Output <DL>/tlhx/<year>/<id>_<row><col>.avif
+Usage: python photos_more.py [max_minutes] [--only tlw:1990,1995 tlh:2018 tlwc:1991,1992 tlhx:2025]
   tlwc: (North America, PHOTO_TLH_N set) the city windows only, for the years between the anchor years; same files as tlw.
 Environment (for GitHub Actions; defaults are this workspace): EE_KEY_FILE, PHOTO_OUT (output folder),
 PHOTO_WINDOWS (town window list, skips GeoNames), PHOTO_META (meta.json with tlc.cities), PHOTO_TLC (folder with the
@@ -39,6 +41,8 @@ C88 = json.load(open(os.environ.get('PHOTO_META', '/home/claude/europe-air-map/s
 # and the 30 m colour reference for each year is that window (from R2) or, for years without one, made from Timelapse.
 TLH_N = int(os.environ.get('PHOTO_TLH_N', '0'))
 if TLH_N: C88 = {str(i): WIN[i] for i in range(TLH_N)}
+# tlhx: 10 m tiles on the extra 100 m NO₂ windows (tools/build/tlhx_windows.py), colour-matched to that year's Timelapse
+TLHX = json.load(open(os.environ['PHOTO_TLHX'])) if os.environ.get('PHOTO_TLHX') else {}
 
 _vis = {}; _lock = threading.Lock()
 def vis(kind, y):
@@ -106,15 +110,19 @@ def ref30(y, c):
     if y == 2022: return np.asarray(Image.open(f'{TLC or DL + "/tlc"}/{c}.webp').convert('RGB')).astype(float)
     return np.asarray(Image.open(f'{TLC or DL + "/tlc_y"}/{y}/{c}.avif').convert('RGB')).astype(float)
 
-def do_tlh(y, c):
-    fs = [f'{DL}/tlh/{y}/{c}_{r}{s}.avif' for r in range(3) for s in range(3)]
+def do_tlh(y, c, kind='tlh'):
+    fs = [f'{DL}/{kind}/{y}/{c}_{r}{s}.avif' for r in range(3) for s in range(3)]
     if all(have(f) for f in fs): return 0
-    q = C88[c]; ref = ref30(y, c); n = 0
+    if kind == 'tlhx':
+        q = TLHX[c]; n = 0
+        ref = pixels(vis('tl', min(y, 2022)), q['lon0'], q['lat1'], (q['lon1'] - q['lon0']) / 834, (q['lat1'] - q['lat0']) / 834, 834, 834)[..., :3]
+    else:
+        q = C88[c]; ref = ref30(y, c); n = 0
     DX = (q['lon1'] - q['lon0']) / q['nx']; DY = (q['lat1'] - q['lat0']) / q['ny']
     tw, th = q['nx'] / 3, q['ny'] / 3            # tile size in 30 m pixels
     for r in range(3):
         for s in range(3):
-            f = f'{DL}/tlh/{y}/{c}_{r}{s}.avif'
+            f = f'{DL}/{kind}/{y}/{c}_{r}{s}.avif'
             if have(f): continue
             lon0 = q['lon0'] + s * tw * DX; lat1 = q['lat1'] - r * th * DY
             a4 = pixels(vis('s2', y), lon0, lat1, DX * tw / 834, DY * th / 834, 834, 834)
@@ -133,6 +141,7 @@ def tasks():
     for y in (2025, 2024, 2023): T += [('tlw', y, i) for i in range(len(WIN))]
     for y in (2023, 2022, 2021, 2020, 2019, 2018, 2017): T += [('tlh', y, c) for c in sorted(C88, key=int)]
     for y in (2015, 2010, 2005, 2000, 1995, 1990): T += [('tlw', y, i) for i in range(len(WIN))]   # anchor years only; the page shows the nearest one
+    for y in (2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017): T += [('tlhx', y, c) for c in sorted(TLHX, key=lambda c: (c[:1] == 'x', int(c.lstrip('x'))))]
     if TLH_N:                                    # North America: city windows (the first TLH_N) for every Timelapse year
         T += [('tlwc', y, i) for y in range(2021, 1989, -1) if y not in (2015, 2010, 2005, 2000, 1995, 1990) for i in range(TLH_N)]
     return T
@@ -151,7 +160,7 @@ if __name__ == '__main__':
     def run(t):
         if time.time() > stop: return 0
         kind, y, i = t
-        try: return do_tlw(y, i) if kind in ('tlw', 'tlwc') else do_tlh(y, i)
+        try: return do_tlw(y, i) if kind in ('tlw', 'tlwc') else do_tlh(y, i, kind)
         except Exception as e: print('FAILED', t, str(e)[:160], flush=True); return 0
     last = None
     with ThreadPoolExecutor(8) as ex:
