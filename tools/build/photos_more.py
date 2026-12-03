@@ -163,7 +163,7 @@ if __name__ == '__main__':
         try: return do_tlw(y, i) if kind in ('tlw', 'tlwc') else do_tlh(y, i, kind)
         except Exception as e: print('FAILED', t, str(e)[:160], flush=True); return 0
     last = None
-    with ThreadPoolExecutor(8) as ex:
+    with ThreadPoolExecutor(int(os.environ.get('PHOTO_THREADS', '8'))) as ex:
         for t, n in zip(TT, ex.map(run, TT)):
             done += n
             if (t[0], t[1]) != last:
