@@ -34,6 +34,8 @@ S = [
     # health
     "PM2.5 above 5 µg/m³", "NO₂ above 10 µg/m³", "early deaths per 100,000 people", "Loading the health estimates…",
     # map, tooltips, cards
+    # sources section groups, 4 Dec 2026
+    "Monitoring stations", "Maps and models", "Health and population", "Emissions and fires", "Base maps and photos", "Base maps", "Code",
     # forecast view, 3 Dec 2026
     "About this index",
     "About the NO₂ forecast",
@@ -201,7 +203,7 @@ P = [
     (r"^(.+) air quality since (\d{4}) · Air Atlas$", "{t1} air quality since {2} · Air Atlas"),
     (r"^(.+) cities: air quality since (\d{4}) · Air Atlas$", "{t1} cities: air quality since {2} · Air Atlas"),
     (r"^(\d+) cities, (\d{4})–(\d{4})$", "{1} cities, {2}–{3}"),
-    (r"^(.+) · yearly air quality for each city, with a page and a CSV for every one$", "{t1} · yearly air quality for each city, with a page and a CSV for every one"),
+    (r"^(.+) · each city’s air since (\d{4}): five pollutants against the WHO guidelines, the health toll and a street-level NO₂ map$", "{t1} · each city’s air since {2}: five pollutants against the WHO guidelines, the health toll and a street-level NO₂ map"),
     (r"^(\d+) cities\. Select a column heading to sort\.$", "{1} cities. Select a column heading to sort."),
     (r"^PM2\.5 since (\d{4})$", "PM2.5 since {1}"),
     (r"^› (.+)$", "› {t1}"),
