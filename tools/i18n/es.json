@@ -281,7 +281,8 @@
 "Base maps": "Mapas base",
 "Code": "Código",
 "Loading the map…": "Cargando el mapa…",
-"Show the interactive map": "Mostrar el mapa interactivo"
+"Show the interactive map": "Mostrar el mapa interactivo",
+"Try again": "Reintentar"
 },
 "p": {
 "{t1}, {2}: {3}-city average {4} µg/m³, above {5}": "{t1}, {2}: media de {3} ciudades {4} µg/m³, por encima de {5}",

@@ -59,7 +59,7 @@ S = [
     "Mexico City SEDEMA (SIMAT, RAMA network)",
     "Satellite-based estimate", "Model estimate (EMEP, calibrated)", "Model + 2024 satellite pattern, station-corrected",
     "Satellite-based", "Model estimate", "Reconstruction", "Estimated",
-    "Loading the map…", "Show the interactive map",
+    "Loading the map…", "Show the interactive map", "Try again",
     "Our monitors:", "What studies found:", "Source:", "Previous policy", "Next policy", "Close",
     "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
     "Use two fingers to move the map", "Use Ctrl + scroll to zoom the map", "No city matches.", "Link copied",

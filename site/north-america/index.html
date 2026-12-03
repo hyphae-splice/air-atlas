@@ -80,7 +80,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ptr);outline-of
 .lbar i{position:absolute;top:-2px;bottom:-2px;width:1px;background:var(--ink)}
 .lbar em{position:absolute;top:14px;transform:translateX(-50%);font-size:11.5px;font-style:normal;white-space:nowrap}
 .tip{position:absolute;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;font-size:13.5px;line-height:1.4;box-shadow:0 6px 18px rgba(0,0,0,.18);display:none;max-width:250px;z-index:3}
-.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px;background:color-mix(in srgb,var(--sea) 60%,transparent)}
+.loading{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;text-align:center;padding:0 16px;color:var(--mute);font-size:15px;background:color-mix(in srgb,var(--sea) 60%,transparent)}.loading br{display:none}.loading .retry{font:inherit;font-size:15px;padding:9px 18px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--panel);cursor:pointer}
 .dock{display:flex;gap:12px;align-items:stretch;background:var(--panel);border-radius:0 0 6px 6px;padding:8px 12px 6px}
 .play{flex:none;width:52px;height:52px;border-radius:50%;border:0;padding:0;background:var(--ink);color:var(--bg);cursor:pointer;align-self:center;display:grid;place-items:center;line-height:0}.play svg{display:block}
 .scale{position:relative;flex:1;height:150px;cursor:pointer;touch-action:pan-y;user-select:none}
@@ -403,6 +403,9 @@ function baseAll(k){return Promise.all(M.years.map(y=>baseYear(k,y)))}
 async function loadBase(k,y0){if(k==='live')return;if(!M.bsplit){if(BASE[k])return;showLoad(`Loading ${IND[k].name}…`);const p=await pngBytes(`b/${k}.png`),b=M.base,n=b.nx*b.ny;
  BASE[k]={};M.years.forEach((y,j)=>BASE[k][y]=grid(b.lat0,b.lon0,b.d,b.nx,b.ny,p.d.subarray(j*n,(j+1)*n)));buildLut(k);showLoad(null);return}
  const y=M.years.includes(y0)?y0:M.years.includes(frame)?frame:M.years[M.years.length-1];if(!(BASE[k]&&BASE[k][y])){showLoad(`Loading ${IND[k].name}…`);await baseYear(k,y);showLoad(null)}if(!lut[k])buildLut(k);baseRest(k)}
+/* a dropped connection (fetch rejects) is tried twice more before giving up, for this site's files and the image host */
+{const F=window.fetch.bind(window);window.fetch=async(u,o)=>{const url=String(u&&u.url||u),mine=!/^https?:/.test(url)||url.startsWith(location.origin)||url.includes('img.airatlas.cc');
+ for(let i=0;;i++){try{return await F(u,o)}catch(e){if(!mine||i>=2||(o&&o.signal&&o.signal.aborted)||(o&&o.method&&o.method!=='GET'))throw e;await new Promise(r=>setTimeout(r,i?2500:800))}}}}
 function showLoad(t){const l=$('loading');if(t){l.textContent=t;l.style.display='grid'}else l.style.display='none'}
 const d1Busy={},D1S={};function getD1(k,y){const c=M.d1[k];return c&&c.stack?(D1S[k]&&D1S[k][y]):D1[k+y]}
 function needD1(k,y){const c0=M.d1[k];if(c0&&c0.stack){if(D1S[k]||d1Busy[k])return;d1Busy[k]=1;pngBytes(`d1/${k}.png`).then(p=>{const n=c0.nx*c0.ny;D1S[k]={};M.years.forEach((yy,j)=>D1S[k][yy]=grid(RG.lat0+c0.d/2,RG.lon0+c0.d/2,c0.d,c0.nx,c0.ny,p.d.subarray(j*n,(j+1)*n)));drawData()}).catch(()=>{}).finally(()=>delete d1Busy[k]);return}
@@ -1120,7 +1123,7 @@ function embedSetup(vf){
  const a=document.createElement('a');a.className='embfull';a.target='_top';a.textContent='Open the full map ↗';box.appendChild(a);
  const upd=()=>a.href=location.pathname+location.hash;upd();addEventListener('hashchange',upd);setInterval(upd,1500)}
 if(/[?&]debug/.test(location.search))window.__dbg={zk:()=>zoomT.k,lsq:(lon,lat)=>{const LS=liveStreetWins(),q=sampleQ(liveGrid(frame),lon,lat);return {n:LS.length,q,q2:LS.length?liveStreet(LS,lon,lat,q):null,v:qval('no2',q)}},ls:()=>liveStreetWins().map(o=>{let n=0,sm=0,mn=9,mx=0;for(const v of o.R)if(v===v){n++;sm+=v;mn=Math.min(mn,v);mx=Math.max(mx,v)}return {nx:o.G.nx,ny:o.G.ny,lat0:o.G.lat0,lon0:o.G.lon0,n,mean:sm/n,mn,mx}}),stdata:k=>ST[k],lbl:()=>({loads:LBL.loads,fails:LBL.fails,size:LBL.tile.size,key:LBL.key!==""}),lblCost:n=>{const t=performance.now();for(let i=0;i<n;i++){LBL.key="";labelsLayer()}return (performance.now()-t)/n},look:()=>TL.look.w+"x"+TL.look.h,st:()=>({gesturing,lid:TL.lid,under:UNDER,ready,look:!!look,k:zoomT.k,playing,miss:TL.miss||0,tf:cv.style.transform,ind,frame}),buildLook,draw,play,setFrame,pols:()=>POLS,openPol,view:(la,lo,k)=>viewTo(la,lo,k),fires:()=>({FIREY,FIREH,FIREN})};
-init().catch(err=>showLoad('Could not load the data files: '+err.message));
+init().catch(err=>{showLoad('Could not load the data files: '+err.message);const l=$('loading'),bt=document.createElement('button');bt.type='button';bt.className='retry';bt.textContent='Try again';bt.onclick=()=>location.reload();l.append(document.createElement('br'),bt)});
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
