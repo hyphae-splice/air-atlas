@@ -6,16 +6,19 @@
 data/tlhx_<region>.json: {id: {lat0, lat1, lon0, lon1, nx: 834, ny: 834}}, id = the NO₂ window id. photos_more.py
 (--only tlhx:<years>, PHOTO_TLHX=<that file>) exports each window as 3 x 3 tiles of 834 px (~10 m) to
 <region prefix>tlhx/<year>/<id>_<row><col>.avif, colour-matched to that year's Timelapse photo (2022 for 2023-25).
-meta.json tlhx.years lists the years the page may load; set it once a year is on R2 (--years)."""
+meta.json tlhx.years lists the years the page may load; set it once a year is on R2: --set north-america:2024,2025
+(one region) or --years 2017,...,2025 (both)."""
 import json, os, sys
 import numpy as np
 
 REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 METAS = {'europe': ['/home/claude/site5/meta.json', os.path.join(REPO, 'site/europe/meta.json')],
          'north-america': [os.path.join(REPO, 'site/north-america/meta.json')]}
-years = None
+years = None; per = {}
 if '--years' in sys.argv:
     years = [int(y) for y in sys.argv[sys.argv.index('--years') + 1].split(',') if y]
+for a in sys.argv:          # --set north-america:2024,2025 sets one region's years
+    if ':' in a and a.split(':')[0] in METAS: per[a.split(':')[0]] = [int(y) for y in a.split(':')[1].split(',') if y]
 
 for reg, paths in METAS.items():
     m = json.load(open(paths[-1]))
@@ -35,7 +38,7 @@ for reg, paths in METAS.items():
     for p in paths:
         if not os.path.exists(p): continue
         mm = json.load(open(p)); old = (mm.get('tlhx') or {}).get('years', [])
-        mm['tlhx'] = {'w': {k: [v['lat0'], v['lat1'], v['lon0'], v['lon1']] for k, v in out.items()},
-                      'years': sorted(years if years is not None else old)}
+        ys = per.get(reg, years if years is not None else old)
+        mm['tlhx'] = {'w': {k: [v['lat0'], v['lat1'], v['lon0'], v['lon1']] for k, v in out.items()}, 'years': sorted(ys)}
         json.dump(mm, open(p, 'w'), separators=(',', ':'))
-    print(reg, len(m['d3']['cities']), 'NO₂ windows,', len(out), 'need 10 m tiles; years', years if years is not None else old)
+    print(reg, len(m['d3']['cities']), 'NO₂ windows,', len(out), 'need 10 m tiles; years', ys)

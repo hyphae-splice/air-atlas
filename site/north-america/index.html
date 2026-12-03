@@ -662,12 +662,13 @@ function tlLoad(y,full){const key=y+(full?'f':'s');if(TL.busy[key]||TL.q[y]==='f
   im.onload=()=>{delete TL.busy[key];if(full||TL.q[y]!=='f'){TL.img[y]=im;TL.q[y]=full?'f':'s';TL.back.delete(y)}
    const fulls=Object.keys(TL.q).filter(k=>TL.q[k]==='f'&&+k!==y);if(fulls.length>2){const o=+fulls[0];delete TL.img[o];delete TL.q[o];TL.back.delete(o);tlLoad(o,false)}
    if(!playing)draw();res()};
-  im.onerror=()=>{delete TL.busy[key];res()};im.src=full?`tl/tl_${y}.webp`:`tl/s/tl_${y}.webp`})}
+  im.onerror=()=>{delete TL.busy[key];res()};const f=(M.tlsrc&&M.tlsrc[y])||y;   /* tlsrc: years whose whole-region photo is another year's (North America 2023-25 -> 2022), so the sharper layers still use the year on screen */
+  im.src=full?`tl/tl_${f}.webp`:`tl/s/tl_${f}.webp`})}
 function tlPreloadAll(){return Promise.all(M.tl.map(y=>tlLoad(y,false)))}
 /* detail tiles (1 km Europe, ~30 m city windows), loaded on demand */
-function tileImg(url){let t=TL.tile.get(url);if(t){TL.tile.delete(url);TL.tile.set(url,t);return t.ok?t.im:null}
+function tileImg(url){TL.need=(TL.need||0)+1;let t=TL.tile.get(url);if(t){TL.tile.delete(url);TL.tile.set(url,t);return t.ok?t.im:null}
  const im=new Image();im.decoding='async';t={im,ok:false};TL.tile.set(url,t);im.onload=()=>{t.ok=true;TL.back.clear();if(!playing)drawData()};im.onerror=()=>{t.err=true;TL.back.clear();if(!playing)draw()};im.src=url;
- while(TL.tile.size>36){const k=TL.tile.keys().next().value;TL.tile.delete(k)}return null}
+ while(TL.tile.size>Math.max(36,(TL.needMax||0)+8)){const k=TL.tile.keys().next().value;TL.tile.delete(k)}return null}   /* keep at least every tile the current view uses, or they evict each other in a loop */
 /* screen mesh: every 48 px, inverse-projected once per view */
 function buildBack(){if(!(W>0&&H>0))return;const S=48,nx=Math.ceil(W/S)+1,ny=Math.ceil(H/S)+1,p=curProj(),lo=new Float64Array(nx*ny),la=new Float64Array(nx*ny),X=new Float32Array(nx),Y=new Float32Array(ny);
  for(let i=0;i<nx;i++)X[i]=Math.min(W,i*S);for(let j=0;j<ny;j++)Y[j]=Math.min(H,j*S);
@@ -686,7 +687,7 @@ function warp(g,img,s){const {nx,ny,X,Y,lo,la,sc}=TL.look,ku=s.sw/(s.x1-s.x0),kv
   if(Math.max(lo[A],lo[B],lo[C],lo[D])<s.x0||Math.min(lo[A],lo[B],lo[C],lo[D])>s.x1||Math.max(la[A],la[B],la[C],la[D])<s.y0||Math.min(la[A],la[B],la[C],la[D])>s.y1)continue;tri(A,B,D);tri(A,D,C)}}
 function nearestOf(a,y){let b=a[0];for(const v of a)if(Math.abs(v-y)<Math.abs(b-y))b=v;return b}
 /* the photo for one year at the current view: base mosaic, then 1 km tiles, then ~30 m city windows; cached per view */
-function backFor(y){if(y==null||!TL.look)return null;const tier=playing?0:1,c=TL.back.get(y);if(c&&c.lid===TL.lid&&c.tier===tier){TL.back.delete(y);TL.back.set(y,c);return c}
+function backFor(y){if(y==null||!TL.look)return null;const tier=playing?0:1,c=TL.back.get(y);if(c&&c.lid===TL.lid&&c.tier===tier){TL.back.delete(y);TL.back.set(y,c);return c}TL.need=0;
  const im=TL.img[y];if(!im)return null;const L=TL.look,cv2=document.createElement('canvas');cv2.width=L.w;cv2.height=L.h;const g=cv2.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
  const TB=M.tlbox||[-32,62,30,74];warp(g,im,{x0:TB[0],x1:TB[1],y0:TB[2],y1:TB[3],sx:0,sy:0,sw:im.naturalWidth,sh:im.naturalHeight});let shown=y,done=true;
  if(zoomT.k>=2.2&&!playing&&M.tlx){const dy=nearestOf(M.tlx.years,y),b=viewBox();if(b){for(const t of M.tlx.tiles){const [r,cc]=t.split('_').map(Number),x0=RG.tl0[0]+10*cc,y1=RG.tl0[1]-10*r;if(x0>b[1]||x0+10<b[0]||y1-10>b[3]||y1<b[2])continue;
@@ -706,7 +707,7 @@ function backFor(y){if(y==null||!TL.look)return null;const tier=playing?0:1,c=TL
  if(!q||q.lon0>b[1]||q.lon1<b[0]||q.lat0>b[3]||q.lat1<b[2])continue;const DX=(q.lon1-q.lon0)/3,DY=(q.lat1-q.lat0)/3;
    for(let r=0;r<3;r++)for(let c=0;c<3;c++){const x0=q.lon0+c*DX,y1=q.lat1-r*DY;if(x0>b[1]||x0+DX<b[0]||y1-DY>b[3]||y1<b[2])continue;const u=`${IMG}${RG.imgp||''}tlh/${y}/${k}_${r}${c}.avif`,ti=tileImg(u);
     if(ti)warp(g,ti,{x0,x1:x0+DX*1.003,y0:y1-DY*1.003,y1,sx:0,sy:0,sw:834,sh:834});else if(!TL.tile.get(u)?.err)done=false}}}   /* tiles overlap a hair so no seam shows */
- const o={cv:cv2,lid:TL.lid,shown,tier};if(done){TL.back.set(y,o);while(TL.back.size>(L.sc>1?3:5))TL.back.delete(TL.back.keys().next().value)}return o}
+ TL.needMax=TL.need;const o={cv:cv2,lid:TL.lid,shown,tier};if(done){TL.back.set(y,o);while(TL.back.size>(L.sc>1?3:5))TL.back.delete(TL.back.keys().next().value)}return o}
 function nearestLoaded(y){let best=null;for(const k of Object.keys(TL.img))if(best==null||Math.abs(k-y)<Math.abs(best-y))best=+k;return best}
 /* Never fall back to the flat land fill once any photo is loaded; crossfade year A into year B during playback. */
 function paintBack(pa){if(BG!=='sat'){ctx.fillStyle=BGD()?'#2c2d30':'#e8e8e6';ctx.fill(look.landP);const B=baseMapLayer();if(B)ctx.drawImage(B,0,0,W,H);return}
@@ -1118,7 +1119,7 @@ function embedSetup(vf){
  box.addEventListener('touchmove',e=>{if(e.touches.length===1)show('Use two fingers to move the map')},{passive:true});
  const a=document.createElement('a');a.className='embfull';a.target='_top';a.textContent='Open the full map ↗';box.appendChild(a);
  const upd=()=>a.href=location.pathname+location.hash;upd();addEventListener('hashchange',upd);setInterval(upd,1500)}
-if(/[?&]debug/.test(location.search))window.__dbg={zk:()=>zoomT.k,lsq:(lon,lat)=>{const LS=liveStreetWins(),q=sampleQ(liveGrid(frame),lon,lat);return {n:LS.length,q,q2:LS.length?liveStreet(LS,lon,lat,q):null,v:qval('no2',q)}},ls:()=>liveStreetWins().map(o=>{let n=0,sm=0,mn=9,mx=0;for(const v of o.R)if(v===v){n++;sm+=v;mn=Math.min(mn,v);mx=Math.max(mx,v)}return {nx:o.G.nx,ny:o.G.ny,lat0:o.G.lat0,lon0:o.G.lon0,n,mean:sm/n,mn,mx}}),stdata:k=>ST[k],lbl:()=>({loads:LBL.loads,fails:LBL.fails,size:LBL.tile.size,key:LBL.key!==""}),lblCost:n=>{const t=performance.now();for(let i=0;i<n;i++){LBL.key="";labelsLayer()}return (performance.now()-t)/n},look:()=>TL.look.w+"x"+TL.look.h,st:()=>({gesturing,lid:TL.lid,under:UNDER,ready,look:!!look,k:zoomT.k,playing,miss:TL.miss||0,tf:cv.style.transform,ind,frame}),buildLook,draw,play,setFrame,pols:()=>POLS,openPol,fires:()=>({FIREY,FIREH,FIREN})};
+if(/[?&]debug/.test(location.search))window.__dbg={zk:()=>zoomT.k,lsq:(lon,lat)=>{const LS=liveStreetWins(),q=sampleQ(liveGrid(frame),lon,lat);return {n:LS.length,q,q2:LS.length?liveStreet(LS,lon,lat,q):null,v:qval('no2',q)}},ls:()=>liveStreetWins().map(o=>{let n=0,sm=0,mn=9,mx=0;for(const v of o.R)if(v===v){n++;sm+=v;mn=Math.min(mn,v);mx=Math.max(mx,v)}return {nx:o.G.nx,ny:o.G.ny,lat0:o.G.lat0,lon0:o.G.lon0,n,mean:sm/n,mn,mx}}),stdata:k=>ST[k],lbl:()=>({loads:LBL.loads,fails:LBL.fails,size:LBL.tile.size,key:LBL.key!==""}),lblCost:n=>{const t=performance.now();for(let i=0;i<n;i++){LBL.key="";labelsLayer()}return (performance.now()-t)/n},look:()=>TL.look.w+"x"+TL.look.h,st:()=>({gesturing,lid:TL.lid,under:UNDER,ready,look:!!look,k:zoomT.k,playing,miss:TL.miss||0,tf:cv.style.transform,ind,frame}),buildLook,draw,play,setFrame,pols:()=>POLS,openPol,view:(la,lo,k)=>viewTo(la,lo,k),fires:()=>({FIREY,FIREH,FIREN})};
 init().catch(err=>showLoad('Could not load the data files: '+err.message));
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }

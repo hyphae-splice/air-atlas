@@ -135,6 +135,8 @@ def windows():
 def meta():
     p = f'{SITE}/meta.json'; m = json.load(open(p))
     m['tl'] = sorted(int(f[3:7]) for f in os.listdir(f'{SITE}/tl') if f.startswith('tl_'))
+    # years after the last whole-region photo reuse it (tlsrc), so the 1 km, town and 10 m layers show the year on screen
+    last = m['tl'][-1]; m['tlsrc'] = {str(y): last for y in range(last + 1, max(m['years']) + 1)}; m['tl'] += [int(y) for y in m['tlsrc']]
     m['tlbox'] = list(BOX)
     tiles = sorted(f[:-5] for f in os.listdir(f'{SITE}/tlx/2022') if f.endswith('.avif')) if os.path.isdir(f'{SITE}/tlx/2022') else []
     # only years with every tile, so the page never asks for a missing one
