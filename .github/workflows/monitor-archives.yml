@@ -1,0 +1,73 @@
+name: Monitor archives (Mexico, China, Japan; run by hand)
+
+# Yearly means per monitoring station from national archives, saved to the monitor-data branch:
+#   mx/sinaica_<shard>.csv  Mexico, SINAICA (INECC), validated hourly data, 1997-2016  (tools/build/fetch_sinaica.py)
+#   cn/quotsoft_<year>.csv  China, national network via quotsoft.net daily files, 2014-  (tools/build/fetch_quotsoft.py)
+#   jp/nies_yearly.csv      Japan, NIES annual values, fiscal years 1990-2024          (tools/build/fetch_nies.py)
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "Which archives, as a JSON list"
+        default: '["mexico", "china", "japan"]'
+        required: true
+
+permissions: { contents: write }
+
+jobs:
+  mexico:
+    if: contains(fromJSON(inputs.what), 'mexico')
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy: { fail-fast: false, matrix: { shard: [0, 1, 2, 3] } }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/build/fetch_sinaica.py
+            data/mx
+            .github/save.sh
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - run: python tools/build/fetch_sinaica.py /tmp/out.csv --years 1997 2016 --shard ${{ matrix.shard }} 4
+      - name: Save to monitor-data
+        run: cp .github/save.sh /tmp/save.sh && bash /tmp/save.sh mx sinaica_${{ matrix.shard }}.csv
+        if: always()
+
+  china:
+    if: contains(fromJSON(inputs.what), 'china')
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy: { fail-fast: false, max-parallel: 4, matrix: { year: [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025] } }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/build/fetch_quotsoft.py
+            .github/save.sh
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - run: python tools/build/fetch_quotsoft.py ${{ matrix.year }} /tmp/out.csv
+      - name: Save to monitor-data
+        run: cp .github/save.sh /tmp/save.sh && bash /tmp/save.sh cn quotsoft_${{ matrix.year }}.csv
+        if: always()
+
+  japan:
+    if: contains(fromJSON(inputs.what), 'japan')
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/build/fetch_nies.py
+            .github/save.sh
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - run: NIES_DL=/tmp/nies NIES_OUT=/tmp/out.csv python tools/build/fetch_nies.py 1990 2024
+      - name: Save to monitor-data
+        run: cp .github/save.sh /tmp/save.sh && bash /tmp/save.sh jp nies_yearly.csv
+        if: always()
