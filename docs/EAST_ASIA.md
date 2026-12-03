@@ -18,18 +18,18 @@ Same page code as Europe and North America, driven by a region settings file (`t
 ## Monitors from OpenAQ and a first satellite check (3 Dec 2026)
 `tools/build/fetch_openaq_ea.py --only pm,no2 HK TW MN KR JP` (resumable) fetches yearly means per sensor for 4,410 sensors; `tools/build/ea_stations.py` keeps station-years with ≥ 75 % time coverage, converts ppb at 20 °C, averages sensors at the same site and writes `dl/ea/st_pm.json` / `st_no2.json` in the page's station format. China (7,408 sensors on OpenAQ, mostly the "ChinaAQIData" feed) is left out until its terms are settled.
 
-**Coverage limit.** OpenAQ's Japanese (Ministry of the Environment) and Korean feeds start in 2023, Taiwan's and Hong Kong's are patchy before then, so almost all usable station-years are 2024–2025 (about 1,200 a year per pollutant). That is enough to check and correct the recent maps, not to correct the trend since 1998. For the history: Japan's NIES archive (from 1970; GitHub Actions, since the site is not reachable from the workspace), AirKorea's validated yearly data (2001–), Taiwan's MOENV open data (1982–) and Hong Kong's EPD (1990s–).
+**Coverage limit.** OpenAQ's Japanese (Ministry of the Environment) and Korean feeds start in 2023, Taiwan's and Hong Kong's are patchy before then, so almost all usable station-years are 2024–2025 (1,805 PM2.5 and 2,139 NO₂ stations; about 1,600–1,900 station-years a year). That is enough to check and correct the recent maps, not to correct the trend since 1998. For the history: Japan's NIES archive (from 1970; GitHub Actions, since the site is not reachable from the workspace), AirKorea's validated yearly data (2001–), Taiwan's MOENV open data (1982–) and Hong Kong's EPD (1990s–).
 
 **Satellite maps against the monitors, before any correction** (station-years with a satellite year, almost all 2024; medians, µg/m³):
 
 | | PM2.5 n | monitors | satellite | ratio | R² | NO₂ n | monitors | satellite | ratio | R² |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Japan | 534 | 8.4 | 11.9 | 1.42 | 0.24 | 702 | 13.4 | 12.2 | 0.91 | 0.49 |
+| Japan | 921 | 8.4 | 12.0 | 1.44 | 0.24 | 1,218 | 13.1 | 11.7 | 0.89 | 0.49 |
 | South Korea | 554 | 14.2 | 19.5 | 1.37 | 0.35 | 556 | 20.8 | 16.2 | 0.78 | 0.56 |
 | Taiwan | 209 | 15.2 | 16.8 | 1.11 | 0.67 | 213 | 19.5 | 14.3 | 0.73 | 0.59 |
 | Hong Kong | 48 | 17.3 | 16.5 | 0.96 | 0.47 | 49 | 40.6 | 20.8 | 0.51 | 0.02 |
 | Mongolia | 14 | 60.4 | 65.7 | 1.09 | 0.09 | 7 | 37.3 | 21.9 | 0.59 | 0.24 |
-| All | 1,359 | 12.0 | 15.5 | 1.29 | 0.75 | 1,527 | 17.1 | 14.0 | 0.82 | 0.47 |
+| All | 1,746 | 10.0 | 13.2 | 1.32 | 0.76 | 2,043 | 16.1 | 13.3 | 0.83 | 0.49 |
 
 The satellite PM2.5 reads about 40 % high in Japan and Korea, and the 0.1° NO₂ cells read low against city monitors, most of all in Hong Kong, where many sites are at the roadside (OpenAQ doesn't give the site type, so roadside and background are mixed here). Both are what the station correction (stage 2, same method as Europe and North America) is for; the 100 m NO₂ layer later handles the street-level contrast.
 
