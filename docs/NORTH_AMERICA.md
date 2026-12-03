@@ -200,3 +200,12 @@ SO₂ is mapped from monitors only (no satellite base), and the map is shown up 
 ## Street-level NO₂ at 100 m (2 Dec 2026)
 
 The 80 cities get the same 100 m NO₂ layer as Europe, for every year 2005–2025 (METHODS.md section 5 has the method and both regions' cross-validation). Differences from Europe: the 1 km input is ACAG SatNO2 itself (annual means of the monthly 0.01° files already used for the 10 km map, `tools/build/lur_sat_na.py`), because North America has no 1 km map of its own; the model is trained on North American monitors only (AQS, NAPS, SINAICA and Mexico City's network: 3,430 station-years at 329 stations inside the windows, 2005–2024). Held out by whole city, it explains 75% of the variation between stations (traffic sites 59%), with no drift across the period. Eight cities have no monitor inside their window (Mexican cities mostly) and rely on the model alone. Zoomed in, the 100 m windows fade into the 10 km map over their outer 4 km. City pages now open their map on the 100 m layer of the latest year, 20 km across.
+
+
+## Mexico before 2016: SINAICA's own archive (3 Dec 2026)
+OpenAQ's SINAICA feed starts in 2016, so long Mexican records were Mexico City's RAMA only. `tools/build/fetch_sinaica.py`
+(workflow `monitor-archives.yml`, 4 shards) asks SINAICA (sinaica.inecc.gob.mx) for validated hourly data (unvalidated only
+where a two-year window has none) for its 200 stations (`data/mx/stations_sinaica.csv`, from the rsinaica package, MIT),
+PM2.5, PM10, NO₂ and SO₂, 1997–2016, and saves yearly means with hour coverage to `monitor-data:mx/`. Guadalajara has
+records from at least 2006, Mexico City's suburbs from 2007, Monterrey from about 2012. Next: merge into the North America
+station files and give the Mexico diesel card a comparison area (cities without 15 ppm diesel in 2009).

@@ -51,3 +51,17 @@ The satellite PM2.5 reads about 40 % high in Japan and Korea, and the 0.1° NO�
 2. Station correction and held-out errors (Japan, Korea, Taiwan, Hong Kong first; China from the research archives if the terms allow).
 3. The page: region settings, borders (Natural Earth 1:50m), ~80 largest metro areas, policy markers (China's 2013 Action Plan and 2018 Blue Sky plan, Japan's 2001 NOx-PM law, Korea's 2019 fine-dust act), health toll (World Bank death rates, GHSL population), emissions (CEDS), fires, photos, forecast.
 4. Street-level 100 m NO₂ around the largest cities.
+
+## National archives (started 3 Dec 2026)
+Workflow `monitor-archives.yml` saves yearly means per station to the `monitor-data` branch:
+- **China**, `cn/quotsoft_<year>.csv`, 2014-05-13 onwards: the national network's hourly data as copied each day from the
+  China National Environmental Monitoring Centre's real-time platform by quotsoft.net (`tools/build/fetch_quotsoft.py`).
+  Stations are codes (1001A…); coordinates from copies of the national station table in `data/cn/` (see its README).
+  2019: about 1,440 stations per pollutant with ≥ 75 % of hours. Before 2014 the University of Leeds archive (CC BY) is
+  the remaining option. OpenAQ's China feed duplicates this network for recent years and is not needed.
+- **Japan**, `jp/nies_yearly.csv`, fiscal years (April–March) 1990–2024: NIES annual values per station for SO₂, NO₂,
+  SPM and PM2.5, with station type (1 background, 2 roadside) (`tools/build/fetch_nies.py`; tenbou.nies.go.jp/download/,
+  reachable from the workspace too). About 2,000 stations a year. SPM (≤ ~7 µm) is not PM10 and is kept separately.
+- **Taiwan**: MOENV open data (Open Government Data License, version 1) needs a free API key, registered by the site
+  owner on data.moenv.gov.tw and stored as the GitHub secret `MOENV_API_KEY`; the workflow step is added once it exists.
+- **South Korea**: AirKorea's validated yearly data, next.
