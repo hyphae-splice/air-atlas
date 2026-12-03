@@ -120,14 +120,14 @@ Still to do for the page:
 | Health toll, Canada | Statistics Canada tables 13-10-0709 (deaths by province), 17-10-0153 (population change by census division) | Statistics Canada Open Licence. |
 | Health toll, Mexico | INEGI registered deaths 1990–2024 by state and municipality (microdata and open data) | INEGI open terms. |
 | Satellite photos | Google Earth Timelapse annual mosaics 1984–2022 on Earth Engine, global, CC BY 4.0 (same as Europe); Sentinel-2 for 2023– and city windows | Same scripts as Europe with a North America box. |
-| Today tab | Open-Meteo air quality API: CAMS global forecast, 0.4°, 5 days, free, CC BY 4.0 (same as Europe, coarser); current readings from the AirNow API (free key, data marked preliminary; credit the agencies) | Canada's AQHI feed from the MSC Datamart is an option. |
+| Forecast tab | CAMS global forecast, 0.4°, hourly, from the Atmosphere Data Store (Open-Meteo as the fallback); current readings from AirNow's public file products (no key; data marked preliminary; credit the agencies) | Canada's AQHI feed from the MSC Datamart is an option. |
 | Wildfires | NASA FIRMS VIIRS active fires and MODIS MCD64A1 burned area (both global; same scripts as Europe) | |
 | Emissions | CEDS v_2025_03_18 by country and sector, 1750–2023, CC BY 4.0 (covers US, CA, MX) | Same chart as Europe. |
 
 ## Stage 3: the page
 - Region settings: projection (Albers equal-area), borders, the largest ~80 metro areas, the satellite photo windows.
 - Health toll: county death rates (CDC WONDER), Statistics Canada and INEGI for Mexico, GHSL population.
-- Today tab: CAMS global forecast via Open-Meteo, EPA AirNow for current station readings (free key).
+- Forecast tab: CAMS global forecast (Atmosphere Data Store), EPA AirNow file products for current monitor readings.
 - Satellite photos: Timelapse covers the region; Sentinel-2 windows for the metro areas as for Europe.
 
 ## Health toll (`tools/build/na_health.py`)
@@ -146,9 +146,9 @@ INECC's SINAICA network and AirNow sites in Mexico via OpenAQ, yearly means 2016
 
 Region-wide photo per year 1984–2022 (Google Earth Timelapse, ~3 km), 10° tiles at ~1 km for 2022 (AVIF, in the repo), and 30 m windows around the 80 metros on R2 (`north-america/tlw/<year>/<k>.avif`, made by running the photos-ee workflow with region `north-america`). 2023–2025 show the 2022 region-wide photo: a continental Sentinel-2 median doesn't blend with Timelapse at that scale.
 
-## Forecast (`tools/refresh_live_na.py`, daily)
+## Forecast (`tools/forecast_cams.py north-america`, twice a day; 3 Dec 2026)
 
-CAMS global forecast via Open-Meteo on a 1° land grid (2,208 points), yesterday to +3 days, shown as the US AQI (EPA categories) instead of the European index.
+The CAMS global atmospheric composition forecast from the Copernicus Atmosphere Data Store at 0.4°, hourly, yesterday to +3 days, shown as the US AQI (EPA, PM2.5 breakpoints of 2024) computed from the concentrations; gases are converted from mass mixing ratios on the lowest model level with the air density. Official monitors of the last 24 hours come from AirNow's public hourly observation files (`tools/live_stations_na.py`, about 1,700 monitors in the US, Canada and Mexico; preliminary data, credited to the agencies). Details and the check against the monitors: METHODS.md section 23. Until 3 Dec 2026: CAMS via Open-Meteo on a 1° grid (`tools/refresh_live_na.py`, now the fallback) and no monitors.
 
 ## Sea in 1990–1997 (`sea_mask.py`, run by `na_export.py`)
 

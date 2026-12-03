@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 site/*/live/h_*.png
+site/europe/d3
+site/north-america/d3

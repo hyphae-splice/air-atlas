@@ -4,8 +4,8 @@
 
 - `site/` is the whole website: static files, no server code. `site/europe/index.html` is the master page; `tools/make_region.py` builds `site/north-america/index.html` from it with the settings in `tools/regions/north_america.py`.
 - `tools/make_cities.py` writes the plain city pages, the CSV downloads and the sitemap entries; `tools/csp.py` writes the content security policy into `site/_headers`. Both run at every deploy.
-- `.github/workflows/daily.yml` refreshes the forecasts, the last 24 h of official station data and the active fires every morning (and on every push to `main`), rebuilds the region and city pages, then deploys to GitHub Pages and to the Cloudflare Worker `europe-air-map`.
+- `.github/workflows/daily.yml` refreshes the forecasts (`tools/forecast_cams.py`, CAMS from the Atmosphere Data Store, hourly; needs the `ADS_KEY` secret), the last 24 h of official station data (EEA; AirNow for North America) and the active fires at 05:17 and 09:17 UTC (and on every push to `main`, reusing the site's data when it is recent), rebuilds the region and city pages, then deploys to GitHub Pages and to the Cloudflare Worker `europe-air-map`.
 - `.github/workflows/monthly.yml` checks for newer source data and opens an issue if it finds any. `cams.yml`, `cams-global.yml` and `photos-ee.yml` are one-off data jobs run by hand.
 - `tools/build/` holds the one-off scripts that built the historical layers (they need Earth Engine and data-store credentials, which are never stored here).
 - Tests: `tests/` (Playwright; run against a local server on port 8770, see each file's docstring).
-- The 100 m street-level NO₂ layer: `tools/build/lur_*.py`, described in `docs/METHODS.md` section 5.
+- The 100 m street-level NO₂ layer: `tools/build/lur_*.py`, described in `docs/METHODS.md` sections 5 and 24. Its atlases live on R2 (`img.airatlas.cc/<region>/d3/<version>/`): `lur_pack.py <region> site --r2 <version>` writes them to `/home/claude/dl/<region>/d3/<version>/`, `stage_r2.sh` uploads them through the `r2-release` workflow.

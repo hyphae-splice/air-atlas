@@ -79,7 +79,7 @@ Same data and block cross-validation, single correction, best settings of each m
 
 The three are within about 2% of each other. The kernel method is never the worst and is the most robust, so it is kept.
 
-## 5. Street-level NO₂ (100 m, 2005–2025, 124 windows in Europe and 80 in North America)
+## 5. Street-level NO₂ (100 m, 2005–2025, 284 windows in Europe and 190 in North America)
 
 A 28 km square (±0.125° of latitude) around each window gets NO₂ at 100 m for every year from 2005 to 2025. Europe: the 88 city-page cities plus 36 more large cities without a city page (`data/lur_extra_europe.json`: cities of at least 345,000 people more than 24 km from an existing window, and in Türkiye and European Russia only cities of at least 1.2 million). North America: the 80 city-page cities. Window list: `tools/build/lur_windows.py`.
 
@@ -462,6 +462,17 @@ The square root was tried first, but it shrinks London's street contrast to ±12
 **North American monitors.** `tools/live_stations_na.py`: the last 24 hourly observation files (HourlyAQObs) from AirNow's public file products, about 1,700 active monitors in the US, Canada and Mexico with at least 12 hours. Per monitor: 24-hour means in µg/m³ (NO₂ ×1.88, O₃ ×1.96 from ppb), and the US AQI for the period on EPA's averaging (PM 24-hour mean, highest 8-hour ozone, highest hour of NO₂). AirNow data are preliminary and belong to the agencies that run the monitors; the page says so and credits them (AirNow Data Exchange Guidelines).
 
 **Page.** The timeline shows every hour as a bar (city average); a bar picks that hour (`~h=<UTC hour>` in the address), a day's name or Escape the whole day, and ▶ plays the hours (about 4 a second). Hours are labelled in the visitor's own time. The side panel has an hourly chart for the chosen city with a dashed "now" line. The Index / NO₂ switch sits under the big label (`~no2`). Monitors and sensors show on yesterday and today; in the NO₂ view only monitors with NO₂, coloured by it.
+
+## 24. More 100 m windows: suburbs and nearby towns (3 Dec 2026)
+
+The 100 m NO₂ layer covered 124 windows in Europe and 80 in North America, each a 28 km square around a city. 160 windows were added in Europe and 110 in North America (now 284 and 190), placed where the most people live outside the existing ones (`tools/build/lur_expand.py`, list in `data/lur_more_<region>.json`):
+
+- On the 0.01° GHSL population grid (GHS-POP 2020), the 28 km window that covers the most people not yet covered is added, again and again. "Covered" means inside a window's fully weighted interior; the page fades each window into the coarser map over its outer 4 km, so a new window beside a city overlaps it by at least that strip. The first picks are the suburbs of the largest cities (Istanbul, Moscow, London, Paris, Mexico City, New York, Los Angeles), then satellite towns and free-standing towns. The last window added still covers about 390,000 people in Europe and 470,000 in North America (where the 1 km input allows), so there is room for more.
+- Europe: only the Europe page's countries, and only where the site's 1 km NO₂ field (the model's input) exists. North America: the US, Canada and Mexico.
+- Inputs as for the other windows (`lur_wc.py`, `lur_roads.py`, `lur_ghsl.py` and `lur_landuse.py` for Europe, `lur_sat_na.py` for North America; `lur_water.py`), and the same fitted models: training is unchanged, the new windows are only predicted.
+- One difference: each 100 m cell is predicted from the 20 m sample at its centre instead of the mean of four samples (`'more': True` in the window list), which makes prediction four times faster (about 25 s a window for all 21 years instead of 80 s). Cells along roads come out slightly sharper; the overall level is the same.
+- On the page, overlapping windows are blended by how far inside each one a point is (each window's weight rises from 0 at its edge to 1 at 4 km in), so there are no seams where windows meet.
+- The atlases (284 + 190 windows × 21 years, about 9 windows per PNG) are served from the image domain instead of the repository: `img.airatlas.cc/<region>/d3/v20261203/<year>/no2_<a>.png` (meta.json `d3.r2`). The folder name changes with every new set, so a cached atlas from an older layout is never mixed in. Locally the page reads `site/<region>/d3/`, a link to the staging folder (ignored by git).
 
 ## 20. City pages, translations, photos (1 Dec 2026)
 - **City pages** show the street-level NO₂ estimate (section 5: 100 m, 28 km square; until 2 Dec 2026 a still picture of 2024 over the city's 2022 satellite photo window, now the interactive map), right under the headline figures, with the page's NO₂ colours, a 5 km scale bar and the model's typical error (`tools/street_maps.py` → `site/<region>/sm/<slug>.webp`, about 50 kB each; Europe's 88 cities, the only ones with street-level data). The PM2.5 map snapshot and the country's emissions mix added on 1 Dec were removed the same day.
