@@ -6,7 +6,7 @@ The maps, grids, figures and tables this project produces (everything under `sit
 and `docs/validation.json`) are licensed under the
 [Creative Commons Attribution 4.0 International licence (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 
-Credit: "Air Atlas (airatlas.cc), CC BY 4.0", with a link to the site or this repository.
+Credit: "Air Atlas (airatlas.cc), CC BY 4.0", with a link to the site or this rpository.
 
 These outputs are built from third-party data that keep their own licences, and reusers must also credit them.
 The full list is in the page footer and in `docs/METHODS.md` (Data sources). In short:
