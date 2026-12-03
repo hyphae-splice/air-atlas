@@ -27,7 +27,7 @@ S = [
     "Change in the city average index since 1990", "People living where the index is Good (50 or less)",
     "Land rated Good (index 50 or less)",
     # detail labels
-    "1 km detail", "5 km detail", "10 km detail", "100 m street-level estimate",
+    "1 km", "5 km", "10 km", "100 m street level",
     # emissions
     "NOₓ", "ammonia (NH₃)", "soot (black carbon)", "Ammonia (NH₃)", "Soot (black carbon)", "Emissions by sector",
     "What the country emits",
@@ -106,7 +106,6 @@ P = [
     (r"^WHO (\d+)$", "WHO {1}"),
     (r"^WHO air quality guideline \(2021\): (.+)\. The level the WHO recommends staying below; long-term exposure above it is linked to harm to health\.$", "WHO air quality guideline (2021): {1}. The level the WHO recommends staying below; long-term exposure above it is linked to harm to health."),
     (r"^WHO interim target (\d): (.+)\.$", "WHO interim target {1}: {2}."),
-    (r"^(.+) · zoom in for detail$", "{t1} · zoom in for detail"),
     (r"^Forecast grid ~(\d+) km$", "Forecast grid ~{1} km"),
     (r"^(\d{4}): (.+) µg/m³ · (.+)× the WHO guideline\. (\d{4})–(\d{4}): (.+)%$", "{1}: {2} µg/m³ · {3}× the WHO guideline. {4}–{5}: {6}%"),
     (r"^(\d{4}): (.+) µg/m³ · within the WHO guideline \((\d+)\)\. (\d{4})–(\d{4}): (.+)%$", "{1}: {2} µg/m³ · within the WHO guideline ({3}). {4}–{5}: {6}%"),
@@ -206,6 +205,7 @@ C = {
     'est_north_america': 'Dashed lines and * in the table: years reconstructed before satellite data (PM2.5 from Meng et al. 2019; NO₂ from the 2005 satellite pattern and monitor trends).',
     'est_north_america_all': 'Dashed lines and * in the table: years reconstructed before satellite data (PM2.5 from Meng et al. 2019; NO₂ from the 2005 satellite pattern and monitor trends) (every year for {l_all}).',
     'local_1km': 'This page and the map show {t_city} at 1–10 km, the same way for every city.',
+    'nomon': "Values are for the area around the city centre, from the same maps as the main page. No monitor within 100 km reports data we can use, so here they are satellite and model estimates without a local correction, and less certain than for cities with monitors nearby.",
 }
 
 # ---------- whole paragraphs (data-i18n), keyed region.block ----------

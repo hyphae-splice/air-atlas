@@ -38,10 +38,10 @@
 "Change in the city average index since 1990": "Veränderung des Städtemittels seit 1990",
 "People living where the index is Good (50 or less)": "Menschen in Gebieten mit „Gut“ (Index 50 oder weniger)",
 "Land rated Good (index 50 or less)": "Fläche mit „Gut“ (Index 50 oder weniger)",
-"1 km detail": "1-km-Auflösung",
-"5 km detail": "5-km-Auflösung",
-"10 km detail": "10-km-Auflösung",
-"100 m street-level estimate": "100-m-Schätzung auf Straßenebene",
+"1 km": "1 km",
+"5 km": "5 km",
+"10 km": "10 km",
+"100 m street level": "100 m, Straßenebene",
 "NOₓ": "NOₓ",
 "ammonia (NH₃)": "Ammoniak (NH₃)",
 "soot (black carbon)": "Ruß (Black Carbon)",
@@ -228,7 +228,6 @@
 "Worst city: {1} ({t2})": "Schlechteste Stadt: {1} ({t2})",
 "WHO air quality guideline (2021): {1}. The level the WHO recommends staying below; long-term exposure above it is linked to harm to health.": "WHO-Richtwert für Luftqualität (2021): {1}. Die WHO empfiehlt, darunter zu bleiben; längere Belastung darüber ist mit Gesundheitsschäden verbunden.",
 "WHO interim target {1}: {2}.": "WHO-Zwischenziel {1}: {2}.",
-"{t1} · zoom in for detail": "{t1} · für mehr Details hineinzoomen",
 "Forecast grid ~{1} km": "Prognoseraster ~{1} km",
 "{1}: {2} µg/m³ · {3}× the WHO guideline. {4}–{5}: {6}%": "{1}: {2} µg/m³ · {3}-facher WHO-Richtwert. {4}–{5}: {6} %",
 "{1}: {2} µg/m³ · within the WHO guideline ({3}). {4}–{5}: {6}%": "{1}: {2} µg/m³ · innerhalb des WHO-Richtwerts ({3}). {4}–{5}: {6} %",
@@ -328,7 +327,8 @@
 "est_europe_all": "Gestrichelte Linien und * in der Tabelle: Jahre, geschätzt aus einem Chemie-Transportmodell und Messstationen: vor den Satellitendaten und das letzte Jahr für PM2.5 und NO₂ (das Satellitenmuster von 2024 fortgeschrieben) (jedes Jahr für {l_all}).",
 "est_north_america": "Gestrichelte Linien und * in der Tabelle: Jahre vor den Satellitendaten, rekonstruiert (PM2.5 nach Meng et al. 2019; NO₂ aus dem Satellitenmuster von 2005 und den Trends der Messstationen).",
 "est_north_america_all": "Gestrichelte Linien und * in der Tabelle: Jahre vor den Satellitendaten, rekonstruiert (PM2.5 nach Meng et al. 2019; NO₂ aus dem Satellitenmuster von 2005 und den Trends der Messstationen) (jedes Jahr für {l_all}).",
-"local_1km": "Diese Seite und die Karte zeigen {t_city} mit 1–10 km Auflösung, so wie jede Stadt."
+"local_1km": "Diese Seite und die Karte zeigen {t_city} mit 1–10 km Auflösung, so wie jede Stadt.",
+"nomon": "Die Werte gelten für die Umgebung des Stadtzentrums und stammen aus denselben Karten wie die Hauptseite. Im Umkreis von 100 km meldet keine Messstation Daten, die wir nutzen können; hier sind es daher Satelliten- und Modellschätzungen ohne lokale Korrektur, unsicherer als für Städte mit Stationen in der Nähe."
 },
 "h": {
 "europe.title": "Europas Luft seit 1990 · Air Atlas",

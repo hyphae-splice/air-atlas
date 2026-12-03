@@ -332,7 +332,7 @@ def build(region):
 <p class="lead">{' '.join(txt)}</p>
 <div class="stats">{''.join(f'<div class="stat"><b>{a}</b><span>{esc(b)}</span></div>' for a, b in stats)}</div>
 {street_html(base, s, cname, meta, i, rg, last)}<h2>Every pollutant since {years[0]}</h2><div class="grid">{''.join(cards)}</div>
-<p class="note">{' '.join(notes)} <span>Values are for the area around the city centre, from the same station-corrected maps as the main page.</span> <span>Green dashed line: WHO 2021 guideline.</span>{" <span>Grey dotted line: US national standard (annual).</span>" if R["std"] else ""}</p>
+<p class="note">{' '.join(notes)} {T('nomon', 'Values are for the area around the city centre, from the same maps as the main page. No monitor within 100 km reports data we can use, so here they are satellite and model estimates without a local correction, and less certain than for cities with monitors nearby.') if nomon(base, c) else '<span>Values are for the area around the city centre, from the same station-corrected maps as the main page.</span>'} <span>Green dashed line: WHO 2021 guideline.</span>{" <span>Grey dotted line: US national standard (annual).</span>" if R["std"] else ""}</p>
 {local_html(base, s, cname, has100(meta, i))}<div class="btns"><a class="btn" href="../../data/cities/{s}.csv" download>Download CSV</a></div><details><summary>Show all {len(years)} years</summary><div class="tw"><table class="sortable"><caption class="vh">Every year. Select a column heading to sort.</caption><thead><tr><th scope="col" data-type="num" aria-sort="descending">Year</th>{th}</tr></thead><tbody>{''.join(trs)}</tbody></table></div></details>
 <p class="note">µg/m³. <span>Ozone is the summer peak-season mean of the daily 8-hour maximum.</span> <span>Life expectancy lost: 0.098 years per µg/m³ of PM2.5 above 5 (Air Quality Life Index, Ebenstein et al. 2017).</span></p><script src="../sort.js" defer></script>"""
         desc = f'Air pollution in {cname}, {country}, every year {years[0]}–{last}: PM2.5, NO₂, PM10, ozone and SO₂ against WHO guidelines, life expectancy lost, free CSV.'
@@ -408,6 +408,20 @@ NO2_STOPS = [(0, '#1f7a55'), (10, '#5dbb6c'), (20, '#f6b93b'), (30, '#ec6b33'), 
 def map_frame(href, title):
     """the region map embedded in the page (?embed), framed on the city"""
     return f'<iframe class="xpf" src="{href.replace("#", "?embed#", 1)}" title="{esc(title)}" loading="lazy" allow="fullscreen"></iframe>'
+
+
+_ST = {}
+def nomon(base, c, r=100):
+    """no NO2 and no PM2.5 monitor (any year) within r km: the city's values carry no local station correction"""
+    if base not in _ST:
+        pts = []
+        for k in ('no2', 'pm'):
+            f = os.path.join(base, 'st', f'{k}.json')
+            if os.path.exists(f):
+                st = json.load(open(f)); used = {i for L in st['v'].values() for i, v in L}; pts += [st['s'][i][:2] for i in used]
+        _ST[base] = pts
+    kx = 111 * math.cos(math.radians(c['lat']))
+    return not any(math.hypot((la - c['lat']) * 111, (lo - c['lon']) * kx) < r for la, lo in _ST[base])
 
 
 def has100(meta, i):

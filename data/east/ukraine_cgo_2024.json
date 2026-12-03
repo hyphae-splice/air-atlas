@@ -1,0 +1,15 @@
+{
+ "source": "Borys Sreznevsky Central Geophysical Observatory, \"Огляд стану забруднення навколишнього природного середовища в Україні за 2024 рік\", Table 1.2 (annual mean as a multiple of the daily MPC; NO2 daily MPC 0.04 mg/m³); manual network, 35 cities, 120 posts",
+ "no2_2024_x_mpc": {
+  "Kherson": 4.3,
+  "Kamianske": 2.9,
+  "Kyiv": 2.8,
+  "Zhytomyr": 2.5,
+  "Bila Tserkva": 2.5,
+  "Ukrainka": 2.2,
+  "Chernihiv": 2.1,
+  "Sumy": 2.1,
+  "Kramatorsk": 2.0,
+  "Brovary": 2.0
+ }
+}

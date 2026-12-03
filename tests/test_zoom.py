@@ -1,5 +1,4 @@
-"""Deepest zoom is about 5 m per screen pixel on laptop and phone; NO2 legend ticks are plain numbers with the WHO
-guideline marked; northern cities get basemap tiles and labels.   python3 tests/test_zoom.py [base]"""
+"""Deepest zoom is about 5 m per screen pixel on laptop and phone; NO2 legend ticks are plain numbers; northern cities get basemap tiles and labels.   python3 tests/test_zoom.py [base]"""
 import asyncio, math, sys, re, collections
 from playwright.async_api import async_playwright
 B = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8770'
@@ -13,7 +12,7 @@ async def main():
                 pg = await b.new_page(viewport={'width': w, 'height': 800})
                 await pg.goto(f'{B}/{reg}/?debug#no2-2024'); await pg.wait_for_timeout(2500)
                 lg = await pg.evaluate("[...document.querySelectorAll('em')].map(e=>e.textContent).filter(t=>/\\d/.test(t)).slice(0,4)")
-                chk(lg == (['WHO 10', '20', '30', '40'] if w > 600 else ['10', '20', '30', '40']), f'{reg} {w}px: legend ticks', lg)
+                chk(lg == ['10', '20', '30', '40'], f'{reg} {w}px: legend ticks are plain numbers', lg)
                 for _ in range(16): await pg.click('#zin'); await pg.wait_for_timeout(100)
                 await pg.wait_for_timeout(600); mpp = 111320 * math.cos(math.radians(lat)) / await pg.evaluate('__dbg.ppd()')
                 chk(mpp < 7, f'{reg} {w}px: deepest zoom {mpp:.1f} m per pixel', mpp); await pg.close()
