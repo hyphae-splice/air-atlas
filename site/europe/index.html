@@ -360,7 +360,7 @@ const IND={
  pm10:{name:'PM10',long:'PM10 annual mean',unit:'µg/m³',who:[{v:15,l:'AQG 15'},{v:20,l:'IT‑4 20'},{v:30,l:'IT‑3 30'},{v:50,l:'IT‑2 50'},{v:70,l:'IT‑1 70'}],stops:[[0,0],[15,1],[20,2],[30,3],[50,4],[70,5],[100,6],[150,7]],max:100},
  o3:{name:'Ozone',long:'Ozone, summer peak season',unit:'µg/m³',who:[{v:60,l:'AQG 60'},{v:70,l:'IT‑2 70'},{v:100,l:'IT‑1 100'}],stops:[[30,0],[60,1],[70,3],[100,5],[130,6],[160,7]],max:150,min:30},
  so2:{name:'SO₂',long:'SO₂ annual mean',unit:'µg/m³',who:[],marks:[{v:20,l:'EU ecosystem limit 20'}],stops:[[0,0],[3,1],[8,2],[14,3],[20,4],[35,5],[60,6],[100,7]],max:60},
- live:{name:'Today & forecast',long:'European Air Quality Index, worst hour of the day',unit:'',who:[{v:20,l:'20'},{v:40,l:'40'},{v:60,l:'60'},{v:80,l:'80'},{v:100,l:'100'}],stops:[[0,1],[20,1],[40,2],[60,3],[80,4],[100,5],[130,6]],max:120,live:true}
+ live:{name:'Forecast',long:'European Air Quality Index, worst hour of the day',unit:'',who:[{v:20,l:'20'},{v:40,l:'40'},{v:60,l:'60'},{v:80,l:'80'},{v:100,l:'100'}],stops:[[0,1],[20,1],[40,2],[60,3],[80,4],[100,5],[130,6]],max:120,live:true}
 };
 const ORDER=['pm','no2','pm10','o3','so2','live'];
 const SRCL={sat:'Satellite-based estimate',emep:'Model estimate (EMEP, calibrated)'};const srcLabel=(t,y)=>!RG.src&&y>2024&&(ind==='pm'||ind==='no2')?'Model + 2024 satellite pattern, station-corrected':SRCL[t];
@@ -383,8 +383,6 @@ function qval(k,q){if(k==='live')return (q-1)*LQ;const [lo,hi]=M.qr[k];return lo
 function buildLut(k){const a=new Uint8ClampedArray(256*4),P=IND[k],mn=P.min||0;for(let q=1;q<256;q++){const v=qval(k,q),c=d3.rgb(colorFor(k,v));a[q*4]=c.r;a[q*4+1]=c.g;a[q*4+2]=c.b;const t=Math.max(0,Math.min(1,(v-mn)/(P.max-mn)));a[q*4+3]=Math.round(80+175*Math.sqrt(t))}lut[k]=a}
 const aqCat=v=>v==null?'':AQC[Math.min(5,Math.max(0,Math.ceil(v/50)-1))];
 const eaCat=v=>{if(v==null)return '';let i=0;while(i<5&&v>LCUT[i])i++;return LCAT[i]};
-/* tick labels: the WHO guideline reads "WHO 10", interim targets just their number (their names are in the hover text and "Using the map") */
-function tickL(t,P){if(P.aqi||!P.who.includes(t))return t.l;return t.v===Math.min(...P.who.map(w=>w.v))?`WHO ${t.v}`:String(t.v)}
 /* hover text for the WHO lines on the timeline */
 function whoDesc(t,P){const [code]=t.l.split(' '),u=P.unit?' '+P.unit:'',n=code.replace('IT‑','');
  return code==='AQG'?`WHO air quality guideline (2021): ${t.v}${u}. The level the WHO recommends staying below; long-term exposure above it is linked to harm to health.`
@@ -393,7 +391,10 @@ function bandName(k,v){if(k==='aqi')return aqCat(v);if(k==='live')return eaCat(v
 function txtOn(c){const r=d3.rgb(c),f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4},L=.2126*f(r.r)+.7152*f(r.g)+.0722*f(r.b);return (L+.05)/.0556>1.05/(L+.05)?'#111':'#fff'}
 function fmt(v,k){if(v==null||!isFinite(v))return '–';if(k==='aqi')return v>=299.5?'300+':Math.round(v);if(k==='live')return Math.round(v);return Math.abs(v)>=10?Math.round(v):v.toFixed(1)}
 const framesOf=k=>k==='live'?[0,1,2,3,4]:M.years;
-function frameLabel(k,f,short){if(k!=='live')return String(f);const d=new Date(LIVE.days[f]+'T12:00:00Z');if(f===1)return 'Today';if(f===0)return short?'Yest.':'Yesterday';return d.toLocaleDateString(LOC,{weekday:short?'short':'long',timeZone:'UTC'})}
+/* forecast days are labelled against the visitor's own date (the file is fetched once a day, so its second day is not always today) */
+function localISO(){const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
+function liveToday(){if(!LIVE)return 1;const D=LIVE.days,t=localISO(),i=D.indexOf(t);return i>=0?i:t>D[D.length-1]?D.length-1:t<D[0]?0:1}
+function frameLabel(k,f,short){if(k!=='live')return String(f);const d=new Date(LIVE.days[f]+'T12:00:00Z'),off=Math.round((d-new Date(localISO()+'T12:00:00Z'))/864e5);if(off===0)return 'Today';if(off===-1)return short?'Yest.':'Yesterday';return d.toLocaleDateString(LOC,{weekday:short?'short':'long',timeZone:'UTC'})}
 function sensorEAQI(p){const B=[0,10,20,25,50,75,800],I=[0,20,40,60,80,100,500];for(let i=1;i<B.length;i++)if(p<=B[i])return I[i-1]+(p-B[i-1])/(B[i]-B[i-1])*(I[i]-I[i-1]);return 500}
 
 /* ---------- data loading ---------- */
@@ -762,7 +763,7 @@ function cityChart(){const c=sel;if(!c)return;emChart();healthAll();const P=IND[
  $('cityfig').hidden=false;$('days').hidden=true;const Wd=s.clientWidth,Hd=s.clientHeight;if(!Wd)return;const fs=M.years,vals=fs.map(y=>cityVal(c,ind,y)),vv=vals.filter(v=>v!=null),mx=Math.max(d3.max(vv)||1,P.who.length?Math.min(...P.who.map(t=>t.v))*1.6:0)*1.1;
  const Lp=7*Math.max(...d3.scaleLinear().domain([0,mx]).ticks(4).map(t=>String(t).length))+6,R=0,T=8,B=22,xS=d3.scaleLinear().domain([fs[0],fs[fs.length-1]]).range([Lp,Wd-R]),yS=d3.scaleLinear().domain([0,mx]).range([Hd-B,T]);let h='';const th=[0,...P.who.map(t=>t.v).sort((a,b)=>a-b),mx];
  if(P.who.length)for(let i=0;i<th.length-1;i++){const a=th[i],b=Math.min(th[i+1],mx);if(a>=mx)break;h+=`<rect x="${Lp}" width="${Wd-Lp-R}" y="${yS(b)}" height="${yS(a)-yS(b)}" fill="${colorFor(ind,(a+b)/2)}" opacity=".16"/>`}
- {let lastY=1e9;for(const t of [...P.who.concat(P.marks||[])].sort((a,b)=>a.v-b.v))if(t.v<mx){const yy=yS(t.v);h+=`<line x1="${Lp}" x2="${Wd-R}" y1="${yy}" y2="${yy}" stroke="var(--rule)"/>`;if(!P.aqi&&lastY-yy>=12){h+=`<text x="${Wd-R-8}" y="${yy-3}" font-size="11" text-anchor="end" fill="var(--mute)">${esc(tickL(t,P))}</text>`;lastY=yy}}}  /* skip labels that would overlap */
+ {let lastY=1e9;for(const t of [...P.who.concat(P.marks||[])].sort((a,b)=>a.v-b.v))if(t.v<mx){const yy=yS(t.v);h+=`<line x1="${Lp}" x2="${Wd-R}" y1="${yy}" y2="${yy}" stroke="var(--rule)"/>`;if(!P.aqi&&lastY-yy>=12){h+=`<text x="${Wd-R-8}" y="${yy-3}" font-size="11" text-anchor="end" fill="var(--mute)">${esc(!P.aqi&&P.who.includes(t)?String(t.v):t.l)}</text>`;lastY=yy}}}  /* skip labels that would overlap */
  yS.ticks(4).forEach(t=>{h+=`<text x="0" y="${yS(t)+4}" font-size="11" fill="var(--mute)">${t}</text>`});
  const isM=i=>ind==='aqi'?EST.has(M.lsrc.pm[i]):EST.has(M.lsrc[ind][i]),ln=d3.line().defined(d=>d[1]!=null).x(d=>xS(d[0])).y(d=>yS(d[1]));
  h+=`<path d="${ln(fs.map((y,i)=>[y,(isM(i)||(i>0&&isM(i-1))||(i<fs.length-1&&isM(i+1)))?vals[i]:null]))||''}" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="3 3"/><path d="${ln(fs.map((y,i)=>[y,!isM(i)?vals[i]:null]))||''}" fill="none" stroke="var(--ink)" stroke-width="2.2"/>`;
@@ -823,14 +824,14 @@ function openStation(i){const k=ind,s=ST[k];if(!s||!s.s[i])return;PSEL=null;cons
  <p class="psrc">Data: ${esc(SRCN[q[2]]||q[2])} · ${q[0].toFixed(3)}, ${q[1].toFixed(3)}</p>`;
  c.setAttribute('aria-label','Station history');c.hidden=false;c.querySelector('button[data-d="x"]').focus({preventScroll:true})}
 /* ---------- state, links, copy ---------- */
-let hashLock=false;function writeHash(){const f=ind==='live'?LIVEF[frame]:frame,h=`${ind}-${f}-${sel?slug(sel.n):''}`.replace(/-$/,'')+(FIRE?'~fire':'')+(CMP!=null&&ind!=='live'?'~cmp='+CMP:'');if(location.hash.slice(1)!==h){hashLock=true;location.replace('#'+h);setTimeout(()=>hashLock=false,0)}}
+let hashLock=false;function writeHash(){const f=ind==='live'?LIVEF[Math.max(0,Math.min(LIVEF.length-1,frame-liveToday()+1))]:frame,h=`${ind}-${f}-${sel?slug(sel.n):''}`.replace(/-$/,'')+(FIRE?'~fire':'')+(CMP!=null&&ind!=='live'?'~cmp='+CMP:'');if(location.hash.slice(1)!==h){hashLock=true;location.replace('#'+h);setTimeout(()=>hashLock=false,0)}}
 function readHash(){const [h,...fl]=location.hash.slice(1).toLowerCase().replace(/^aqi(?=-|$)/,'pm').split('~');HASHFLAGS=fl;if(!h)return null;const [k,f,...rest]=h.split('-');if(!IND[k])return null;const c=rest.length?M.cities.find(x=>slug(x.n)===rest.join('')):null;
- let fr=k==='live'?Math.max(0,LIVEF.indexOf(f)):parseInt(f,10);if(k!=='live'&&!M.years.includes(fr))fr=2024;return {k,f:k==='live'&&fr<0?1:fr,c}}
+ let fr=k==='live'?'off:'+(LIVEF.indexOf(f)<0?0:LIVEF.indexOf(f)-1):parseInt(f,10);if(k!=='live'&&!M.years.includes(fr))fr=2024;return {k,f:fr,c}}
 function setFrame(f,keep){const fs=framesOf(ind);if(!fs.includes(f))f=fs[Math.max(0,Math.min(fs.length-1,f))]??fs[fs.length-1];if(!keep)tween=null;frame=f;draw();readouts();scale();cityChart();writeHash()}
 function syncHSp(k){if(document.querySelector(`#hsp button[data-s="${k}"]`))hSp=k}   /* health toll follows the top pollutant buttons */
 async function setInd(k,f){stop();if($('pcard').getAttribute('aria-label')==='Station history')closePol();ind=k;emSp=null;syncHSp(k);document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
  try{if(k==='live')await loadLive();else{await loadBase(k,f);loadStations(k)}}catch(e){showLoad('Could not load this layer: '+e.message);return}
- const fs=framesOf(k);frame=f!=null&&fs.includes(f)?f:(k==='live'?1:(fs.includes(frame)?frame:fs[fs.length-1]));legend();scaleNote();setFrame(frame)}
+ const fs=framesOf(k);frame=k==='live'&&typeof f==='string'&&f.startsWith('off:')?Math.max(0,Math.min(fs.length-1,liveToday()+parseInt(f.slice(4),10))):f!=null&&fs.includes(f)?f:(k==='live'?liveToday():(fs.includes(frame)?frame:fs[fs.length-1]));legend();scaleNote();setFrame(frame)}
 function play(){if(playing){stop();return}if(M.bsplit&&ind!=='live'&&M.years.some(y=>!(BASE[ind]&&BASE[ind][y]))){showLoad('Loading all years…');baseAll(ind).then(()=>{showLoad(null);play()}).catch(()=>showLoad(null));return}const fs=framesOf(ind);if(frame>=fs[fs.length-1])frame=fs[0];playing=true;$('play').innerHTML=ICS;$('play').setAttribute('aria-label','Pause');
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,dur=ind==='live'?1200:reduce?900:560;let a=frame,t0=0,last=0;
  const ready=y=>ind==='live'||BG!=='sat'||!!TL.img[tlMap(y)];
@@ -980,7 +981,7 @@ async function init(){
  sc.addEventListener('pointerup',e=>{if(e.pointerType==='touch'&&sc._tap&&!(sc._on&&sc._on())){stop();pick(e)}sc._tap=null;sc._on=null;sc.onpointermove=null});
  sc.addEventListener('pointercancel',()=>{sc._tap=null;sc._on=null;sc.onpointermove=null});
  const kd=e=>{const pk=e.target.closest&&e.target.closest('.pk');if(pk&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPol(POLS[+pk.dataset.p]);return}const fs=framesOf(ind),i=fs.indexOf(frame);if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();stop();setFrame(fs[Math.max(0,i-1)])}if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();stop();setFrame(fs[Math.min(fs.length-1,i+1)])}if(e.key==='Home'){stop();setFrame(fs[0])}if(e.key==='End'){stop();setFrame(fs[fs.length-1])}};sc.addEventListener('keydown',kd);$('yr').addEventListener('keydown',kd);
- window.addEventListener('hashchange',()=>{if(hashLock)return;const h=readHash();if(!h)return;if(h.c)sel=h.c;if(h.k!==ind)setInd(h.k,h.f);else setFrame(h.f)});
+ window.addEventListener('hashchange',()=>{if(hashLock)return;const h=readHash();if(!h)return;if(h.c)sel=h.c;if(h.k!==ind)setInd(h.k,h.f);else setFrame(typeof h.f==='string'&&h.f.startsWith('off:')?Math.max(0,Math.min(LIVE.days.length-1,liveToday()+parseInt(h.f.slice(4),10))):h.f)});
  const k0=hs?hs.k:'no2';   /* NO2 is the default layer (2 Dec 2026) */if(k0==='live')await loadLive();else await loadBase(k0,hs?hs.f:null);ind=k0;syncHSp(k0);ready=true;
  const ro=new ResizeObserver(()=>{resize();scale();cityChart();legend();if(typeof fsLabel==='function'&&document.querySelector('.main.fs'))fsLabel()});ro.observe(box);ro.observe($('scale'));ro.observe($('cityfig'));ro.observe($('emfig'));ro.observe($('hfig'));
  new MutationObserver(()=>draw()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>draw());

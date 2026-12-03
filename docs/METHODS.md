@@ -235,7 +235,7 @@ Source script: `tools/build/policies.py`. It embeds the result in `site/index.ht
 
 **The air quality index.** One number per place and year. It takes the year's average PM2.5, PM10 and NO₂, scores each against the WHO's 2021 guidelines, and shows the worst of the three. 50 or less means all three meet the WHO guideline. (The page showed a table of index bands, ratings and meanings, built from `AQC`/`AQM` in the page script.)
 
-**Today & forecast.** The daily worst hour on the European Air Quality Index, the scale the EEA uses for day-to-day air: yesterday, today and the next three days. It comes from the CAMS European forecast and is refreshed every morning. It's a different scale from the yearly index. Short spells matter for it, and in winter its PM2.5 limits are looser than the WHO yearly guideline. Squares on yesterday and today are official stations: their last 24 hours of measurements, scored on the same index. Small dots are citizen sensors (Sensor.Community) showing PM2.5. Cheap sensors read high in fog and humid weather.
+**Forecast.** The daily worst hour on the European Air Quality Index, the scale the EEA uses for day-to-day air: yesterday, today and the next three days. It comes from the CAMS European forecast and is refreshed every morning. It's a different scale from the yearly index. Short spells matter for it, and in winter its PM2.5 limits are looser than the WHO yearly guideline. Squares on yesterday and today are official stations: their last 24 hours of measurements, scored on the same index. Small dots are citizen sensors (Sensor.Community) showing PM2.5. Cheap sensors read high in fog and humid weather.
 
 **What you're looking at** (now shortened into "Reading the map"). Colours show pollution levels: green meets the WHO guideline, then yellow, orange, red and purple as pollution rises. Squares are measurements from official monitoring stations. Dots are 88 major cities. Zooming in sharpens the map from 20 km squares to 5 km (PM2.5, NO₂ and the index) or 10 km (PM10, ozone, SO₂). For 2024 it goes down to 1 km, and for NO₂ around the 88 cities down to 100 m, street by street. The background is a satellite photo of that year: Google Earth Timelapse up to 2022, then cloud-free Sentinel-2 summer composites, colour-matched to Timelapse, for 2023–25. It sharpens as you zoom: about 1 km across Europe, and about 30 m around the 88 cities (2022 photo).
 
@@ -259,7 +259,7 @@ Source script: `tools/build/policies.py`. It embeds the result in `site/index.ht
 
 **Stations:** European Environment Agency measurements, 1990–2025, OpenAQ reference monitors where the EEA files lack them (2023–25 for 18 EU/EEA countries; Kosovo, Bosnia and Herzegovina, Serbia and Türkiye before), the EMEP rural network, and UK DEFRA (AURN) sites, which the EEA set lacks after 2020. Stations that closed before 2015 are shown only where their location could be found (about half).
 
-**Today & forecast:** Copernicus Atmosphere Monitoring Service (CAMS) European forecast via Open-Meteo, and Sensor.Community citizen sensors. Updated daily.
+**Forecast:** Copernicus Atmosphere Monitoring Service (CAMS) European forecast via Open-Meteo, and Sensor.Community citizen sensors. Updated daily.
 
 **Street-level NO₂:** roads from OpenStreetMap (via Overture Maps), land cover from ESA WorldCover, trained on EEA stations 2021–2023.
 
@@ -408,6 +408,21 @@ East of Poland, Lithuania and Romania the station files hold no monitors, so the
 | SaveEcoBot (Ukraine's automatic state stations, Ecozagroza) | needs an API key; bulk collection only with permission | to do |
 
 **Decision.** The manual networks (photometric samples a few times a day, the Soviet-era method) read 3–7 times our map and 2–4 times what automatic monitors read in comparable EU cities, beyond any plausible map error, so their levels cannot be mixed with the automatic EEA/AQS data that drive the correction. The automatic data available cover too little of a year (Moscow) or a single station-year (Chișinău). Nothing was added to the maps. Instead the city pages of the six cities with no NO₂ or PM2.5 monitor within 100 km (Kyiv, Kharkiv, Odesa, Minsk, Moscow, St Petersburg) now say that their values are satellite and model estimates without a local correction. Next: Belstat's table (to be downloaded by hand), and SaveEcoBot or the Ukrainian ministry for automatic stations, which would be tested the same way (held-out cities) before use.
+
+## 22. Forecast view: review and notes for later (3 Dec 2026)
+
+The tab was renamed from "Today & forecast" to "Forecast", so it doesn't read as live measurement. Day labels now follow the visitor's own date ("Today" is their today, even before the morning refresh), and a shared link to a forecast day keeps its offset from today rather than a fixed position.
+
+How it works now: one daily grid per day (yesterday plus four days) from the CAMS forecast via Open-Meteo, about 80 km in Europe and 110 km in North America, refreshed once a day at 05:17 UTC. Europe adds the EEA's last 24 hours of station readings and Sensor.Community PM2.5 sensors; North America has no live readings. Zooming in does not add detail.
+
+For comparison, Google's Air Quality API gives hourly values on a 500 m grid with a 96-hour forecast, and IQAir combines government stations with its own sensors and gives a 7-day forecast. Our view is coarser but open about its source.
+
+Notes for later, when there is more data or time:
+1. Europe: switch to the CAMS European forecast at 0.1° (about 10 km), an ensemble of 11 models, hourly for 4 days, from the Atmosphere Data Store (the ADS key is already a GitHub secret). North America: the CAMS global forecast at 0.4°.
+2. NO₂ at 100 m: scale the forecast by the 2025 street-level pattern divided by its neighbourhood mean, so streets show up while the area mean still matches the forecast. Needs a check against station readings before it's shown.
+3. Hourly frames instead of one value per day, and a second refresh in the afternoon.
+4. North America live readings (AirNow needs a key and agreement; OpenAQ has a free key).
+5. Score each day's forecast against the next day's station readings and publish the hit rate.
 
 ## 20. City pages, translations, photos (1 Dec 2026)
 - **City pages** show the street-level NO₂ estimate (section 5: 100 m, 28 km square; until 2 Dec 2026 a still picture of 2024 over the city's 2022 satellite photo window, now the interactive map), right under the headline figures, with the page's NO₂ colours, a 5 km scale bar and the model's typical error (`tools/street_maps.py` → `site/<region>/sm/<slug>.webp`, about 50 kB each; Europe's 88 cities, the only ones with street-level data). The PM2.5 map snapshot and the country's emissions mix added on 1 Dec were removed the same day.

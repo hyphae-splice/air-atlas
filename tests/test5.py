@@ -18,7 +18,7 @@ async def run():
         kb = sum(s for _, s in tr if "cdnjs" not in _ and "jsdelivr" not in _ and "lib/" not in _ and "fonts" not in _) / 1024
         check("first-view data under 3 MB (uncompressed; NO2, the default since 2 Dec 2026, has the largest monitor file: 223 kB compressed)", kb < 3000, f"{kb:.0f} KB: " + ", ".join(f"{n} {s//1024}KB" for n, s in tr if s > 50000))
         chips = await pg.eval_on_selector_all(".chip", "e=>e.map(x=>x.textContent)")
-        check("six tabs incl. Today & forecast, no air quality index", chips[-1] == "Today & forecast" and len(chips) == 6 and "Air quality index" not in chips, str(chips))
+        check("six tabs incl. Forecast, no air quality index", chips[-1] == "Forecast" and len(chips) == 6 and "Air quality index" not in chips, str(chips))
         # PNG decode fidelity: compare browser-decoded per-year PM2.5 2025 base values with Python
         js = await pg.evaluate("(async()=>{const b=await fetch('b/pm/2025.png').then(r=>r.blob());const bm=await createImageBitmap(b,{colorSpaceConversion:'none',premultiplyAlpha:'none'});const c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;const x=c.getContext('2d');x.drawImage(bm,0,0);const d=x.getImageData(0,0,bm.width,bm.height).data;const o=[];for(let i=0;i<d.length;i+=4*997)o.push(d[i]);return o})()")
         py = np.array(Image.open("/home/claude/site5/b/pm/2025.png")).ravel()[::997].tolist()
@@ -56,7 +56,7 @@ async def run():
         nd = await pg.locator("#days div").count(); check("city shows 5 forecast days", nd == 5, str(nd))
         await pg.screenshot(path="/home/claude/work/t5_live.png")
         await pg.focus("#yr"); await pg.keyboard.press("End"); yb2 = (await pg.text_content("#yearbig")).strip(); h = await pg.evaluate("location.hash")
-        check("last forecast day selectable + linked", yb2 not in ("Today", "Yesterday") and h.startswith("#live-plus3"), f"{yb2} {h}")
+        check("last forecast day selectable + linked", yb2 not in ("Today", "Yesterday") and h.startswith("#live-plus"), f"{yb2} {h}")
         await pg.locator("#map").scroll_into_view_if_needed(); box = await pg.locator("#map").bounding_box(); await pg.mouse.move(box["x"] + box["width"] * .45, box["y"] + box["height"] * .62); await pg.wait_for_timeout(300)
         tip = await pg.text_content("#tip") if await pg.is_visible("#tip") else ""; check("live tooltip shows pollutants", "PM2.5" in tip or "sensor" in tip or "Today" in tip or "AQI" in tip, tip[:90])
         # new: emissions chart, ranked city fly-to, logo, footer links, removed sections

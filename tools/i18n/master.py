@@ -62,6 +62,7 @@ S = [
     "Values are for the area around the city centre, from the same station-corrected maps as the main page.",
     "Green dashed line: WHO 2021 guideline.", "Grey dotted line: US national standard (annual).",
     "Ozone is the summer peak-season mean of the daily 8-hour maximum.",
+    "Forecast",
     "Life expectancy lost: 0.098 years per µg/m³ of PM2.5 above 5 (Air Quality Life Index, Ebenstein et al. 2017).",
     "For measured detail on individual streets, see the city's own official map:",
     "µg/m³. WHO 2021 guidelines: PM2.5 5, NO₂ 10. The CSV has every year and pollutant, how each value was made, and the health estimates. Column names are in the first row; empty cells mean no value.",
@@ -158,7 +159,7 @@ P = [
     (r"^· (.+)$", "· {t1}"),
     (r"^(.+): worst hour (\d+) \((.+)\)\. Daily average PM2\.5 (.+), NO₂ (.+), PM10 (.+) µg/m³; peak ozone (.+) µg/m³\.$", "{t1}: worst hour {2} ({t3}). Daily average PM2.5 {4}, NO₂ {5}, PM10 {6} µg/m³; peak ozone {7} µg/m³."),
     (r"^(Today|Yesterday): (\d+)$", "{t1}: {2}"),
-    (r"^(Ozone|Today & forecast) (.+):$", "{t1} {t2}:"),
+    (r"^(Ozone|Forecast) (.+):$", "{t1} {t2}:"),
     (r"^(.+), µg/m³$", "{t1}, µg/m³"),
     # city pages
     (r"^PM2\.5 in (\d{4}), µg/m³ \(WHO: 5\)$", "PM2.5 in {1}, µg/m³ (WHO: 5)"),
