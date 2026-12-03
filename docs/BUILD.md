@@ -9,3 +9,6 @@
 - `tools/build/` holds the one-off scripts that built the historical layers (they need Earth Engine and data-store credentials, which are never stored here).
 - Tests: `tests/` (Playwright; run against a local server on port 8770, see each file's docstring).
 - The 100 m street-level NO₂ layer: `tools/build/lur_*.py`, described in `docs/METHODS.md` sections 5 and 24. Its atlases live on R2 (`img.airatlas.cc/<region>/d3/<version>/`): `lur_pack.py <region> site --r2 <version>` writes them to `/home/claude/dl/<region>/d3/<version>/`, `stage_r2.sh` uploads them through the `r2-release` workflow.
+
+## Image host cache
+`img.airatlas.cc` is cached at Cloudflare's edge for 30 days (cache rule on the zone). After replacing files under the same path on R2, purge those URLs (Cloudflare API `POST /zones/<zone>/purge_cache` with `files`), or the old copies can be served for up to 30 days. New paths (a new `d3/<version>/` or a new year) need nothing.
