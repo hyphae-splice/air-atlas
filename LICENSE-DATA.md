@@ -8,7 +8,7 @@ and `docs/validation.json`) are licensed under the
 
 Credit: "Air Atlas (airatlas.cc), CC BY 4.0", with a link to the site or this repository.
 
-These outputs are built from third-party data that keep their own licences, and reusers must also credit them.
+These outputs are built from third-party data that keep their own licences, and re users must also credit them.
 The full list is in the page footer and in `docs/METHODS.md` (Data sources). In short:
 EEA (CC BY 4.0); MET Norway EMEP MSC-W (CC BY 4.0); ACAG, Washington University in St. Louis (SatPM2.5 CC BY 4.0);
 Copernicus CAMS and Sentinel (Copernicus licence; neither the European Commission nor ECMWF is responsible for any use
