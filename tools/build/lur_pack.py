@@ -3,17 +3,29 @@ For each year: <site>/<region>/d3/<year>/no2_<a>.png, 9 windows per atlas (3 x 3
 layout every year. Cells that are mostly open water (lur_water.py) are left empty (0), so the coarser map shows
 there. meta.json gets d3 = {ind, years, cities: {key: placement}, cv, n}: key is the city index for
 city-page cities and 'x<i>' for the extra windows. Europe's meta is also written to the working copy (site5).
-    python3 tools/build/lur_pack.py <region> [site]"""
+    python3 tools/build/lur_pack.py <region> [site] [--r2 VERSION]
+With --r2 the atlases are also copied to /home/claude/dl/<region>/d3/<VERSION>/ for stage_r2.sh, and meta.json's d3.r2
+says the page should load them from the image domain (img.airatlas.cc/<region>/d3/<VERSION>/<year>/no2_<a>.png).
+The folder name changes with every new set, so a cached atlas from an older layout is never mixed in. The copy in
+site/<region>/d3 is then only for local testing (git ignores it; the page uses it on localhost)."""
 import json, math, os, shutil, sys, numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lur_windows import windows, DIRS, REPO
-REG = sys.argv[1]; SITE = sys.argv[2] if len(sys.argv) > 2 else os.path.join(REPO, 'site')
+A_ = [a for a in sys.argv[1:] if not a.startswith('--')]; R2V = sys.argv[sys.argv.index('--r2') + 1] if '--r2' in sys.argv else None
+if R2V: A_.remove(R2V)
+REG = A_[0]; SITE = A_[1] if len(A_) > 1 else os.path.join(REPO, 'site')
 D = DIRS[REG]; W = windows(REG); PER = 9
 ids = [i for i in range(len(W)) if os.path.exists(f'{D}/y/g{i}.json')]
 G = {i: json.load(open(f'{D}/y/g{i}.json')) for i in ids}
 years = sorted(int(y) for y in os.listdir(f'{D}/y') if y.isdigit() and all(os.path.exists(f'{D}/y/{y}/{i}.npy') for i in ids))
-out = os.path.join(SITE, REG, 'd3'); shutil.rmtree(out, ignore_errors=True); os.makedirs(out)
+out = os.path.join(SITE, REG, 'd3')
+if R2V:   # write straight into the R2 staging folder; site/<region>/d3 becomes a link to it for local testing
+    st = f'/home/claude/dl/{REG}/d3/{R2V}'; shutil.rmtree(st, ignore_errors=True); os.makedirs(st)
+    if os.path.islink(out): os.remove(out)
+    else: shutil.rmtree(out, ignore_errors=True)
+    os.symlink(st, out); out = st
+else: shutil.rmtree(out, ignore_errors=True); os.makedirs(out)
 WATER = {i: np.load(f'{D}/water_{i}.npy') > 50 for i in ids if os.path.exists(f'{D}/water_{i}.npy')}   # lur_water.py
 cities = {}; size = 0
 groups = [ids[a * PER:(a + 1) * PER] for a in range(math.ceil(len(ids) / PER))]
@@ -36,7 +48,10 @@ for y in years:
 cv = json.load(open(f'{D}/cv.json'))
 metas = [os.path.join(SITE, REG, 'meta.json')] + (['/home/claude/site5/meta.json'] if REG == 'europe' else [])
 for p in metas:
-    m = json.load(open(p)); m['d3'] = dict(ind='no2', years=years, cities=cities, cv=cv, n=len(ids)); json.dump(m, open(p, 'w'), separators=(',', ':'))
+    m = json.load(open(p)); m['d3'] = dict(ind='no2', years=years, cities=cities, cv=cv, n=len(ids))
+    if R2V: m['d3']['r2'] = f'{REG}/d3/{R2V}/'
+    json.dump(m, open(p, 'w'), separators=(',', ':'))
+if R2V: print('staged for R2 in', out)
 if REG == 'europe':   # the working copy reads the same atlases
     l = '/home/claude/site5/d3'
     if os.path.islink(l) or os.path.exists(l): (os.remove if os.path.islink(l) else shutil.rmtree)(l)

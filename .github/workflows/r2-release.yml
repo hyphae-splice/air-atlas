@@ -1,4 +1,4 @@
-name: Upload a photo batch from a staging branch to R2 (run by hand)
+name: Upload a photo or map-atlas batch from a staging branch to R2 (run by hand)
 
 # Photo batches made outside GitHub (Earth Engine exports) are pushed to a temporary orphan branch.
 # This copies every image on it to the R2 bucket, keeping the paths as keys (e.g. tlh/2025/0_11.avif),
@@ -33,7 +33,7 @@ jobs:
       - name: List images
         run: |
           cd batch
-          find . -type f -name '*.avif' -not -path './.git/*' | sed 's|^\./||' > /tmp/files.txt
+          find . -type f \( -name '*.avif' -o -name '*.webp' -o -name '*.png' \) -not -path './.git/*' | sed 's|^\./||' > /tmp/files.txt
           echo "$(wc -l < /tmp/files.txt) images"
       - name: Upload
         env:
@@ -45,8 +45,9 @@ jobs:
           cd batch
           put() {
             f="$1"
+            case "$f" in *.png) ct=image/png;; *.webp) ct=image/webp;; *) ct=image/avif;; esac
             for t in 1 2 3 4; do
-              if wrangler r2 object put "$BUCKET/$f" --file "$f" --remote --ct image/avif --cc "public, max-age=604800" > /dev/null 2>/tmp/err.$$; then return 0; fi
+              if wrangler r2 object put "$BUCKET/$f" --file "$f" --remote --ct "$ct" --cc "public, max-age=604800" > /dev/null 2>/tmp/err.$$; then return 0; fi
               sleep $((t * 5))
             done
             echo "FAILED $f: $(tail -2 /tmp/err.$$)"; return 1

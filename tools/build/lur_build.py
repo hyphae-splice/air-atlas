@@ -212,13 +212,16 @@ def predict():
         if i % n != k or os.path.exists(f'{D}/y/g{i}.json') or not os.path.exists(f'{D}/wc_{i}.npz'): continue
         F, lat, lon = city_features(i); hx = HALF / math.cos(math.radians(c['lat']))
         ri = np.where(abs(lat - c['lat']) < HALF)[0]; ci = np.where(abs(lon - c['lon']) < hx)[0]
-        ri = ri[:len(ri) // 5 * 5]; ci = ci[:len(ci) // 5 * 5]; rs = np.sort(np.r_[ri[1::5], ri[3::5]]); cs = np.sort(np.r_[ci[1::5], ci[3::5]]); RR, CC = np.meshgrid(rs, cs, indexing='ij')
+        ri = ri[:len(ri) // 5 * 5]; ci = ci[:len(ci) // 5 * 5]
+        one = bool(c.get('more'))   # windows added 3 Dec 2026: the centre 20 m sample of each 100 m cell (4x faster), not the mean of 4
+        rs, cs = (ri[2::5], ci[2::5]) if one else (np.sort(np.r_[ri[1::5], ri[3::5]]), np.sort(np.r_[ci[1::5], ci[3::5]])); RR, CC = np.meshgrid(rs, cs, indexing='ij')
         X0 = stack(F, (RR.ravel(), CC.ravel())); del F; la, lo_ = lat[RR.ravel()], lon[CC.ravel()]; means = {}
         for y in PRED_YEARS:
             X = add_sat(X0, y, la, lo_, i)
             if EXTRA: X = np.column_stack([X, ghsl_year(i, y, la, lo_)])
             X = np.column_stack([X, np.full(len(X), min(y, max(TRAIN_YEARS)) - Y0), la, lo_])
-            p = np.exp(m.predict(X)).reshape(RR.shape).astype(np.float32).reshape(len(ri) // 5, 2, len(ci) // 5, 2).mean((1, 3))   # 100 m cells
+            p = np.exp(m.predict(X)).reshape(RR.shape).astype(np.float32)
+            if not one: p = p.reshape(len(ri) // 5, 2, len(ci) // 5, 2).mean((1, 3))   # 100 m cells
             os.makedirs(f'{D}/y/{y}', exist_ok=True); np.save(f'{D}/y/{y}/{i}.npy', q(p)); means[y] = round(float(p.mean()), 1)
         g = dict(lat0=float(lat[ri[0]] + (lat[0] - lat[1]) / 2), lon0=float(lon[ci[0]] - (lon[1] - lon[0]) / 2), dlat=float((lat[0] - lat[1]) * 5), dlon=float((lon[1] - lon[0]) * 5), shape=p.shape, mean=means)
         json.dump(g, open(f'{D}/y/g{i}.json', 'w'))

@@ -34,6 +34,8 @@ S = [
     # health
     "PM2.5 above 5 µg/m³", "NO₂ above 10 µg/m³", "early deaths per 100,000 people", "Loading the health estimates…",
     # map, tooltips, cards
+    # forecast view, 3 Dec 2026
+    "Today", "Yesterday", "Yest.", "Index", "US AQI", "Whole day ✕", "Show the whole day", "Forecast shown on the map", "Hourly forecast", "mean", "EEA scale, hourly", "US EPA scale, hourly", "European Air Quality Index", "US Air Quality Index (EPA)", "NO₂ forecast, daily mean, µg/m³", "NO₂ forecast, hourly, µg/m³", "Street level: forecast × the 2025 street pattern", "Within the WHO daily guideline (25)", "Below the WHO 1-hour guideline (200)", "Above the WHO 1-hour guideline (200)", "Day", "Hour", "CAMS European forecast", "CAMS global forecast", "air quality index",
     "Loading forecast…", "Loading fires…", "Burned-area records start in 2001", "Measured",
     "Click for its full record", "Tap for its full record", "average over the last 24 hours",
     "No monitors that year: satellite or model estimate only",
@@ -161,6 +163,24 @@ P = [
     (r"^(Today|Yesterday): (\d+)$", "{t1}: {2}"),
     (r"^(Ozone|Forecast) (.+):$", "{t1} {t2}:"),
     (r"^(.+), µg/m³$", "{t1}, µg/m³"),
+    (r"^(Today|Yesterday) (\d{1,2}:\d{2})$", "{t1} {2}"),
+    (r"^Cities ranked, (today|yesterday)$", "Cities ranked, {t1}"),
+    (r"^Cities ranked, (today|yesterday) (\d{1,2}:\d{2})$", "Cities ranked, {t1} {2}"),
+    (r"^Cities ranked by NO₂, (today|yesterday)$", "Cities ranked by NO₂, {t1}"),
+    (r"^Cities ranked by NO₂, (today|yesterday) (\d{1,2}:\d{2})$", "Cities ranked by NO₂, {t1} {2}"),
+    (r"^Cities ranked by NO₂, (.+)$", "Cities ranked by NO₂, {1}"),
+    (r"^Cities ranked, (.+)$", "Cities ranked, {1}"),
+    (r"^: index (.+) \((.+)\)\. PM2\.5 (.+), NO₂ (.+), PM10 (.+), ozone (.+) µg/m³\.$", ": index {1} ({t2}). PM2.5 {3}, NO₂ {4}, PM10 {5}, ozone {6} µg/m³."),
+    (r"^: index (.+) \((.+)\)$", ": index {1} ({t2})"),
+    (r"^Daily average PM2\.5 (.+) · NO₂ (.+) · PM10 (.+) µg/m³$", "Daily average PM2.5 {1} · NO₂ {2} · PM10 {3} µg/m³"),
+    (r"^(\d+(?:\.\d)?)× the WHO daily guideline \(25\)$", "{1}× the WHO daily guideline (25)"),
+    (r"^Official monitor: (.+) \(AQI (\d+)\)$", "Official monitor: {t1} (AQI {2})"),
+    (r"^Official monitor: (.+)$", "Official monitor: {t1}"),
+    (r"^24-hour average to (.+) UTC · preliminary \(AirNow\)$", "24-hour average to {1} UTC · preliminary (AirNow)"),
+    (r"^Bars: average of (\d+) cities, hour by hour\. Click a bar for that hour, a day's name for the whole day; ▶ plays the hours\. Refreshed every morning\.$", "Bars: average of {1} cities, hour by hour. Click a bar for that hour, a day's name for the whole day; ▶ plays the hours. Refreshed every morning."),
+    (r"^(.+): (\d+)-city average, every hour for (\d+) days$", "{t1}: {2}-city average, every hour for {3} days"),
+    (r"^(.+): hourly (air quality index|NO₂) for (\d+) days$", "{1}: hourly {t2} for {3} days"),
+    (r"^(CAMS European forecast|CAMS global forecast) · updated (.+)$", "{t1} · updated {2}"),
     # city pages
     (r"^PM2\.5 in (\d{4}), µg/m³ \(WHO: 5\)$", "PM2.5 in {1}, µg/m³ (WHO: 5)"),
     (r"^NO₂ in (\d{4}), µg/m³ \(WHO: 10\)$", "NO₂ in {1}, µg/m³ (WHO: 10)"),

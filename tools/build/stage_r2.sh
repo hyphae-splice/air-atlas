@@ -5,7 +5,7 @@ set -euo pipefail
 name="photos-$1"; shift
 rm -rf /tmp/stage && mkdir /tmp/stage && cd /tmp/stage && git init -q -b "$name"
 for d in "$@"; do mkdir -p "$(dirname "$d")"; cp -r "/home/claude/dl/$d" "$(dirname "$d")/"; done
-echo "$(find . -name '*.avif' | wc -l) images"
+echo "$(find . -name '*.avif' -o -name '*.png' -o -name '*.webp' | wc -l) images"
 git add -A && git -c user.name=claude -c user.email=noreply@anthropic.com commit -q -m "Staging: $*
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

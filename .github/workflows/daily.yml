@@ -1,7 +1,8 @@
 name: Refresh forecast and deploy
 on:
   schedule:
-    - cron: "17 5 * * *"   # every day 05:17 UTC
+    - cron: "17 5 * * *"   # 05:17 UTC: stations and fires early; the forecast from the previous run if today's is not out yet
+    - cron: "17 9 * * *"   # 09:17 UTC: today's CAMS runs (on ADS, Europe's 0-48 h by 06:45 UTC and 49-96 h by 08:30 UTC)
   push:
     branches: [main]
     paths-ignore: ["docs/**", "tests/**", "README.md", ".github/workflows/site-checks.yml", "tools/checks_report.py", ".github/workflows/uptime.yml", "tools/uptime.py"]
@@ -14,22 +15,27 @@ concurrency: { group: pages, cancel-in-progress: false }
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 120   # the forecasts may wait out Open-Meteo's hourly limit
+    timeout-minutes: 120   # the Open-Meteo fallback may wait out its hourly limit
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install pandas pyarrow requests
+      - run: pip install pandas pyarrow requests cdsapi xarray netCDF4 pillow numpy
       - name: On pushes, reuse today's live data from the site (saves ~20 min)
         id: reuse
         if: github.event_name == 'push'
         run: python tools/reuse_live.py
-      - name: Forecast (CAMS via Open-Meteo)
+      - name: Forecast (CAMS European ensemble, 0.1 deg, hourly, from the Atmosphere Data Store; Open-Meteo if that fails)
         if: ${{ !contains(steps.reuse.outputs.reused, 'eu_forecast') }}
-        run: python tools/refresh_live_eu.py site/europe || echo "forecast refresh failed, keeping previous"
-      - name: Forecast for North America (CAMS global via Open-Meteo, US AQI)
+        env: { ADS_KEY: "${{ secrets.ADS_KEY }}" }
+        run: python tools/forecast_cams.py europe site/europe || python tools/refresh_live_eu.py site/europe || echo "forecast refresh failed, keeping previous"
+      - name: Forecast for North America (CAMS global, 0.4 deg, hourly, US AQI; Open-Meteo if that fails)
         if: ${{ !contains(steps.reuse.outputs.reused, 'na_forecast') }}
-        run: python tools/refresh_live_na.py site/north-america || echo "North America forecast refresh failed, keeping previous"
+        env: { ADS_KEY: "${{ secrets.ADS_KEY }}" }
+        run: python tools/forecast_cams.py north-america site/north-america || python tools/refresh_live_na.py site/north-america || echo "North America forecast refresh failed, keeping previous"
+      - name: Official monitors in North America, last 24 h (U.S. EPA AirNow file products)
+        if: ${{ !contains(steps.reuse.outputs.reused, 'na_stations') }}
+        run: python tools/live_stations_na.py site/north-america || echo "North America monitor refresh failed, keeping previous"
       - name: Official stations, last 24 h (EEA)
         if: ${{ !contains(steps.reuse.outputs.reused, 'eu_stations') }}
         run: python tools/live_stations.py site/europe tools/st_lookup.json || echo "station refresh failed, keeping previous"

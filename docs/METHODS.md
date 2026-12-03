@@ -417,12 +417,51 @@ How it works now: one daily grid per day (yesterday plus four days) from the CAM
 
 For comparison, Google's Air Quality API gives hourly values on a 500 m grid with a 96-hour forecast, and IQAir combines government stations with its own sensors and gives a 7-day forecast. Our view is coarser but open about its source.
 
-Notes for later, when there is more data or time:
-1. Europe: switch to the CAMS European forecast at 0.1° (about 10 km), an ensemble of 11 models, hourly for 4 days, from the Atmosphere Data Store (the ADS key is already a GitHub secret). North America: the CAMS global forecast at 0.4°.
-2. NO₂ at 100 m: scale the forecast by the 2025 street-level pattern divided by its neighbourhood mean, so streets show up while the area mean still matches the forecast. Needs a check against station readings before it's shown.
-3. Hourly frames instead of one value per day, and a second refresh in the afternoon.
-4. North America live readings (AirNow needs a key and agreement; OpenAQ has a free key).
-5. Score each day's forecast against the next day's station readings and publish the hit rate.
+Notes for later, when there is more data or time (items 1–4 done the same day, see §23):
+1. ~~Europe: switch to the CAMS European forecast at 0.1° (about 10 km), an ensemble of 11 models, hourly for 4 days, from the Atmosphere Data Store. North America: the CAMS global forecast at 0.4°.~~ Done.
+2. ~~NO₂ at 100 m: scale the forecast by the street-level pattern divided by its neighbourhood mean. Needs a check against station readings before it's shown.~~ Done, with the check.
+3. ~~Hourly frames instead of one value per day, and a second refresh.~~ Done (two refreshes, 05:17 and 09:17 UTC).
+4. ~~North America live readings.~~ Done, from AirNow's public file products (no key or sign-up).
+5. Score each day's forecast against the next day's station readings and publish the hit rate. Still to do; it would also tell whether the NO₂ street factor (0.87, fitted on one day) holds.
+6. North America's file starts on yesterday in UTC, which for a visitor in the Americas in the evening is their today, so they get no "yesterday". Fetching one more day back would fix it.
+7. PM2.5 in North America came out a little worse at 0.4° than Open-Meteo's 1° sampling in the one-day check (§23); a bias correction from yesterday's AirNow readings could help.
+
+## 23. Forecast, version 2: hourly CAMS fields, NO₂ at street level, North American monitors (3 Dec 2026)
+
+`tools/forecast_cams.py <region> <site folder>` (daily workflow, 05:17 and 09:17 UTC; the old Open-Meteo scripts stay as the fallback).
+
+**Sources.** Europe: the CAMS European air quality forecast, ensemble median of 11 models, 0.1° (about 10 km), hourly, 4 days from 00 UTC, from the Copernicus Atmosphere Data Store (on ADS, lead times 0–48 h by 06:45 UTC and 49–96 h by 08:30 UTC). Yesterday comes from the previous day's run. If today's run is not out (the 05:17 refresh), the previous run is used and the file reaches one day less far. North America: the CAMS global atmospheric composition forecast, 0.4°, hourly; PM2.5 and PM10 are surface fields, NO₂, O₃ and SO₂ are mass mixing ratios on the lowest model level (137), turned into µg/m³ with the air density from surface pressure and 2 m temperature (ρ = p / (287.05 T)). The newest of today's 00 UTC run, yesterday's 12 UTC run and yesterday's 00 UTC run that is published is used.
+
+**Index.** Europe: the European Air Quality Index on the same breakpoints the page already used for stations (PM2.5 and PM10 as 24-hour running means, NO₂, O₃ and SO₂ hourly), as the maximum of the sub-indices; 0–100 for Good to Very poor and above 100 for Extremely poor. North America: the US AQI (EPA), PM2.5 on the 2024 breakpoints, PM as 24-hour running means, ozone as 8-hour running means in ppb (÷1.96), NO₂ hourly in ppb (÷1.88). The daily value is the worst hour (index, ozone) or the daily mean (PM2.5, PM10, NO₂), as before.
+
+**Files.** `live.json` (days, grid, per-city hourly values for the 88 or 80 cities, Sensor.Community sensors for Europe), `live/d_<v>.png` (daily fields, one frame per day) and `live/h_<v>_<day>.png` (hourly fields of the index and NO₂, 24 frames a day). PNG pixels are 0 for no data and 1 + value × scale otherwise; for the index the scale is 1/LQ, so an hourly frame's bytes are the page's colour codes as they are. Land mask: 1:50m Natural Earth countries, a cell counts as land if any of 3 × 3 sample points is on land (`tools/regions/forecast_mask_<region>.json`). The page loads the daily index and NO₂ at once (about 450 kB for Europe), the other daily pollutants only when the tooltip needs them, and each day's hourly file (1–2 MB) only when an hour is chosen or played. `tools/reuse_live.py` copies the images along with `live.json`, so a deploy never pairs one day's file with another day's images.
+
+**Check against stations, 1–2 Dec 2026** (24 hours ending at each station's last hour; `work/val_fc.py`, `val_na.py`).
+
+| | stations | old: Open-Meteo, 0.75° / 1° | new: CAMS 0.1° / 0.4° |
+|---|---|---|---|
+| Europe NO₂, all | 1,359 | bias −9.1, RMSE 14.5, r 0.53 | bias −5.3, RMSE 11.9, r 0.62 |
+| Europe NO₂, traffic | 353 | −14.9, 19.0, 0.53 | −9.3, 15.1, 0.60 |
+| Europe PM2.5, all | 658 | −3.8, 14.2, 0.54 | −1.7, 14.2, 0.56 |
+| North America NO₂ (AirNow) | 423 | −8.3, 14.8, 0.57 | −3.0, 11.9, 0.67 |
+| North America PM2.5 (AirNow) | 1,282 | +0.0, 5.0, 0.45 | +1.4, 6.3, 0.42 |
+
+µg/m³. One day only; better everywhere except North American PM2.5.
+
+**NO₂ at street level.** In the Forecast tab's NO₂ view, at 100 m zoom inside the 100 m windows: forecast × (2025 yearly 100 m map ÷ its mean over one forecast cell) × 0.87. The ratio keeps the forecast's area mean; the factor 0.87 removes the overall bias. At the 291 EEA stations inside the windows (same day):
+
+| | RMSE all | r all | bias traffic | bias background |
+|---|---|---|---|---|
+| 10 km forecast alone | 13.5 | 0.56 | −4.6 | +1.2 |
+| × street pattern | 14.6 | 0.63 | +5.6 | +3.5 |
+| × street pattern^0.5 | 13.3 | 0.60 | −0.0 | +2.2 |
+| × street pattern × 0.87 (used) | 12.8 | 0.63 | +0.7 | −0.0 |
+
+The square root was tried first, but it shrinks London's street contrast to ±12%, which no colour scale shows. 0.87 is fitted on one day (in-sample, one parameter); the daily scoring in §22 item 5 would show whether it holds. The forecast's NO₂ colour scale (`no2f`) is steeper than the yearly one between 20 and 50 µg/m³, where city values sit, with ticks at 25 (WHO 24-hour guideline), 50 and 100; tooltips compare daily means with 25 and hours with the WHO 1-hour guideline of 200.
+
+**North American monitors.** `tools/live_stations_na.py`: the last 24 hourly observation files (HourlyAQObs) from AirNow's public file products, about 1,700 active monitors in the US, Canada and Mexico with at least 12 hours. Per monitor: 24-hour means in µg/m³ (NO₂ ×1.88, O₃ ×1.96 from ppb), and the US AQI for the period on EPA's averaging (PM 24-hour mean, highest 8-hour ozone, highest hour of NO₂). AirNow data are preliminary and belong to the agencies that run the monitors; the page says so and credits them (AirNow Data Exchange Guidelines).
+
+**Page.** The timeline shows every hour as a bar (city average); a bar picks that hour (`~h=<UTC hour>` in the address), a day's name or Escape the whole day, and ▶ plays the hours (about 4 a second). Hours are labelled in the visitor's own time. The side panel has an hourly chart for the chosen city with a dashed "now" line. The Index / NO₂ switch sits under the big label (`~no2`). Monitors and sensors show on yesterday and today; in the NO₂ view only monitors with NO₂, coloured by it.
 
 ## 20. City pages, translations, photos (1 Dec 2026)
 - **City pages** show the street-level NO₂ estimate (section 5: 100 m, 28 km square; until 2 Dec 2026 a still picture of 2024 over the city's 2022 satellite photo window, now the interactive map), right under the headline figures, with the page's NO₂ colours, a 5 km scale bar and the model's typical error (`tools/street_maps.py` → `site/<region>/sm/<slug>.webp`, about 50 kB each; Europe's 88 cities, the only ones with street-level data). The PM2.5 map snapshot and the country's emissions mix added on 1 Dec were removed the same day.
