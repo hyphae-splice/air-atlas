@@ -10,7 +10,7 @@ Same page code as Europe and North America, driven by a region settings file (`t
 | Item | Status |
 |---|---|
 | Satellite PM2.5 (ACAG V6.GL.03, 0.1°, annual 1998–2024), cropped from the global files (`tools/build/ea_pm25.py` → `dl/ea/pm25_sat.npz`) | done. Land mean 18.7 µg/m³ (1998), 25.0 (2008), 21.9 (2023). Beijing cell: 42 (1998), 90 (2013), 46 (2022). |
-| Satellite NO₂ (ACAG SatNO₂ V4.GL.01, monthly 0.01°, 2005–2024) | running: `.github/workflows/ea-no2.yml` reads the East Asia window from each 780 MB monthly file in five parallel jobs (`tools/build/ea_no2_extract.py`) and returns 0.1° monthly means and the 2024 annual mean at 1 km as artifacts. Too much transfer and disk for the workspace. |
+| Satellite NO₂ (ACAG SatNO₂ V4.GL.01, monthly 0.01°, 2005–2024) | done: `.github/workflows/ea-no2.yml` read the East Asia window from each 780 MB monthly file in five parallel jobs (`tools/build/ea_no2_extract.py`, about 45 minutes); `tools/build/ea_no2_annual.py` makes yearly means at 0.1° (ppb × 1.88 → µg/m³, `dl/ea/no2_sat.npz`) and keeps the 2024 mean at 1 km (`dl/ea/no2_1km_2024.npz`). 2005 → 2024 at the city cells: Beijing 60 → 35, Shanghai 58 → 37, Tokyo 58 → 30, Seoul 57 → 38, Taipei 42 → 20, Ulaanbaatar 19 → 21 µg/m³. |
 | Monitors | sources below; next. |
 | CAMS global forecast | ready: `tools/forecast_cams.py` needs only an East Asia box (and the index choice, below). |
 
