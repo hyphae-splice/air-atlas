@@ -423,8 +423,8 @@ Notes for later, when there is more data or time (items 1–4 done the same day,
 3. ~~Hourly frames instead of one value per day, and a second refresh.~~ Done (two refreshes, 05:17 and 09:17 UTC).
 4. ~~North America live readings.~~ Done, from AirNow's public file products (no key or sign-up).
 5. Score each day's forecast against the next day's station readings and publish the hit rate. Still to do; it would also tell whether the NO₂ street factor (0.87, fitted on one day) holds.
-6. North America's file starts on yesterday in UTC, which for a visitor in the Americas in the evening is their today, so they get no "yesterday". Fetching one more day back would fix it.
-7. PM2.5 in North America came out a little worse at 0.4° than Open-Meteo's 1° sampling in the one-day check (§23); a bias correction from yesterday's AirNow readings could help.
+6. ~~North America's file starts on yesterday in UTC, which for a visitor in the Americas in the evening is their today.~~ Done 4 Dec: it now starts the day before (6 days).
+7. ~~PM2.5 in North America: a bias correction from the AirNow readings.~~ Done 4 Dec (§23).
 
 ## 23. Forecast, version 2: hourly CAMS fields, NO₂ at street level, North American monitors (3 Dec 2026)
 
@@ -461,6 +461,16 @@ The square root was tried first, but it shrinks London's street contrast to ±12
 
 **North American monitors.** `tools/live_stations_na.py`: the last 24 hourly observation files (HourlyAQObs) from AirNow's public file products, about 1,700 active monitors in the US, Canada and Mexico with at least 12 hours. Per monitor: 24-hour means in µg/m³ (NO₂ ×1.88, O₃ ×1.96 from ppb), and the US AQI for the period on EPA's averaging (PM 24-hour mean, highest 8-hour ozone, highest hour of NO₂). AirNow data are preliminary and belong to the agencies that run the monitors; the page says so and credits them (AirNow Data Exchange Guidelines).
 
+**North America, 4 Dec 2026.** The file now starts two days before today (both days from the 12 UTC run before them), so a visitor in the Americas in the evening, whose today is UTC's yesterday, still has a yesterday (6 days, 144 hours; the address word for the extra day is `before`). PM2.5 is corrected with the AirNow monitors (`live_stations_na.py` now runs first): per monitor r = ln((24-hour mean + 1) / (forecast over the same hours + 1)), capped at ±1.5, smoothed into a field with a Gaussian of 75 km and shrunk towards no change where monitors are few (C = Σwr / (Σw + 2)); every hour's PM2.5 becomes (pm + 1)·e^C − 1, and the US AQI is computed from that. Tested on 27 Nov – 3 Dec 2026 by correcting each day's runs with the previous day's monitors and comparing with what they then measured (`tools/build/pm_corr_check_na.py`, about 6,000 monitor-days):
+
+| lead | RMSE raw → corrected | bias raw → corrected |
+|---|---|---|
+| next day | 5.3 → 4.1 | +1.3 → +0.1 |
+| 2 days | 5.4 → 4.8 | +1.6 → +0.7 |
+| 3 days | 4.9 → 4.2 | +1.2 → +0.5 |
+
+µg/m³. Smoothing lengths of 150 and 300 km, a weaker shrink, and applying half the correction were all slightly worse. On 3 Dec the median monitor ratio was 0.91 (the forecast about 10% high). `live.json` records `pm_corr` (monitors used, median ratio).
+
 **Page.** The timeline shows every hour as a bar (city average); a bar picks that hour (`~h=<UTC hour>` in the address), a day's name or Escape the whole day, and ▶ plays the hours (about 4 a second). Hours are labelled in the visitor's own time. The side panel has an hourly chart for the chosen city with a dashed "now" line. The Index / NO₂ switch sits under the big label (`~no2`). Monitors and sensors show on yesterday and today; in the NO₂ view only monitors with NO₂, coloured by it.
 
 ## 24. More 100 m windows: suburbs and nearby towns (3 Dec 2026)
@@ -472,7 +482,8 @@ The 100 m NO₂ layer covered 124 windows in Europe and 80 in North America, eac
 - Inputs as for the other windows (`lur_wc.py`, `lur_roads.py`, `lur_ghsl.py` and `lur_landuse.py` for Europe, `lur_sat_na.py` for North America; `lur_water.py`), and the same fitted models: training is unchanged, the new windows are only predicted.
 - One difference: each 100 m cell is predicted from the 20 m sample at its centre instead of the mean of four samples (`'more': True` in the window list), which makes prediction four times faster (about 25 s a window for all 21 years instead of 80 s). Cells along roads come out slightly sharper; the overall level is the same.
 - On the page, overlapping windows are blended by how far inside each one a point is (each window's weight rises from 0 at its edge to 1 at 4 km in), so there are no seams where windows meet.
-- The atlases (284 + 190 windows × 21 years, about 9 windows per PNG) are served from the image domain instead of the repository: `img.airatlas.cc/<region>/d3/v20261203/<year>/no2_<a>.png` (meta.json `d3.r2`). The folder name changes with every new set, so a cached atlas from an older layout is never mixed in. Locally the page reads `site/<region>/d3/`, a link to the staging folder (ignored by git).
+- Faster loading (4 Dec 2026): one window per PNG (about 35 kB) instead of 9 grouped by number, so a city view loads only the windows on screen (London: about 10 files, 0.35 MB, instead of 10 atlases, 3 MB); the page starts loading the windows in view from zoom 5 (the layer shows from 10), nearest the centre first, and at street level also the years either side. Folder `v20261204`.
+- The atlases (284 + 190 windows × 21 years) are served from the image domain instead of the repository: `img.airatlas.cc/<region>/d3/v20261203/<year>/no2_<a>.png` (meta.json `d3.r2`). The folder name changes with every new set, so a cached atlas from an older layout is never mixed in. Locally the page reads `site/<region>/d3/`, a link to the staging folder (ignored by git).
 
 ## 20. City pages, translations, photos (1 Dec 2026)
 - **City pages** show the street-level NO₂ estimate (section 5: 100 m, 28 km square; until 2 Dec 2026 a still picture of 2024 over the city's 2022 satellite photo window, now the interactive map), right under the headline figures, with the page's NO₂ colours, a 5 km scale bar and the model's typical error (`tools/street_maps.py` → `site/<region>/sm/<slug>.webp`, about 50 kB each; Europe's 88 cities, the only ones with street-level data). The PM2.5 map snapshot and the country's emissions mix added on 1 Dec were removed the same day.

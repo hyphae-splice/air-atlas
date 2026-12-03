@@ -305,8 +305,9 @@ def build(region):
         if no2 is not None: stats.append((f'{num(no2)}', f'NO₂ in {last}, µg/m³ (WHO: 10)'))
         if first_pm is not None and pm is not None and first_pm < j_last:
             pc = round((pm / V['pm'][first_pm] - 1) * 100); stats.append((f'{"+" if pc > 0 else "−" if pc < 0 else ""}{abs(pc)}%', f'PM2.5 change since {years[first_pm]}'))
-        if le: stats.append((T('lev', le, le=le_arg(max(0, pm - 5) * LE_PER_UG)), 'life expectancy lost to PM2.5'))
-        elif pm is not None: stats.append(('0', 'life expectancy lost to PM2.5 (meets WHO)'))
+        first_no2 = next((j for j, v in enumerate(V['no2']) if v is not None), None)   # NO2, as on the map (4 Dec 2026; was life expectancy, still in the text)
+        if first_no2 is not None and no2 is not None and first_no2 < j_last:
+            nc = round((no2 / V['no2'][first_no2] - 1) * 100); stats.append((f'{"+" if nc > 0 else "−" if nc < 0 else ""}{abs(nc)}%', f'NO₂ change since {years[first_no2]}'))
         if hd and hd[0] > 0: stats.append((fmtk(hd[0]), f'early deaths a year within 15 km'))
         cards = []
         for k in keys:

@@ -1,6 +1,7 @@
 """Pack the yearly 100 m NO2 predictions (lur_build.py predict) into the page's atlases and meta.json.
-For each year: <site>/<region>/d3/<year>/no2_<a>.png, 9 windows per atlas (3 x 3), rows south -> north, the same
-layout every year. Cells that are mostly open water (lur_water.py) are left empty (0), so the coarser map shows
+For each year: <site>/<region>/d3/<year>/no2_<a>.png, rows south -> north, the same layout every year. Since 4 Dec 2026
+one window per file (about 35 kB): a city view needs only the windows on screen, about a tenth of the bytes of the
+earlier 3 x 3 atlases, whose windows were grouped by number, not by place. --per 9 packs the old way. Cells that are mostly open water (lur_water.py) are left empty (0), so the coarser map shows
 there. meta.json gets d3 = {ind, years, cities: {key: placement}, cv, n}: key is the city index for
 city-page cities and 'x<i>' for the extra windows. Europe's meta is also written to the working copy (site5).
     python3 tools/build/lur_pack.py <region> [site] [--r2 VERSION]
@@ -15,7 +16,8 @@ from lur_windows import windows, DIRS, REPO
 A_ = [a for a in sys.argv[1:] if not a.startswith('--')]; R2V = sys.argv[sys.argv.index('--r2') + 1] if '--r2' in sys.argv else None
 if R2V: A_.remove(R2V)
 REG = A_[0]; SITE = A_[1] if len(A_) > 1 else os.path.join(REPO, 'site')
-D = DIRS[REG]; W = windows(REG); PER = 9
+D = DIRS[REG]; W = windows(REG); PER = int(sys.argv[sys.argv.index('--per') + 1]) if '--per' in sys.argv else 1
+if '--per' in sys.argv: A_.remove(str(PER))
 ids = [i for i in range(len(W)) if os.path.exists(f'{D}/y/g{i}.json')]
 G = {i: json.load(open(f'{D}/y/g{i}.json')) for i in ids}
 years = sorted(int(y) for y in os.listdir(f'{D}/y') if y.isdigit() and all(os.path.exists(f'{D}/y/{y}/{i}.npy') for i in ids))
@@ -29,7 +31,7 @@ else: shutil.rmtree(out, ignore_errors=True); os.makedirs(out)
 WATER = {i: np.load(f'{D}/water_{i}.npy') > 50 for i in ids if os.path.exists(f'{D}/water_{i}.npy')}   # lur_water.py
 cities = {}; size = 0
 groups = [ids[a * PER:(a + 1) * PER] for a in range(math.ceil(len(ids) / PER))]
-th = max(G[i]['shape'][0] for i in ids); tw = max(G[i]['shape'][1] for i in ids)
+th = max(G[i]['shape'][0] for i in ids); tw = max(G[i]['shape'][1] for i in ids); C3 = 3 if PER > 1 else 1
 for a, grp in enumerate(groups):
     for k, i in enumerate(grp):
         g = G[i]; ny, nx = g['shape']; oy, ox = (k // 3) * th, (k % 3) * tw
@@ -39,7 +41,7 @@ for a, grp in enumerate(groups):
 for y in years:
     os.makedirs(f'{out}/{y}')
     for a, grp in enumerate(groups):
-        atlas = np.zeros((3 * th, 3 * tw), np.uint8)
+        atlas = np.zeros((3 * th, 3 * tw), np.uint8) if PER > 1 else np.zeros(tuple(G[grp[0]]['shape']), np.uint8)
         for k, i in enumerate(grp):
             x = np.load(f'{D}/y/{y}/{i}.npy')
             if i in WATER: x = np.where(WATER[i], 0, x)   # open water: left to the coarser map

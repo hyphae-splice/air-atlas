@@ -29,13 +29,13 @@ jobs:
         if: ${{ !contains(steps.reuse.outputs.reused, 'eu_forecast') }}
         env: { ADS_KEY: "${{ secrets.ADS_KEY }}" }
         run: python tools/forecast_cams.py europe site/europe || python tools/refresh_live_eu.py site/europe || echo "forecast refresh failed, keeping previous"
+      - name: Official monitors in North America, last 24 h (U.S. EPA AirNow file products; first, as the forecast corrects PM2.5 with them)
+        if: ${{ !contains(steps.reuse.outputs.reused, 'na_stations') }}
+        run: python tools/live_stations_na.py site/north-america || echo "North America monitor refresh failed, keeping previous"
       - name: Forecast for North America (CAMS global, 0.4 deg, hourly, US AQI; Open-Meteo if that fails)
         if: ${{ !contains(steps.reuse.outputs.reused, 'na_forecast') }}
         env: { ADS_KEY: "${{ secrets.ADS_KEY }}" }
         run: python tools/forecast_cams.py north-america site/north-america || python tools/refresh_live_na.py site/north-america || echo "North America forecast refresh failed, keeping previous"
-      - name: Official monitors in North America, last 24 h (U.S. EPA AirNow file products)
-        if: ${{ !contains(steps.reuse.outputs.reused, 'na_stations') }}
-        run: python tools/live_stations_na.py site/north-america || echo "North America monitor refresh failed, keeping previous"
       - name: Official stations, last 24 h (EEA)
         if: ${{ !contains(steps.reuse.outputs.reused, 'eu_stations') }}
         run: python tools/live_stations.py site/europe tools/st_lookup.json || echo "station refresh failed, keeping previous"
