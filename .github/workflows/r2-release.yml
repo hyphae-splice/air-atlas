@@ -54,7 +54,7 @@ jobs:
           }
           export -f put
           put "$(head -1 /tmp/files.txt)"
-          xargs -a /tmp/files.txt -P 16 -I{} bash -c 'put "$@"' _ {} | tee /tmp/failed.txt
+          xargs -a /tmp/files.txt -P 32 -I{} bash -c 'put "$@"' _ {} | tee /tmp/failed.txt
           n=$(grep -c FAILED /tmp/failed.txt || true); echo "Failed: $n"; [ "$n" = 0 ]
       - name: Delete staging branch
         if: success() && startsWith(inputs.branch, 'photos-')
