@@ -72,8 +72,19 @@ PORTS = [(49.29, -123.11, 25), (47.60, -122.34, 25), (33.75, -118.22, 25), (37.8
          (32.78, -79.93, 25), (39.90, -75.15, 25), (44.65, -63.57, 25), (45.27, -66.06, 25), (46.81, -71.20, 25)]
 ONTARIO = [(41.6, 47.0, -84.0, -74.4)]
 GREAT_LAKES_US = [(39.5, 45.5, -85.5, -73.5)]
+MX_METROS = [(19.43, -99.13, 45), (20.67, -103.35, 35), (25.67, -100.31, 35)]
 
 P = [
+ dict(id='caaa', y=1990, m=11, t='Clean Air Act Amendments of 1990', where='United States', pol=['so2', 'no2', 'pm', 'pm10'], at=[39.0, -96.0, 1.6],
+      what='The biggest overhaul of US air law since 1970. It created the Acid Rain Program, tightened limits for new cars and their fuels, controlled toxic air pollutants and set new deadlines for cities to meet air quality standards.',
+      found='EPA estimates that by 2020 the 1990 amendments were preventing over 230,000 early deaths a year, with benefits more than 30 times the costs.',
+      src=['US EPA, Benefits and Costs of the Clean Air Act 1990–2020, 2011', 'https://www.epa.gov/clean-air-act-overview/benefits-and-costs-clean-air-act-1990-2020-second-prospective-study'],
+      meas=None, note='Our records start in 1990, so there is no "before" to compare here.'),
+ dict(id='usca', y=1991, m=3, t='U.S.–Canada Air Quality Agreement', where='United States and Canada', pol=['so2'], at=[47.0, -85.0, 2.2],
+      what='The two countries agreed to cut the sulphur dioxide and nitrogen oxides that cross the border and cause acid rain. Canada capped its national SO₂ emissions at 3.2 million tonnes a year from 2000, and an Ozone Annex added smog-forming pollutants in 2000.',
+      found='Canada’s SO₂ emissions in 2020 were 78% lower than in 1990, and both countries have met their commitments under the agreement since 2007.',
+      src=['Environment and Climate Change Canada, Review and Assessment of the Air Quality Agreement, 2023', 'https://www.canada.ca/en/environment-climate-change/services/air-pollution/issues/transboundary/canada-united-states-air-quality-agreement-overview/review-assessment-2023.html'],
+      meas=dict(pol='so2', f=sel(srcs=['naps']), b=yrs(1990, 1992), a=yrs(2000, 2002), ref=None), where_m='in Canada'),
  dict(id='arp', y=1995, m=1, t='Acid Rain Program caps power-plant sulphur', where='United States', pol=['so2'], at=[39.0, -84.0, 2.2],
       what='The 1990 Clean Air Act Amendments created a national cap-and-trade programme for sulphur dioxide from power plants. Its first phase, covering the largest coal plants, began in January 1995.',
       found='Regional average SO₂ concentrations in the eastern US fell 95% from 1989–91 to 2020–22. The first year alone brought a 22% drop.',
@@ -87,6 +98,18 @@ P = [
       meas=dict(pol='no2', f=sel(SIPCALL, US), b=yrs(2000, 2002), a=yrs(2005, 2007),
                 ref=sel(WEST, US), refl='the western US'), where_m='in the states covered',
       note='Most NO₂ at monitors comes from traffic, so cuts at power plants show up more in ozone than here.'),
+ dict(id='tier2', y=2004, m=1, t='Cleaner cars and low-sulphur gasoline in the US and Canada', where='United States and Canada', pol=['no2'], at=[42.0, -95.0, 1],
+      what='From 2004, new cars, SUVs and light trucks in the US had to meet the much stricter Tier 2 limits, phased in by 2009, and gasoline was cut to 30 ppm sulphur on average by 2005. Canada matched both, with its vehicle rules and the Sulphur in Gasoline Regulations made under the Canadian Environmental Protection Act, 1999.',
+      found='A study of US fuel use found NOₓ from gasoline vehicles fell steadily from 1990 to 2010, while NOₓ from diesel trucks held steady or rose until 2007, when tighter truck rules began.',
+      src=['McDonald et al., 2012, Journal of Geophysical Research', 'https://doi.org/10.1029/2012JD018304'],
+      meas=dict(pol='no2', f=sel(srcs=US + ['naps']), b=yrs(2001, 2003), a=yrs(2010, 2012), ref=None), where_m='in the US and Canada',
+      note='Rules for diesel trucks from 2007 also cut NOₓ over these years, so this is the combined change.'),
+ dict(id='mxulsd', y=2009, m=2, t='Ultra-low-sulphur diesel in Mexico’s biggest cities', where='Mexico City, Guadalajara, Monterrey', pol=['so2', 'pm'], at=[21.5, -101.0, 4.5],
+      what='A 2006 fuel standard cut diesel from 500 to 15 ppm sulphur: first along the US border in 2007, then in Mexico City, Guadalajara and Monterrey in 2009. It was meant to reach the whole country in 2009 too; a 2016 standard moved that to 2018.',
+      found='The ICCT reported in 2014 that only the border region and the three big cities had 15 ppm diesel, while the rest of Mexico still got diesel with up to 500 ppm, in breach of the standard.',
+      src=['International Council on Clean Transportation, 2014', 'https://theicct.org/sites/default/files/publications/ICCTupdate_NOM-044_20141222.pdf'],
+      meas=dict(pol='so2', f=sel(MX_METROS, ['sinaica', 'rama']), b=yrs(2006, 2008), a=yrs(2010, 2012), ref=None), where_m='in Mexico City, Guadalajara and Monterrey',
+      note='Almost all of our long-running Mexican monitors are in these three cities, so there is no comparison area here.'),
  dict(id='carbtruck', y=2012, m=1, t='California makes old diesel trucks clean up', where='California', pol=['no2', 'pm'], at=[36.5, -119.5, 3.5],
       what='California’s Truck and Bus Regulation, after a 2010 rule for port trucks, required diesel trucks and buses to fit particle filters and then newer engines, starting in 2012. By 2023 nearly all had to have 2010-standard engines.',
       found='At the Port of Oakland, average truck emissions fell 76% for black carbon and 53% for NOₓ between 2009 and 2013. The particle filters raised directly emitted NO₂, though.',

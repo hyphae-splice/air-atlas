@@ -355,7 +355,7 @@ def build(region):
                    f'<td data-v="{dv(pc)}">{"–" if pc is None else ("+" if pc > 0 else "−" if pc < 0 else "") + str(abs(pc)) + "%"}</td><td data-v="{dv(round(le, 3) if le is not None else None)}">{(T('lev', le_text(le), le=le_arg(le)) if le_text(le) else "none") if le is not None else "–"}</td></tr>')
     canon = f'{ORIGIN}{rel}cities/'
     desc = f'Air quality in {n} {R["name"]} cities, {years[0]}–{last}: PM2.5, NO₂, PM10, ozone and SO₂ year by year, with free CSV downloads.'
-    body = f"""<h1>{n} cities, {years[0]}–{last}</h1><p class="sub">{esc(R['name'])} · each city’s air since {years[0]}: five pollutants against the WHO guidelines, the health toll and a street-level NO₂ map</p>
+    body = f"""<h1>{n} cities in {esc(R['name'])}, {years[0]}–{last}</h1><p class="sub">Each city’s air since {years[0]}: five pollutants against the WHO guidelines, the health toll and a street-level NO₂ map</p>
 <div class="tw"><table class="ci sortable"><caption class="vh">{n} cities. Select a column heading to sort.</caption><thead><tr><th scope="col" aria-sort="ascending">City</th><th scope="col">Country</th><th scope="col" data-type="num">PM2.5 {last}</th><th scope="col" data-type="num">NO₂ {last}</th><th scope="col" data-type="num">PM2.5 since {years[0]}</th><th scope="col" data-type="num">Life exp. lost</th></tr></thead><tbody>{''.join(trs)}</tbody></table></div>
 <div class="btns"><a class="btn" href="../data/cities.csv" download>Download all cities (CSV)</a></div>
 <p class="note">µg/m³. WHO 2021 guidelines: PM2.5 5, NO₂ 10. The CSV has every year and pollutant, how each value was made{", and the health estimates" if health else ""}. Column names are in the first row; empty cells mean no value.</p>"""

@@ -383,7 +383,8 @@
 "{1}: hourly {t2} for {3} days": "{1} : {t2} heure par heure sur {3} jours",
 "{t1} · updated {2}": "{t1} · mise à jour {2}",
 "NO₂ change since {1}": "Évolution du NO₂ depuis {1}",
-"{t1} · each city’s air since {2}: five pollutants against the WHO guidelines, the health toll and a street-level NO₂ map": "{t1} · l’air de chaque ville depuis {2} : cinq polluants comparés aux valeurs guides de l’OMS, le bilan sanitaire et une carte du NO₂ à l’échelle de la rue"
+"Each city’s air since {1}: five pollutants against the WHO guidelines, the health toll and a street-level NO₂ map": "L’air de chaque ville depuis {1} : cinq polluants comparés aux valeurs guides de l’OMS, le bilan sanitaire et une carte du NO₂ à l’échelle de la rue",
+"{1} cities in {t2}, {3}–{4}": "{t2} : {1} villes, {3}–{4}"
 },
 "c": {
 "pm_over": "En {year}, les PM2.5 à {t_city} ont atteint en moyenne <b>{v} µg/m³</b>, soit {ratio} fois la valeur guide de l’OMS de 5 µg/m³.",
@@ -442,9 +443,9 @@
 "where_m": "dans toute l’Europe"
 },
 "gothenburg": {
-"t": "Protocole de Göteborg : plafonds nationaux d’émissions",
+"t": "Protocole de Göteborg et plafonds d’émission de l’UE",
 "where": "Europe",
-"what": "Les pays européens ont adopté des plafonds contraignants pour le dioxyde de soufre, les oxydes d’azote, les COV et l’ammoniac. L’UE a inscrit les mêmes plafonds dans la loi en 2001 (directive sur les plafonds d’émission nationaux).",
+"what": "Les pays européens ont adopté des plafonds contraignants pour le dioxyde de soufre, les oxydes d’azote, les COV et l’ammoniac. L’UE a inscrit les mêmes plafonds dans la loi en 2001 avec la directive sur les plafonds d’émission nationaux.",
 "found": "Les émissions d’oxydes de soufre en Europe ont baissé de 82 % entre 1990 et 2010, même si 11 pays ont encore dépassé au moins un de leurs plafonds pour 2010.",
 "where_m": "dans toute l’Europe"
 },
@@ -582,6 +583,58 @@
 "found": "Les concentrations moyennes de SO₂ dans l’est des États-Unis ont baissé de 23 % de 2014 à 2015, l’une des trois plus fortes baisses annuelles depuis 1995.",
 "where_m": "dans l’est des États-Unis",
 "refl": "l’ouest des États-Unis"
+},
+"eulimits": {
+"t": "Entrée en vigueur des premières valeurs limites de l’UE pour l’air",
+"where": "UE",
+"where_m": "dans toute l’Europe",
+"what": "Une directive-cadre de 1996 a posé des règles communes pour la qualité de l’air dans l’UE, et une directive de 1999 leur a donné des chiffres : des valeurs limites légales pour les PM10 à partir de 2005 et pour le NO₂ à partir de 2010. Les zones au-dessus d’une limite devaient établir des plans pour la respecter.",
+"found": "Selon l’AEE, la part des citadins exposés au-delà des normes de l’UE a baissé régulièrement de 2000 à 2024. En 2024, environ 6 % restaient au-dessus des normes PM10, et presque personne au-dessus de la limite annuelle de NO₂."
+},
+"aaqd": {
+"t": "L’UE fixe sa première limite pour les particules fines",
+"where": "UE",
+"where_m": "dans toute l’Europe",
+"what": "Après la stratégie thématique sur la pollution atmosphérique de 2005, l’UE a fusionné ses règles sur la qualité de l’air en une seule directive et ajouté la première norme pour les PM2.5 : 25 µg/m³, valeur cible dès 2010 et valeur limite légale dès 2015.",
+"found": "L’évaluation de la Commission européenne en 2019 a conclu que ces règles ont aidé à faire baisser la pollution et les dépassements, mais ont moins réussi à pousser les gouvernements à agir assez vite pour les respecter."
+},
+"necd2016": {
+"t": "Nouvelles réductions nationales d’émissions pour 2020 et 2030",
+"where": "UE",
+"where_m": "dans toute l’Europe",
+"what": "Le paquet « Air pur » de 2013 a abouti à une nouvelle directive sur les plafonds d’émission nationaux, avec des réductions à atteindre par chaque pays d’ici 2020 et d’autres plus fortes d’ici 2030, couvrant désormais aussi les particules fines (PM2.5). Une directive de 2015 issue du même paquet a fixé les premières limites pour les chaudières et moteurs de taille moyenne (1 à 50 MW).",
+"found": "Selon l’AEE, en 2022, 16 pays de l’UE respectaient leurs engagements 2020 pour les cinq polluants, tandis que 11 en manquaient au moins un. L’ammoniac, issu surtout de l’agriculture, n’a que peu baissé depuis 2005.",
+"note": "Beaucoup d’autres règles ont aussi changé pendant ces années ; il s’agit donc de l’évolution combinée."
+},
+"caaa": {
+"t": "Amendements de 1990 au Clean Air Act",
+"where": "États-Unis",
+"what": "La plus grande refonte du droit américain de l’air depuis 1970. Ils ont créé l’Acid Rain Program, durci les limites des voitures neuves et de leurs carburants, encadré les polluants atmosphériques toxiques et fixé de nouveaux délais aux villes pour respecter les normes de qualité de l’air.",
+"found": "L’EPA estime qu’en 2020 les amendements de 1990 évitaient plus de 230 000 décès prématurés par an, pour des bénéfices plus de 30 fois supérieurs aux coûts.",
+"note": "Nos données commencent en 1990 ; il n’y a donc pas d’« avant » à comparer ici."
+},
+"usca": {
+"t": "Accord Canada–États-Unis sur la qualité de l’air",
+"where": "États-Unis et Canada",
+"where_m": "au Canada",
+"what": "Les deux pays se sont engagés à réduire le dioxyde de soufre et les oxydes d’azote qui traversent la frontière et causent les pluies acides. Le Canada a plafonné ses émissions nationales de SO₂ à 3,2 millions de tonnes par an à partir de 2000, et une annexe sur l’ozone a ajouté en 2000 les polluants formant le smog.",
+"found": "En 2020, les émissions de SO₂ du Canada étaient inférieures de 78 % à celles de 1990, et les deux pays respectent leurs engagements au titre de l’accord depuis 2007."
+},
+"tier2": {
+"t": "Voitures plus propres et essence à faible teneur en soufre aux États-Unis et au Canada",
+"where": "États-Unis et Canada",
+"where_m": "aux États-Unis et au Canada",
+"what": "À partir de 2004, les voitures, SUV et camionnettes neufs aux États-Unis devaient respecter les limites Tier 2, bien plus strictes, introduites progressivement jusqu’en 2009, et l’essence a été ramenée à 30 ppm de soufre en moyenne d’ici 2005. Le Canada a suivi sur les deux points, avec ses règles sur les véhicules et le Règlement sur le soufre dans l’essence pris en vertu de la Loi canadienne sur la protection de l’environnement (1999).",
+"found": "Une étude fondée sur la consommation de carburant aux États-Unis a montré que les NOₓ des véhicules à essence ont baissé régulièrement de 1990 à 2010, tandis que ceux des camions diesel sont restés stables ou ont augmenté jusqu’en 2007, début de règles plus strictes pour les camions.",
+"note": "Les règles pour les camions diesel à partir de 2007 ont aussi réduit les NOₓ pendant ces années ; il s’agit donc de l’évolution combinée."
+},
+"mxulsd": {
+"t": "Gazole à très faible teneur en soufre dans les grandes villes du Mexique",
+"where": "Mexico, Guadalajara, Monterrey",
+"where_m": "à Mexico, Guadalajara et Monterrey",
+"what": "Une norme de 2006 a fait passer le soufre du gazole de 500 à 15 ppm : d’abord le long de la frontière américaine en 2007, puis à Mexico, Guadalajara et Monterrey en 2009. Il devait aussi atteindre tout le pays en 2009 ; une norme de 2016 a repoussé cette échéance à 2018.",
+"found": "L’ICCT indiquait en 2014 que seules la région frontalière et les trois grandes villes disposaient de gazole à 15 ppm, le reste du Mexique recevant encore du gazole jusqu’à 500 ppm, en violation de la norme.",
+"note": "Presque toutes nos stations mexicaines de longue durée se trouvent dans ces trois villes ; il n’y a donc pas de zone de comparaison ici."
 }
 }
 }

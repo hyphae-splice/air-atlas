@@ -1,5 +1,64 @@
 [
  {
+  "id": "caaa",
+  "y": 1990,
+  "m": 11,
+  "t": "Clean Air Act Amendments of 1990",
+  "where": "United States",
+  "pol": [
+   "so2",
+   "no2",
+   "pm",
+   "pm10"
+  ],
+  "at": [
+   39.0,
+   -96.0,
+   1.6
+  ],
+  "what": "The biggest overhaul of US air law since 1970. It created the Acid Rain Program, tightened limits for new cars and their fuels, controlled toxic air pollutants and set new deadlines for cities to meet air quality standards.",
+  "found": "EPA estimates that by 2020 the 1990 amendments were preventing over 230,000 early deaths a year, with benefits more than 30 times the costs.",
+  "src": [
+   "US EPA, Benefits and Costs of the Clean Air Act 1990–2020, 2011",
+   "https://www.epa.gov/clean-air-act-overview/benefits-and-costs-clean-air-act-1990-2020-second-prospective-study"
+  ],
+  "note": "Our records start in 1990, so there is no \"before\" to compare here."
+ },
+ {
+  "id": "usca",
+  "y": 1991,
+  "m": 3,
+  "t": "U.S.–Canada Air Quality Agreement",
+  "where": "United States and Canada",
+  "pol": [
+   "so2"
+  ],
+  "at": [
+   47.0,
+   -85.0,
+   2.2
+  ],
+  "what": "The two countries agreed to cut the sulphur dioxide and nitrogen oxides that cross the border and cause acid rain. Canada capped its national SO₂ emissions at 3.2 million tonnes a year from 2000, and an Ozone Annex added smog-forming pollutants in 2000.",
+  "found": "Canada’s SO₂ emissions in 2020 were 78% lower than in 1990, and both countries have met their commitments under the agreement since 2007.",
+  "src": [
+   "Environment and Climate Change Canada, Review and Assessment of the Air Quality Agreement, 2023",
+   "https://www.canada.ca/en/environment-climate-change/services/air-pollution/issues/transboundary/canada-united-states-air-quality-agreement-overview/review-assessment-2023.html"
+  ],
+  "where_m": "in Canada",
+  "x": {
+   "n": 33,
+   "b": 14.6,
+   "a": 10.6,
+   "pct": -28,
+   "pol": "so2",
+   "b0": 1990,
+   "b1": 1992,
+   "a0": 2000,
+   "a1": 2002,
+   "where": "in Canada"
+  }
+ },
+ {
   "id": "arp",
   "y": 1995,
   "m": 1,
@@ -80,6 +139,77 @@
     "pct": -13
    },
    "refl": "the western US"
+  }
+ },
+ {
+  "id": "tier2",
+  "y": 2004,
+  "m": 1,
+  "t": "Cleaner cars and low-sulphur gasoline in the US and Canada",
+  "where": "United States and Canada",
+  "pol": [
+   "no2"
+  ],
+  "at": [
+   42.0,
+   -95.0,
+   1
+  ],
+  "what": "From 2004, new cars, SUVs and light trucks in the US had to meet the much stricter Tier 2 limits, phased in by 2009, and gasoline was cut to 30 ppm sulphur on average by 2005. Canada matched both, with its vehicle rules and the Sulphur in Gasoline Regulations made under the Canadian Environmental Protection Act, 1999.",
+  "found": "A study of US fuel use found NOₓ from gasoline vehicles fell steadily from 1990 to 2010, while NOₓ from diesel trucks held steady or rose until 2007, when tighter truck rules began.",
+  "src": [
+   "McDonald et al., 2012, Journal of Geophysical Research",
+   "https://doi.org/10.1029/2012JD018304"
+  ],
+  "where_m": "in the US and Canada",
+  "note": "Rules for diesel trucks from 2007 also cut NOₓ over these years, so this is the combined change.",
+  "x": {
+   "n": 306,
+   "b": 36.2,
+   "a": 25.5,
+   "pct": -30,
+   "pol": "no2",
+   "b0": 2001,
+   "b1": 2003,
+   "a0": 2010,
+   "a1": 2012,
+   "where": "in the US and Canada"
+  }
+ },
+ {
+  "id": "mxulsd",
+  "y": 2009,
+  "m": 2,
+  "t": "Ultra-low-sulphur diesel in Mexico’s biggest cities",
+  "where": "Mexico City, Guadalajara, Monterrey",
+  "pol": [
+   "so2",
+   "pm"
+  ],
+  "at": [
+   21.5,
+   -101.0,
+   4.5
+  ],
+  "what": "A 2006 fuel standard cut diesel from 500 to 15 ppm sulphur: first along the US border in 2007, then in Mexico City, Guadalajara and Monterrey in 2009. It was meant to reach the whole country in 2009 too; a 2016 standard moved that to 2018.",
+  "found": "The ICCT reported in 2014 that only the border region and the three big cities had 15 ppm diesel, while the rest of Mexico still got diesel with up to 500 ppm, in breach of the standard.",
+  "src": [
+   "International Council on Clean Transportation, 2014",
+   "https://theicct.org/sites/default/files/publications/ICCTupdate_NOM-044_20141222.pdf"
+  ],
+  "where_m": "in Mexico City, Guadalajara and Monterrey",
+  "note": "Almost all of our long-running Mexican monitors are in these three cities, so there is no comparison area here.",
+  "x": {
+   "n": 13,
+   "b": 18.7,
+   "a": 15.7,
+   "pct": -16,
+   "pol": "so2",
+   "b0": 2006,
+   "b1": 2008,
+   "a0": 2010,
+   "a1": 2012,
+   "where": "in Mexico City, Guadalajara and Monterrey"
   }
  },
  {

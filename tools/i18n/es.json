@@ -392,7 +392,8 @@
 "{1}: hourly {t2} for {3} days": "{1}: {t2} por horas durante {3} días",
 "{t1} · updated {2}": "{t1} · actualizado {2}",
 "NO₂ change since {1}": "Cambio de NO₂ desde {1}",
-"{t1} · each city’s air since {2}: five pollutants against the WHO guidelines, the health toll and a street-level NO₂ map": "{t1} · el aire de cada ciudad desde {2}: cinco contaminantes frente a los valores guía de la OMS, el impacto en la salud y un mapa de NO₂ a nivel de calle"
+"Each city’s air since {1}: five pollutants against the WHO guidelines, the health toll and a street-level NO₂ map": "El aire de cada ciudad desde {1}: cinco contaminantes frente a los valores guía de la OMS, el impacto en la salud y un mapa de NO₂ a nivel de calle",
+"{1} cities in {t2}, {3}–{4}": "{1} ciudades de {t2}, {3}–{4}"
 },
 "c": {
 "pm_over": "En {year}, las PM2.5 en {t_city} promediaron <b>{v} µg/m³</b>, {ratio} veces la guía de la OMS de 5 µg/m³.",
@@ -451,9 +452,9 @@
 "where_m": "en toda Europa"
 },
 "gothenburg": {
-"t": "Protocolo de Gotemburgo: techos nacionales de emisiones",
+"t": "Protocolo de Gotemburgo y techos de emisión de la UE",
 "where": "Europa",
-"what": "Los países europeos acordaron techos vinculantes para el dióxido de azufre, los óxidos de nitrógeno, los COV y el amoníaco. La UE incorporó los mismos techos a su legislación en 2001 (Directiva de techos nacionales de emisión).",
+"what": "Los países europeos acordaron techos vinculantes para el dióxido de azufre, los óxidos de nitrógeno, los COV y el amoníaco. La UE incorporó los mismos techos a su legislación en 2001 con la Directiva de techos nacionales de emisión.",
 "found": "Las emisiones de óxidos de azufre en Europa bajaron un 82 % entre 1990 y 2010, aunque 11 países aún incumplieron al menos uno de sus techos de 2010.",
 "where_m": "en toda Europa"
 },
@@ -591,6 +592,58 @@
 "found": "Las concentraciones medias de SO₂ en el este de EE. UU. bajaron un 23 % de 2014 a 2015, una de las tres mayores caídas anuales desde 1995.",
 "where_m": "en el este de EE. UU.",
 "refl": "el oeste de EE. UU."
+},
+"eulimits": {
+"t": "Entran en vigor los primeros límites de calidad del aire de la UE",
+"where": "UE",
+"where_m": "en toda Europa",
+"what": "Una directiva marco de 1996 estableció normas comunes de calidad del aire en la UE, y una directiva de 1999 les puso cifras: valores límite legales para PM10 desde 2005 y para NO₂ desde 2010. Las zonas por encima de un límite tenían que elaborar planes para cumplirlo.",
+"found": "Según la AEMA, la proporción de habitantes urbanos expuestos por encima de las normas de la UE bajó de forma constante entre 2000 y 2024. En 2024 cerca del 6 % seguía por encima de las normas de PM10, y casi nadie por encima del límite anual de NO₂."
+},
+"aaqd": {
+"t": "La UE fija su primer límite para partículas finas",
+"where": "UE",
+"where_m": "en toda Europa",
+"what": "Tras la Estrategia temática sobre la contaminación atmosférica de 2005, la UE unificó sus normas de calidad del aire en una sola directiva y añadió la primera norma para PM2.5: 25 µg/m³, como valor objetivo desde 2010 y como valor límite legal desde 2015.",
+"found": "La evaluación de la Comisión Europea de 2019 concluyó que las normas ayudaron a reducir la contaminación y los incumplimientos, pero lograron menos que los gobiernos actuaran con la rapidez necesaria para cumplirlas."
+},
+"necd2016": {
+"t": "Nuevos recortes nacionales de emisiones para 2020 y 2030",
+"where": "UE",
+"where_m": "en toda Europa",
+"what": "El paquete «Aire puro» de 2013 dio lugar a una nueva Directiva de techos nacionales de emisión, con recortes que cada país debía alcanzar en 2020 y otros mayores en 2030, que ahora incluyen también las partículas finas (PM2.5). Una directiva de 2015 del mismo paquete fijó los primeros límites para calderas y motores medianos (1–50 MW).",
+"found": "Según la AEMA, en 2022 16 países de la UE cumplían sus compromisos de 2020 para los cinco contaminantes, mientras que 11 incumplían al menos uno. El amoníaco, procedente sobre todo de la agricultura, apenas ha bajado desde 2005.",
+"note": "Muchas otras normas también cambiaron en estos años, así que este es el cambio combinado."
+},
+"caaa": {
+"t": "Enmiendas de 1990 a la Ley de Aire Limpio",
+"where": "Estados Unidos",
+"what": "La mayor reforma de la ley del aire de EE. UU. desde 1970. Creó el Acid Rain Program, endureció los límites para coches nuevos y sus combustibles, reguló los contaminantes tóxicos del aire y fijó nuevos plazos para que las ciudades cumplieran las normas de calidad del aire.",
+"found": "La EPA calcula que en 2020 las enmiendas de 1990 evitaban más de 230.000 muertes prematuras al año, con beneficios más de 30 veces superiores a los costes.",
+"note": "Nuestros datos empiezan en 1990, así que aquí no hay un «antes» con el que comparar."
+},
+"usca": {
+"t": "Acuerdo de Calidad del Aire entre EE. UU. y Canadá",
+"where": "Estados Unidos y Canadá",
+"where_m": "en Canadá",
+"what": "Los dos países acordaron reducir el dióxido de azufre y los óxidos de nitrógeno que cruzan la frontera y causan la lluvia ácida. Canadá limitó sus emisiones nacionales de SO₂ a 3,2 millones de toneladas al año desde 2000, y un anexo sobre el ozono añadió en 2000 los contaminantes que forman el smog.",
+"found": "Las emisiones de SO₂ de Canadá en 2020 fueron un 78 % inferiores a las de 1990, y ambos países cumplen sus compromisos del acuerdo desde 2007."
+},
+"tier2": {
+"t": "Coches más limpios y gasolina con poco azufre en EE. UU. y Canadá",
+"where": "Estados Unidos y Canadá",
+"where_m": "en EE. UU. y Canadá",
+"what": "Desde 2004, los coches, SUV y camionetas nuevos en EE. UU. tuvieron que cumplir los límites Tier 2, mucho más estrictos, implantados de forma gradual hasta 2009, y el azufre de la gasolina se redujo a 30 ppm de media en 2005. Canadá igualó ambas medidas, con sus normas para vehículos y el Reglamento sobre el azufre en la gasolina de la Ley Canadiense de Protección Ambiental de 1999.",
+"found": "Un estudio basado en el consumo de combustible en EE. UU. halló que los NOₓ de los vehículos de gasolina bajaron de forma constante entre 1990 y 2010, mientras que los de los camiones diésel se mantuvieron o subieron hasta 2007, cuando empezaron normas más estrictas para camiones.",
+"note": "Las normas para camiones diésel desde 2007 también redujeron los NOₓ en estos años, así que este es el cambio combinado."
+},
+"mxulsd": {
+"t": "Diésel de ultrabajo azufre en las mayores ciudades de México",
+"where": "Ciudad de México, Guadalajara, Monterrey",
+"where_m": "en Ciudad de México, Guadalajara y Monterrey",
+"what": "Una norma de combustibles de 2006 redujo el azufre del diésel de 500 a 15 ppm: primero en la frontera con EE. UU. en 2007 y después en Ciudad de México, Guadalajara y Monterrey en 2009. También debía llegar a todo el país en 2009; una norma de 2016 aplazó ese plazo a 2018.",
+"found": "El ICCT informó en 2014 de que solo la región fronteriza y las tres grandes ciudades tenían diésel de 15 ppm, mientras el resto de México seguía recibiendo diésel con hasta 500 ppm, incumpliendo la norma.",
+"note": "Casi todas nuestras estaciones mexicanas de larga duración están en estas tres ciudades, así que aquí no hay zona de comparación."
 }
 }
 }

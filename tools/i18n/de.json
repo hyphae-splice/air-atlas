@@ -372,7 +372,8 @@
 "{1}: hourly {t2} for {3} days": "{1}: stündlicher {t2} über {3} Tage",
 "{t1} · updated {2}": "{t1} · aktualisiert {2}",
 "NO₂ change since {1}": "Veränderung bei NO₂ seit {1}",
-"{t1} · each city’s air since {2}: five pollutants against the WHO guidelines, the health toll and a street-level NO₂ map": "{t1} · die Luft jeder Stadt seit {2}: fünf Schadstoffe im Vergleich zu den WHO-Richtwerten, die gesundheitlichen Folgen und eine NO₂-Karte auf Straßenebene"
+"Each city’s air since {1}: five pollutants against the WHO guidelines, the health toll and a street-level NO₂ map": "Die Luft jeder Stadt seit {1}: fünf Schadstoffe im Vergleich zu den WHO-Richtwerten, die gesundheitlichen Folgen und eine NO₂-Karte auf Straßenebene",
+"{1} cities in {t2}, {3}–{4}": "{1} Städte in {t2}, {3}–{4}"
 },
 "c": {
 "pm_over": "{year} lag PM2.5 in {t_city} im Mittel bei <b>{v} µg/m³</b>, dem {ratio}-Fachen des WHO-Richtwerts von 5 µg/m³.",
@@ -431,9 +432,9 @@
 "where_m": "in ganz Europa"
 },
 "gothenburg": {
-"t": "Göteborg-Protokoll: nationale Emissionshöchstmengen",
+"t": "Göteborg-Protokoll und EU-Emissionshöchstmengen",
 "where": "Europa",
-"what": "Europäische Länder vereinbarten verbindliche Höchstmengen für Schwefeldioxid, Stickoxide, flüchtige organische Verbindungen und Ammoniak. Die EU schrieb dieselben Obergrenzen 2001 ins Gesetz (NEC-Richtlinie).",
+"what": "Europäische Länder vereinbarten verbindliche Höchstmengen für Schwefeldioxid, Stickoxide, flüchtige organische Verbindungen und Ammoniak. Die EU schrieb dieselben Obergrenzen 2001 mit der NEC-Richtlinie ins Gesetz.",
 "found": "Die Schwefeloxid-Emissionen in Europa sanken zwischen 1990 und 2010 um 82 %, doch 11 Länder verfehlten noch mindestens eine ihrer Obergrenzen für 2010.",
 "where_m": "in ganz Europa"
 },
@@ -571,6 +572,58 @@
 "found": "Die mittleren SO₂-Konzentrationen im Osten der USA sanken von 2014 bis 2015 um 23 %, einer der drei größten Rückgänge innerhalb eines Jahres seit 1995.",
 "where_m": "im Osten der USA",
 "refl": "Westen der USA"
+},
+"eulimits": {
+"t": "Erste EU-Grenzwerte für die Luftqualität treten in Kraft",
+"where": "EU",
+"where_m": "in ganz Europa",
+"what": "Eine Rahmenrichtlinie von 1996 schuf EU-weite Regeln für die Luftqualität, eine Richtlinie von 1999 gab ihnen Zahlen: gesetzliche Grenzwerte für PM10 ab 2005 und für NO₂ ab 2010. Gebiete über einem Grenzwert mussten Pläne aufstellen, um ihn einzuhalten.",
+"found": "Laut EEA sank der Anteil der Stadtbewohner, die Werten über den EU-Normen ausgesetzt sind, von 2000 bis 2024 stetig. 2024 lagen noch etwa 6 % über den PM10-Normen und fast niemand über dem NO₂-Jahresgrenzwert."
+},
+"aaqd": {
+"t": "EU legt ersten Grenzwert für Feinstaub fest",
+"where": "EU",
+"where_m": "in ganz Europa",
+"what": "Nach der Thematischen Strategie zur Luftreinhaltung von 2005 fasste die EU ihre Luftqualitätsregeln in einer Richtlinie zusammen und führte den ersten Standard für PM2.5 ein: 25 µg/m³, als Zielwert ab 2010 und als gesetzlicher Grenzwert ab 2015.",
+"found": "Die Überprüfung der Europäischen Kommission von 2019 ergab, dass die Regeln halfen, Belastung und Grenzwertüberschreitungen zu senken, Regierungen aber weniger dazu brachten, schnell genug zu handeln, um sie einzuhalten."
+},
+"necd2016": {
+"t": "Neue nationale Emissionsminderungen für 2020 und 2030",
+"where": "EU",
+"where_m": "in ganz Europa",
+"what": "Das Paket „Saubere Luft“ von 2013 führte zu einer neuen NEC-Richtlinie mit Minderungen, die jedes Land bis 2020 erreichen musste, und stärkeren bis 2030, nun auch für Feinstaub (PM2.5). Eine Richtlinie von 2015 aus demselben Paket legte die ersten Grenzwerte für mittelgroße Kessel und Motoren (1–50 MW) fest.",
+"found": "Laut EEA erfüllten 2022 16 EU-Länder ihre Verpflichtungen für 2020 bei allen fünf Schadstoffen, 11 verfehlten mindestens eine. Ammoniak, überwiegend aus der Landwirtschaft, ist seit 2005 nur leicht gesunken.",
+"note": "In diesen Jahren änderten sich auch viele andere Regeln, daher ist dies die gemeinsame Veränderung."
+},
+"caaa": {
+"t": "Clean Air Act Amendments von 1990",
+"where": "Vereinigte Staaten",
+"what": "Die größte Überarbeitung des US-Luftrechts seit 1970. Sie schuf das Acid Rain Program, verschärfte die Grenzwerte für neue Autos und ihre Kraftstoffe, regelte giftige Luftschadstoffe und setzte Städten neue Fristen, um die Luftqualitätsstandards einzuhalten.",
+"found": "Die EPA schätzt, dass die Novelle von 1990 bis 2020 jährlich über 230.000 vorzeitige Todesfälle verhinderte, bei einem Nutzen von mehr als dem 30-Fachen der Kosten.",
+"note": "Unsere Daten beginnen 1990, daher gibt es hier kein „Vorher“ zum Vergleich."
+},
+"usca": {
+"t": "Luftqualitätsabkommen USA–Kanada",
+"where": "Vereinigte Staaten und Kanada",
+"where_m": "in Kanada",
+"what": "Beide Länder vereinbarten, das Schwefeldioxid und die Stickoxide zu senken, die über die Grenze ziehen und sauren Regen verursachen. Kanada deckelte seine nationalen SO₂-Emissionen ab 2000 auf 3,2 Millionen Tonnen pro Jahr, und ein Ozon-Anhang nahm 2000 sommersmogbildende Schadstoffe auf.",
+"found": "Kanadas SO₂-Emissionen lagen 2020 um 78 % unter denen von 1990, und beide Länder erfüllen ihre Verpflichtungen aus dem Abkommen seit 2007."
+},
+"tier2": {
+"t": "Sauberere Autos und schwefelarmes Benzin in den USA und Kanada",
+"where": "Vereinigte Staaten und Kanada",
+"where_m": "in den USA und Kanada",
+"what": "Ab 2004 mussten neue Autos, SUVs und leichte Lkw in den USA die viel strengeren Tier-2-Grenzwerte erfüllen, schrittweise bis 2009, und Benzin wurde bis 2005 auf durchschnittlich 30 ppm Schwefel gesenkt. Kanada zog bei beidem gleich, mit seinen Fahrzeugregeln und der Schwefel-in-Benzin-Verordnung nach dem Canadian Environmental Protection Act von 1999.",
+"found": "Eine Studie zum US-Kraftstoffverbrauch ergab, dass die NOₓ-Emissionen von Benzinfahrzeugen von 1990 bis 2010 stetig sanken, während die von Diesel-Lkw bis 2007 gleich blieben oder stiegen, als strengere Lkw-Regeln begannen.",
+"note": "Regeln für Diesel-Lkw ab 2007 senkten in diesen Jahren ebenfalls NOₓ, daher ist dies die gemeinsame Veränderung."
+},
+"mxulsd": {
+"t": "Schwefelarmer Diesel in Mexikos größten Städten",
+"where": "Mexiko-Stadt, Guadalajara, Monterrey",
+"where_m": "in Mexiko-Stadt, Guadalajara und Monterrey",
+"what": "Eine Kraftstoffnorm von 2006 senkte den Schwefel im Diesel von 500 auf 15 ppm: zuerst 2007 entlang der US-Grenze, dann 2009 in Mexiko-Stadt, Guadalajara und Monterrey. Eigentlich sollte er 2009 auch das ganze Land erreichen; eine Norm von 2016 verschob das auf 2018.",
+"found": "Der ICCT berichtete 2014, dass nur die Grenzregion und die drei großen Städte Diesel mit 15 ppm hatten, während der Rest Mexikos noch Diesel mit bis zu 500 ppm bekam, entgegen der Norm.",
+"note": "Fast alle unsere langjährigen mexikanischen Messstationen liegen in diesen drei Städten, daher gibt es hier kein Vergleichsgebiet."
 }
 }
 }

@@ -396,7 +396,8 @@
 "{1}: hourly {t2} for {3} days": "{1}: {t2} ora per ora per {3} giorni",
 "{t1} · updated {2}": "{t1} · aggiornato {2}",
 "NO₂ change since {1}": "Variazione dell’NO₂ dal {1}",
-"{t1} · each city’s air since {2}: five pollutants against the WHO guidelines, the health toll and a street-level NO₂ map": "{t1} · l’aria di ogni città dal {2}: cinque inquinanti a confronto con i valori guida dell’OMS, l’impatto sulla salute e una mappa dell’NO₂ a livello di strada"
+"Each city’s air since {1}: five pollutants against the WHO guidelines, the health toll and a street-level NO₂ map": "L’aria di ogni città dal {1}: cinque inquinanti a confronto con i valori guida dell’OMS, l’impatto sulla salute e una mappa dell’NO₂ a livello di strada",
+"{1} cities in {t2}, {3}–{4}": "{t2}: {1} città, {3}–{4}"
 },
 "c": {
 "pm_over": "Nel {year} il PM2.5 a {t_city} ha avuto una media di <b>{v} µg/m³</b>, {ratio} volte la linea guida OMS di 5 µg/m³.",
@@ -455,9 +456,9 @@
 "where_m": "in tutta Europa"
 },
 "gothenburg": {
-"t": "Protocollo di Göteborg: tetti nazionali alle emissioni",
+"t": "Protocollo di Göteborg e tetti di emissione dell’UE",
 "where": "Europa",
-"what": "I paesi europei concordarono tetti vincolanti per biossido di zolfo, ossidi di azoto, COV e ammoniaca. L’UE recepì gli stessi tetti nel 2001 (direttiva sui limiti nazionali di emissione).",
+"what": "I paesi europei concordarono tetti vincolanti per biossido di zolfo, ossidi di azoto, COV e ammoniaca. L’UE recepì gli stessi tetti nel 2001 con la direttiva sui limiti nazionali di emissione.",
 "found": "Le emissioni di ossidi di zolfo in Europa sono calate dell’82% tra il 1990 e il 2010, anche se 11 paesi hanno ancora mancato almeno uno dei tetti per il 2010.",
 "where_m": "in tutta Europa"
 },
@@ -595,6 +596,58 @@
 "found": "Le concentrazioni medie di SO₂ negli Stati Uniti orientali sono calate del 23% dal 2014 al 2015, uno dei tre maggiori cali annuali dal 1995.",
 "where_m": "negli Stati Uniti orientali",
 "refl": "gli Stati Uniti occidentali"
+},
+"eulimits": {
+"t": "Entrano in vigore i primi limiti UE per la qualità dell’aria",
+"where": "UE",
+"where_m": "in tutta Europa",
+"what": "Una direttiva quadro del 1996 fissò regole comuni per la qualità dell’aria nell’UE, e una direttiva del 1999 diede loro dei numeri: valori limite di legge per il PM10 dal 2005 e per l’NO₂ dal 2010. Le zone oltre un limite dovevano adottare piani per rispettarlo.",
+"found": "Secondo l’AEA, la quota di abitanti delle città esposti oltre gli standard UE è calata costantemente dal 2000 al 2024. Nel 2024 circa il 6 % era ancora sopra gli standard per il PM10 e quasi nessuno sopra il limite annuale di NO₂."
+},
+"aaqd": {
+"t": "L’UE fissa il primo limite per le polveri sottili",
+"where": "UE",
+"where_m": "in tutta Europa",
+"what": "Dopo la Strategia tematica sull’inquinamento atmosferico del 2005, l’UE riunì le sue regole sulla qualità dell’aria in un’unica direttiva e introdusse il primo standard per il PM2.5: 25 µg/m³, valore obiettivo dal 2010 e limite di legge dal 2015.",
+"found": "La valutazione della Commissione europea del 2019 ha concluso che le regole hanno aiutato a ridurre l’inquinamento e i superamenti, ma sono riuscite meno a spingere i governi ad agire abbastanza in fretta per rispettarle."
+},
+"necd2016": {
+"t": "Nuovi tagli nazionali alle emissioni per il 2020 e il 2030",
+"where": "UE",
+"where_m": "in tutta Europa",
+"what": "Il pacchetto «Aria pulita» del 2013 portò a una nuova direttiva sui limiti nazionali di emissione, con riduzioni che ogni paese doveva raggiungere entro il 2020 e altre più profonde entro il 2030, ora anche per le polveri sottili (PM2.5). Una direttiva del 2015 dello stesso pacchetto fissò i primi limiti per caldaie e motori di media taglia (1–50 MW).",
+"found": "Secondo l’AEA, nel 2022 16 paesi UE rispettavano gli impegni 2020 per tutti e cinque gli inquinanti, mentre 11 ne mancavano almeno uno. L’ammoniaca, in gran parte agricola, è calata solo di poco dal 2005.",
+"note": "In questi anni sono cambiate anche molte altre regole, quindi questa è la variazione complessiva."
+},
+"caaa": {
+"t": "Emendamenti del 1990 al Clean Air Act",
+"where": "Stati Uniti",
+"what": "La più grande revisione della legge statunitense sull’aria dal 1970. Crearono l’Acid Rain Program, inasprirono i limiti per le auto nuove e i loro carburanti, regolarono gli inquinanti atmosferici tossici e fissarono nuove scadenze per le città per rispettare gli standard di qualità dell’aria.",
+"found": "L’EPA stima che nel 2020 gli emendamenti del 1990 evitassero oltre 230.000 morti premature all’anno, con benefici più di 30 volte superiori ai costi.",
+"note": "I nostri dati iniziano nel 1990, quindi qui non c’è un «prima» con cui confrontare."
+},
+"usca": {
+"t": "Accordo USA–Canada sulla qualità dell’aria",
+"where": "Stati Uniti e Canada",
+"where_m": "in Canada",
+"what": "I due paesi si impegnarono a ridurre il biossido di zolfo e gli ossidi di azoto che attraversano il confine e causano le piogge acide. Il Canada limitò le sue emissioni nazionali di SO₂ a 3,2 milioni di tonnellate l’anno dal 2000, e un allegato sull’ozono aggiunse nel 2000 gli inquinanti che formano lo smog.",
+"found": "Nel 2020 le emissioni di SO₂ del Canada erano inferiori del 78 % a quelle del 1990, ed entrambi i paesi rispettano gli impegni dell’accordo dal 2007."
+},
+"tier2": {
+"t": "Auto più pulite e benzina a basso tenore di zolfo in USA e Canada",
+"where": "Stati Uniti e Canada",
+"where_m": "negli USA e in Canada",
+"what": "Dal 2004 auto, SUV e furgoni nuovi negli USA dovettero rispettare i limiti Tier 2, molto più severi, introdotti gradualmente entro il 2009, e lo zolfo nella benzina scese a 30 ppm in media entro il 2005. Il Canada si allineò su entrambi, con le sue regole sui veicoli e il regolamento sullo zolfo nella benzina previsto dal Canadian Environmental Protection Act del 1999.",
+"found": "Uno studio basato sui consumi di carburante negli USA ha rilevato che gli NOₓ dei veicoli a benzina sono calati costantemente dal 1990 al 2010, mentre quelli dei camion diesel sono rimasti stabili o cresciuti fino al 2007, quando sono partite regole più severe per i camion.",
+"note": "Dal 2007 anche le regole per i camion diesel hanno ridotto gli NOₓ, quindi questa è la variazione complessiva."
+},
+"mxulsd": {
+"t": "Gasolio a bassissimo tenore di zolfo nelle grandi città del Messico",
+"where": "Città del Messico, Guadalajara, Monterrey",
+"where_m": "a Città del Messico, Guadalajara e Monterrey",
+"what": "Una norma sui carburanti del 2006 portò lo zolfo nel gasolio da 500 a 15 ppm: prima lungo il confine con gli USA nel 2007, poi a Città del Messico, Guadalajara e Monterrey nel 2009. Avrebbe dovuto raggiungere tutto il paese già nel 2009; una norma del 2016 spostò la scadenza al 2018.",
+"found": "L’ICCT riferiva nel 2014 che solo la regione di confine e le tre grandi città avevano gasolio a 15 ppm, mentre il resto del Messico riceveva ancora gasolio fino a 500 ppm, in violazione della norma.",
+"note": "Quasi tutte le nostre stazioni messicane di lungo periodo sono in queste tre città, quindi qui non c’è un’area di confronto."
 }
 }
 }
