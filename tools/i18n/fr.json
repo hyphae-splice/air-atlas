@@ -311,7 +311,8 @@
 "Interactive street-level NO₂ map of {t1}": "Carte interactive du NO₂ rue par rue à {t1}",
 "› {t1}": "› {t1}",
 "{t1}, {2}–{3}": "{t1}, {2}–{3}",
-"Worst city: {1} µg/m³": "Ville la plus touchée : {1} µg/m³"
+"Worst city: {1} µg/m³": "Ville la plus touchée : {1} µg/m³",
+"WHO {1}": "OMS {1}"
 },
 "c": {
 "pm_over": "En {year}, les PM2.5 à {t_city} ont atteint en moyenne <b>{v} µg/m³</b>, soit {ratio} fois la valeur guide de l’OMS de 5 µg/m³.",

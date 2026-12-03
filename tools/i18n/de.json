@@ -300,7 +300,8 @@
 "Interactive street-level NO₂ map of {t1}": "Interaktive NO₂-Karte von {t1} auf Straßenebene",
 "› {t1}": "› {t1}",
 "{t1}, {2}–{3}": "{t1}, {2}–{3}",
-"Worst city: {1} µg/m³": "Schlechteste Stadt: {1} µg/m³"
+"Worst city: {1} µg/m³": "Schlechteste Stadt: {1} µg/m³",
+"WHO {1}": "WHO {1}"
 },
 "c": {
 "pm_over": "{year} lag PM2.5 in {t_city} im Mittel bei <b>{v} µg/m³</b>, dem {ratio}-Fachen des WHO-Richtwerts von 5 µg/m³.",

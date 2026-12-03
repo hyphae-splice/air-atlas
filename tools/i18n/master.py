@@ -103,6 +103,7 @@ P = [
     (r"^(\d+)\. (.+), (.+): (\d+)$", "{1}. {t2}, {c3}: {4}"),
     (r"^Worst city: (\d+) \((.+)\)$", "Worst city: {1} ({t2})"),
     (r"^Worst city: (.+) µg/m³$", "Worst city: {1} µg/m³"),
+    (r"^WHO (\d+)$", "WHO {1}"),
     (r"^WHO air quality guideline \(2021\): (.+)\. The level the WHO recommends staying below; long-term exposure above it is linked to harm to health\.$", "WHO air quality guideline (2021): {1}. The level the WHO recommends staying below; long-term exposure above it is linked to harm to health."),
     (r"^WHO interim target (\d): (.+)\.$", "WHO interim target {1}: {2}."),
     (r"^(.+) · zoom in for detail$", "{t1} · zoom in for detail"),

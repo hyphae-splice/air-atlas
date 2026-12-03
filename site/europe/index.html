@@ -65,7 +65,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ptr);outline-of
 .zoom button{width:40px;height:40px;border-radius:6px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);font:500 18px Geist,sans-serif;cursor:pointer}
 .foot{border-top:1px solid var(--rule)}.whol{cursor:help}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}.skip{position:absolute;left:8px;top:-60px;z-index:50;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:6px;font-weight:600;text-decoration:none}.skip:focus{top:8px}.foot h2{font-size:18px}.foot .copy{font-size:12.5px;color:var(--mute);margin-top:14px;padding-top:10px;border-top:1px solid var(--rule)}.foot .copy a{color:inherit}.foot .lic{font-size:12.5px;line-height:1.55;color:var(--mute);max-width:1100px;margin-top:10px}.foot .lic a{color:inherit}.links{font-size:14px;line-height:2;color:var(--mute)}.links a{color:var(--ink)}
 .steps,.refs{padding-left:20px;margin:8px 0}.steps li,.refs li{margin-bottom:8px}.refs{font-size:13.5px;color:var(--mute)}.refs a{color:inherit}
-.mast{padding:0 max(3vw,14px)}.mwrap{max-width:1440px;margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.mast{padding:0 max(3vw,14px)}.mwrap{max-width:1440px;margin:0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:0}
 .brand{margin:0;font-size:inherit;max-width:none}.brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
 .kick,.yrs{font-size:13px;color:var(--mute);letter-spacing:.06em}.ttl{line-height:1}
 .mnav{display:flex;gap:18px;font-size:14px;padding-bottom:4px}.mnav a{color:var(--mute);text-decoration:none}.mnav a:hover{color:var(--ink)}
@@ -206,7 +206,7 @@ html.embed body{overflow:hidden}html.embed #yearbig,html.embed #res{display:none
 document.querySelectorAll('link[media=print]').forEach(l=>{if(l.sheet)l.media='all';else l.addEventListener('load',()=>l.media='all')});new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <style>.zoom .bgb{display:grid;place-items:center;margin-top:4px}.zoom .bgb .lt{fill:currentColor;fill-opacity:.18}.zoom .bgb[data-bg=std] .lt{fill-opacity:.85}.zoom button:focus-visible{outline:2px solid #ff4f00;outline-offset:1px}</style>
 <style>
-.mast .intro{margin:8px 0 0;max-width:62ch;color:var(--mute);font-size:15px;line-height:1.45}
+.mast .intro{margin:8px 0 0;max-width:110ch;color:var(--mute);font-size:15px;line-height:1.45}
 .howto{margin-top:18px}.howto h2{font-size:15px;margin:0}.howto summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:9px;padding:4px 0}.howto summary::-webkit-details-marker{display:none}.howto summary::after{content:'';width:7px;height:7px;border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}.howto[open] summary::after{transform:translateY(2px) rotate(-135deg)}.howto summary:focus-visible{outline:2px solid var(--ptr);outline-offset:3px;border-radius:4px}.howto[open] .cols{margin-top:8px}.howto .cols p{margin:0;font-size:14px;line-height:1.5;color:var(--ink)}
 @media(min-width:1061px){.mapbox{height:clamp(420px,calc(100vh - 150px),1000px)}}
 .zoom .bgb+.bgb{margin-top:0}.zoom #fsb{margin-top:4px}.zoom .fs-out{display:none}.main.fs .zoom .fs-in{display:none}.main.fs .zoom .fs-out{display:inline}
@@ -383,6 +383,8 @@ function qval(k,q){if(k==='live')return (q-1)*LQ;const [lo,hi]=M.qr[k];return lo
 function buildLut(k){const a=new Uint8ClampedArray(256*4),P=IND[k],mn=P.min||0;for(let q=1;q<256;q++){const v=qval(k,q),c=d3.rgb(colorFor(k,v));a[q*4]=c.r;a[q*4+1]=c.g;a[q*4+2]=c.b;const t=Math.max(0,Math.min(1,(v-mn)/(P.max-mn)));a[q*4+3]=Math.round(80+175*Math.sqrt(t))}lut[k]=a}
 const aqCat=v=>v==null?'':AQC[Math.min(5,Math.max(0,Math.ceil(v/50)-1))];
 const eaCat=v=>{if(v==null)return '';let i=0;while(i<5&&v>LCUT[i])i++;return LCAT[i]};
+/* tick labels: the WHO guideline reads "WHO 10", interim targets just their number (their names are in the hover text and "Using the map") */
+function tickL(t,P){if(P.aqi||!P.who.includes(t))return t.l;return t.v===Math.min(...P.who.map(w=>w.v))?`WHO ${t.v}`:String(t.v)}
 /* hover text for the WHO lines on the timeline */
 function whoDesc(t,P){const [code]=t.l.split(' '),u=P.unit?' '+P.unit:'',n=code.replace('IT‑','');
  return code==='AQG'?`WHO air quality guideline (2021): ${t.v}${u}. The level the WHO recommends staying below; long-term exposure above it is linked to harm to health.`
@@ -565,7 +567,7 @@ function visibleTiles(){const p=curProj(),c=M.d2,pts=[];for(let i=0;i<=8;i++)for
 /* ---------- projection + raster ---------- */
 function resize(){UK='';const r=box.getBoundingClientRect();W=r.width;H=r.height;DPR=Math.min(2,devicePixelRatio||1);cv.width=W*DPR;cv.height=H*DPR;
  const sm=W<600,lg=document.querySelector('.legend'),tp=sm?(($('res').offsetHeight?$('res').offsetTop+$('res').offsetHeight:$('yearbig').offsetTop+$('yearbig').offsetHeight)+4):10,bt=sm?lg.offsetHeight+18:10;
- proj=d3.geoAzimuthalEqualArea().rotate(RG.rotate).fitExtent([[sm?6:10,tp],[W-(sm?52:10),H-bt]],{type:'MultiPoint',coordinates:RG.fit});gesturing=false;cv.style.transform='';rz={k:zoomT.k,x:zoomT.x,y:zoomT.y};buildLook();draw()}
+ proj=d3.geoAzimuthalEqualArea().rotate(RG.rotate).fitExtent([[sm?6:10,tp],[W-(sm?52:10),H-bt]],{type:'MultiPoint',coordinates:RG.fit});if(ZB)ZB.scaleExtent([1,maxK()]);gesturing=false;cv.style.transform='';rz={k:zoomT.k,x:zoomT.x,y:zoomT.y};buildLook();draw()}
 function renderUnder(){if(playing||gesturing||!ready||!look||ind==='live')return;const key=[ind,frame,BG,W,H,DPR,DARK.matches].join();if(key===UK)return;
  const z=zoomT;try{zoomT=d3.zoomIdentity;buildLook();UC.width=cv.width;UC.height=cv.height;ctx=UCTX;UNDER=true;draw();UK=key}catch(e){}finally{UNDER=false;ctx=MCTX;zoomT=z;buildLook()}}
 function underT(){if(!UK)return;UC.style.transformOrigin='0 0';UC.style.transform=`translate(${zoomT.x}px,${zoomT.y}px) scale(${zoomT.k})`;UC.style.visibility='visible'}
@@ -581,6 +583,9 @@ function buildLook(){RS=zoomT.k>=10?1:0.5;const w=Math.ceil(W*RS),h=Math.ceil(H*
  for(let i=0,n=w*h;i<n;i++){const x=lo[i];if(x!==x)continue;const y=la[i];fd[i]=cl((BOX[2]-x)/1.6)*cl((BOX[3]-y)/1.2)*cl((y-BOX[1])/0.8)*cl((x-BOX[0])/1.2)}
  const gp=d3.geoPath(p);look={w,h,lo,la,fd,borderP:new Path2D(gp(border)||''),landP:new Path2D(gp(land)||'')};buildBack()}
 /* country/state lines are simplified, so they fade out at street zoom where they would cut through the photo */
+/* deepest zoom: about 5 m per screen pixel on any screen (a fixed factor gave phones only ~37 m) */
+let ZB=null;function maxK(){if(!proj)return 400;const f=RG.fit,lon=f.reduce((a,p)=>a+p[0],0)/f.length,lat=f.reduce((a,p)=>a+p[1],0)/f.length,p0=proj([lon,lat]),p1=proj([lon+1,lat]);if(!p0||!p1)return 400;
+ const ppd1=Math.hypot(p1[0]-p0[0],p1[1]-p0[1]);return Math.max(400,Math.round(111320*Math.cos(lat*Math.PI/180)/(ppd1*5)))}
 /* screen pixels per degree of longitude at the view centre */
 function ppdNow(){const b=viewBox();if(!b)return 0;const c=[(b[0]+b[1])/2,(b[2]+b[3])/2],p0=proj(c),p1=proj([c[0]+1,c[1]]);if(!p0||!p1)return 0;return Math.hypot(p1[0]-p0[0],p1[1]-p0[1])*zoomT.k}
 function borderAlpha(){const ppd=ppdNow();if(!ppd)return 1;return Math.max(0,Math.min(1,(900-ppd)/500))}
@@ -674,8 +679,10 @@ let LPRE=false;function lblPreconnect(){if(LPRE||zoomT.k<3)return;LPRE=true;cons
 function labelsLayer(){lblPreconnect();if(zoomT.k<5||playing)return null;return cartoLayer(BG==='sat'?'rastertiles/voyager_only_labels':BGD()?'dark_only_labels':'light_only_labels',LBL)}
 function baseMapLayer(){return cartoLayer(BGD()?'dark_nolabels':'light_nolabels',BASEL)}
 function cartoLayer(st,C){if(!TL.look||(LBL.fails>6&&!LBL.loads))return null;const b=viewBox();if(!b)return null;
- const p=curProj(),a=p.invert([W/2-50,H/2]),c=p.invert([W/2+50,H/2]);if(!a||!c)return null;const z=Math.max(4,Math.min(16,Math.round(Math.log2(100/Math.abs(c[0]-a[0])*360/256))));
- const n=2**z,x0=Math.max(0,Math.floor((b[0]+180)/360*n)),x1=Math.min(n-1,Math.floor((b[1]+180)/360*n)),ty=lat=>Math.floor((1-mercY(lat)/Math.PI)/2*n),y0=Math.max(0,ty(b[3])),y1=Math.min(n-1,ty(b[2]));
+ const p=curProj(),a=p.invert([W/2-50,H/2]),c=p.invert([W/2+50,H/2]);if(!a||!c)return null;const z0=Math.max(4,Math.min(16,Math.round(Math.log2(100/Math.abs(c[0]-a[0])*360/256))));
+ /* far north the same view needs more tiles (Mercator stretches): use a coarser zoom rather than none (Moscow, Oslo, Helsinki had no street map) */
+ let z=z0,n,x0,x1,y0,y1;const ty=lat=>Math.floor((1-mercY(lat)/Math.PI)/2*n);
+ for(;;){n=2**z;x0=Math.max(0,Math.floor((b[0]+180)/360*n));x1=Math.min(n-1,Math.floor((b[1]+180)/360*n));y0=Math.max(0,ty(b[3]));y1=Math.min(n-1,ty(b[2]));if((x1-x0+1)*(y1-y0+1)<=48||z<=4)break;z--}
  if((x1-x0+1)*(y1-y0+1)>48)return null;const key=[st,TL.lid,z,x0,x1,y0,y1].join();if(C.cv&&C.key===key)return C.cv;
  const L=TL.look,cv2=document.createElement('canvas');cv2.width=L.w;cv2.height=L.h;const g=cv2.getContext('2d');let all=true;
  const lat=y=>Math.atan(Math.sinh(Math.PI*(1-2*y/n)))*180/Math.PI;
@@ -711,7 +718,7 @@ function draw(){if(!ready||!look||gesturing)return;if(!UNDER){clearTimeout(UTm);
 function legend(){const P=IND[ind],el=$('lbar'),mn=P.min||0,mx=P.max,stops=[];for(let i=0;i<=40;i++){const v=mn+(mx-mn)*i/40;stops.push(`${colorFor(ind,v)} ${i*2.5}%`)}el.style.background=`linear-gradient(90deg,${stops.join(',')})`;
  const tv=(P.who.length?P.who.map(t=>t.v):[]).sort((a,b)=>a-b),gap=tv.length>1?Math.min(...tv.slice(1).map((v,i)=>v-tv[i])):99,cat=P.aqi||P.live,narrow=cat?el.clientWidth<520:el.clientWidth*gap/(mx-mn)<56,pos=v=>(v-mn)/(mx-mn)*100;
  if(cat){const cut=P.aqi?[50,100,150,200,250]:LCUT,names=P.aqi?AQC:LCAT,sh=P.aqi?['Good','Fair','Mod.','Poor','V. poor','Ext.']:LSHORT,ed=[mn,...cut,mx];el.innerHTML=cut.map(v=>`<i style="left:${pos(v)}%"></i>`).join('')+names.map((n,i)=>`<em style="left:${Math.min(95,pos((ed[i]+Math.min(ed[i+1],mx))/2))}%">${esc(narrow||(USAQI&&P.live&&n.length>14)?sh[i]:n)}</em>`).join('')}
- else{const ticks=P.who.length?P.who:(P.marks||[]);el.innerHTML=ticks.filter(t=>t.v>=mn&&t.v<=mx).map(t=>`<i style="left:${pos(t.v)}%"></i><em style="left:${Math.min(94,Math.max(5,pos(t.v)))}%">${esc(narrow?String(t.v):t.l)}</em>`).join('')}
+ else{const ticks=P.who.length?P.who:(P.marks||[]);el.innerHTML=ticks.filter(t=>t.v>=mn&&t.v<=mx).map(t=>`<i style="left:${pos(t.v)}%"></i><em style="left:${Math.min(94,Math.max(5,pos(t.v)))}%">${esc(narrow?String(t.v):tickL(t,P))}</em>`).join('')}
  /* a national standard (region setting std), drawn above the bar so it doesn't collide with the WHO marks */
  const S=RG.std&&RG.std[ind],inS=S&&S.v>=mn&&S.v<=mx;el.classList.toggle('hasstd',!!inS);if(inS)el.innerHTML+=`<i class="std" style="left:${pos(S.v)}%"></i><em class="std" style="left:${Math.min(92,Math.max(8,pos(S.v)))}%">${esc(innerWidth<=600?S.s||S.l:S.l)}</em>`;
  const sml=innerWidth<=600;$('lgt').textContent=cat?(sml?P.name:P.long):`${sml?P.name:P.long}, ${P.unit}`;$('lgs').textContent=S&&!inS?'':P.live?(USAQI?'US EPA scale, daily':'EEA scale, daily'):P.aqi?'Based on WHO 2021 guidelines':P.who.length?'':ind==='so2'?'WHO level is daily only (40 µg/m³)':'No yearly WHO level'}
@@ -738,7 +745,7 @@ async function findPlaces(){const q=$('q').value.trim(),el=$('places');if(q.leng
 function scale(){const s=$('scalesvg'),Wd=s.clientWidth,Hd=s.clientHeight,fs=framesOf(ind),ser=euSeries(ind),P=IND[ind];if(!Wd)return;
  const showG=!(Wd<700||P.aqi||P.live)&&P.who.length>0,G=showG?54:0,Pw=Wd-G,pols=polsFor(ind),x=d3.scaleBand().domain(fs).range([0,Pw]).paddingInner(ind==='live'?.3:.18),top=22,bot=Hd-(pols.length?44:24),mx=Math.max(d3.max(ser)*1.08,1),yS=v=>bot-(v/mx)*(bot-top);
  let h=`<defs><pattern id="hat" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="rgba(0,0,0,.35)" stroke-width="2"/></pattern></defs>`;
- let gl='',ly=1e9;for(const t of [...P.who].sort((a,b)=>a.v-b.v)){if(t.v<mx){const y=yS(t.v);h+=`<line x1="0" x2="${Wd}" y1="${y}" y2="${y}" stroke="var(--rule)" stroke-dasharray="2 3"/>`;if(showG){ly=Math.min(y,ly-12);if(ly>=top-4)gl+=`<text x="${Pw+6}" y="${ly+4}" font-size="11" fill="var(--mute)" class="whol"><title>${esc(whoDesc(t,P))}</title>${esc(t.l)}</text>`}}}
+ let gl='',ly=1e9;for(const t of [...P.who].sort((a,b)=>a.v-b.v)){if(t.v<mx){const y=yS(t.v);h+=`<line x1="0" x2="${Wd}" y1="${y}" y2="${y}" stroke="var(--rule)" stroke-dasharray="2 3"/>`;if(showG){ly=Math.min(y,ly-12);if(ly>=top-4)gl+=`<text x="${Pw+6}" y="${ly+4}" font-size="11" fill="var(--mute)" class="whol"><title>${esc(whoDesc(t,P))}</title>${esc(tickL(t,P))}</text>`}}}
  const isM=f=>ind!=='live'&&(ind==='aqi'?EST.has(M.lsrc.pm[M.years.indexOf(f)]):EST.has(M.lsrc[ind][M.years.indexOf(f)]));
  fs.forEach((f,i)=>{const c=colorFor(ind,ser[i]),bx=x(f),bw=x.bandwidth();h+=`<rect x="${bx}" y="${yS(ser[i])}" width="${bw}" height="${bot-yS(ser[i])}" fill="${c}"/>`;if(isM(f))h+=`<rect x="${bx}" y="${yS(ser[i])}" width="${bw}" height="${bot-yS(ser[i])}" fill="url(#hat)"/>`});
  if(ind==='live')fs.forEach(f=>{h+=`<text x="${x(f)+x.bandwidth()/2}" y="${bot+18}" text-anchor="middle" font-size="12" fill="var(--ink)">${esc(frameLabel('live',f,Wd<520))}</text>`});
@@ -754,7 +761,7 @@ function cityChart(){const c=sel;if(!c)return;emChart();healthAll();const P=IND[
  $('cityfig').hidden=false;$('days').hidden=true;const Wd=s.clientWidth,Hd=s.clientHeight;if(!Wd)return;const fs=M.years,vals=fs.map(y=>cityVal(c,ind,y)),vv=vals.filter(v=>v!=null),mx=Math.max(d3.max(vv)||1,P.who.length?Math.min(...P.who.map(t=>t.v))*1.6:0)*1.1;
  const Lp=7*Math.max(...d3.scaleLinear().domain([0,mx]).ticks(4).map(t=>String(t).length))+6,R=0,T=8,B=22,xS=d3.scaleLinear().domain([fs[0],fs[fs.length-1]]).range([Lp,Wd-R]),yS=d3.scaleLinear().domain([0,mx]).range([Hd-B,T]);let h='';const th=[0,...P.who.map(t=>t.v).sort((a,b)=>a-b),mx];
  if(P.who.length)for(let i=0;i<th.length-1;i++){const a=th[i],b=Math.min(th[i+1],mx);if(a>=mx)break;h+=`<rect x="${Lp}" width="${Wd-Lp-R}" y="${yS(b)}" height="${yS(a)-yS(b)}" fill="${colorFor(ind,(a+b)/2)}" opacity=".16"/>`}
- {let lastY=1e9;for(const t of [...P.who.concat(P.marks||[])].sort((a,b)=>a.v-b.v))if(t.v<mx){const yy=yS(t.v);h+=`<line x1="${Lp}" x2="${Wd-R}" y1="${yy}" y2="${yy}" stroke="var(--rule)"/>`;if(!P.aqi&&lastY-yy>=12){h+=`<text x="${Wd-R-8}" y="${yy-3}" font-size="11" text-anchor="end" fill="var(--mute)">${esc(t.l)}</text>`;lastY=yy}}}  /* skip labels that would overlap */
+ {let lastY=1e9;for(const t of [...P.who.concat(P.marks||[])].sort((a,b)=>a.v-b.v))if(t.v<mx){const yy=yS(t.v);h+=`<line x1="${Lp}" x2="${Wd-R}" y1="${yy}" y2="${yy}" stroke="var(--rule)"/>`;if(!P.aqi&&lastY-yy>=12){h+=`<text x="${Wd-R-8}" y="${yy-3}" font-size="11" text-anchor="end" fill="var(--mute)">${esc(tickL(t,P))}</text>`;lastY=yy}}}  /* skip labels that would overlap */
  yS.ticks(4).forEach(t=>{h+=`<text x="0" y="${yS(t)+4}" font-size="11" fill="var(--mute)">${t}</text>`});
  const isM=i=>ind==='aqi'?EST.has(M.lsrc.pm[i]):EST.has(M.lsrc[ind][i]),ln=d3.line().defined(d=>d[1]!=null).x(d=>xS(d[0])).y(d=>yS(d[1]));
  h+=`<path d="${ln(fs.map((y,i)=>[y,(isM(i)||(i>0&&isM(i-1))||(i<fs.length-1&&isM(i+1)))?vals[i]:null]))||''}" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="3 3"/><path d="${ln(fs.map((y,i)=>[y,!isM(i)?vals[i]:null]))||''}" fill="none" stroke="var(--ink)" stroke-width="2.2"/>`;
@@ -917,7 +924,7 @@ async function init(){
  $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setInd(b.dataset.k)});
  aqiTable();
  const hs=readHash();sel=(hs&&hs.c)||M.cities.find(c=>c.n===(RG.city||'London'))||M.cities[0];
- const zb=d3.zoom().scaleExtent([1,400]).filter(e=>(!e.ctrlKey||e.type==='wheel')&&!e.button&&(e.target===cv||e.target===box)&&(!EMBED||(e.type==='wheel'?e.ctrlKey||e.metaKey:!(e.type==='touchstart'&&e.touches.length<2)))).on('start',e=>{const t=e.sourceEvent&&e.sourceEvent.type;if(t){stopGlide();VS.length=0;VS.k=zoomT.k}if(t==='mousedown'||t==='touchstart'||t==='pointerdown')dragging=true}).on('zoom',e=>{zoomT=e.transform;gesturing=true;lblPreconnect();const se=e.sourceEvent;if(se&&/move/.test(se.type)){VS.push([performance.now(),zoomT.x,zoomT.y,zoomT.k]);if(VS.length>6)VS.shift()}underT();const s=zoomT.k/rz.k;cv.style.transformOrigin='0 0';cv.style.transform=`translate(${zoomT.x-s*rz.x}px,${zoomT.y-s*rz.y}px) scale(${s})`;tip.style.display='none';
+ const zb=ZB=d3.zoom().scaleExtent([1,maxK()]).filter(e=>(!e.ctrlKey||e.type==='wheel')&&!e.button&&(e.target===cv||e.target===box)&&(!EMBED||(e.type==='wheel'?e.ctrlKey||e.metaKey:!(e.type==='touchstart'&&e.touches.length<2)))).on('start',e=>{const t=e.sourceEvent&&e.sourceEvent.type;if(t){stopGlide();VS.length=0;VS.k=zoomT.k}if(t==='mousedown'||t==='touchstart'||t==='pointerdown')dragging=true}).on('zoom',e=>{zoomT=e.transform;gesturing=true;lblPreconnect();const se=e.sourceEvent;if(se&&/move/.test(se.type)){VS.push([performance.now(),zoomT.x,zoomT.y,zoomT.k]);if(VS.length>6)VS.shift()}underT();const s=zoomT.k/rz.k;cv.style.transformOrigin='0 0';cv.style.transform=`translate(${zoomT.x-s*rz.x}px,${zoomT.y-s*rz.y}px) scale(${s})`;tip.style.display='none';
   clearTimeout(zb._t);if(!dragging&&!GL)zb._t=setTimeout(settle,e.sourceEvent&&e.sourceEvent.type==='wheel'?160:60)}).on('end',e=>{dragging=false;clearTimeout(zb._t);if(GL)return;if(e.sourceEvent&&startGlide())return;zb._t=setTimeout(settle,30)});
  /* glide: after a quick drag the map keeps moving and eases to a stop (about 1/3 s), as on phones */
  let GL=0;const VS=[];const RM=matchMedia('(prefers-reduced-motion: reduce)');

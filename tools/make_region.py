@@ -58,5 +58,10 @@ if not os.path.exists(os.path.join(site, R.SLUG, 'placeholder.jpg')):
     swap('<link rel="preload" href="placeholder.jpg" as="image" fetchpriority="high">', '')
 os.makedirs(os.path.join(site, R.SLUG), exist_ok=True)
 out = os.path.join(site, R.SLUG, 'index.html')
+# share Europe's font and libraries (same files): switching regions then reuses the browser's copies instead of
+# showing the top bar in a fallback font until the second copy arrives
+for a_, b_ in (('url(lib/geist.woff2)', 'url(/europe/lib/geist.woff2)'), ('href="lib/geist.woff2"', 'href="/europe/lib/geist.woff2"'),
+               ('src="lib/d3.custom.min.js"', 'src="/europe/lib/d3.custom.min.js"'), ('src="lib/topojson-client.min.js"', 'src="/europe/lib/topojson-client.min.js"')):
+    assert a_ in t, a_; t = t.replace(a_, b_)
 open(out, 'w', encoding='utf8').write(t)
 print('wrote', out, len(t), 'bytes')

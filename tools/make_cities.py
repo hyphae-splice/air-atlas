@@ -168,7 +168,7 @@ def chart(years, vals, src, est, p, std=None, mark=None, w=340, h=150):
     return f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="{esc(p["long"])}, {years[0]}–{years[-1]}">{"".join(g)}</svg>'
 
 
-CSS = """@font-face{font-family:Geist;src:url(../../lib/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+CSS = """@font-face{font-family:Geist;src:url(/europe/lib/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f6f6f7,#1b1d20);--ink:light-dark(#0d0e10,#ecedef);--mute:light-dark(#5b5f66,#9a9ea6);--rule:light-dark(#cfd1d5,#2c2f34);--ptr:#ff4f00;--who:light-dark(#2f9e44,#51cf66)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif}
 a{color:inherit;text-underline-offset:3px}.sitebar{padding:0 max(3vw,14px);border-bottom:1px solid var(--rule)}

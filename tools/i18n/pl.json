@@ -332,7 +332,8 @@
 "Interactive street-level NO₂ map of {t1}": "Interaktywna mapa NO₂ ulica po ulicy: {t1}",
 "› {t1}": "› {t1}",
 "{t1}, {2}–{3}": "{t1}, {2}–{3}",
-"Worst city: {1} µg/m³": "Najgorsze miasto: {1} µg/m³"
+"Worst city: {1} µg/m³": "Najgorsze miasto: {1} µg/m³",
+"WHO {1}": "WHO {1}"
 },
 "c": {
 "pm_over": "W {year} roku średnie stężenie PM2.5 w mieście {t_city} wyniosło <b>{v} µg/m³</b>, czyli {ratio} razy więcej niż wytyczna WHO 5 µg/m³.",

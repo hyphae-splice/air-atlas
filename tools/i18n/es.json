@@ -320,7 +320,8 @@
 "Interactive street-level NO₂ map of {t1}": "Mapa interactivo del NO₂ calle a calle de {t1}",
 "› {t1}": "› {t1}",
 "{t1}, {2}–{3}": "{t1}, {2}–{3}",
-"Worst city: {1} µg/m³": "Peor ciudad: {1} µg/m³"
+"Worst city: {1} µg/m³": "Peor ciudad: {1} µg/m³",
+"WHO {1}": "OMS {1}"
 },
 "c": {
 "pm_over": "En {year}, las PM2.5 en {t_city} promediaron <b>{v} µg/m³</b>, {ratio} veces la guía de la OMS de 5 µg/m³.",

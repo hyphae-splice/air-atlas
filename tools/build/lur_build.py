@@ -67,8 +67,64 @@ def city_features(i):
     for nm, a in (('B', w['b']), ('G', w['g'])):
         a = a.astype(np.float32) / 100
         for r in LURAD: F[f'{nm}{r}'] = np.clip(fftconvolve(a, KER[r] / KER[r].sum(), mode='same'), 0, 1)
+    if EXTRA: F.update(extra_static(i, w, ny, nx))
     lat = y0 - (np.arange(ny) + 0.5) * dy; lon = x0 + (np.arange(nx) + 0.5) * dx
     return F, lat, lon
+
+# Europe only (adopted 2 Dec 2026 after lur_extra_test.py: held-out R2 +0.015-0.027 over four fold splits, traffic sites
+# +0.02-0.06; North America gained nothing): GHSL built-up, non-residential and volume for the year, building height,
+# and emission-source outlines from Overture (airports, power plants, piers, industrial land).
+EXTRA = REG == 'europe'
+EP = np.array([2005, 2010, 2015, 2020, 2025]); GH = ('gS100', 'gS300', 'gS1000', 'gN300', 'gN1000', 'gV300', 'gV1000')
+def _disk100(n):
+    y, x = np.mgrid[-n:n + 1, -n:n + 1]; k = (x * x + y * y <= n * n).astype(np.float32); return k / k.sum()
+_GC = {}
+def ghsl_grids(i):
+    """per window: the GHSL 100 m grids smoothed to each feature's scale, epochs x ny x nx"""
+    if i not in _GC:
+        from scipy.ndimage import convolve
+        z = np.load(f'{D}/ghsl_{i}.npz'); k3 = np.ones((3, 3), np.float32) / 9; k10 = _disk100(10); out = {}
+        for nm, arr in (('S', z['s']), ('N', z['n']), ('V', z['v'])):
+            for sz, ker in ((100, None), (300, k3), (1000, k10)):
+                if f'g{nm}{sz}' in GH: out[f'g{nm}{sz}'] = np.stack([a / 1e4 if ker is None else convolve(a / 1e4, ker, mode='nearest') for a in arr])
+        out['h300'] = convolve(z['h'], k3, mode='nearest'); out['geo'] = z['geo']; _GC.clear(); _GC[i] = out
+    return _GC[i]
+def ghsl_year(i, y, lat, lon):
+    """the year-dependent GHSL features at points (linear between the 5-yearly epochs)"""
+    g = ghsl_grids(i); x0, y0, dx, dy = g['geo']; r = (y0 - np.asarray(lat)) / dy - 0.5; c = (np.asarray(lon) - x0) / dx - 0.5
+    w = float(np.clip(np.interp(y, EP, np.arange(len(EP))), 0, len(EP) - 1)); lo_ = int(np.floor(w)); hi_ = min(lo_ + 1, len(EP) - 1); f = w - lo_
+    return np.column_stack([map_coordinates(g[k][lo_], [r, c], order=1, mode='nearest') * (1 - f) + map_coordinates(g[k][hi_], [r, c], order=1, mode='nearest') * f for k in GH])
+def extra_static(i, w, ny, nx):
+    """static extras on the 20 m grid: building height (300 m), distance to airports and power plants, pier length
+    within 1 km, industrial share within 300 m and 1 km"""
+    x0, y0, dx, dy = w['geo']; out = {}
+    g = ghsl_grids(i); gx0, gy0, gdx, gdy = g['geo']; rr = ((np.arange(ny) + 0.5) * dy) / gdy - 0.5; cc = ((np.arange(nx) + 0.5) * dx) / gdx - 0.5
+    R_, C_ = np.meshgrid(rr, cc, indexing='ij'); out['gH300'] = map_coordinates(g['h300'], [R_, C_], order=1, mode='nearest').astype(np.float32)
+    lu = pd.read_parquet(f'{D}/lu_{i}.parquet'); geo = {k: shapely.from_wkb(lu.g[lu.kind == k].values) for k in ('airport', 'power_plant', 'pier', 'industrial')}
+    def burn(geoms):
+        """lines and polygon outlines -> 20 m pixels holding length (m); polygon interiors -> mask"""
+        Lm = np.zeros(ny * nx); M = np.zeros((ny, nx), bool)
+        if not len(geoms): return Lm.reshape(ny, nx), M
+        lines = shapely.boundary(geoms[np.isin(shapely.get_type_id(geoms), (3, 6))]); lines = np.concatenate([lines, geoms[np.isin(shapely.get_type_id(geoms), (1, 5))]])
+        if len(lines):
+            xy, idx = shapely.get_coordinates(lines, return_index=True); px = (xy[:, 0] - x0) / dx; py = (y0 - xy[:, 1]) / dy; same = idx[1:] == idx[:-1]
+            ax, ay, bx, by = px[:-1][same], py[:-1][same], px[1:][same], py[1:][same]; Ln = np.hypot(bx - ax, by - ay); n = np.maximum(1, np.ceil(Ln / 0.25)).astype(int)
+            rep_ = np.repeat(np.arange(len(Ln)), n); k = np.arange(n.sum()) - np.repeat(np.cumsum(n) - n, n); t = (k + 0.5) / n[rep_]
+            qx = (ax[rep_] + (bx - ax)[rep_] * t).astype(int); qy = (ay[rep_] + (by - ay)[rep_] * t).astype(int); ok = (qx >= 0) & (qx < nx) & (qy >= 0) & (qy < ny)
+            Lm = np.bincount(qy[ok] * nx + qx[ok], weights=(Ln[rep_] / n[rep_] * PX)[ok], minlength=ny * nx)
+        polys = geoms[np.isin(shapely.get_type_id(geoms), (3, 6))]
+        if len(polys):
+            u = shapely.union_all(shapely.make_valid(polys)); shapely.prepare(u)
+            X_, Y_ = np.meshgrid(x0 + (np.arange(nx) + 0.5) * dx, y0 - (np.arange(ny) + 0.5) * dy)
+            M = shapely.contains_xy(u, X_, Y_)
+        return Lm.reshape(ny, nx), M
+    for key, kind, cap in (('dAir', 'airport', 15000), ('dPow', 'power_plant', 20000)):
+        Lm, M = burn(geo[kind]); src = (Lm > 0) | M
+        out[key] = (np.minimum(distance_transform_edt(~src) * PX, cap) if src.any() else np.full((ny, nx), cap)).astype(np.float32)
+    Lm, M = burn(geo['pier']); out['pier1k'] = np.maximum(fftconvolve(Lm.astype(np.float32), KER[1000], mode='same'), 0)
+    _, M = burn(geo['industrial'])
+    for r in (300, 1000): out[f'ind{r}'] = np.clip(fftconvolve(M.astype(np.float32), KER[r] / KER[r].sum(), mode='same'), 0, 1)
+    return out
 
 NAMES = None
 def stack(F, sel):
@@ -102,7 +158,12 @@ def fit():
         for k, nm in enumerate(NAMES): g[nm] = X[:, k]
         S = np.zeros((len(g), 3))
         for y, gy in g.groupby('year'): S[(g.year == y).values] = add_sat(np.zeros((len(gy), 0)), int(y), gy.lat.values, gy.lon.values, i)
-        g['ls1'], g['ls5'], g['lsd'] = S[:, 0], S[:, 1], S[:, 2]; rows.append(g)
+        g['ls1'], g['ls5'], g['lsd'] = S[:, 0], S[:, 1], S[:, 2]
+        if EXTRA:
+            Gx = np.zeros((len(g), len(GH)))
+            for y, gy in g.groupby('year'): Gx[(g.year == y).values] = ghsl_year(i, int(y), gy.lat.values, gy.lon.values)
+            for k, nm in enumerate(GH): g[nm] = Gx[:, k]
+        rows.append(g)
         print('features', i, C[i]['n'], len(g), 'station-years', flush=True)
     df = pd.concat(rows, ignore_index=True); df.to_parquet(f'{D}/train.parquet')
     print('rows', len(df), 'stations', df.code.nunique(), 'windows', df.city.nunique())
@@ -154,7 +215,9 @@ def predict():
         ri = ri[:len(ri) // 5 * 5]; ci = ci[:len(ci) // 5 * 5]; rs = np.sort(np.r_[ri[1::5], ri[3::5]]); cs = np.sort(np.r_[ci[1::5], ci[3::5]]); RR, CC = np.meshgrid(rs, cs, indexing='ij')
         X0 = stack(F, (RR.ravel(), CC.ravel())); del F; la, lo_ = lat[RR.ravel()], lon[CC.ravel()]; means = {}
         for y in PRED_YEARS:
-            X = add_sat(X0, y, la, lo_, i); X = np.column_stack([X, np.full(len(X), min(y, max(TRAIN_YEARS)) - Y0), la, lo_])
+            X = add_sat(X0, y, la, lo_, i)
+            if EXTRA: X = np.column_stack([X, ghsl_year(i, y, la, lo_)])
+            X = np.column_stack([X, np.full(len(X), min(y, max(TRAIN_YEARS)) - Y0), la, lo_])
             p = np.exp(m.predict(X)).reshape(RR.shape).astype(np.float32).reshape(len(ri) // 5, 2, len(ci) // 5, 2).mean((1, 3))   # 100 m cells
             os.makedirs(f'{D}/y/{y}', exist_ok=True); np.save(f'{D}/y/{y}/{i}.npy', q(p)); means[y] = round(float(p.mean()), 1)
         g = dict(lat0=float(lat[ri[0]] + (lat[0] - lat[1]) / 2), lon0=float(lon[ci[0]] - (lon[1] - lon[0]) / 2), dlat=float((lat[0] - lat[1]) * 5), dlon=float((lon[1] - lon[0]) * 5), shape=p.shape, mean=means)
