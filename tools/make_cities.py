@@ -192,7 +192,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:2px 0;curs
 th button:hover,th button:focus-visible{color:var(--ink)}th button::after{content:'↕';opacity:.35;font-size:.9em}
 th[aria-sort=ascending] button::after{content:'↑';opacity:1;color:var(--ptr)}th[aria-sort=descending] button::after{content:'↓';opacity:1;color:var(--ptr)}
 th[aria-sort] button{color:var(--ink)}details summary{cursor:pointer}.nod{color:var(--mute);font-size:14px}
-footer{max-width:calc(1440px + 2 * max(3vw,14px));margin:0 auto;padding:20px max(3vw,14px) 40px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--mute)}.sm{margin:0 0 8px}.sm img{display:block;width:100%;max-width:560px;height:auto;border-radius:8px;border:1px solid var(--rule)}.sm figcaption{max-width:560px;font-size:13px;color:var(--mute);margin-top:6px}.sm .key{height:8px;border-radius:4px}.sm .ticks{position:relative;height:16px;font-size:11px;margin-bottom:4px}.sm .ticks span{position:absolute;transform:translateX(-50%)}.sm .ticks span:first-child{transform:none}.sm .ticks span:last-child{transform:translateX(-100%)}.sm.live{display:block}.xpf{display:block;width:100%;height:clamp(420px,72vh,780px);border:1px solid var(--rule);border-radius:8px;background:var(--panel)}
+footer{max-width:calc(1440px + 2 * max(3vw,14px));margin:0 auto;padding:20px max(3vw,14px) 40px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--mute)}.sm{margin:0 0 8px}.sm img{display:block;width:100%;max-width:560px;height:auto;border-radius:8px;border:1px solid var(--rule)}.sm figcaption{max-width:560px;font-size:13px;color:var(--mute);margin-top:6px}.sm .key{height:8px;border-radius:4px}.sm .ticks{position:relative;height:16px;font-size:11px;margin-bottom:4px}.sm .ticks span{position:absolute;transform:translateX(-50%)}.sm .ticks span:first-child{transform:none}.sm .ticks span:last-child{transform:translateX(-100%)}.sm.live{display:block}.xpf{position:relative;display:block;width:100%;height:clamp(420px,72vh,780px);border:1px solid var(--rule);border-radius:8px;background:var(--panel);overflow:hidden}.xpf iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .35s}.xpf.on iframe{opacity:1}.xpl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--mute);font-size:14px;transition:opacity .35s}.xpf.on .xpl{opacity:0;pointer-events:none}.xpm{margin:0}.xps{width:30px;height:30px;border-radius:50%;border:3px solid var(--rule);border-top-color:#ec6b33;animation:xps 0.9s linear infinite}.xpf:not(.busy) .xps{animation:none;border-top-color:var(--rule)}@keyframes xps{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.xps{animation-duration:2.4s}}.xpb{font:inherit;font-size:15px;padding:10px 18px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--panel);cursor:pointer}.xpb[hidden]{display:none}
 @media(min-width:900px){.sm{display:grid;grid-template-columns:minmax(0,560px) minmax(0,46ch);gap:24px;align-items:end}.sm figcaption{margin:0}}@media(max-width:600px){.sbw{gap:8px;height:46px}.logo{font-size:15px}}@media(max-width:360px){.sitebar{padding:0 10px}}"""
 
 
@@ -207,7 +207,7 @@ def page(title, desc, canon, body, robots, crumbs, depth, ld):
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(',', ':'))}</script>
 </head><body><header class="sitebar"><div class="sbw"><a class="logo" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="mk" aria-hidden="true"><defs><clipPath id="ck"><circle cx="32" cy="32" r="29.35"/></clipPath><filter id="bk" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3.6"/></filter></defs><g clip-path="url(#ck)"><g filter="url(#bk)" transform="rotate(30 32 32)"><rect x="-8" y="-8" width="80" height="80" fill="#1f7a55"/><circle cx="32" cy="27.20" r="25.20" fill="#5dbb6c"/><circle cx="32" cy="23.00" r="21.00" fill="#d4d64a"/><circle cx="32" cy="18.80" r="16.80" fill="#f6b93b"/><circle cx="32" cy="14.60" r="12.60" fill="#ec6b33"/><circle cx="32" cy="10.40" r="8.40" fill="#c92f3f"/><circle cx="32" cy="6.20" r="4.20" fill="#8c2b7c"/></g></g><circle cx="32" cy="32" r="29.35" fill="none" stroke="#111" stroke-width="1.3"/></svg>airatlas.cc</a><div class="sbr"><nav class="crumb" aria-label="Breadcrumb">{crumbs}</nav>{LANG_MENU}</div></div></header>
 <main id="main">{body}</main>
-<footer>© 2026 airatlas.cc</footer><script src="/i18n.js" defer></script>
+<footer>© 2026 airatlas.cc</footer><script src="/i18n.js" defer></script><script src="/mapload.js" defer></script>
 </body></html>
 """
 
@@ -408,7 +408,10 @@ NO2_STOPS = [(0, '#1f7a55'), (10, '#5dbb6c'), (20, '#f6b93b'), (30, '#ec6b33'), 
 
 def map_frame(href, title):
     """the region map embedded in the page (?embed), framed on the city"""
-    return f'<iframe class="xpf" src="{href.replace("#", "?embed#", 1)}" title="{esc(title)}" loading="lazy" allow="fullscreen"></iframe>'
+    # a placeholder: /mapload.js adds the iframe once the page has loaded and the map is near the screen
+    return (f'<div class="xpf" data-src="{esc(href.replace("#", "?embed#", 1))}" data-title="{esc(title)}">'
+            '<div class="xpl"><span class="xps" aria-hidden="true"></span><p class="xpm">Loading the map…</p>'
+            '<button class="xpb" type="button" hidden>Show the interactive map</button></div></div>')
 
 
 _ST = {}

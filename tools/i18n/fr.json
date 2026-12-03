@@ -270,7 +270,9 @@
 "Emissions and fires": "Émissions et incendies",
 "Base maps and photos": "Fonds de carte et photos",
 "Base maps": "Fonds de carte",
-"Code": "Code"
+"Code": "Code",
+"Loading the map…": "Chargement de la carte…",
+"Show the interactive map": "Afficher la carte interactive"
 },
 "p": {
 "{t1}, {2}: {3}-city average {4} µg/m³, above {5}": "{t1}, {2} : moyenne de {3} villes {4} µg/m³, au-dessus de {5}",

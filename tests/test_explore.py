@@ -18,8 +18,12 @@ async def main():
                 pg = await b.new_page(viewport={'width': w, 'height': h}); errs = []; badr = []
                 pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('response', lambda r: badr.append(r.url) if r.status >= 400 else None)
                 await pg.goto(B + u); await pg.wait_for_timeout(1000)
-                f = await pg.query_selector('iframe.xpf'); await f.scroll_into_view_if_needed(); await pg.wait_for_timeout(8000)
-                chk(f is not None and (await f.get_attribute('src')).endswith('?embed#' + frag), f'{w} {u}: map embedded straight away ({frag})')
+                await (await pg.query_selector('.xpf')).scroll_into_view_if_needed()
+                try: await pg.wait_for_selector('.xpf.on', timeout=20000)
+                except Exception: pass
+                await pg.wait_for_timeout(3000); f = await pg.query_selector('.xpf iframe')
+                chk(f is not None and (await f.get_attribute('src')).endswith('?embed#' + frag), f'{w} {u}: map embedded once the page has loaded ({frag})')
+                chk(await pg.evaluate("getComputedStyle(document.querySelector('.xpl')).opacity") == '0', f'{w} {u}: loading card gone once the map has drawn')
                 chk(not await pg.query_selector('.xpgo'), f'{w} {u}: no "Explore" screen in front of it')
                 bb = await f.bounding_box(); cw = await pg.evaluate("(m=>m.clientWidth-parseFloat(getComputedStyle(m).paddingLeft)-parseFloat(getComputedStyle(m).paddingRight))(document.querySelector('main'))")
                 chk(bb['width'] >= cw - 2 and bb['height'] >= 400, f'{w} {u}: map fills the content width ({bb["width"]:.0f} of {cw:.0f}) and is {bb["height"]:.0f} px tall')
