@@ -55,6 +55,11 @@ LOCAL = {
 }
 
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from nav import nav_html, NAV_CSS, NAV_ON, FOOT_LINKS
+FOOT = "<footer><span>© 2026 airatlas.cc</span>" + (FOOT_LINKS if NAV_ON else "") + "</footer>"
+
+
 def slug(s):
     return re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFD', s.lower()))
 
@@ -168,7 +173,7 @@ def chart(years, vals, src, est, p, std=None, mark=None, w=340, h=150):
     return f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="{esc(p["long"])}, {years[0]}–{years[-1]}">{"".join(g)}</svg>'
 
 
-CSS = """@font-face{font-family:Geist;src:url(/europe/lib/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+CSS = (NAV_CSS if NAV_ON else "") + """@font-face{font-family:Geist;src:url(/europe/lib/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f6f6f7,#1b1d20);--ink:light-dark(#0d0e10,#ecedef);--mute:light-dark(#5b5f66,#9a9ea6);--rule:light-dark(#cfd1d5,#2c2f34);--ptr:#ff4f00;--who:light-dark(#2f9e44,#51cf66)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif}
 a{color:inherit;text-underline-offset:3px}.sitebar{padding:0 max(3vw,14px);border-bottom:1px solid var(--rule)}
@@ -178,7 +183,7 @@ a{color:inherit;text-underline-offset:3px}.sitebar{padding:0 max(3vw,14px);borde
 h1{font-weight:500;font-size:clamp(28px,4vw,44px);line-height:1.08;margin:0 0 14px}h1 .cc{color:var(--mute);font-size:.5em;font-weight:400;margin-left:.45em;white-space:nowrap}h2{font-weight:500;font-size:22px;margin:40px 0 12px}
 .sub{color:var(--mute);margin:0 0 22px}.lead{font-size:18px;max-width:68ch}.btns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
 .btn{display:inline-block;padding:8px 14px;border:1px solid var(--rule);border-radius:999px;background:var(--panel);text-decoration:none;font-size:14.5px}.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:22px 0}.btns-end{margin:28px 0 6px}.colpick{display:none}@media(max-width:600px){.stat:last-child:nth-child(odd){grid-column:1/-1}.colpick{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin:0 0 10px}.colpick select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:6px 8px}table.ci tr>:not(:first-child){display:none}table.ci[data-col="2"] tr>:nth-child(2){display:table-cell}table.ci[data-col="3"] tr>:nth-child(3){display:table-cell}table.ci[data-col="4"] tr>:nth-child(4){display:table-cell}table.ci[data-col="5"] tr>:nth-child(5){display:table-cell}table.ci[data-col="6"] tr>:nth-child(6){display:table-cell}table.ci td[data-c2]::after{content:" " attr(data-c2);font-size:12px;color:var(--mute)}table.ci[data-col="2"] td[data-c2]::after{content:none}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:22px 0}.btns-end{margin:28px 0 6px}.loclinks{margin:4px 0 0;padding-left:20px}.loclinks li{margin:6px 0}.colpick{display:none}@media(max-width:600px){.stat:last-child:nth-child(odd){grid-column:1/-1}.colpick{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin:0 0 10px}.colpick select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:6px 8px}table.ci tr>:not(:first-child){display:none}table.ci[data-col="2"] tr>:nth-child(2){display:table-cell}table.ci[data-col="3"] tr>:nth-child(3){display:table-cell}table.ci[data-col="4"] tr>:nth-child(4){display:table-cell}table.ci[data-col="5"] tr>:nth-child(5){display:table-cell}table.ci[data-col="6"] tr>:nth-child(6){display:table-cell}table.ci td[data-c2]::after{content:" " attr(data-c2);font-size:12px;color:var(--mute)}table.ci[data-col="2"] td[data-c2]::after{content:none}}
 .stat{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}.stat b{display:block;font-size:26px;font-weight:600;line-height:1.1}.stat span{font-size:13.5px;color:var(--mute)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
 .card h3{font-weight:500;font-size:16px;margin:0 0 2px}.card p{margin:0 0 6px;font-size:13.5px;color:var(--mute)}
@@ -196,7 +201,7 @@ footer{max-width:calc(1440px + 2 * max(3vw,14px));margin:0 auto;padding:20px max
 @media(min-width:900px){.sm{display:grid;grid-template-columns:minmax(0,560px) minmax(0,46ch);gap:24px;align-items:end}.sm figcaption{margin:0}}@media(max-width:600px){.sbw{gap:8px;height:46px}.logo{font-size:15px}}@media(max-width:360px){.sitebar{padding:0 10px}}"""
 
 
-def page(title, desc, canon, body, robots, crumbs, depth, ld):
+def page(title, desc, canon, body, robots, crumbs, depth, ld, cur=''):
     up = '../' * depth
     head_robots = '<meta name="robots" content="noindex">' if not robots else ''
     return f"""<!DOCTYPE html>
@@ -205,15 +210,17 @@ def page(title, desc, canon, body, robots, crumbs, depth, ld):
 <link rel="canonical" href="{canon}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canon}"><meta property="og:type" content="website"><meta property="og:site_name" content="Air Atlas">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Cdefs%3E%3CclipPath%20id='cL'%3E%3Ccircle%20cx='32'%20cy='32'%20r='29.35'/%3E%3C/clipPath%3E%3Cfilter%20id='bL'%20x='-10%25'%20y='-10%25'%20width='120%25'%20height='120%25'%3E%3CfeGaussianBlur%20stdDeviation='3.6'/%3E%3C/filter%3E%3C/defs%3E%3Cg%20clip-path='url(%23cL)'%3E%3Cg%20filter='url(%23bL)'%20transform='rotate(30%2032%2032)'%3E%3Crect%20x='-8'%20y='-8'%20width='80'%20height='80'%20fill='%231f7a55'/%3E%3Ccircle%20cx='32'%20cy='27.20'%20r='25.20'%20fill='%235dbb6c'/%3E%3Ccircle%20cx='32'%20cy='23.00'%20r='21.00'%20fill='%23d4d64a'/%3E%3Ccircle%20cx='32'%20cy='18.80'%20r='16.80'%20fill='%23f6b93b'/%3E%3Ccircle%20cx='32'%20cy='14.60'%20r='12.60'%20fill='%23ec6b33'/%3E%3Ccircle%20cx='32'%20cy='10.40'%20r='8.40'%20fill='%23c92f3f'/%3E%3Ccircle%20cx='32'%20cy='6.20'%20r='4.20'%20fill='%238c2b7c'/%3E%3C/g%3E%3C/g%3E%3Ccircle%20cx='32'%20cy='32'%20r='29.35'%20fill='none'%20stroke='%23111'%20stroke-width='1.3'/%3E%3C/svg%3E"><style>{CSS.replace('../../lib/', up + 'lib/')}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(',', ':'))}</script>
-</head><body><header class="sitebar"><div class="sbw"><a class="logo" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="mk" aria-hidden="true"><defs><clipPath id="ck"><circle cx="32" cy="32" r="29.35"/></clipPath><filter id="bk" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3.6"/></filter></defs><g clip-path="url(#ck)"><g filter="url(#bk)" transform="rotate(30 32 32)"><rect x="-8" y="-8" width="80" height="80" fill="#1f7a55"/><circle cx="32" cy="27.20" r="25.20" fill="#5dbb6c"/><circle cx="32" cy="23.00" r="21.00" fill="#d4d64a"/><circle cx="32" cy="18.80" r="16.80" fill="#f6b93b"/><circle cx="32" cy="14.60" r="12.60" fill="#ec6b33"/><circle cx="32" cy="10.40" r="8.40" fill="#c92f3f"/><circle cx="32" cy="6.20" r="4.20" fill="#8c2b7c"/></g></g><circle cx="32" cy="32" r="29.35" fill="none" stroke="#111" stroke-width="1.3"/></svg>airatlas.cc</a><div class="sbr"><nav class="crumb" aria-label="Breadcrumb">{crumbs}</nav>{LANG_MENU}</div></div></header>
+</head><body><header class="sitebar"><div class="sbw"><a class="logo" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="mk" aria-hidden="true"><defs><clipPath id="ck"><circle cx="32" cy="32" r="29.35"/></clipPath><filter id="bk" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3.6"/></filter></defs><g clip-path="url(#ck)"><g filter="url(#bk)" transform="rotate(30 32 32)"><rect x="-8" y="-8" width="80" height="80" fill="#1f7a55"/><circle cx="32" cy="27.20" r="25.20" fill="#5dbb6c"/><circle cx="32" cy="23.00" r="21.00" fill="#d4d64a"/><circle cx="32" cy="18.80" r="16.80" fill="#f6b93b"/><circle cx="32" cy="14.60" r="12.60" fill="#ec6b33"/><circle cx="32" cy="10.40" r="8.40" fill="#c92f3f"/><circle cx="32" cy="6.20" r="4.20" fill="#8c2b7c"/></g></g><circle cx="32" cy="32" r="29.35" fill="none" stroke="#111" stroke-width="1.3"/></svg>airatlas.cc</a><div class="sbr"><nav class="crumb" aria-label="Breadcrumb">{crumbs}</nav>{nav_html(cur) if NAV_ON else ""}{LANG_MENU}</div></div></header>
 <main id="main">{body}</main>
-<footer>© 2026 airatlas.cc</footer><script src="/i18n.js" defer></script><script src="/mapload.js" defer></script>
+{FOOT}<script src="/i18n.js" defer></script><script src="/mapload.js" defer></script>
 </body></html>
 """
 
 
 def build(region):
     R = REGIONS[region]; base = os.path.join(SITE, region)
+    try: POLS = json.loads(re.search(r'id="poldata">(.*?)</script>', open(os.path.join(base, 'index.html'), encoding='utf8').read(), re.S).group(1))
+    except Exception: POLS = []
     mp = os.path.join(base, 'meta.json')
     if not os.path.exists(mp): return None
     meta = json.load(open(mp)); years = meta['years']; cities = meta['cities']
@@ -293,6 +300,8 @@ def build(region):
         le = le_text(max(0, pm - 5) * LE_PER_UG) if pm is not None else None
         if le: txt.append(T('le', f'At that PM2.5 level, people living here lose about <b>{le} of life expectancy</b> on average, compared with air that meets the WHO guideline (Air Quality Life Index method).',
                             le=le_arg(max(0, pm - 5) * LE_PER_UG)))
+        cs = change_sentence(c, years, keys, POLS)
+        if cs: txt.append(cs)
         h = health['cities'].get(cname) if health else None
         hd = None
         if h and last in hy:
@@ -335,14 +344,14 @@ def build(region):
 {street_html(base, s, cname, meta, i, rg, last)}<h2>Every pollutant since {years[0]}</h2><div class="grid">{''.join(cards)}</div>
 <p class="note">{' '.join(notes)} {T('nomon', 'Values are for the area around the city centre, from the same maps as the main page. No monitor within 100 km reports data we can use, so here they are satellite and model estimates without a local correction, and less certain than for cities with monitors nearby.') if nomon(base, c) else '<span>Values are for the area around the city centre, from the same station-corrected maps as the main page.</span>'} <span>Green dashed line: WHO 2021 guideline.</span>{" <span>Grey dotted line: US national standard (annual).</span>" if R["std"] else ""}</p>
 {local_html(base, s, cname, has100(meta, i))}<details><summary>Show all {len(years)} years</summary><div class="tw"><table class="sortable"><caption class="vh">Every year. Select a column heading to sort.</caption><thead><tr><th scope="col" data-type="num" aria-sort="descending">Year</th>{th}</tr></thead><tbody>{''.join(trs)}</tbody></table></div></details>
-<div class="btns btns-end"><a class="btn" href="../../data/cities/{s}.csv" download>Download CSV</a></div>
+{local_links(c, region)}<div class="btns btns-end"><a class="btn" href="../../data/cities/{s}.csv" download>Download CSV</a></div>
 <script src="../sort.js" defer></script>"""
         desc = f'Air pollution in {cname}, {country}, every year {years[0]}–{last}: PM2.5, NO₂, PM10, ozone and SO₂ against WHO guidelines, life expectancy lost, free CSV.'
         ld = ld_dataset(f'Air quality in {cname}, {years[0]}–{last}', desc, canon, f'{ORIGIN}{rel}data/cities/{s}.csv', (cname, c['lat'], c['lon']))
         crumbs = f'<a href="../../">{esc(R["name"])}</a> › <a href="../">Cities</a> › {esc(cname)}'
         os.makedirs(os.path.join(base, 'cities', s))
         open(os.path.join(base, 'cities', s, 'index.html'), 'w', encoding='utf8').write(
-            page(f'{cname} air pollution since {years[0]} - Air Atlas', desc, canon, body, R['index'], crumbs, 2, ld))
+            page(f'{cname} air pollution since {years[0]} - Air Atlas', desc, canon, body, R['index'], crumbs, 2, ld, cur=region + '/cities'))
     # ---------- index ----------
     order = sorted(range(n), key=lambda i: (fold(cities[i]['n']), CN.get(cities[i]['c'], '')))   # A–Z by city
     trs = []
@@ -365,7 +374,7 @@ def build(region):
     crumbs = f'<a href="../">{esc(R["name"])}</a> › Cities'
     open(os.path.join(base, 'cities', 'sort.js'), 'w', encoding='utf8').write(SORT_JS)
     body += '<script src="sort.js" defer></script>'
-    open(os.path.join(base, 'cities', 'index.html'), 'w', encoding='utf8').write(page(f'{R["name"]} cities: air pollution since {years[0]} - Air Atlas', desc, canon, body, R['index'], crumbs, 1, ld))
+    open(os.path.join(base, 'cities', 'index.html'), 'w', encoding='utf8').write(page(f'{R["name"]} cities: air pollution since {years[0]} - Air Atlas', desc, canon, body, R['index'], crumbs, 1, ld, cur=region + '/cities'))
     print(f'{region}: {n} city pages, {n} city CSVs, cities.csv ({os.path.getsize(os.path.join(base, "data/cities.csv")) // 1024} kB)')
     return [f'{ORIGIN}{rel}cities/'] + [f'{ORIGIN}{rel}cities/{s}/' for s in slugs] if R['index'] else []
 
@@ -408,6 +417,108 @@ document.querySelectorAll('table.sortable').forEach(t => {
 
 
 NO2_STOPS = [(0, '#1f7a55'), (10, '#5dbb6c'), (20, '#f6b93b'), (30, '#ec6b33'), (40, '#c92f3f'), (60, '#8c2b7c')]
+
+
+
+# ---------- how the air has changed (unique per city) and local links (8 Dec 2026) ----------
+EU_JOIN = {**{c: 1958 for c in ('BE', 'DE', 'FR', 'IT', 'LU', 'NL')}, **{c: 1973 for c in ('DK', 'IE', 'GB')}, 'GR': 1981, 'ES': 1986, 'PT': 1986,
+           **{c: 1995 for c in ('AT', 'FI', 'SE')}, **{c: 2004 for c in ('CY', 'CZ', 'EE', 'HU', 'LV', 'LT', 'MT', 'PL', 'SK', 'SI')}, 'BG': 2007, 'RO': 2007, 'HR': 2013}
+EU_LEFT = {'GB': 2020}
+CALIFORNIA = {'Los Angeles', 'San Francisco', 'Riverside', 'San Diego', 'Sacramento', 'San Jose', 'Fresno'}
+ONTARIO = {'Toronto', 'Ottawa'}
+PNAME = {'pm': 'PM2.5', 'no2': 'NO₂', 'so2': 'SO₂', 'pm10': 'PM10'}
+
+
+def policy_applies(p, c, y):
+    """does policy marker p (from the region page) apply to city c ({'n','c','lat','lon'}) in year y?"""
+    w = p['where']; cc = c['c']; n = c['n']
+    names = [fold(x.strip()) for x in re.split(r',| and ', w)]
+    if fold(n) in names: return 3                                    # the city itself
+    if w == 'EU': return 1 if EU_JOIN.get(cc, 9999) <= y < EU_LEFT.get(cc, 9999) else 0
+    if w == 'Europe': return 1
+    if w == 'Great Britain': return 2 if cc == 'GB' and n != 'Belfast' else 0
+    if w == 'Spain': return 2 if cc == 'ES' else 0
+    if w == 'United States': return 2 if cc == 'US' else 0
+    if w == 'United States and Canada': return 2 if cc in ('US', 'CA') else 0
+    if w == 'Eastern US': return 2 if cc == 'US' and c['lon'] > -95 else 0
+    if w == 'California': return 2 if cc == 'US' and n in CALIFORNIA else 0
+    if w == 'Ontario': return 2 if cc == 'CA' and n in ONTARIO else 0
+    return 0                                                         # seas, other cities
+
+
+def change_sentence(c, years, keys, pols):
+    """the pollutant that changed most since its first year, the steepest five-year fall, and a policy from that time"""
+    # a policy for this city itself: what has happened since
+    last = years[-1]
+    for p in sorted(pols, key=lambda p: -p['y']):
+        if policy_applies(p, c, p['y']) != 3: continue
+        for k in ('no2', 'pm', 'pm10', 'so2'):
+            if k not in p['pol'] or k not in keys: continue
+            v = c['v'][k]; yb = max(p['y'] - 1, years[0])
+            if yb not in years or v[years.index(yb)] in (None, 0) or v[-1] is None: continue
+            pc = round((v[-1] / v[years.index(yb)] - 1) * 100)
+            if yb == p['y']:
+                return T('chg_city0' + ('' if pc < 0 else '_up'), f'Since “{esc(p["t"])}” in {p["y"]}, {PNAME[k]} here has gone {"down" if pc < 0 else "up"} {abs(pc)}%, to {num(v[-1])} µg/m³ in {last}.',
+                         t_policy=p['t'], py=p['y'], pol=PNAME[k], pct=abs(pc), v=num(v[-1]), year=last)
+            return T('chg_city' + ('' if pc < 0 else '_up'), f'{PNAME[k]} here is {abs(pc)}% {"lower" if pc < 0 else "higher"} than in {yb}, the year before “{esc(p["t"])}” ({p["y"]}): {num(v[years.index(yb)])} µg/m³ then, {num(v[-1])} in {last}.',
+                     t_policy=p['t'], py=p['y'], pol=PNAME[k], pct=abs(pc), yb=yb, a=num(v[years.index(yb)]), v=num(v[-1]), year=last)
+    best = None
+    pref = [k for k in ('pm', 'no2') if k in keys]
+    for k in pref + [k for k in keys if k not in pref and k in PNAME]:
+        if best is not None and k not in pref and abs(best[1]) >= 25: break   # SO2 / PM10 only if PM2.5 and NO2 barely changed
+        v = c['v'].get(k) or []
+        idx = [j for j, x in enumerate(v) if x is not None]
+        if len(idx) < 10 or not v[idx[0]]: continue
+        pc = (v[idx[-1]] / v[idx[0]] - 1) * 100
+        if best is None or abs(pc) > abs(best[1]): best = (k, pc, idx)
+    if best is None or abs(best[1]) < 10: return None
+    k, pc, idx = best; v = c['v'][k]; y0 = years[idx[0]]
+    if pc > 0:
+        return T('chg_rise', f'The biggest change here is in {PNAME[k]}: up {round(pc)}% since {y0}.', pol=PNAME[k], pct=round(pc), y0=y0)
+    drops = [(v[j] - v[j + 5]) / v[j] for j in idx if j + 5 in idx and v[j]]
+    js = [j for j in idx if j + 5 in idx and v[j]]
+    j = js[max(range(len(drops)), key=lambda i: drops[i])] if drops else idx[0]
+    s0, s1 = years[j], years[j + 5] if j + 5 < len(years) else years[-1]
+    cand = []
+    for p in pols:
+        if k not in p['pol'] or not (s0 - 1 <= p['y'] <= s1 - 1): continue
+        sc = policy_applies(p, c, p['y'])
+        if sc: cand.append((sc, -abs(p['y'] - s0), p))
+    if cand:
+        p = max(cand, key=lambda t: (t[0], t[1]))[2]
+        return T('chg_fall_pol', f'The biggest change here is in {PNAME[k]}: down {abs(round(pc))}% since {y0}, with the steepest fall between {s0} and {s1}, around the time of “{esc(p["t"])}” ({p["y"]}).',
+                 pol=PNAME[k], pct=abs(round(pc)), y0=y0, s0=s0, s1=s1, t_policy=p['t'], py=p['y'])
+    return T('chg_fall', f'The biggest change here is in {PNAME[k]}: down {abs(round(pc))}% since {y0}, with the steepest fall between {s0} and {s1}.',
+             pol=PNAME[k], pct=abs(round(pc)), y0=y0, s0=s0, s1=s1)
+
+
+LOCAL = {   # official national air quality information (each link checked on 8 Dec 2026)
+ 'GB': ('UK-AIR (Defra)', 'https://uk-air.defra.gov.uk/'), 'IE': ('EPA Ireland', 'https://airquality.ie/'),
+ 'DE': ('Umweltbundesamt', 'https://www.umweltbundesamt.de/en/data/air/air-data'), 'FR': ('Atmo France', 'https://www.atmo-france.org/'),
+ 'ES': ('Índice de Calidad del Aire (MITECO)', 'https://ica.miteco.es/'), 'IT': ('ISPRA', 'https://www.isprambiente.gov.it/en/activities/air'),
+ 'NL': ('Luchtmeetnet (RIVM)', 'https://www.luchtmeetnet.nl/'), 'BE': ('IRCEL-CELINE', 'https://www.irceline.be/en'),
+ 'AT': ('Umweltbundesamt Austria', 'https://www.umweltbundesamt.at/luft'), 'CH': ('Federal Office for the Environment (FOEN)', 'https://www.bafu.admin.ch/bafu/en/home/topics/air.html'),
+ 'PL': ('GIOŚ air quality portal', 'https://powietrze.gios.gov.pl/pjp/home?lang=en'), 'CZ': ('Czech Hydrometeorological Institute', 'https://www.chmi.cz/'),
+ 'SK': ('SHMÚ', 'https://www.shmu.sk/en/?page=1&id=oko_imis'), 'HU': ('Hungarian air quality network', 'https://legszennyezettseg.met.hu/'),
+ 'SE': ('SMHI air quality data', 'https://www.smhi.se/data/miljo/luftmiljodata'), 'NO': ('Luftkvalitet.info', 'https://luftkvalitet.info/'),
+ 'DK': ('DCE, Aarhus University', 'https://envs.au.dk/en/research-areas/air-pollution-emissions-and-effects'), 'FI': ('Finnish Meteorological Institute', 'https://www.ilmatieteenlaitos.fi/ilmanlaatu'),
+ 'PT': ('QualAr (APA)', 'https://qualar.apambiente.pt/'), 'RO': ('Calitate Aer', 'https://www.calitateaer.ro/'),
+ 'HR': ('Kvaliteta zraka', 'https://iszz.azo.hr/iskzl/'), 'SI': ('ARSO', 'https://www.arso.gov.si/en/air/'),
+ 'LV': ('LVĢMC', 'https://videscentrs.lvgmc.lv/'), 'EE': ('Ohuseire', 'https://www.ohuseire.ee/'),
+ 'CY': ('Cyprus air quality', 'https://www.airquality.dli.mlsi.gov.cy/'), 'IS': ('Loftgæði (Environment Agency of Iceland)', 'https://loftgaedi.is/'),
+ 'US': ('AirNow', 'https://www.airnow.gov/'), 'PR': ('AirNow', 'https://www.airnow.gov/'),
+ 'CA': ('Air Quality Health Index (Environment Canada)', 'https://weather.gc.ca/mainmenu/airquality_menu_e.html'), 'MX': ('SINAICA (INECC)', 'https://sinaica.inecc.gob.mx/'),
+}
+EEA_AQI = ('European Air Quality Index (EEA)', 'https://airindex.eea.europa.eu/AQI/index.html')
+
+
+def local_links(c, region):
+    L = []
+    if c['c'] in LOCAL: L.append(LOCAL[c['c']])
+    if region == 'europe': L.append(EEA_AQI)
+    if not L: return ''
+    items = ''.join(f'<li><a href="{u}" rel="noopener">{esc(n)}</a></li>' for n, u in L)
+    return f'<h2>{T("loc_h", "Local air quality information")}</h2><p class="note">{T("loc_p", "Live readings, alerts and advice come from the official networks:")}</p><ul class="loclinks">{items}</ul>'
 
 
 def map_frame(href, title):

@@ -36,7 +36,7 @@ async def main():
                 chk(await fr.evaluate("getComputedStyle(document.getElementById('yearbig')).display") == 'none', f'{w} {u}: no year label on the embedded map')
                 chk(await fr.evaluate("getComputedStyle(document.getElementById('res')).display") == 'none', f'{w} {u}: no resolution label on the embedded map')
                 btns = await pg.evaluate("[...document.querySelectorAll('.btns a')].map(a=>a.textContent)")
-                chk(btns == ['Download CSV'] and await pg.evaluate("document.querySelector('.btns').previousElementSibling.tagName==='DETAILS'"), f'{w} {u}: only the CSV button, at the bottom after "Show all years" ({btns})')
+                chk(btns == ['Download CSV'] and await pg.evaluate("(()=>{const p=document.querySelector('.btns').previousElementSibling;return p.tagName==='DETAILS'||p.classList.contains('loclinks')})()"), f'{w} {u}: only the CSV button, at the bottom after "Show all years" and the local links ({btns})')
                 await pg.click('main details summary'); await pg.wait_for_timeout(300)
                 first = lambda: pg.evaluate("document.querySelector('table.sortable tbody tr td').textContent")
                 y0 = await first(); await pg.click('table.sortable th:first-child button'); await pg.wait_for_timeout(200); y1 = await first()

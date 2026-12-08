@@ -30,6 +30,7 @@ S = [
     # detail labels
     "1 km", "5 km", "10 km", "20 km", "100 m street level",
     "Copy link to this view", "Download image", "Share…",
+    "Maps", "About", "About and methods", "Disclaimer", "Privacy", "Menu", "Europe", "North America",
     # emissions
     "NOₓ", "ammonia (NH₃)", "soot (black carbon)", "Ammonia (NH₃)", "Soot (black carbon)", "Emissions by sector",
     "What the country emits",

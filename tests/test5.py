@@ -72,7 +72,7 @@ async def run():
         check("ranked city click zooms the map to it", "zoom in" not in res and h.endswith("madrid"), f"{res} {h}")
         await pg.fill("#q", ""); 
         check("title is plain text; region buttons do the navigation", await pg.evaluate("!document.querySelector('h1.brand a') && document.querySelectorAll('.regions a').length===2 && !document.querySelector('.regions .soon')"))
-        check("old copy button gone; share links present", await pg.locator("#copydata").count() == 0 and await pg.locator("#sharemenu [data-a=png]").count() == 1)
+        check("old copy button gone; share button present", await pg.locator("#copydata").count() == 0 and await pg.locator("#sharebtn").count() == 1)
         check("accuracy section removed", await pg.locator("#valtable").count() == 0)
         check("footer links always visible", await pg.is_visible("footer .links a"))
         # play
