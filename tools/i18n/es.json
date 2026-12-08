@@ -162,7 +162,6 @@
 "City of Vienna · modelled annual NO₂ maps": "Ciudad de Viena · mapas anuales modelizados de NO₂",
 "Canton of Zürich · measurements and modelled pollution maps": "Cantón de Zúrich · mediciones y mapas modelizados de contaminación",
 "Baseline death rates by state and province: CDC (US), Statistics Canada, INEGI (Mexico).": "Tasas de mortalidad de referencia por estado y provincia: CDC (EE. UU.), Statistics Canada, INEGI (México).",
-"Baseline death rates: World Bank by country, spread over regions with Eurostat rates. Risk per 10 µg/m³: Chen & Hoek 2020 (PM2.5), Huangfu & Atkinson 2020 (NO₂).": "Tasas de mortalidad de referencia: Banco Mundial por país, repartidas entre regiones con las tasas de Eurostat. Riesgo por cada 10 µg/m³: Chen y Hoek 2020 (PM2.5), Huangfu y Atkinson 2020 (NO₂).",
 "Moscow": "Moscú",
 "St Petersburg": "San Petersburgo",
 "Athens": "Atenas",
@@ -284,7 +283,12 @@
 "Show": "Mostrar",
 "More map buttons": "Más botones del mapa",
 "Policies": "Políticas",
-"µg/m³. WHO 2021 guidelines: PM2.5 5, NO₂ 10.": "µg/m³. Directrices de la OMS de 2021: PM2.5 5, NO₂ 10."
+"µg/m³. WHO 2021 guidelines: PM2.5 5, NO₂ 10.": "µg/m³. Directrices de la OMS de 2021: PM2.5 5, NO₂ 10.",
+"Baseline death rates: World Bank by country, spread over regions with Eurostat rates.": "Tasas de mortalidad de referencia: Banco Mundial por país, repartidas entre regiones con las tasas de Eurostat.",
+"Europe’s air pollution since 1990": "La contaminación del aire en Europa desde 1990",
+"North America’s air pollution since 1990": "La contaminación del aire en América del Norte desde 1990",
+"Europe’s air pollution since 1990 - Air Atlas": "La contaminación del aire en Europa desde 1990 - Air Atlas",
+"North America’s air pollution since 1990 - Air Atlas": "La contaminación del aire en América del Norte desde 1990 - Air Atlas"
 },
 "p": {
 "{t1}, {2}: {3}-city average {4} µg/m³, above {5}": "{t1}, {2}: media de {3} ciudades {4} µg/m³, por encima de {5}",
@@ -365,8 +369,6 @@
 "PM2.5 change since {1}": "Cambio de PM2.5 desde {1}",
 "Every pollutant since {1}": "Todos los contaminantes desde {1}",
 "Show all {1} years": "Ver los {1} años",
-"{t1} air quality since {2} - Air Atlas": "Calidad del aire en {t1} desde {2} - Air Atlas",
-"{t1} cities: air quality since {2} - Air Atlas": "Ciudades de {t1}: calidad del aire desde {2} - Air Atlas",
 "{1} cities, {2}–{3}": "{1} ciudades, {2}–{3}",
 "{1} cities. Select a column heading to sort.": "{1} ciudades. Elige un encabezado de columna para ordenar.",
 "PM2.5 since {1}": "PM2.5 desde {1}",
@@ -398,7 +400,9 @@
 "NO₂ change since {1}": "Cambio de NO₂ desde {1}",
 "Each city’s air since {1}: five pollutants against the WHO guidelines, the health toll and a street-level NO₂ map": "El aire de cada ciudad desde {1}: cinco contaminantes frente a los valores guía de la OMS, el impacto en la salud y un mapa de NO₂ a nivel de calle",
 "{1} cities in {t2}, {3}–{4}": "{1} ciudades de {t2}, {3}–{4}",
-"WHO air quality guideline (2021): {1}.": "Guía de calidad del aire de la OMS (2021): {1}."
+"WHO air quality guideline (2021): {1}.": "Guía de calidad del aire de la OMS (2021): {1}.",
+"{t1} air pollution since {2} - Air Atlas": "Contaminación del aire en {t1} desde {2} - Air Atlas",
+"{t1} cities: air pollution since {2} - Air Atlas": "Ciudades de {t1}: contaminación del aire desde {2} - Air Atlas"
 },
 "c": {
 "pm_over": "En {year}, las PM2.5 en {t_city} promediaron <b>{v} µg/m³</b>, {ratio} veces la guía de la OMS de 5 µg/m³.",
@@ -429,8 +433,8 @@
 "nomon": "Los valores corresponden a la zona en torno al centro de la ciudad y salen de los mismos mapas que la página principal. Ninguna estación a menos de 100 km aporta datos que podamos usar, así que aquí son estimaciones de satélite y modelo sin corrección local, menos seguras que en ciudades con estaciones cercanas."
 },
 "h": {
-"europe.title": "El aire de Europa desde 1990 - Air Atlas",
-"north-america.title": "El aire de Norteamérica desde 1990 - Air Atlas",
+"europe.title": "La contaminación del aire en Europa desde 1990 - Air Atlas",
+"north-america.title": "La contaminación del aire en América del Norte desde 1990 - Air Atlas",
 "europe.intro": "35 años de calidad del aire, cartografiados desde el espacio y con más de 5000 estaciones de medición.",
 "north-america.intro": "35 años de calidad del aire en Estados Unidos, Canadá y México, cartografiados desde el espacio y con más de 6000 estaciones de medición.",
 "hlede": "Muertes prematuras estimadas cada año por la exposición prolongada por encima de las guías de la OMS, con el mismo método que la Agencia Europea de Medio Ambiente. La banda sombreada indica la incertidumbre. Son estimaciones estadísticas de muertes adelantadas por la contaminación, no muertes registradas como causadas por ella.",

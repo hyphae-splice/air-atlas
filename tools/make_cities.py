@@ -342,7 +342,7 @@ def build(region):
         crumbs = f'<a href="../../">{esc(R["name"])}</a> › <a href="../">Cities</a> › {esc(cname)}'
         os.makedirs(os.path.join(base, 'cities', s))
         open(os.path.join(base, 'cities', s, 'index.html'), 'w', encoding='utf8').write(
-            page(f'{cname} air quality since {years[0]} - Air Atlas', desc, canon, body, R['index'], crumbs, 2, ld))
+            page(f'{cname} air pollution since {years[0]} - Air Atlas', desc, canon, body, R['index'], crumbs, 2, ld))
     # ---------- index ----------
     order = sorted(range(n), key=lambda i: (fold(cities[i]['n']), CN.get(cities[i]['c'], '')))   # A–Z by city
     trs = []
@@ -365,7 +365,7 @@ def build(region):
     crumbs = f'<a href="../">{esc(R["name"])}</a> › Cities'
     open(os.path.join(base, 'cities', 'sort.js'), 'w', encoding='utf8').write(SORT_JS)
     body += '<script src="sort.js" defer></script>'
-    open(os.path.join(base, 'cities', 'index.html'), 'w', encoding='utf8').write(page(f'{R["name"]} cities: air quality since {years[0]} - Air Atlas', desc, canon, body, R['index'], crumbs, 1, ld))
+    open(os.path.join(base, 'cities', 'index.html'), 'w', encoding='utf8').write(page(f'{R["name"]} cities: air pollution since {years[0]} - Air Atlas', desc, canon, body, R['index'], crumbs, 1, ld))
     print(f'{region}: {n} city pages, {n} city CSVs, cities.csv ({os.path.getsize(os.path.join(base, "data/cities.csv")) // 1024} kB)')
     return [f'{ORIGIN}{rel}cities/'] + [f'{ORIGIN}{rel}cities/{s}/' for s in slugs] if R['index'] else []
 

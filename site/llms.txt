@@ -20,7 +20,7 @@ The site is static: every number on the page comes from plain JSON and PNG files
 
 ## Pages
 
-- [Europe's air since 1990](https://airatlas.cc/europe/): the interactive map, city rankings, health toll, references and sources
+- [Europe's air pollution since 1990](https://airatlas.cc/europe/): the interactive map, city rankings, health toll, references and sources
 - [North America](https://airatlas.cc/north-america/): US, Canada and Mexico, 1990–2025: maps, 80 metro areas, health toll, forecast (US AQI)
 - [80 North American metro areas](https://airatlas.cc/north-america/cities/): one plain page and CSV per metro area
 - [88 European cities](https://airatlas.cc/europe/cities/): one plain page per city (no JavaScript) with every pollutant and year, life expectancy lost to PM2.5 and the health estimate, e.g. [Milan](https://airatlas.cc/europe/cities/milan/)

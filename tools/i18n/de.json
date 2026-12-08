@@ -161,7 +161,6 @@
 "City of Vienna · modelled annual NO₂ maps": "Stadt Wien · modellierte NO₂-Jahreskarten",
 "Canton of Zürich · measurements and modelled pollution maps": "Kanton Zürich · Messungen und modellierte Schadstoffkarten",
 "Baseline death rates by state and province: CDC (US), Statistics Canada, INEGI (Mexico).": "Grundsterberaten nach Bundesstaat und Provinz: CDC (USA), Statistics Canada, INEGI (Mexiko).",
-"Baseline death rates: World Bank by country, spread over regions with Eurostat rates. Risk per 10 µg/m³: Chen & Hoek 2020 (PM2.5), Huangfu & Atkinson 2020 (NO₂).": "Grundsterberaten: Weltbank nach Land, mit Eurostat-Raten auf die Regionen verteilt. Risiko je 10 µg/m³: Chen & Hoek 2020 (PM2.5), Huangfu & Atkinson 2020 (NO₂).",
 "Moscow": "Moskau",
 "St Petersburg": "Sankt Petersburg",
 "Athens": "Athen",
@@ -264,7 +263,12 @@
 "Show": "Anzeigen",
 "More map buttons": "Weitere Kartenknöpfe",
 "Policies": "Maßnahmen",
-"µg/m³. WHO 2021 guidelines: PM2.5 5, NO₂ 10.": "µg/m³. WHO-Leitlinien 2021: PM2.5 5, NO₂ 10."
+"µg/m³. WHO 2021 guidelines: PM2.5 5, NO₂ 10.": "µg/m³. WHO-Leitlinien 2021: PM2.5 5, NO₂ 10.",
+"Baseline death rates: World Bank by country, spread over regions with Eurostat rates.": "Grundsterberaten: Weltbank nach Land, mit Eurostat-Raten auf die Regionen verteilt.",
+"Europe’s air pollution since 1990": "Luftverschmutzung in Europa seit 1990",
+"North America’s air pollution since 1990": "Luftverschmutzung in Nordamerika seit 1990",
+"Europe’s air pollution since 1990 - Air Atlas": "Luftverschmutzung in Europa seit 1990 - Air Atlas",
+"North America’s air pollution since 1990 - Air Atlas": "Luftverschmutzung in Nordamerika seit 1990 - Air Atlas"
 },
 "p": {
 "{t1}, {2}: {3}-city average {4} µg/m³, above {5}": "{t1}, {2}: Mittel aus {3} Städten {4} µg/m³, über {5}",
@@ -345,8 +349,6 @@
 "PM2.5 change since {1}": "Veränderung bei PM2.5 seit {1}",
 "Every pollutant since {1}": "Alle Schadstoffe seit {1}",
 "Show all {1} years": "Alle {1} Jahre zeigen",
-"{t1} air quality since {2} - Air Atlas": "Luftqualität in {t1} seit {2} - Air Atlas",
-"{t1} cities: air quality since {2} - Air Atlas": "Städte in {t1}: Luftqualität seit {2} - Air Atlas",
 "{1} cities, {2}–{3}": "{1} Städte, {2}–{3}",
 "{1} cities. Select a column heading to sort.": "{1} Städte. Zum Sortieren eine Spaltenüberschrift wählen.",
 "PM2.5 since {1}": "PM2.5 seit {1}",
@@ -378,7 +380,9 @@
 "NO₂ change since {1}": "Veränderung bei NO₂ seit {1}",
 "Each city’s air since {1}: five pollutants against the WHO guidelines, the health toll and a street-level NO₂ map": "Die Luft jeder Stadt seit {1}: fünf Schadstoffe im Vergleich zu den WHO-Richtwerten, die gesundheitlichen Folgen und eine NO₂-Karte auf Straßenebene",
 "{1} cities in {t2}, {3}–{4}": "{1} Städte in {t2}, {3}–{4}",
-"WHO air quality guideline (2021): {1}.": "WHO-Richtwert für Luftqualität (2021): {1}."
+"WHO air quality guideline (2021): {1}.": "WHO-Richtwert für Luftqualität (2021): {1}.",
+"{t1} air pollution since {2} - Air Atlas": "Luftverschmutzung in {t1} seit {2} - Air Atlas",
+"{t1} cities: air pollution since {2} - Air Atlas": "Städte in {t1}: Luftverschmutzung seit {2} - Air Atlas"
 },
 "c": {
 "pm_over": "{year} lag PM2.5 in {t_city} im Mittel bei <b>{v} µg/m³</b>, dem {ratio}-Fachen des WHO-Richtwerts von 5 µg/m³.",
@@ -409,8 +413,8 @@
 "nomon": "Die Werte gelten für die Umgebung des Stadtzentrums und stammen aus denselben Karten wie die Hauptseite. Im Umkreis von 100 km meldet keine Messstation Daten, die wir nutzen können; hier sind es daher Satelliten- und Modellschätzungen ohne lokale Korrektur, unsicherer als für Städte mit Stationen in der Nähe."
 },
 "h": {
-"europe.title": "Europas Luft seit 1990 - Air Atlas",
-"north-america.title": "Nordamerikas Luft seit 1990 - Air Atlas",
+"europe.title": "Luftverschmutzung in Europa seit 1990 - Air Atlas",
+"north-america.title": "Luftverschmutzung in Nordamerika seit 1990 - Air Atlas",
 "europe.intro": "35 Jahre Luftqualität, kartiert aus dem All und mit über 5.000 Messstationen.",
 "north-america.intro": "35 Jahre Luftqualität in den USA, Kanada und Mexiko, kartiert aus dem All und mit über 6.000 Messstationen.",
 "hlede": "Geschätzte vorzeitige Todesfälle pro Jahr durch langfristige Belastung über den WHO-Richtwerten, nach derselben Methode wie die Europäische Umweltagentur. Das schattierte Band zeigt die Unsicherheit. Es handelt sich um statistische Schätzungen von Todesfällen, die durch Luftverschmutzung vorgezogen werden, nicht um Todesfälle, die als dadurch verursacht erfasst wurden.",

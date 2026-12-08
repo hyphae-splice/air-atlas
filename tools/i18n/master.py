@@ -14,6 +14,7 @@ tools/i18n/build.py checks every language against this list and writes site/i18n
 S = [
     # page titles, mast
     "Europe’s air since 1990", "North America’s air since 1990",
+    "Europe’s air pollution since 1990 - Air Atlas", "North America’s air pollution since 1990 - Air Atlas", "Europe’s air pollution since 1990", "North America’s air pollution since 1990",
     # pollutant names and long names (also used inside patterns through {t})
     "PM2.5 annual mean", "NO₂ annual mean", "PM10 annual mean", "Ozone, summer peak season", "SO₂ annual mean",
     "PM2.5, annual mean", "NO₂, annual mean", "PM10, annual mean", "SO₂, annual mean",
@@ -94,7 +95,7 @@ S = [
     "Canton of Zürich · measurements and modelled pollution maps",
     # region notes
     "Baseline death rates by state and province: CDC (US), Statistics Canada, INEGI (Mexico).",
-    "Baseline death rates: World Bank by country, spread over regions with Eurostat rates. Risk per 10 µg/m³: Chen & Hoek 2020 (PM2.5), Huangfu & Atkinson 2020 (NO₂).",
+    "Baseline death rates: World Bank by country, spread over regions with Eurostat rates.",
 ]
 
 # ---------- patterns (checked in this order, after the exact strings) ----------
@@ -200,8 +201,8 @@ P = [
     (r"^NO₂ change since (\d{4})$", "NO₂ change since {1}"),
     (r"^Every pollutant since (\d{4})$", "Every pollutant since {1}"),
     (r"^Show all (\d+) years$", "Show all {1} years"),
-    (r"^(.+) air quality since (\d{4}) - Air Atlas$", "{t1} air quality since {2} - Air Atlas"),
-    (r"^(.+) cities: air quality since (\d{4}) - Air Atlas$", "{t1} cities: air quality since {2} - Air Atlas"),
+    (r"^(?!.* cities:)(.+) air pollution since (\d{4}) - Air Atlas$", "{t1} air pollution since {2} - Air Atlas"),
+    (r"^(.+) cities: air pollution since (\d{4}) - Air Atlas$", "{t1} cities: air pollution since {2} - Air Atlas"),
     (r"^(\d+) cities, (\d{4})–(\d{4})$", "{1} cities, {2}–{3}"),
     (r"^Each city’s air since (\d{4}): five pollutants against the WHO guidelines, the health toll and a street-level NO₂ map$", "Each city’s air since {1}: five pollutants against the WHO guidelines, the health toll and a street-level NO₂ map"),
     (r"^(\d+) cities in (.+), (\d{4})–(\d{4})$", "{1} cities in {t2}, {3}–{4}"),
