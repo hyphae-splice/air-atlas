@@ -1,9 +1,10 @@
-name: Monitor archives (Mexico, China, Japan; run by hand)
+name: Monitor archives (Mexico, China, Japan, Korea; run by hand)
 
 # Yearly means per monitoring station from national archives, saved to the monitor-data branch:
 #   mx/sinaica_<shard>.csv  Mexico, SINAICA (INECC), validated hourly data, 1997-2016  (tools/build/fetch_sinaica.py)
 #   cn/quotsoft_<year>.csv  China, national network via quotsoft.net daily files, 2014-  (tools/build/fetch_quotsoft.py)
 #   jp/nies_yearly.csv      Japan, NIES annual values, fiscal years 1990-2024          (tools/build/fetch_nies.py)
+#   kr/airkorea_<year>.csv  South Korea, AirKorea validated hourly data, 2001-          (tools/build/fetch_airkorea.py)
 on:
   workflow_dispatch:
     inputs:
@@ -70,4 +71,23 @@ jobs:
       - run: NIES_DL=/tmp/nies NIES_OUT=/tmp/out.csv python tools/build/fetch_nies.py 1990 2024
       - name: Save to monitor-data
         run: cp .github/save.sh /tmp/save.sh && bash /tmp/save.sh jp nies_yearly.csv
+        if: always()
+
+  korea:
+    if: contains(fromJSON(inputs.what), 'korea')
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: { fail-fast: false, max-parallel: 3, matrix: { year: [2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025] } }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/build/fetch_airkorea.py
+            .github/save.sh
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install openpyxl
+      - run: python tools/build/fetch_airkorea.py ${{ matrix.year }} /tmp/kr && cp /tmp/kr/airkorea_${{ matrix.year }}.csv /tmp/out.csv
+      - name: Save to monitor-data
+        run: cp .github/save.sh /tmp/save.sh && bash /tmp/save.sh kr airkorea_${{ matrix.year }}.csv
         if: always()
