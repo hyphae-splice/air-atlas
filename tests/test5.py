@@ -33,7 +33,7 @@ async def run():
         # use + button and pan to Krakow via repeated zoom around the city: simpler, set transform through d3 on the canvas
         await pg.evaluate("""(()=>{const cv=document.getElementById('map');const r=cv.getBoundingClientRect();window.__zoomTo=(k,lon,lat)=>{const s=d3.select(cv),zb=d3.zoom().scaleExtent([1,48]);const p0=d3.geoAzimuthalEqualArea().rotate([-12,-53]);return true};})()""")
         yb0 = (await pg.text_content('#yearbig')).strip(); check('default year is the latest (2025)', yb0 == '2025', yb0)
-        await pg.click('#zreset'); await pg.wait_for_timeout(900)
+        [await pg.click('#zout') for _ in range(6)]; await pg.wait_for_timeout(900)
         await pg.focus('#yr'); await pg.keyboard.press('End'); await pg.keyboard.press('ArrowLeft'); await pg.wait_for_timeout(800)  # 2024: the year with 1 km and street detail
         for _ in range(2): await pg.click("#zin"); await pg.wait_for_timeout(400)
         await pg.wait_for_timeout(2500); res = await pg.text_content("#res"); check("zoom ×4 loads 5 km detail", "5 km" in res, res)
@@ -45,7 +45,7 @@ async def run():
         await pg.focus("#yr"); await pg.keyboard.press("ArrowLeft"); await pg.wait_for_timeout(2500); res = await pg.text_content("#res")
         check("2023 at high zoom: 100 m around a city window, else 5 km", "5 km" in res or "100 m" in res, res)
         await pg.click(".chip[data-k=o3]"); await pg.wait_for_timeout(2500); res = await pg.text_content("#res"); check("ozone detail is 10 km", "10 km" in res, res)
-        await pg.click("#zreset"); await pg.wait_for_timeout(800)
+        [await pg.click('#zout') for _ in range(6)]; await pg.wait_for_timeout(800)
         # each historic tab
         for k in ["pm", "pm10", "so2", "o3", "no2"]:
             await pg.click(f".chip[data-k={k}]"); await ready(pg); rt = await pg.text_content("#ranktitle"); check(f"tab {k} loads", "ranked" in rt, rt)
@@ -53,6 +53,7 @@ async def run():
         await pg.click(".chip[data-k=live]"); await ready(pg); await pg.wait_for_timeout(800)
         yb = (await pg.text_content("#yearbig")).strip(); check("live tab opens on Today", yb == "Today", yb)
         check("headline stats removed (8 Dec 2026)", await pg.locator("#reads").count() == 0)
+        check("reset button removed (8 Dec 2026)", await pg.locator("#zreset").count() == 0)
         nd = await pg.locator("#days div").count(); check("city shows 5 forecast days", nd == 5, str(nd))
         await pg.screenshot(path="/home/claude/work/t5_live.png")
         await pg.focus("#yr"); await pg.keyboard.press("End"); yb2 = (await pg.text_content("#yearbig")).strip(); h = await pg.evaluate("location.hash")
@@ -65,7 +66,7 @@ async def run():
         check("emissions chart draws 7 sectors", n_paths == 7, f"{n_paths} | {note[:70]}")
         await pg.click("#emsp button[data-s=so2]"); await pg.wait_for_timeout(300); note2 = await pg.text_content("#emnote")
         check("emissions pollutant switch works", note2.startswith("SO₂"), note2[:40])
-        await pg.evaluate("document.getElementById('zreset').click()"); await pg.wait_for_timeout(900)
+        [await pg.click('#zout') for _ in range(6)]; await pg.wait_for_timeout(900)
         await pg.fill("#q", "Madrid"); await pg.wait_for_timeout(300); await pg.click("#list button[data-i]"); await pg.wait_for_timeout(2000)
         res = await pg.text_content("#res"); h = await pg.evaluate("location.hash")
         check("ranked city click zooms the map to it", "zoom in" not in res and h.endswith("madrid"), f"{res} {h}")

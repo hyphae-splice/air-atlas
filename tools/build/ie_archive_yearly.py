@@ -217,6 +217,10 @@ for fn in sorted(glob.glob(f'{D}/annual/*.xlsx')):
         sh = [n for n in xl.sheet_names if re.match(pat, n.strip(), re.I)]
         if k == 'pm' and len(sh) > 1: sh = [n for n in sh if 'daily' in n.lower()] or sh
         if not sh: continue
+        if k == 'no2' and b.startswith('2021'):
+            # the 2021 workbook's NO2 sheet ('Daily') holds what look like daily maximum hourly values: every station is
+            # 1.5-2x its 2020 and 2022 means and NO2 exceeds NOx on some days; EEA's 2021 copy follows the trend
+            skipped.append((f'{b}:NO2', 'daily maxima, not means (left out)')); continue
         df = xl.parse(sh[0], header=None)
         hr = next(r for r in range(6) if str(df.iat[r, 0]).strip().lower() == 'date')
         names = df.iloc[hr]; data = df.iloc[hr + 1:]
@@ -245,7 +249,7 @@ out = pd.DataFrame(rows)
 # +-4 years (at least 3 of them, >= 75 % coverage) and more than 10 µg/m³ from it is left out (2020 exempt: lockdowns) (instrument faults, site changes; e.g. Coleraine Street
 # NO2 2002-03 at 68-70 µg/m³ between 18 and 31)
 drop = []
-good = out[(out.coverage >= 75)]
+good = out[(out.coverage >= 75) & (out.src == 'SAFER')]   # the old archives only
 for (code, k), g in good.groupby(['code', 'k']):
     v = dict(zip(g.year, g['mean']))
     for y, m in v.items():
