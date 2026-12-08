@@ -17,6 +17,7 @@ async def main():
             pg = await b.new_page(viewport={'width': w, 'height': h}); errs = []; bad = []
             pg.on('pageerror', lambda e: errs.append(str(e)[:150])); pg.on('response', lambda r: bad.append(r.url) if r.status >= 400 and 'localhost' in r.url else None)
             await pg.goto(URL); await pg.wait_for_timeout(4000)
+            if w < 600: await pg.click('#zmore'); await pg.wait_for_timeout(200)   # phones: the other map buttons sit behind ⋯
             s = await pg.evaluate("""({chips:[...document.querySelectorAll('.chip')].map(c=>c.dataset.k).join(),city:document.getElementById('cityname').textContent,
               read:document.querySelector('.read span').textContent,hidden:['firebtn','bgsw'].map(i=>getComputedStyle(document.getElementById(i)).display).join(),
               health:document.getElementById('health').hidden,rank:document.querySelectorAll('#list li').length,h1:document.querySelector('h1').textContent})""")

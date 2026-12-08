@@ -150,8 +150,6 @@
 "Forecast": "Prognose",
 "Life expectancy lost: 0.098 years per µg/m³ of PM2.5 above 5 (Air Quality Life Index, Ebenstein et al. 2017).": "Verlorene Lebenserwartung: 0,098 Jahre je µg/m³ PM2.5 über 5 (Air Quality Life Index, Ebenstein et al. 2017).",
 "For measured detail on individual streets, see the city's own official map:": "Gemessene Werte für einzelne Straßen zeigt die offizielle Karte der Stadt:",
-"µg/m³. WHO 2021 guidelines: PM2.5 5, NO₂ 10. The CSV has every year and pollutant, how each value was made, and the health estimates. Column names are in the first row; empty cells mean no value.": "µg/m³. WHO-Leitlinien 2021: PM2.5 5, NO₂ 10. Die CSV-Datei enthält jedes Jahr und jeden Schadstoff, wie jeder Wert entstand, und die Gesundheitsschätzungen. Die Spaltennamen stehen in der ersten Zeile; leere Zellen bedeuten keinen Wert.",
-"µg/m³. WHO 2021 guidelines: PM2.5 5, NO₂ 10. The CSV has every year and pollutant, how each value was made. Column names are in the first row; empty cells mean no value.": "µg/m³. WHO-Leitlinien 2021: PM2.5 5, NO₂ 10. Die CSV-Datei enthält jedes Jahr und jeden Schadstoff und wie jeder Wert entstand. Die Spaltennamen stehen in der ersten Zeile; leere Zellen bedeuten keinen Wert.",
 "Greater London Authority and TfL · NO₂, PM10 and PM2.5 at 20 m, 2022": "Greater London Authority und TfL · NO₂, PM10 und PM2.5 mit 20 m Auflösung, 2022",
 "Airparif · NO₂, PM10 and PM2.5 across Île-de-France at high resolution, every year": "Airparif · NO₂, PM10 und PM2.5 für die ganze Île-de-France in hoher Auflösung, jedes Jahr",
 "Belgian Interregional Environment Agency (ATMO-Street model) · street-level NO₂ every year from 2017": "Belgische Interregionale Umweltagentur (Modell ATMO-Street) · NO₂ auf Straßenebene, jährlich ab 2017",
@@ -263,7 +261,10 @@
 "Loading the map…": "Karte wird geladen…",
 "Show the interactive map": "Interaktive Karte anzeigen",
 "Try again": "Erneut versuchen",
-"Show": "Anzeigen"
+"Show": "Anzeigen",
+"More map buttons": "Weitere Kartenknöpfe",
+"Policies": "Maßnahmen",
+"µg/m³. WHO 2021 guidelines: PM2.5 5, NO₂ 10.": "µg/m³. WHO-Leitlinien 2021: PM2.5 5, NO₂ 10."
 },
 "p": {
 "{t1}, {2}: {3}-city average {4} µg/m³, above {5}": "{t1}, {2}: Mittel aus {3} Städten {4} µg/m³, über {5}",

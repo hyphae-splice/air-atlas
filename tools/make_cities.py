@@ -360,7 +360,7 @@ def build(region):
 <label class="colpick">Show <select id="colpick"><option value="3">PM2.5 {last}</option><option value="4">NO₂ {last}</option><option value="5">PM2.5 since {years[0]}</option><option value="6">Life exp. lost</option><option value="2">Country</option></select></label>
 <div class="tw"><table class="ci sortable" data-col="3"><caption class="vh">{n} cities. Select a column heading to sort.</caption><thead><tr><th scope="col" aria-sort="ascending">City</th><th scope="col">Country</th><th scope="col" data-type="num">PM2.5 {last}</th><th scope="col" data-type="num">NO₂ {last}</th><th scope="col" data-type="num">PM2.5 since {years[0]}</th><th scope="col" data-type="num">Life exp. lost</th></tr></thead><tbody>{''.join(trs)}</tbody></table></div>
 <div class="btns"><a class="btn" href="../data/cities.csv" download>Download all cities (CSV)</a></div>
-<p class="note">µg/m³. WHO 2021 guidelines: PM2.5 5, NO₂ 10. The CSV has every year and pollutant, how each value was made{", and the health estimates" if health else ""}. Column names are in the first row; empty cells mean no value.</p>"""
+<p class="note">µg/m³. WHO 2021 guidelines: PM2.5 5, NO₂ 10.</p>"""
     ld = ld_dataset(f'Air quality in {n} {R["name"]} cities, {years[0]}–{last}', desc, canon, f'{ORIGIN}{rel}data/cities.csv')
     crumbs = f'<a href="../">{esc(R["name"])}</a> › Cities'
     open(os.path.join(base, 'cities', 'sort.js'), 'w', encoding='utf8').write(SORT_JS)

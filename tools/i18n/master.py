@@ -59,7 +59,7 @@ S = [
     "Mexico City SEDEMA (SIMAT, RAMA network)",
     "Satellite-based estimate", "Model estimate (EMEP, calibrated)", "Model + 2024 satellite pattern, station-corrected",
     "Satellite-based", "Model estimate", "Reconstruction", "Estimated",
-    "Loading the map…", "Show the interactive map", "Try again", "Show",
+    "Loading the map…", "Show the interactive map", "Try again", "Show", "More map buttons", "Policies",
     "Our monitors:", "What studies found:", "Source:", "Previous policy", "Next policy", "Close",
     "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
     "Use two fingers to move the map", "Use Ctrl + scroll to zoom the map", "No city matches.", "Link copied",
@@ -80,8 +80,7 @@ S = [
     "Forecast",
     "Life expectancy lost: 0.098 years per µg/m³ of PM2.5 above 5 (Air Quality Life Index, Ebenstein et al. 2017).",
     "For measured detail on individual streets, see the city's own official map:",
-    "µg/m³. WHO 2021 guidelines: PM2.5 5, NO₂ 10. The CSV has every year and pollutant, how each value was made, and the health estimates. Column names are in the first row; empty cells mean no value.",
-    "µg/m³. WHO 2021 guidelines: PM2.5 5, NO₂ 10. The CSV has every year and pollutant, how each value was made. Column names are in the first row; empty cells mean no value.",
+    "µg/m³. WHO 2021 guidelines: PM2.5 5, NO₂ 10.",
     # official local maps on city pages (what each one is)
     "Greater London Authority and TfL · NO₂, PM10 and PM2.5 at 20 m, 2022",
     "Airparif · NO₂, PM10 and PM2.5 across Île-de-France at high resolution, every year",
