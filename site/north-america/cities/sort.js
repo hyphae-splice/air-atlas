@@ -1,5 +1,7 @@
 /* Sortable tables: turns each column heading into a button. Numbers sort by the cell's data-v; empty values go last.
    Names sort in the page's language, and again after the page has been translated (event 'i18n'). */
+{ const sel = document.getElementById('colpick'), t = document.querySelector('table.ci');   /* phones: one value column at a time */
+  if (sel && t) sel.addEventListener('change', () => { t.dataset.col = sel.value; }); }
 document.querySelectorAll('table.sortable').forEach(t => {
   const hs = [...t.tHead.rows[0].cells], body = t.tBodies[0];
   const cmp = (a, b) => a.localeCompare(b, document.documentElement.lang || 'en', { sensitivity: 'base' });

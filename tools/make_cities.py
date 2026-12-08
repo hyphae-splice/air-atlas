@@ -178,7 +178,7 @@ a{color:inherit;text-underline-offset:3px}.sitebar{padding:0 max(3vw,14px);borde
 h1{font-weight:500;font-size:clamp(28px,4vw,44px);line-height:1.08;margin:0 0 14px}h1 .cc{color:var(--mute);font-size:.5em;font-weight:400;margin-left:.45em;white-space:nowrap}h2{font-weight:500;font-size:22px;margin:40px 0 12px}
 .sub{color:var(--mute);margin:0 0 22px}.lead{font-size:18px;max-width:68ch}.btns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
 .btn{display:inline-block;padding:8px 14px;border:1px solid var(--rule);border-radius:999px;background:var(--panel);text-decoration:none;font-size:14.5px}.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:22px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:22px 0}.btns-end{margin:28px 0 6px}.colpick{display:none}@media(max-width:600px){.stat:last-child:nth-child(odd){grid-column:1/-1}.colpick{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin:0 0 10px}.colpick select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:6px 8px}table.ci tr>:not(:first-child){display:none}table.ci[data-col="2"] tr>:nth-child(2){display:table-cell}table.ci[data-col="3"] tr>:nth-child(3){display:table-cell}table.ci[data-col="4"] tr>:nth-child(4){display:table-cell}table.ci[data-col="5"] tr>:nth-child(5){display:table-cell}table.ci[data-col="6"] tr>:nth-child(6){display:table-cell}table.ci td[data-c2]::after{content:" " attr(data-c2);font-size:12px;color:var(--mute)}table.ci[data-col="2"] td[data-c2]::after{content:none}}
 .stat{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}.stat b{display:block;font-size:26px;font-weight:600;line-height:1.1}.stat span{font-size:13.5px;color:var(--mute)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
 .card h3{font-weight:500;font-size:16px;margin:0 0 2px}.card p{margin:0 0 6px;font-size:13.5px;color:var(--mute)}
@@ -273,7 +273,7 @@ def build(region):
             a = next((j for j, v in enumerate(V[k]) if v is not None), None); z = V[k][j_last]
             if a is None or z is None or a == j_last: return None, None
             return years[a], round((z / V[k][a] - 1) * 100)
-        txt = []
+        txt = []; rest = []   # the lead keeps two sentences (PM2.5, life expectancy); the cards below carry the other numbers
         if pm is not None:
             y0, pc = chg('pm')
             key = 'pm_' + ('over' if pm > 5 else 'within') + ('' if pc is None else '_lower' if pc < 0 else '_higher')
@@ -281,12 +281,12 @@ def build(region):
                        + (f'{pm / 5:.1f} times the WHO guideline of 5 µg/m³' if pm > 5 else 'within the WHO guideline of 5 µg/m³')
                        + (f', {abs(pc)}% {"lower" if pc < 0 else "higher"} than in {y0}' if pc is not None else '') + '.',
                        year=last, t_city=cname, v=num(pm), ratio=f'{pm / 5:.1f}', pct=abs(pc) if pc is not None else 0, y0=y0))
-            txt.append(T('rank', f'That is the {ordinal(rank_of[i])} highest of the {n} cities on the {esc(R["name"])} map.',
+            rest.append(T('rank', f'That is the {ordinal(rank_of[i])} highest of the {n} cities on the {esc(R["name"])} map.',
                          rank=rank_of[i], n=n, t_region=R['name']))
         if no2 is not None:
             y0, pc = chg('no2')
             key = 'no2_' + ('over' if no2 > 10 else 'within') + ('' if pc is None else '_lower' if pc < 0 else '_higher')
-            txt.append(T(key, f'NO₂, mostly from traffic, averaged <b>{num(no2)} µg/m³</b>'
+            (txt if pm is None else rest).append(T(key, f'NO₂, mostly from traffic, averaged <b>{num(no2)} µg/m³</b>'
                        + (f' against a guideline of 10' if no2 > 10 else ', within the guideline of 10')
                        + (f', {abs(pc)}% {"lower" if pc < 0 else "higher"} than in {y0}' if pc is not None else '') + '.',
                        v=num(no2), pct=abs(pc) if pc is not None else 0, y0=y0))
@@ -298,7 +298,7 @@ def build(region):
         if h and last in hy:
             hj = hy.index(last); d = h['pm'][hj]; hd = d
             if d[0] > 0:
-                txt.append(T('deaths', f'Among the {h["pop"][hj] / 1e6:.1f} million people within 15 km, about <b>{fmtk(d[0])} early deaths a year</b> (range {fmtk(d[1])}–{fmtk(d[2])}) are linked to PM2.5 above the WHO guideline, by the European Environment Agency’s method.',
+                rest.append(T('deaths', f'Among the {h["pop"][hj] / 1e6:.1f} million people within 15 km, about <b>{fmtk(d[0])} early deaths a year</b> (range {fmtk(d[1])}–{fmtk(d[2])}) are linked to PM2.5 above the WHO guideline, by the European Environment Agency’s method.',
                              pop=f'{h["pop"][hj] / 1e6:.1f}', d=fmtk(d[0]), lo=fmtk(d[1]), hi=fmtk(d[2])))
         stats = []
         if pm is not None: stats.append((f'{num(pm)}', f'PM2.5 in {last}, µg/m³ (WHO: 5)'))
@@ -334,14 +334,15 @@ def build(region):
 <div class="stats">{''.join(f'<div class="stat"><b>{a}</b><span>{esc(b)}</span></div>' for a, b in stats)}</div>
 {street_html(base, s, cname, meta, i, rg, last)}<h2>Every pollutant since {years[0]}</h2><div class="grid">{''.join(cards)}</div>
 <p class="note">{' '.join(notes)} {T('nomon', 'Values are for the area around the city centre, from the same maps as the main page. No monitor within 100 km reports data we can use, so here they are satellite and model estimates without a local correction, and less certain than for cities with monitors nearby.') if nomon(base, c) else '<span>Values are for the area around the city centre, from the same station-corrected maps as the main page.</span>'} <span>Green dashed line: WHO 2021 guideline.</span>{" <span>Grey dotted line: US national standard (annual).</span>" if R["std"] else ""}</p>
-{local_html(base, s, cname, has100(meta, i))}<div class="btns"><a class="btn" href="../../data/cities/{s}.csv" download>Download CSV</a></div><details><summary>Show all {len(years)} years</summary><div class="tw"><table class="sortable"><caption class="vh">Every year. Select a column heading to sort.</caption><thead><tr><th scope="col" data-type="num" aria-sort="descending">Year</th>{th}</tr></thead><tbody>{''.join(trs)}</tbody></table></div></details>
+{local_html(base, s, cname, has100(meta, i))}<details><summary>Show all {len(years)} years</summary><div class="tw"><table class="sortable"><caption class="vh">Every year. Select a column heading to sort.</caption><thead><tr><th scope="col" data-type="num" aria-sort="descending">Year</th>{th}</tr></thead><tbody>{''.join(trs)}</tbody></table></div></details>
+<div class="btns btns-end"><a class="btn" href="../../data/cities/{s}.csv" download>Download CSV</a></div>
 <script src="../sort.js" defer></script>"""
         desc = f'Air pollution in {cname}, {country}, every year {years[0]}–{last}: PM2.5, NO₂, PM10, ozone and SO₂ against WHO guidelines, life expectancy lost, free CSV.'
         ld = ld_dataset(f'Air quality in {cname}, {years[0]}–{last}', desc, canon, f'{ORIGIN}{rel}data/cities/{s}.csv', (cname, c['lat'], c['lon']))
         crumbs = f'<a href="../../">{esc(R["name"])}</a> › <a href="../">Cities</a> › {esc(cname)}'
         os.makedirs(os.path.join(base, 'cities', s))
         open(os.path.join(base, 'cities', s, 'index.html'), 'w', encoding='utf8').write(
-            page(f'{cname} air quality since {years[0]} · Air Atlas', desc, canon, body, R['index'], crumbs, 2, ld))
+            page(f'{cname} air quality since {years[0]} - Air Atlas', desc, canon, body, R['index'], crumbs, 2, ld))
     # ---------- index ----------
     order = sorted(range(n), key=lambda i: (fold(cities[i]['n']), CN.get(cities[i]['c'], '')))   # A–Z by city
     trs = []
@@ -351,19 +352,20 @@ def build(region):
         a = next((j for j, v in enumerate(V['pm']) if v is not None), None)
         if a is not None and pm is not None and a < j_last: pc = round((pm / V['pm'][a] - 1) * 100)
         no2 = V['no2'][j_last]; le = max(0, pm - 5) * LE_PER_UG if pm is not None else None
-        trs.append(f'<tr><td><a href="{slugs[i]}/">{esc(c["n"])}</a></td><td data-cc="{c['c']}">{esc(CN.get(c["c"], c["c"]))}</td><td data-v="{dv(pm)}">{num(pm)}</td><td data-v="{dv(no2)}">{num(no2)}</td>'
+        trs.append(f'<tr><td data-c2="{c['c']}"><a href="{slugs[i]}/">{esc(c["n"])}</a></td><td data-cc="{c['c']}">{esc(CN.get(c["c"], c["c"]))}</td><td data-v="{dv(pm)}">{num(pm)}</td><td data-v="{dv(no2)}">{num(no2)}</td>'
                    f'<td data-v="{dv(pc)}">{"–" if pc is None else ("+" if pc > 0 else "−" if pc < 0 else "") + str(abs(pc)) + "%"}</td><td data-v="{dv(round(le, 3) if le is not None else None)}">{(T('lev', le_text(le), le=le_arg(le)) if le_text(le) else "none") if le is not None else "–"}</td></tr>')
     canon = f'{ORIGIN}{rel}cities/'
     desc = f'Air quality in {n} {R["name"]} cities, {years[0]}–{last}: PM2.5, NO₂, PM10, ozone and SO₂ year by year, with free CSV downloads.'
     body = f"""<h1>{n} cities in {esc(R['name'])}, {years[0]}–{last}</h1><p class="sub">Each city’s air since {years[0]}: five pollutants against the WHO guidelines, the health toll and a street-level NO₂ map</p>
-<div class="tw"><table class="ci sortable"><caption class="vh">{n} cities. Select a column heading to sort.</caption><thead><tr><th scope="col" aria-sort="ascending">City</th><th scope="col">Country</th><th scope="col" data-type="num">PM2.5 {last}</th><th scope="col" data-type="num">NO₂ {last}</th><th scope="col" data-type="num">PM2.5 since {years[0]}</th><th scope="col" data-type="num">Life exp. lost</th></tr></thead><tbody>{''.join(trs)}</tbody></table></div>
+<label class="colpick">Show <select id="colpick"><option value="3">PM2.5 {last}</option><option value="4">NO₂ {last}</option><option value="5">PM2.5 since {years[0]}</option><option value="6">Life exp. lost</option><option value="2">Country</option></select></label>
+<div class="tw"><table class="ci sortable" data-col="3"><caption class="vh">{n} cities. Select a column heading to sort.</caption><thead><tr><th scope="col" aria-sort="ascending">City</th><th scope="col">Country</th><th scope="col" data-type="num">PM2.5 {last}</th><th scope="col" data-type="num">NO₂ {last}</th><th scope="col" data-type="num">PM2.5 since {years[0]}</th><th scope="col" data-type="num">Life exp. lost</th></tr></thead><tbody>{''.join(trs)}</tbody></table></div>
 <div class="btns"><a class="btn" href="../data/cities.csv" download>Download all cities (CSV)</a></div>
 <p class="note">µg/m³. WHO 2021 guidelines: PM2.5 5, NO₂ 10. The CSV has every year and pollutant, how each value was made{", and the health estimates" if health else ""}. Column names are in the first row; empty cells mean no value.</p>"""
     ld = ld_dataset(f'Air quality in {n} {R["name"]} cities, {years[0]}–{last}', desc, canon, f'{ORIGIN}{rel}data/cities.csv')
     crumbs = f'<a href="../">{esc(R["name"])}</a> › Cities'
     open(os.path.join(base, 'cities', 'sort.js'), 'w', encoding='utf8').write(SORT_JS)
     body += '<script src="sort.js" defer></script>'
-    open(os.path.join(base, 'cities', 'index.html'), 'w', encoding='utf8').write(page(f'{R["name"]} cities: air quality since {years[0]} · Air Atlas', desc, canon, body, R['index'], crumbs, 1, ld))
+    open(os.path.join(base, 'cities', 'index.html'), 'w', encoding='utf8').write(page(f'{R["name"]} cities: air quality since {years[0]} - Air Atlas', desc, canon, body, R['index'], crumbs, 1, ld))
     print(f'{region}: {n} city pages, {n} city CSVs, cities.csv ({os.path.getsize(os.path.join(base, "data/cities.csv")) // 1024} kB)')
     return [f'{ORIGIN}{rel}cities/'] + [f'{ORIGIN}{rel}cities/{s}/' for s in slugs] if R['index'] else []
 
@@ -374,6 +376,8 @@ LANG_MENU = '<select id="lang" class="lang" aria-label="Language">' + ''.join(f'
 
 SORT_JS = r"""/* Sortable tables: turns each column heading into a button. Numbers sort by the cell's data-v; empty values go last.
    Names sort in the page's language, and again after the page has been translated (event 'i18n'). */
+{ const sel = document.getElementById('colpick'), t = document.querySelector('table.ci');   /* phones: one value column at a time */
+  if (sel && t) sel.addEventListener('change', () => { t.dataset.col = sel.value; }); }
 document.querySelectorAll('table.sortable').forEach(t => {
   const hs = [...t.tHead.rows[0].cells], body = t.tBodies[0];
   const cmp = (a, b) => a.localeCompare(b, document.documentElement.lang || 'en', { sensitivity: 'base' });

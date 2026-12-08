@@ -286,7 +286,8 @@
 "Code": "Codice",
 "Loading the map…": "Caricamento della mappa…",
 "Show the interactive map": "Mostra la mappa interattiva",
-"Try again": "Riprova"
+"Try again": "Riprova",
+"Show": "Mostra"
 },
 "p": {
 "{t1}, {2}: {3}-city average {4} µg/m³, above {5}": "{t1}, {2}: media di {3} città {4} µg/m³, sopra {5}",
@@ -307,7 +308,6 @@
 "{1}. {t2}, {c3}: {4} µg/m³": "{1}. {t2}, {c3}: {4} µg/m³",
 "{1}. {t2}, {c3}: {4}": "{1}. {t2}, {c3}: {4}",
 "Worst city: {1} ({t2})": "Città peggiore: {1} ({t2})",
-"WHO air quality guideline (2021): {1}. The level the WHO recommends staying below; long-term exposure above it is linked to harm to health.": "Linea guida OMS sulla qualità dell’aria (2021): {1}. Il livello sotto il quale l’OMS raccomanda di restare; l’esposizione prolungata al di sopra è associata a danni alla salute.",
 "WHO interim target {1}: {2}.": "Obiettivo intermedio {1} dell’OMS: {2}.",
 "Forecast grid ~{1} km": "Griglia di previsione ~{1} km",
 "{1}: {2} µg/m³ · {3}× the WHO guideline. {4}–{5}: {6}%": "{1}: {2} µg/m³ · {3} volte la linea guida OMS. {4}–{5}: {6}%",
@@ -368,8 +368,8 @@
 "PM2.5 change since {1}": "Variazione del PM2.5 dal {1}",
 "Every pollutant since {1}": "Tutti gli inquinanti dal {1}",
 "Show all {1} years": "Mostra tutti i {1} anni",
-"{t1} air quality since {2} · Air Atlas": "Qualità dell’aria a {t1} dal {2} · Air Atlas",
-"{t1} cities: air quality since {2} · Air Atlas": "Città – {t1}: qualità dell’aria dal {2} · Air Atlas",
+"{t1} air quality since {2} - Air Atlas": "Qualità dell’aria a {t1} dal {2} - Air Atlas",
+"{t1} cities: air quality since {2} - Air Atlas": "Città – {t1}: qualità dell’aria dal {2} - Air Atlas",
 "{1} cities, {2}–{3}": "{1} città, {2}–{3}",
 "{1} cities. Select a column heading to sort.": "{1} città. Scegli l’intestazione di una colonna per ordinare.",
 "PM2.5 since {1}": "PM2.5 dal {1}",
@@ -400,7 +400,8 @@
 "{t1} · updated {2}": "{t1} · aggiornato {2}",
 "NO₂ change since {1}": "Variazione dell’NO₂ dal {1}",
 "Each city’s air since {1}: five pollutants against the WHO guidelines, the health toll and a street-level NO₂ map": "L’aria di ogni città dal {1}: cinque inquinanti a confronto con i valori guida dell’OMS, l’impatto sulla salute e una mappa dell’NO₂ a livello di strada",
-"{1} cities in {t2}, {3}–{4}": "{t2}: {1} città, {3}–{4}"
+"{1} cities in {t2}, {3}–{4}": "{t2}: {1} città, {3}–{4}",
+"WHO air quality guideline (2021): {1}.": "Linea guida OMS sulla qualità dell’aria (2021): {1}."
 },
 "c": {
 "pm_over": "Nel {year} il PM2.5 a {t_city} ha avuto una media di <b>{v} µg/m³</b>, {ratio} volte la linea guida OMS di 5 µg/m³.",
@@ -431,8 +432,8 @@
 "nomon": "I valori si riferiscono all’area intorno al centro città e provengono dalle stesse mappe della pagina principale. Nessuna centralina entro 100 km fornisce dati utilizzabili, quindi qui sono stime da satellite e modello senza correzione locale, meno sicure che per le città con centraline vicine."
 },
 "h": {
-"europe.title": "L’aria d’Europa dal 1990 · Air Atlas",
-"north-america.title": "L’aria del Nord America dal 1990 · Air Atlas",
+"europe.title": "L’aria d’Europa dal 1990 - Air Atlas",
+"north-america.title": "L’aria del Nord America dal 1990 - Air Atlas",
 "europe.intro": "35 anni di qualità dell’aria, mappati dallo spazio e con oltre 5.000 centraline di misura.",
 "north-america.intro": "35 anni di qualità dell’aria negli Stati Uniti, in Canada e in Messico, mappati dallo spazio e con oltre 6.000 centraline di misura.",
 "hlede": "Stima delle morti premature annue dovute all’esposizione prolungata oltre le linee guida OMS, con lo stesso metodo dell’Agenzia europea dell’ambiente. La fascia ombreggiata indica l’incertezza. Sono stime statistiche di decessi anticipati dall’inquinamento, non decessi registrati come causati da esso.",

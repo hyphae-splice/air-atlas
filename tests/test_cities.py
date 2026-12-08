@@ -31,7 +31,7 @@ for region, cfg in REGIONS.items():
             if not os.path.exists(tgt): bad.append((p, h))
     check(f'{region}: internal links on city pages resolve {bad[:2] if bad else ""}', not bad)
     t0 = open(pages[0], encoding='utf8').read()
-    check(f'{region}: city pages run only the table sorter and the translation script (the map is an embedded page)', re.findall(r'<script(?![^>]*application/ld\+json)[^>]*>', t0) == ['<script src="../sort.js" defer>', '<script src="/i18n.js" defer>'])
+    check(f'{region}: city pages run only the table sorter, the translation script and the map loader (the map is an embedded page)', re.findall(r'<script(?![^>]*application/ld\+json)[^>]*>', t0) == ['<script src="../sort.js" defer>', '<script src="/i18n.js" defer>', '<script src="/mapload.js" defer>'])
     noidx = 'name="robots" content="noindex"' in t0
     check(f'{region}: indexing matches the region setting', noidx == (not cfg['index']))
     check(f'{region}: sitemap lists the city pages only if indexed', (f'/{region}/cities/' in sm) == cfg['index'])
