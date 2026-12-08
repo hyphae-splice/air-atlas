@@ -11,6 +11,9 @@
     <changefreq>daily</changefreq>
   </url>
 
+<url><loc>https://airatlas.cc/about/</loc></url>
+<url><loc>https://airatlas.cc/disclaimer/</loc></url>
+<url><loc>https://airatlas.cc/privacy/</loc></url>
 <!-- cities -->
 <url><loc>https://airatlas.cc/europe/cities/</loc><lastmod>2026-11-30</lastmod></url>
 <url><loc>https://airatlas.cc/europe/cities/london/</loc><lastmod>2026-11-30</lastmod></url>
