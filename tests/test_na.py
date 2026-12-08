@@ -19,13 +19,13 @@ async def main():
             await pg.goto(URL); await pg.wait_for_timeout(4000)
             if w < 600: await pg.click('#zmore'); await pg.wait_for_timeout(200)   # phones: the other map buttons sit behind ⋯
             s = await pg.evaluate("""({chips:[...document.querySelectorAll('.chip')].map(c=>c.dataset.k).join(),city:document.getElementById('cityname').textContent,
-              read:document.querySelector('.read span').textContent,hidden:['firebtn','bgsw'].map(i=>getComputedStyle(document.getElementById(i)).display).join(),
+              read:document.querySelector('#reads')?'present':'removed',hidden:['firebtn','bgsw'].map(i=>getComputedStyle(document.getElementById(i)).display).join(),
               health:document.getElementById('health').hidden,rank:document.querySelectorAll('#list li').length,h1:document.querySelector('h1').textContent})""")
             check(f"{w}px: no script errors", not errs)
             check(f"{w}px: no missing files", not bad)
             check(f"{w}px: five pollutant tabs and the forecast tab", s['chips'] == 'pm,no2,pm10,o3,so2,live')
             check(f"{w}px: New York selected, 80 cities ranked", s['city'].startswith('New York') and s['rank'] == 80)
-            check(f"{w}px: city count in the stats", s['read'].startswith('80-city'))
+            check(f"{w}px: headline stats removed", s['read'] == 'removed')
             hid = s['hidden'].split(',')
             check(f"{w}px: wildfire and photo buttons and health section shown", hid[0] != 'none' and hid[1] != 'none' and not s['health'])
             check(f"{w}px: region title", s['h1'].startswith('North America'))

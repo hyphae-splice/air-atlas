@@ -4,7 +4,7 @@ from PIL import Image
 from playwright.async_api import async_playwright
 URL = "http://localhost:8769/index.html"; R = []
 def check(n, ok, info=""): R.append(bool(ok)); print(("PASS " if ok else "FAIL ") + n + (f"  [{info}]" if info else ""), flush=True)
-async def ready(pg): await pg.wait_for_function("document.getElementById('loading').style.display==='none' && document.getElementById('reads').children.length===4", timeout=40000)
+async def ready(pg): await pg.wait_for_function("document.getElementById('loading').style.display==='none' && document.querySelectorAll('#list li').length>0", timeout=40000)
 async def run():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
@@ -52,7 +52,7 @@ async def run():
         # live tab
         await pg.click(".chip[data-k=live]"); await ready(pg); await pg.wait_for_timeout(800)
         yb = (await pg.text_content("#yearbig")).strip(); check("live tab opens on Today", yb == "Today", yb)
-        reads = await pg.inner_text("#reads"); check("live readouts show sensors", "sensors" in reads, reads.replace("\n", " | ")[:140])
+        check("headline stats removed (8 Dec 2026)", await pg.locator("#reads").count() == 0)
         nd = await pg.locator("#days div").count(); check("city shows 5 forecast days", nd == 5, str(nd))
         await pg.screenshot(path="/home/claude/work/t5_live.png")
         await pg.focus("#yr"); await pg.keyboard.press("End"); yb2 = (await pg.text_content("#yearbig")).strip(); h = await pg.evaluate("location.hash")
