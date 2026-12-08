@@ -33,7 +33,7 @@ async def main():
             check(f"{w}px: US PM2.5 standard marked on the legend", await pg.evaluate("(document.querySelector('.lbar em.std')||{}).textContent||''") in ('US standard 9', 'US 9'))
             for k in ('no2', 'o3', 'so2', 'pm10'):
                 await pg.click(f'.chip[data-k="{k}"]'); await pg.wait_for_timeout(900)
-            await pg.click('.chip[data-k="live"]'); await pg.wait_for_timeout(2500)
+            await pg.click('#fcbtn' if w < 600 else '.chip[data-k="live"]'); await pg.wait_for_timeout(2500)   # phones: Forecast sits on the map
             lv = await pg.evaluate("[document.getElementById('lgt').textContent,[...document.querySelectorAll('#lbar em')].map(e=>e.textContent).join('|'),document.querySelectorAll('.days div').length]")
             check(f"{w}px: forecast uses the US AQI (EPA categories)", lv[0].startswith('US Air Quality Index') or lv[0] == 'Forecast')
             check(f"{w}px: forecast legend has the six EPA categories", lv[1].split('|')[0] == 'Good' and len(lv[1].split("|")) == 6 and lv[2] in (5, 6))   # 6 days since 4 Dec 2026 (one more day back)

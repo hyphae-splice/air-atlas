@@ -292,7 +292,11 @@
 "Europe’s air pollution since 1990": "L’inquinamento dell’aria in Europa dal 1990",
 "North America’s air pollution since 1990": "L’inquinamento dell’aria in Nord America dal 1990",
 "Europe’s air pollution since 1990 - Air Atlas": "L’inquinamento dell’aria in Europa dal 1990 - Air Atlas",
-"North America’s air pollution since 1990 - Air Atlas": "L’inquinamento dell’aria in Nord America dal 1990 - Air Atlas"
+"North America’s air pollution since 1990 - Air Atlas": "L’inquinamento dell’aria in Nord America dal 1990 - Air Atlas",
+"20 km": "20 km",
+"Copy link to this view": "Copia il link a questa vista",
+"Download image": "Scarica l’immagine",
+"Share…": "Condividi…"
 },
 "p": {
 "{t1}, {2}: {3}-city average {4} µg/m³, above {5}": "{t1}, {2}: media di {3} città {4} µg/m³, sopra {5}",
@@ -406,7 +410,8 @@
 "{1} cities in {t2}, {3}–{4}": "{t2}: {1} città, {3}–{4}",
 "WHO air quality guideline (2021): {1}.": "Linea guida OMS sulla qualità dell’aria (2021): {1}.",
 "{t1} air pollution since {2} - Air Atlas": "Inquinamento dell’aria a {t1} dal {2} - Air Atlas",
-"{t1} cities: air pollution since {2} - Air Atlas": "Città – {t1}: inquinamento dell’aria dal {2} - Air Atlas"
+"{t1} cities: air pollution since {2} - Air Atlas": "Città – {t1}: inquinamento dell’aria dal {2} - Air Atlas",
+"Detail: {t1}": "Dettaglio: {t1}"
 },
 "c": {
 "pm_over": "Nel {year} il PM2.5 a {t_city} ha avuto una media di <b>{v} µg/m³</b>, {ratio} volte la linea guida OMS di 5 µg/m³.",

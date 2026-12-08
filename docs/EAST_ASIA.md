@@ -11,7 +11,7 @@ Same page code as Europe and North America, driven by a region settings file (`t
 |---|---|
 | Satellite PM2.5 (ACAG V6.GL.03, 0.1°, annual 1998–2024), cropped from the global files (`tools/build/ea_pm25.py` → `dl/ea/pm25_sat.npz`) | done. Land mean 18.7 µg/m³ (1998), 25.0 (2008), 21.9 (2023). Beijing cell: 42 (1998), 90 (2013), 46 (2022). |
 | Satellite NO₂ (ACAG SatNO₂ V4.GL.01, monthly 0.01°, 2005–2024) | done: `.github/workflows/ea-no2.yml` read the East Asia window from each 780 MB monthly file in five parallel jobs (`tools/build/ea_no2_extract.py`, about 45 minutes); `tools/build/ea_no2_annual.py` makes yearly means at 0.1° (ppb × 1.88 → µg/m³, `dl/ea/no2_sat.npz`) and keeps the 2024 mean at 1 km (`dl/ea/no2_1km_2024.npz`). 2005 → 2024 at the city cells: Beijing 60 → 35, Shanghai 58 → 37, Tokyo 58 → 30, Seoul 57 → 38, Taipei 42 → 20, Ulaanbaatar 19 → 21 µg/m³. |
-| Monitors | OpenAQ part done (below). National archives for the years before 2023 still to fetch. |
+| Monitors | done for Japan (1990–), China (2015–) and OpenAQ (2023–): `tools/build/ea_stations2.py` → `dl/ea/st/<pm|no2|pm10|so2>.json` (see stage 2). Korea and Taiwan before 2023 still to fetch. |
 | CAMS global forecast | ready: `tools/forecast_cams.py` needs only an East Asia box (and the index choice, below). |
 
 
@@ -43,12 +43,32 @@ The satellite PM2.5 reads about 40 % high in Japan and Korea, and the 0.1° NO�
 | Hong Kong | EPD open data (Hong Kong open data terms) | attribution | Long records (from the 1990s). |
 | Mongolia | OpenAQ (Ulaanbaatar: Mongolian agency and the US embassy) | provider terms | |
 
+## Stage 2: station files and correction (8 Dec 2026)
+**Station files** (`tools/build/ea_stations2.py`): Japan's NIES annual values (fiscal years filed under the year they start; ≥ 250 valid days; roadside stations typed urban traffic), China's national network from quotsoft.net (2014–2025, ≥ 75 % of hours; NO₂ and SO₂ rescaled to 20 °C: China reported gases at 0 °C until 31 Aug 2018 and at 25 °C after), and OpenAQ (Korea, Taiwan, Hong Kong, Mongolia; Japan only for 2025). An OpenAQ sensor within 300 m of an archive station continues it. Hong Kong's roadside sites (Causeway Bay, Mong Kok) and Taiwan's traffic stations are typed urban traffic; Korea's roadside network can't be told apart in OpenAQ. 274 Chinese station codes have no coordinates in the two station tables and are left out. Station-years in 2024: PM2.5 3,415, NO₂ 3,799, PM10 1,633, SO₂ 2,529; Japan gives about 1,700–1,900 NO₂ and SO₂ station-years a year back to 1990.
+
+**Correction** (`tools/build/ea_resid_cv.py`, `ea_build.py`; the North America method): satellite map × exp(kernel average of log(monitor / satellite) at background monitors), settings chosen by leaving out whole 2° × 2° blocks, scored on 2015–2024 (µg/m³):
+
+| | PM2.5 MAE before | after | NO₂ MAE before | after |
+|---|---|---|---|---|
+| All | 3.66 | 2.61 | 4.94 | 4.15 |
+| China | 3.93 | 3.49 | 5.50 | 4.34 |
+| Japan | 3.09 | 1.15 | 4.14 | 3.82 |
+| South Korea | 5.64 | 2.00 | 6.10 | 5.44 |
+| Taiwan | 2.14 | 1.51 | 5.71 | 4.20 |
+| Hong Kong | 1.52 | 1.72 | 18.95 | 11.83 |
+
+PM2.5: 200 km kernel, little damping (300 and 500 km tested, no better); the satellite's 40 % high reading in Japan and Korea goes (bias +3.1 → −0.1 and +5.8 → +0.5). NO₂: 50 km kernel, shrunk to the median. Hong Kong NO₂ stays 12 µg/m³ low when the whole area is left out: its general stations sit among dense traffic, which a 0.1° cell can't resolve; the final maps use its monitors, and the 100 m layer (stage 4) is for the street-level contrast.
+
+Corrected 2024 cells: Beijing PM2.5 38.5 (satellite 45.9), Shanghai 31.0, Tokyo 9.2, Seoul 17.5, Taipei 11.2, Ulaanbaatar 57.5; NO₂ Beijing 32.5, Seoul 41.4, Tokyo 28.1. Output: `dl/ea/fin.npz` (PM2.5 1998–2024, NO₂ 2005–2024), `near.npz`.
+
+**Before the page shows trends:** Korea and Taiwan have monitors only from 2023 (OpenAQ), so their earlier years are uncorrected and would show part of the satellite's high bias as a fall (Seoul PM2.5: 25.1 in 2015 uncorrected, 17.5 in 2024 corrected). AirKorea's validated yearly data and Taiwan's MOENV archive close that gap; China before 2015 likewise has no monitors here. Years without satellite maps (PM2.5 2025, NO₂ before 2005 and 2025) need a base first (CAMS, as North America's early years).
+
 ## Decisions to make
 - Forecast index: China's AQI (HJ 633), Japan and Korea have their own scales; the US AQI is a neutral common choice, the European index matches the Europe page. Proposed: US AQI (as North America), with the national scales named in the tooltips.
 - PM2.5 before 1998: none from ACAG; the map would start in 1998 (Europe and North America start in 1990).
 
 ## Stages after this
-2. Station correction and held-out errors (Japan, Korea, Taiwan, Hong Kong first; China from the research archives if the terms allow).
+2. Station correction and held-out errors: done for PM2.5 and NO₂ (above); Korea and Taiwan archives, base maps for years without satellite data, PM10/SO₂/ozone still to do.
 3. The page: region settings, borders (Natural Earth 1:50m), ~80 largest metro areas, policy markers (China's 2013 Action Plan and 2018 Blue Sky plan, Japan's 2001 NOx-PM law, Korea's 2019 fine-dust act), health toll (World Bank death rates, GHSL population), emissions (CEDS), fires, photos, forecast.
 4. Street-level 100 m NO₂ around the largest cities.
 

@@ -1,0 +1,47 @@
+"""East Asia corrected maps: satellite base x exp(station correction), settings from ea_resid_cv.py (work/ea_cv_<k>.json).
+
+Correction from every background monitor that year (needs >= 5); computed on a 0.2° grid and interpolated (the kernel is
+25 km or longer). Years without monitors keep the satellite map. Also writes the distance to the nearest monitor used.
+    python3 tools/build/ea_build.py  ->  dl/ea/fin.npz ({k}_{y}, float32, 360 x 730), dl/ea/near.npz ({k}_{y} km, uint16)"""
+import json, numpy as np
+from scipy.ndimage import map_coordinates
+from scipy.spatial import cKDTree
+
+D = '/home/claude/dl/ea'; W = '/home/claude/work'
+LA0, LO0, NY, NX = 18.05, 73.05, 360, 730
+lat = LA0 + 0.1 * np.arange(NY); lon = LO0 + 0.1 * np.arange(NX); LA, LO = np.meshgrid(lat, lon, indexing='ij')
+def xyz(la, lo):
+    la, lo = np.radians(la), np.radians(lo)
+    return np.stack([np.cos(la) * np.cos(lo), np.cos(la) * np.sin(lo), np.sin(la)], -1) * 6371.0
+G = xyz(LA, LO).reshape(-1, 3)
+lat2 = LA0 + 0.05 + 0.2 * np.arange(NY // 2); lon2 = LO0 + 0.05 + 0.2 * np.arange(NX // 2)
+LA2, LO2 = np.meshgrid(lat2, lon2, indexing='ij'); GC = xyz(LA2, LO2).reshape(-1, 3); G2 = (GC ** 2).sum(1)
+UPS = np.meshgrid((lat - lat2[0]) / 0.2, (lon - lon2[0]) / 0.2, indexing='ij')
+def up(a): return map_coordinates(a.reshape(NY // 2, NX // 2).astype(np.float64), UPS, order=1, mode='nearest').reshape(-1).astype(np.float32)
+def at(a, la, lo):
+    z = np.nan_to_num(a, nan=-1); r = (la - LA0) / 0.1; c = (lo - LO0) / 0.1
+    v = map_coordinates(z, [r, c], order=1, mode='nearest'); n = map_coordinates(z, [r, c], order=0, mode='nearest')
+    v = np.where(v > 0, v, n); return np.where(v > 0, v, np.nan)
+def field(Xs, r, L, lam, g, chunk=40000):
+    b0 = np.median(r) * len(r) / (len(r) + 20) if g else 0.0
+    rr = (r - b0).astype(np.float64); X2 = (Xs ** 2).sum(1); out = np.empty(len(GC), np.float32)
+    for i in range(0, len(GC), chunk):
+        d2 = np.maximum(G2[i:i + chunk, None] + X2[None] - 2.0 * (GC[i:i + chunk] @ Xs.T), 0)
+        w = np.exp(-d2 / (2 * L * L)); out[i:i + chunk] = b0 + (w @ rr) / (w.sum(1) + lam)
+    return up(out)
+
+fin, near = {}, {}
+for k, f in (('pm', 'pm25_sat'), ('no2', 'no2_sat')):
+    Z = np.load(f'{D}/{f}.npz'); YS = [int(y) for y in Z['years']]; A = Z[k]
+    s = json.load(open(f'{W}/ea_cv_{k}.json'))['settings']; st = json.load(open(f'{D}/st/{k}.json'))
+    for yi, y in enumerate(YS):
+        b = A[yi].astype(np.float32)
+        o = [(st['s'][i][0], st['s'][i][1], v) for i, v in st['v'].get(str(y), []) if st['s'][i][3].endswith('background') and v > 0]
+        if len(o) < 5: fin[f'{k}_{y}'] = b; continue
+        la, lo, v = (np.array(t) for t in zip(*o)); fo = at(b, la, lo); ok = np.isfinite(fo)
+        Xs = xyz(la[ok], lo[ok]); r = np.log(np.clip(v[ok] / fo[ok], .25, 4))
+        R = field(Xs, r, s['L'], s['lam'], s['g'])
+        fin[f'{k}_{y}'] = (b.reshape(-1) * np.exp(R)).reshape(NY, NX).astype(np.float32)   # NaN (sea, no data) stays NaN
+        dist, _ = cKDTree(Xs).query(G); near[f'{k}_{y}'] = np.minimum(dist, 65000).reshape(NY, NX).astype(np.uint16)
+    print(k, s, {y: round(float(np.nanmean(fin[f'{k}_{y}'])), 1) for y in (YS[0], 2013, 2019, YS[-1]) if f'{k}_{y}' in fin}, flush=True)
+np.savez_compressed(f'{D}/fin.npz', **fin); np.savez_compressed(f'{D}/near.npz', **near)

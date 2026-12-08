@@ -8,7 +8,8 @@ async def main():
             await pg.goto('http://localhost:8769/index.html?debug#no2-2024'); await pg.wait_for_timeout(4000)
             await pg.evaluate("document.getElementById('mapbox').scrollIntoView({block:'center'})"); await pg.wait_for_timeout(300)
             r={}
-            await pg.click('#cmpbtn'); await pg.wait_for_timeout(1500)
+            if name == 'phone': await pg.click('#zmore'); await pg.wait_for_timeout(200)   # phones: behind ⋯
+            await pg.click('#splitbtn'); await pg.wait_for_timeout(1500)
             r['cmp_hash']=await pg.evaluate('location.hash'); r['bar_visible']=await pg.evaluate("!document.getElementById('cmpbar').hidden")
             h=await (await pg.query_selector('.cmph')).bounding_box(); bx=await (await pg.query_selector('#mapbox')).bounding_box()
             await pg.mouse.move(h['x']+18,h['y']+18); await pg.mouse.down(); await pg.mouse.move(bx['x']+bx['width']*0.7,h['y']+18,steps=8); await pg.mouse.up(); await pg.wait_for_timeout(600)
@@ -16,11 +17,10 @@ async def main():
             T="(()=>{const t=d3.zoomTransform(document.getElementById('mapbox'));return [t.x,t.y]})()"; r['map_moved_by_divider']=await pg.evaluate(T)
             await (await pg.query_selector('#mapbox')).screenshot(path=f'/home/claude/work/cmp_{name}.png')
             await pg.select_option('#cmpsel','2005'); await pg.wait_for_timeout(800); r['cmp_after_select']=await pg.evaluate('location.hash')
-            await pg.click('#sharebtn'); await pg.wait_for_timeout(200); r['menu_open']=await pg.evaluate("!document.getElementById('sharemenu').hidden")
+            r['menu_open']=await pg.locator('#sharemenu [data-a=copy]').is_visible()   # share links sit under the timeline (8 Dec 2026)
             await pg.click('#sharemenu [data-a=copy]'); await pg.wait_for_timeout(400)
             try: r['copied']=await pg.evaluate('navigator.clipboard.readText()')
             except Exception as e: r['copied']='n/a '+str(e)[:40]
-            await pg.click('#sharebtn'); await pg.wait_for_timeout(200)
             async with pg.expect_download(timeout=15000) as dl: await pg.click('#sharemenu [data-a=png]')
             d=await dl.value; path=f'/home/claude/work/share_{name}.png'; await d.save_as(path); r['png']=d.suggested_filename
             # open the copied link in a new page: view restored?

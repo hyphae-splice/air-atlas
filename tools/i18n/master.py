@@ -28,7 +28,8 @@ S = [
     "Change in the city average index since 1990", "People living where the index is Good (50 or less)",
     "Land rated Good (index 50 or less)",
     # detail labels
-    "1 km", "5 km", "10 km", "100 m street level",
+    "1 km", "5 km", "10 km", "20 km", "100 m street level",
+    "Copy link to this view", "Download image", "Share…",
     # emissions
     "NOₓ", "ammonia (NH₃)", "soot (black carbon)", "Ammonia (NH₃)", "Soot (black carbon)", "Emissions by sector",
     "What the country emits",
@@ -123,6 +124,7 @@ P = [
     (r"^WHO air quality guideline \(2021\): (.+)\.$", "WHO air quality guideline (2021): {1}."),
     (r"^WHO interim target (\d): (.+)\.$", "WHO interim target {1}: {2}."),
     (r"^Forecast grid ~(\d+) km$", "Forecast grid ~{1} km"),
+    (r"^Detail: (.+)$", "Detail: {t1}"),
     (r"^(\d{4}): (.+) µg/m³ · (.+)× the WHO guideline\. (\d{4})–(\d{4}): (.+)%$", "{1}: {2} µg/m³ · {3}× the WHO guideline. {4}–{5}: {6}%"),
     (r"^(\d{4}): (.+) µg/m³ · within the WHO guideline \((\d+)\)\. (\d{4})–(\d{4}): (.+)%$", "{1}: {2} µg/m³ · within the WHO guideline ({3}). {4}–{5}: {6}%"),
     (r"^(\d{4}): (.+) µg/m³\. (\d{4})–(\d{4}): (.+)%$", "{1}: {2} µg/m³. {3}–{4}: {5}%"),
