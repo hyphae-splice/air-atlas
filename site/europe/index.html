@@ -662,7 +662,7 @@ async function loadLive(){if(LIVE)return;showLoad('Loading forecast…');const j
 function liveAt(f,lat,lon){const g=LIVE.grid,gx=(lon-g.lon0)/g.d,gy=(lat-g.lat0)/g.d,c=Math.floor(gx),r=Math.floor(gy);let s=0,w=0;for(const[dr,dc]of[[0,0],[0,1],[1,0],[1,1]]){const rr=r+dr,cc=c+dc;if(rr<0||cc<0||rr>=g.ny||cc>=g.nx)continue;const v=f[rr*g.nx+cc];if(!isFinite(v))continue;const wt=(dr?gy-r:1-(gy-r))*(dc?gx-c:1-(gx-c));s+=v*wt;w+=wt}return w>0.05?s/w:null}
 
 /* ---------- sampling ---------- */
-function sampleQ(G,lon,lat){const gx=(lon-G.lon0)/(G.dx||G.d),gy=(lat-G.lat0)/G.d,c=Math.floor(gx),r=Math.floor(gy);if(c<-1||r<-1||c>=G.nx||r>=G.ny)return 0;const a=gx-c,b=gy-r,D=G.data,nx=G.nx;let s=0,w=0;
+function sampleQ(G,lon,lat){if(!G)return 0;const gx=(lon-G.lon0)/(G.dx||G.d),gy=(lat-G.lat0)/G.d,c=Math.floor(gx),r=Math.floor(gy);if(c<-1||r<-1||c>=G.nx||r>=G.ny)return 0;const a=gx-c,b=gy-r,D=G.data,nx=G.nx;let s=0,w=0;
  if(r>=0&&c>=0){const q=D[r*nx+c];if(q){const t=(1-a)*(1-b);s+=q*t;w+=t}}if(r>=0&&c+1<nx){const q=D[r*nx+c+1];if(q){const t=a*(1-b);s+=q*t;w+=t}}
  if(r+1<G.ny&&c>=0){const q=D[(r+1)*nx+c];if(q){const t=(1-a)*b;s+=q*t;w+=t}}if(r+1<G.ny&&c+1<nx){const q=D[(r+1)*nx+c+1];if(q){const t=a*b;s+=q*t;w+=t}}return w>0.3?s/w:0}
 function level(){if(ind==='live'||playing)return 0;const k=zoomT.k;if(k>=10&&M.d3&&ind===M.d3.ind&&d3Years().includes(frame)&&d3Visible().length)return 3;return k>=7&&M.d2.tiles[ind]&&frame===M.d2.year?2:k>=2.2&&M.d1[ind]?1:0}
