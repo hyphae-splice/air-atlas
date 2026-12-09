@@ -298,7 +298,7 @@ def build(region):
                        + (f', {abs(pc)}% {"lower" if pc < 0 else "higher"} than in {y0}' if pc is not None else '') + '.',
                        v=num(no2), pct=abs(pc) if pc is not None else 0, y0=y0))
         le = le_text(max(0, pm - 5) * LE_PER_UG) if pm is not None else None
-        if le: txt.append(T('le', f'At that PM2.5 level, people living here lose about <b>{le} of life expectancy</b> on average, compared with air that meets the WHO guideline (Air Quality Life Index method).',
+        if le: txt.append(T('le', f'At that PM2.5 level, people living here lose about <b>{le} of life expectancy</b> on average, compared with air that meets the WHO guideline.',
                             le=le_arg(max(0, pm - 5) * LE_PER_UG)))
         cs = change_sentence(c, years, keys, POLS)
         if cs: txt.append(cs)
@@ -329,7 +329,7 @@ def build(region):
         th = ''.join(f'<th scope="col" data-type="num">{esc(POL[k]["name"])}</th>' for k in keys) + '<th scope="col" data-type="num">Life exp. lost (yrs)</th>' + ('<th scope="col" data-type="num">Early deaths (PM2.5)</th>' if h else '')
         trs = []
         for j in range(len(years) - 1, -1, -1):
-            y = years[j]; tds = ''.join(f'<td data-v="{dv(V[k][j])}">{num(V[k][j])}{"*" if V[k][j] is not None and SRC[k][j] in R["est"] else ""}</td>' for k in keys)
+            y = years[j]; tds = ''.join(f'<td data-v="{dv(V[k][j])}">{num(V[k][j])}</td>' for k in keys)
             pmj = V['pm'][j]; tds += f'<td data-v="{dv(round(max(0, pmj - 5) * LE_PER_UG, 3))}">{max(0, pmj - 5) * LE_PER_UG:.1f}</td>' if pmj is not None else '<td data-v="">–</td>'
             if h: tds += (f'<td data-v="{h["pm"][hy.index(y)][0]}">{fmtk(h["pm"][hy.index(y)][0])}</td>' if y in hy else '<td data-v="">–</td>')
             trs.append(f'<tr><td data-v="{y}">{y}</td>{tds}</tr>')
@@ -342,9 +342,9 @@ def build(region):
 <p class="lead">{' '.join(txt)}</p>
 <div class="stats">{''.join(f'<div class="stat"><b>{a}</b><span>{esc(b)}</span></div>' for a, b in stats)}</div>
 {street_html(base, s, cname, meta, i, rg, last)}<h2>Every pollutant since {years[0]}</h2><div class="grid">{''.join(cards)}</div>
-<p class="note">{' '.join(notes)} {T('nomon', 'Values are for the area around the city centre, from the same maps as the main page. No monitor within 100 km reports data we can use, so here they are satellite and model estimates without a local correction, and less certain than for cities with monitors nearby.') if nomon(base, c) else '<span>Values are for the area around the city centre, from the same station-corrected maps as the main page.</span>'} <span>Green dashed line: WHO 2021 guideline.</span>{" <span>Grey dotted line: US national standard (annual).</span>" if R["std"] else ""}</p>
+{('<p class="note">' + T('nomon', 'Values are for the area around the city centre, from the same maps as the main page. No monitor within 100 km reports data we can use, so here they are satellite and model estimates without a local correction, and less certain than for cities with monitors nearby.') + '</p>') if nomon(base, c) else ''}
 {local_html(base, s, cname, has100(meta, i))}<details><summary>Show all {len(years)} years</summary><div class="tw"><table class="sortable"><caption class="vh">Every year. Select a column heading to sort.</caption><thead><tr><th scope="col" data-type="num" aria-sort="descending">Year</th>{th}</tr></thead><tbody>{''.join(trs)}</tbody></table></div></details>
-{local_links(c, region)}<div class="btns btns-end"><a class="btn" href="../../data/cities/{s}.csv" download>Download CSV</a></div>
+<div class="btns btns-end"><a class="btn" href="../../data/cities/{s}.csv" download>Download CSV</a></div>
 <script src="../sort.js" defer></script>"""
         desc = f'Air pollution in {cname}, {country}, every year {years[0]}–{last}: PM2.5, NO₂, PM10, ozone and SO₂ against WHO guidelines, life expectancy lost, free CSV.'
         ld = ld_dataset(f'Air quality in {cname}, {years[0]}–{last}', desc, canon, f'{ORIGIN}{rel}data/cities/{s}.csv', (cname, c['lat'], c['lon']))

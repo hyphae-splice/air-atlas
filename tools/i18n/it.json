@@ -462,7 +462,7 @@
 "no2_within": "L’NO₂, dovuto soprattutto al traffico, ha avuto una media di <b>{v} µg/m³</b>, entro la linea guida di 10.",
 "no2_within_lower": "L’NO₂, dovuto soprattutto al traffico, ha avuto una media di <b>{v} µg/m³</b>, entro la linea guida di 10, il {pct}% in meno rispetto al {y0}.",
 "no2_within_higher": "L’NO₂, dovuto soprattutto al traffico, ha avuto una media di <b>{v} µg/m³</b>, entro la linea guida di 10, il {pct}% in più rispetto al {y0}.",
-"le": "A questo livello di PM2.5, chi vive qui perde in media circa <b>{le} di aspettativa di vita</b> rispetto a un’aria che rispetta la linea guida OMS (metodo dell’Air Quality Life Index).",
+"le": "A questo livello di PM2.5, chi vive qui perde in media circa <b>{le} di aspettativa di vita</b> rispetto a un’aria che rispetta la linea guida OMS.",
 "lev": "{le}",
 "le_m": "{n} mesi",
 "le_m1": "1 mese",

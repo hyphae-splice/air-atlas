@@ -141,7 +141,7 @@ def meta():
     tiles = sorted(f[:-5] for f in os.listdir(f'{SITE}/tlx/2022') if f.endswith('.avif')) if os.path.isdir(f'{SITE}/tlx/2022') else []
     # only years with every tile, so the page never asks for a missing one
     yrs = sorted(int(d) for d in os.listdir(f'{SITE}/tlx') if d.isdigit() and all(os.path.exists(f'{SITE}/tlx/{d}/{t}.avif') for t in tiles)) if tiles else []
-    m['tlx'] = {'years': yrs, 'tiles': tiles, 'ext': 'avif'} if tiles else None
+    m['tlx'] = {'years': yrs, 'tiles': tiles, 'ext': 'avif', 'r2': yrs} if tiles else None   # r2: every year is served from the image host (9 Dec 2026)
     w = json.load(open(os.path.join(REPO, 'data', 'na_windows.json')))
     # R2_KEYS: a text file of the keys under north-america/ on R2. With it, the town windows are listed only once every
     # town has every anchor year, and 10 m years only once all 80 cities x 9 tiles exist, so the page never asks for a
@@ -155,6 +155,7 @@ def meta():
     hy = [y for y in range(2017, 2026) if keys and all(f'tlh/{y}/{k}_{r}{c}.avif' in keys for k in range(80) for r in range(3) for c in range(3))]
     m['tlh'] = {'c': [str(k) for k in range(80)], 'years': hy, 'src': 'tlw'} if hy else None
     m = {k: v for k, v in m.items() if v is not None}
+    m['tlr2'] = True   # whole-region photos on the image host (9 Dec 2026)
     json.dump(m, open(p, 'w'), separators=(',', ':')); print('meta: tl', len(m['tl']), 'tlx', len(tiles), 'tiles x', len(m['tlx']['years']) if m.get('tlx') else 0, 'years, tlw', len(w), 'windows, tlh years', hy)
 
 

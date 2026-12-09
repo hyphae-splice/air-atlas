@@ -3,3 +3,8 @@ __pycache__/
 site/*/live/h_*.png
 site/europe/d3
 site/north-america/d3
+
+# photos served from the image host (img.airatlas.cc, R2 bucket airmaps-imagery) since 9 Dec 2026; upload with r2-sync.yml
+site/*/tlx/
+site/*/tl/
+site/europe/tlc/

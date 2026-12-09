@@ -458,7 +458,7 @@
 "no2_within": "El NO₂, procedente sobre todo del tráfico, promedió <b>{v} µg/m³</b>, dentro de la guía de 10.",
 "no2_within_lower": "El NO₂, procedente sobre todo del tráfico, promedió <b>{v} µg/m³</b>, dentro de la guía de 10, un {pct} % menos que en {y0}.",
 "no2_within_higher": "El NO₂, procedente sobre todo del tráfico, promedió <b>{v} µg/m³</b>, dentro de la guía de 10, un {pct} % más que en {y0}.",
-"le": "Con ese nivel de PM2.5, quienes viven aquí pierden de media unos <b>{le} de esperanza de vida</b> en comparación con un aire que cumple la guía de la OMS (método del Air Quality Life Index).",
+"le": "Con ese nivel de PM2.5, quienes viven aquí pierden de media unos <b>{le} de esperanza de vida</b> en comparación con un aire que cumple la guía de la OMS.",
 "lev": "{le}",
 "le_m": "{n} meses",
 "le_m1": "1 mes",

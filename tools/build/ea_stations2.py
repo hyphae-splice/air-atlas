@@ -68,14 +68,15 @@ nkr = len(rows) - nj - ncn
 # Taiwan (MOENV yearly archive -> tw/moenv_<year>.csv; stations matched by name to data/tw/stations_moenv.csv)
 tw_years = set()
 if os.path.exists(f'{REPO}/data/tw/stations_moenv.csv'):
-    TS = pd.read_csv(f'{REPO}/data/tw/stations_moenv.csv').set_index('site')
+    TS = pd.read_csv(f'{REPO}/data/tw/stations_moenv.csv'); TS['site'] = TS.site.str.replace('台', '臺'); TS = TS.set_index('site')   # 台/臺: both spellings occur
     tf = [l for l in subprocess.run(['git', '-C', REPO, 'ls-tree', '-r', '--name-only', 'origin/monitor-data'], capture_output=True, text=True).stdout.split() if l.startswith('tw/moenv_')]
     for f in tf:
         c = branch(f); c = c[(c.coverage >= 75) & (c['mean'] >= 0) & c.k.isin(['pm', 'pm10', 'no2', 'so2'])]
         for r in c.itertuples():
-            if r.site not in TS.index: continue
-            q = TS.loc[r.site]
-            rows.append((r.k, int(r.year), q.lat, q.lon, 'tw-moenv', q.type, r.mean, f'tw{r.site}'))
+            site = str(r.site).replace('台', '臺')
+            if site not in TS.index: continue
+            q = TS.loc[site]
+            rows.append((r.k, int(r.year), q.lat, q.lon, 'tw-moenv', q.type, r.mean, f'tw{site}'))
             tw_years.add(int(r.year))
 ntw = len(rows) - nj - ncn - nkr
 # OpenAQ

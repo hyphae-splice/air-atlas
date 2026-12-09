@@ -449,7 +449,7 @@
 "no2_within": "Le NO₂, surtout issu du trafic, a atteint en moyenne <b>{v} µg/m³</b>, sous la valeur guide de 10.",
 "no2_within_lower": "Le NO₂, surtout issu du trafic, a atteint en moyenne <b>{v} µg/m³</b>, sous la valeur guide de 10, {pct} % de moins qu’en {y0}.",
 "no2_within_higher": "Le NO₂, surtout issu du trafic, a atteint en moyenne <b>{v} µg/m³</b>, sous la valeur guide de 10, {pct} % de plus qu’en {y0}.",
-"le": "À ce niveau de PM2.5, les habitants perdent en moyenne environ <b>{le} d’espérance de vie</b> par rapport à un air conforme à la valeur guide de l’OMS (méthode de l’Air Quality Life Index).",
+"le": "À ce niveau de PM2.5, les habitants perdent en moyenne environ <b>{le} d’espérance de vie</b> par rapport à un air conforme à la valeur guide de l’OMS.",
 "lev": "{le}",
 "le_m": "{n} mois",
 "le_m1": "1 mois",

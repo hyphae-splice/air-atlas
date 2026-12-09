@@ -12,3 +12,6 @@
 
 ## Image host cache
 `img.airatlas.cc` is cached at Cloudflare's edge for 30 days (cache rule on the zone). After replacing files under the same path on R2, purge those URLs (Cloudflare API `POST /zones/<zone>/purge_cache` with `files`), or the old copies can be served for up to 30 days. New paths (a new `d3/<version>/` or a new year) need nothing.
+
+## Photos on the image host (9 Dec 2026)
+All satellite photo layers are now served from img.airatlas.cc (R2 bucket `airmaps-imagery`; North America under `north-america/`): whole-region photos `tl/` (`tlr2: true` in meta.json), Europe's 2022 close-ups `tlc/` (`tlc.r2: true`), and every year of the 1 km tiles `tlx/` (`tlx.r2` lists all years). These folders are no longer tracked in git (`.gitignore`); the local copies under `site/` are kept for building. `r2-sync.yml` uploads from the repository checkout, so to upload new photos either commit them on a short-lived branch and run the workflow on that branch, or upload from the workspace with `wrangler r2 object put` (needs an R2 token). After replacing files under the same path, purge them from the Cloudflare cache. The data maps (`b/`, `d1/`, `d2/`, station and city files) still ship with the site.

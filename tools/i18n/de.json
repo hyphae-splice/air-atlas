@@ -438,7 +438,7 @@
 "no2_within": "NO₂, vor allem aus dem Verkehr, lag im Mittel bei <b>{v} µg/m³</b>, innerhalb des Richtwerts von 10.",
 "no2_within_lower": "NO₂, vor allem aus dem Verkehr, lag im Mittel bei <b>{v} µg/m³</b>, innerhalb des Richtwerts von 10 und {pct} % niedriger als {y0}.",
 "no2_within_higher": "NO₂, vor allem aus dem Verkehr, lag im Mittel bei <b>{v} µg/m³</b>, innerhalb des Richtwerts von 10 und {pct} % höher als {y0}.",
-"le": "Bei diesem PM2.5-Wert verlieren die Menschen hier im Durchschnitt etwa <b>{le} an Lebenserwartung</b>, verglichen mit Luft, die den WHO-Richtwert erfüllt (Methode des Air Quality Life Index).",
+"le": "Bei diesem PM2.5-Wert verlieren die Menschen hier im Durchschnitt etwa <b>{le} an Lebenserwartung</b>, verglichen mit Luft, die den WHO-Richtwert erfüllt.",
 "lev": "{le}",
 "le_m": "{n} Monate",
 "le_m1": "1 Monat",

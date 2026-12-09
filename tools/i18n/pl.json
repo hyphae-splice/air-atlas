@@ -470,7 +470,7 @@
 "no2_within": "Średnie stężenie NO₂, pochodzącego głównie z ruchu drogowego, wyniosło <b>{v} µg/m³</b>, w granicach wytycznej 10.",
 "no2_within_lower": "Średnie stężenie NO₂, pochodzącego głównie z ruchu drogowego, wyniosło <b>{v} µg/m³</b>, w granicach wytycznej 10, o {pct}% mniej niż w {y0} roku.",
 "no2_within_higher": "Średnie stężenie NO₂, pochodzącego głównie z ruchu drogowego, wyniosło <b>{v} µg/m³</b>, w granicach wytycznej 10, o {pct}% więcej niż w {y0} roku.",
-"le": "Przy takim poziomie PM2.5 mieszkańcy tracą średnio około <b>{le} życia</b> w porównaniu z powietrzem spełniającym wytyczną WHO (metoda Air Quality Life Index).",
+"le": "Przy takim poziomie PM2.5 mieszkańcy tracą średnio około <b>{le} życia</b> w porównaniu z powietrzem spełniającym wytyczną WHO.",
 "lev": "{le}",
 "le_m": "{n} mies.",
 "le_m1": "1 miesiąc",
