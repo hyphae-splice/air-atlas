@@ -503,8 +503,7 @@
 "t": "Dublino vieta il carbone fumoso",
 "where": "Dublino",
 "what": "Dopo anni di smog invernale, l’Irlanda vietò la vendita di carbone bituminoso («fumoso») a Dublino. Il divieto fu poi esteso a tutto il paese.",
-"found": "Nei sei anni successivi al divieto, il fumo nero a Dublino fu circa il 70% più basso rispetto ai sei anni precedenti, e la mortalità per malattie cardiache e polmonari calò.",
-"note": "I nostri dati iniziano nel 1990, quindi qui non c’è un «prima» con cui confrontare."
+"found": "Nei sei anni successivi al divieto, il fumo nero a Dublino fu circa il 70% più basso rispetto ai sei anni precedenti, e la mortalità per malattie cardiache e polmonari calò."
 },
 "catalyst": {
 "t": "Marmitta catalitica su tutte le auto a benzina nuove",
@@ -526,14 +525,6 @@
 "what": "Limiti più severi per biossido di zolfo, ossidi di azoto e polveri da centrali elettriche e grandi caldaie industriali, pienamente in vigore dal 2008. Sostituita nel 2010 dalla direttiva sulle emissioni industriali.",
 "found": "Dal 2004 al 2015 l’SO₂ dei grandi impianti di combustione è calato dell’81% e le polveri del 77%; secondo l’AEA la direttiva è stata la ragione principale.",
 "where_m": "in tutta Europa"
-},
-"umweltzone": {
-"t": "Le prime zone a basse emissioni in Germania",
-"where": "Berlino, Colonia, Hannover",
-"what": "Berlino, Colonia e Hannover vietarono l’accesso ai loro centri ai veicoli diesel e a benzina più vecchi. Decine di città tedesche seguirono.",
-"found": "Non tutte le misure si vedono chiaramente: uno studio su 19 città tedesche ha rilevato che le zone della prima fase hanno ridotto il PM10 dell’1% o meno.",
-"where_m": "a Berlino",
-"refl": "30–200 km intorno a Berlino"
 },
 "ukcoal": {
 "t": "Il prezzo minimo del carbonio britannico spinge fuori il carbone",
@@ -681,8 +672,7 @@
 "t": "Emendamenti del 1990 al Clean Air Act",
 "where": "Stati Uniti",
 "what": "La più grande revisione della legge statunitense sull’aria dal 1970. Crearono l’Acid Rain Program, inasprirono i limiti per le auto nuove e i loro carburanti, regolarono gli inquinanti atmosferici tossici e fissarono nuove scadenze per le città per rispettare gli standard di qualità dell’aria.",
-"found": "L’EPA stima che nel 2020 gli emendamenti del 1990 evitassero oltre 230.000 morti premature all’anno, con benefici più di 30 volte superiori ai costi.",
-"note": "I nostri dati iniziano nel 1990, quindi qui non c’è un «prima» con cui confrontare."
+"found": "L’EPA stima che nel 2020 gli emendamenti del 1990 evitassero oltre 230.000 morti premature all’anno, con benefici più di 30 volte superiori ai costi."
 },
 "usca": {
 "t": "Accordo USA–Canada sulla qualità dell’aria",

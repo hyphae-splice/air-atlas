@@ -26,8 +26,7 @@
    "src": [
     "The Lancet, 2002 (Clancy et al.), via Harvard Gazette",
     "https://news.harvard.edu/gazette/story/2002/10/report-clears-the-air-on-coal-ban-in-dublin"
-   ],
-   "note": "Our records start in 1990, so there is no \"before\" to compare here."
+   ]
   },
   {
    "id": "catalyst",
@@ -122,48 +121,6 @@
     "a0": 2014,
     "a1": 2016,
     "where": "across Europe"
-   }
-  },
-  {
-   "id": "umweltzone",
-   "y": 2008,
-   "m": 1,
-   "t": "Germany’s first low-emission zones",
-   "where": "Berlin, Cologne, Hanover",
-   "pol": [
-    "pm10",
-    "no2"
-   ],
-   "at": [
-    52.52,
-    13.4,
-    8
-   ],
-   "what": "Berlin, Cologne and Hanover barred the oldest diesel and petrol vehicles from their centres. Dozens of German cities followed.",
-   "found": "Not every policy shows up clearly: a study of 19 German cities found the first-stage zones cut PM10 by 1% or less.",
-   "src": [
-    "Morfeld et al., 2014, Pneumologie",
-    "https://thieme-connect.de/products/all/doi/10.1055/s-0033-1359180"
-   ],
-   "where_m": "in Berlin",
-   "x": {
-    "n": 12,
-    "b": 29.0,
-    "a": 27.1,
-    "pct": -7,
-    "pol": "pm10",
-    "b0": 2005,
-    "b1": 2007,
-    "a0": 2009,
-    "a1": 2011,
-    "where": "in Berlin",
-    "ref": {
-     "n": 48,
-     "b": 23.7,
-     "a": 22.5,
-     "pct": -5
-    },
-    "refl": "the area 30–200 km around Berlin"
    }
   },
   {

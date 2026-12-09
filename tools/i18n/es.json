@@ -499,8 +499,7 @@
 "t": "Dublín prohíbe el carbón humeante",
 "where": "Dublín",
 "what": "Tras años de esmog invernal, Irlanda prohibió la venta de carbón bituminoso («humeante») en Dublín. Más tarde la prohibición se extendió a todo el país.",
-"found": "En los seis años posteriores a la prohibición, el humo negro en Dublín fue un 70 % menor que en los seis años anteriores, y bajó la mortalidad por enfermedades cardíacas y pulmonares.",
-"note": "Nuestros datos empiezan en 1990, así que aquí no hay un «antes» con el que comparar."
+"found": "En los seis años posteriores a la prohibición, el humo negro en Dublín fue un 70 % menor que en los seis años anteriores, y bajó la mortalidad por enfermedades cardíacas y pulmonares."
 },
 "catalyst": {
 "t": "Catalizador en todos los coches de gasolina nuevos",
@@ -522,14 +521,6 @@
 "what": "Límites más estrictos de dióxido de azufre, óxidos de nitrógeno y polvo para centrales eléctricas y grandes calderas industriales, plenamente aplicables desde 2008. En 2010 la sustituyó la Directiva de emisiones industriales.",
 "found": "De 2004 a 2015, el SO₂ de las grandes instalaciones de combustión bajó un 81 % y el polvo un 77 %; la AEMA concluyó que la directiva fue la razón principal.",
 "where_m": "en toda Europa"
-},
-"umweltzone": {
-"t": "Las primeras zonas de bajas emisiones de Alemania",
-"where": "Berlín, Colonia, Hannover",
-"what": "Berlín, Colonia y Hannover prohibieron la entrada en sus centros a los vehículos diésel y de gasolina más antiguos. Decenas de ciudades alemanas siguieron su ejemplo.",
-"found": "No todas las medidas se notan claramente: un estudio de 19 ciudades alemanas halló que las zonas de la primera fase redujeron las PM10 un 1 % o menos.",
-"where_m": "en Berlín",
-"refl": "30–200 km alrededor de Berlín"
 },
 "ukcoal": {
 "t": "El precio mínimo del carbono británico expulsa el carbón",
@@ -677,8 +668,7 @@
 "t": "Enmiendas de 1990 a la Ley de Aire Limpio",
 "where": "Estados Unidos",
 "what": "La mayor reforma de la ley del aire de EE. UU. desde 1970. Creó el Acid Rain Program, endureció los límites para coches nuevos y sus combustibles, reguló los contaminantes tóxicos del aire y fijó nuevos plazos para que las ciudades cumplieran las normas de calidad del aire.",
-"found": "La EPA calcula que en 2020 las enmiendas de 1990 evitaban más de 230.000 muertes prematuras al año, con beneficios más de 30 veces superiores a los costes.",
-"note": "Nuestros datos empiezan en 1990, así que aquí no hay un «antes» con el que comparar."
+"found": "La EPA calcula que en 2020 las enmiendas de 1990 evitaban más de 230.000 muertes prematuras al año, con beneficios más de 30 veces superiores a los costes."
 },
 "usca": {
 "t": "Acuerdo de Calidad del Aire entre EE. UU. y Canadá",

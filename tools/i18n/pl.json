@@ -511,8 +511,7 @@
 "t": "Dublin zakazuje dymiącego węgla",
 "where": "Dublin",
 "what": "Po latach zimowego smogu Irlandia zakazała sprzedaży węgla bitumicznego („dymiącego”) w Dublinie. Zakaz rozszerzono później na cały kraj.",
-"found": "W ciągu sześciu lat po zakazie czarnego dymu w Dublinie było o około 70% mniej niż w sześciu latach przed nim, a umieralność z powodu chorób serca i płuc spadła.",
-"note": "Nasze dane zaczynają się w 1990 roku, więc nie ma tu „przed” do porównania."
+"found": "W ciągu sześciu lat po zakazie czarnego dymu w Dublinie było o około 70% mniej niż w sześciu latach przed nim, a umieralność z powodu chorób serca i płuc spadła."
 },
 "catalyst": {
 "t": "Katalizatory we wszystkich nowych samochodach benzynowych",
@@ -534,14 +533,6 @@
 "what": "Surowsze limity dwutlenku siarki, tlenków azotu i pyłu z elektrowni i dużych kotłów przemysłowych, w pełni obowiązujące od 2008 roku. W 2010 roku zastąpiona dyrektywą w sprawie emisji przemysłowych.",
 "found": "W latach 2004–2015 emisje SO₂ z dużych obiektów spalania spadły o 81%, a pyłu o 77%; według EEA główną przyczyną była dyrektywa.",
 "where_m": "w całej Europie"
-},
-"umweltzone": {
-"t": "Pierwsze niemieckie strefy niskiej emisji",
-"where": "Berlin, Kolonia, Hanower",
-"what": "Berlin, Kolonia i Hanower zamknęły swoje centra dla najstarszych pojazdów z silnikami diesla i benzynowymi. Dziesiątki niemieckich miast poszły w ich ślady.",
-"found": "Nie każda regulacja jest wyraźnie widoczna: badanie 19 niemieckich miast wykazało, że strefy pierwszego etapu obniżyły PM10 o 1% lub mniej.",
-"where_m": "w Berlinie",
-"refl": "30–200 km wokół Berlina"
 },
 "ukcoal": {
 "t": "Brytyjska minimalna cena emisji wypiera węgiel",
@@ -689,8 +680,7 @@
 "t": "Nowelizacja Clean Air Act z 1990 roku",
 "where": "Stany Zjednoczone",
 "what": "Największa przebudowa amerykańskiego prawa o powietrzu od 1970 roku. Stworzyła Acid Rain Program, zaostrzyła normy dla nowych samochodów i ich paliw, objęła kontrolą toksyczne zanieczyszczenia powietrza i wyznaczyła miastom nowe terminy osiągnięcia norm jakości powietrza.",
-"found": "EPA szacuje, że w 2020 roku nowelizacja z 1990 roku zapobiegała ponad 230 000 przedwczesnych zgonów rocznie, a korzyści ponad 30-krotnie przewyższały koszty.",
-"note": "Nasze dane zaczynają się w 1990 roku, więc nie ma tu „przed” do porównania."
+"found": "EPA szacuje, że w 2020 roku nowelizacja z 1990 roku zapobiegała ponad 230 000 przedwczesnych zgonów rocznie, a korzyści ponad 30-krotnie przewyższały koszty."
 },
 "usca": {
 "t": "Umowa USA–Kanada o jakości powietrza",

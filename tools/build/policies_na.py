@@ -79,7 +79,7 @@ P = [
       what='The biggest overhaul of US air law since 1970. It created the Acid Rain Program, tightened limits for new cars and their fuels, controlled toxic air pollutants and set new deadlines for cities to meet air quality standards.',
       found='EPA estimates that by 2020 the 1990 amendments were preventing over 230,000 early deaths a year, with benefits more than 30 times the costs.',
       src=['US EPA, Benefits and Costs of the Clean Air Act 1990–2020, 2011', 'https://www.epa.gov/clean-air-act-overview/benefits-and-costs-clean-air-act-1990-2020-second-prospective-study'],
-      meas=None, note='Our records start in 1990, so there is no "before" to compare here.'),
+      meas=None, note=None),
  dict(id='usca', y=1991, m=3, t='U.S.–Canada Air Quality Agreement', where='United States and Canada', pol=['so2'], at=[47.0, -85.0, 2.2],
       what='The two countries agreed to cut the sulphur dioxide and nitrogen oxides that cross the border and cause acid rain. Canada capped its national SO₂ emissions at 3.2 million tonnes a year from 2000, and an Ozone Annex added smog-forming pollutants in 2000.',
       found='Canada’s SO₂ emissions in 2020 were 78% lower than in 1990, and both countries have met their commitments under the agreement since 2007.',

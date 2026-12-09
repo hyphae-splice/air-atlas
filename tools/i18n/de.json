@@ -479,8 +479,7 @@
 "t": "Dublin verbietet rauchende Kohle",
 "where": "Dublin",
 "what": "Irland verbot nach Jahren mit Wintersmog den Verkauf von bituminöser („rauchender“) Kohle in Dublin. Das Verbot wurde später auf das ganze Land ausgeweitet.",
-"found": "In den sechs Jahren nach dem Verbot lag der schwarze Rauch in Dublin etwa 70 % niedriger als in den sechs Jahren davor, und die Sterblichkeit durch Herz- und Lungenkrankheiten sank.",
-"note": "Unsere Daten beginnen 1990, daher gibt es hier kein „Vorher“ zum Vergleich."
+"found": "In den sechs Jahren nach dem Verbot lag der schwarze Rauch in Dublin etwa 70 % niedriger als in den sechs Jahren davor, und die Sterblichkeit durch Herz- und Lungenkrankheiten sank."
 },
 "catalyst": {
 "t": "Katalysatoren für alle neuen Benzinautos",
@@ -502,14 +501,6 @@
 "what": "Strengere Grenzwerte für Schwefeldioxid, Stickoxide und Staub aus Kraftwerken und großen Industriekesseln, voll gültig ab 2008. 2010 durch die Industrieemissions-Richtlinie ersetzt.",
 "found": "Von 2004 bis 2015 sanken SO₂ aus Großfeuerungsanlagen um 81 % und Staub um 77 %; laut EUA war die Richtlinie der Hauptgrund.",
 "where_m": "in ganz Europa"
-},
-"umweltzone": {
-"t": "Deutschlands erste Umweltzonen",
-"where": "Berlin, Köln, Hannover",
-"what": "Berlin, Köln und Hannover sperrten die ältesten Diesel- und Benzinfahrzeuge aus ihren Innenstädten aus. Dutzende deutsche Städte folgten.",
-"found": "Nicht jede Maßnahme zeigt sich deutlich: Eine Studie zu 19 deutschen Städten fand, dass die Umweltzonen der ersten Stufe PM10 um 1 % oder weniger senkten.",
-"where_m": "in Berlin",
-"refl": "30–200 km um Berlin"
 },
 "ukcoal": {
 "t": "Britischer CO₂-Mindestpreis drängt Kohle hinaus",
@@ -657,8 +648,7 @@
 "t": "Clean Air Act Amendments von 1990",
 "where": "Vereinigte Staaten",
 "what": "Die größte Überarbeitung des US-Luftrechts seit 1970. Sie schuf das Acid Rain Program, verschärfte die Grenzwerte für neue Autos und ihre Kraftstoffe, regelte giftige Luftschadstoffe und setzte Städten neue Fristen, um die Luftqualitätsstandards einzuhalten.",
-"found": "Die EPA schätzt, dass die Novelle von 1990 bis 2020 jährlich über 230.000 vorzeitige Todesfälle verhinderte, bei einem Nutzen von mehr als dem 30-Fachen der Kosten.",
-"note": "Unsere Daten beginnen 1990, daher gibt es hier kein „Vorher“ zum Vergleich."
+"found": "Die EPA schätzt, dass die Novelle von 1990 bis 2020 jährlich über 230.000 vorzeitige Todesfälle verhinderte, bei einem Nutzen von mehr als dem 30-Fachen der Kosten."
 },
 "usca": {
 "t": "Luftqualitätsabkommen USA–Kanada",

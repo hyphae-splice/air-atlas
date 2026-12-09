@@ -490,8 +490,7 @@
 "t": "Dublin interdit le charbon fumigène",
 "where": "Dublin",
 "what": "Après des années de smog hivernal, l’Irlande a interdit la vente de charbon bitumineux (« fumigène ») à Dublin. L’interdiction a ensuite été étendue à tout le pays.",
-"found": "Dans les six ans suivant l’interdiction, les fumées noires à Dublin étaient inférieures d’environ 70 % à celles des six années précédentes, et la mortalité par maladies cardiaques et pulmonaires a baissé.",
-"note": "Nos données commencent en 1990 ; il n’y a donc pas d’« avant » à comparer ici."
+"found": "Dans les six ans suivant l’interdiction, les fumées noires à Dublin étaient inférieures d’environ 70 % à celles des six années précédentes, et la mortalité par maladies cardiaques et pulmonaires a baissé."
 },
 "catalyst": {
 "t": "Pot catalytique pour toutes les voitures essence neuves",
@@ -513,14 +512,6 @@
 "what": "Des limites plus strictes pour le dioxyde de soufre, les oxydes d’azote et les poussières des centrales électriques et des grandes chaudières industrielles, pleinement applicables à partir de 2008. Remplacée en 2010 par la directive sur les émissions industrielles.",
 "found": "De 2004 à 2015, le SO₂ des grandes installations de combustion a baissé de 81 % et les poussières de 77 % ; selon l’AEE, la directive en était la principale raison.",
 "where_m": "dans toute l’Europe"
-},
-"umweltzone": {
-"t": "Premières zones à faibles émissions en Allemagne",
-"where": "Berlin, Cologne, Hanovre",
-"what": "Berlin, Cologne et Hanovre ont interdit leurs centres aux véhicules diesel et essence les plus anciens. Des dizaines de villes allemandes ont suivi.",
-"found": "Toutes les mesures ne se voient pas nettement : une étude portant sur 19 villes allemandes a montré que les zones de première étape ont réduit les PM10 de 1 % ou moins.",
-"where_m": "à Berlin",
-"refl": "30–200 km autour de Berlin"
 },
 "ukcoal": {
 "t": "Le prix plancher du carbone britannique chasse le charbon",
@@ -668,8 +659,7 @@
 "t": "Amendements de 1990 au Clean Air Act",
 "where": "États-Unis",
 "what": "La plus grande refonte du droit américain de l’air depuis 1970. Ils ont créé l’Acid Rain Program, durci les limites des voitures neuves et de leurs carburants, encadré les polluants atmosphériques toxiques et fixé de nouveaux délais aux villes pour respecter les normes de qualité de l’air.",
-"found": "L’EPA estime qu’en 2020 les amendements de 1990 évitaient plus de 230 000 décès prématurés par an, pour des bénéfices plus de 30 fois supérieurs aux coûts.",
-"note": "Nos données commencent en 1990 ; il n’y a donc pas d’« avant » à comparer ici."
+"found": "L’EPA estime qu’en 2020 les amendements de 1990 évitaient plus de 230 000 décès prématurés par an, pour des bénéfices plus de 30 fois supérieurs aux coûts."
 },
 "usca": {
 "t": "Accord Canada–États-Unis sur la qualité de l’air",

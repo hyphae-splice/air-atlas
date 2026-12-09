@@ -36,6 +36,7 @@ def swap(old, new):
     t = t.replace(old, new)
 
 
+swap('<h3 id="htitle">Europe</h3>', f'<h3 id="htitle">{R.NAME}</h3>')
 for name in ('head', 'mast', 'howto', 'pollutants', 'refs', 'foot'):
     block(name, getattr(R, name.upper()))
 t, n = re.subn(r'(<script type="application/json" id="region">).*?(</script>)',
