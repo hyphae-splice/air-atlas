@@ -9,6 +9,11 @@
   rescaled to 20 °C: x 273.15/293.15 before, x 298.15/293.15 after (2018: the day-weighted mix). PM is at actual
   conditions both times. National control sites avoid roadsides: typed urban background. Coordinates from
   data/cn/stations_cnemc*.csv.
+- South Korea: AirKorea's validated hourly data (kr/airkorea_<year>.csv, 2001-), >= 75 % of hours, gases from ppm at 20 °C;
+  network gives the type (roadside -> urban traffic, urban -> urban background, suburban -> suburban background, national
+  background -> rural background); coordinates from data/kr/stations_airkorea.csv (tools/build/kr_stations.py).
+- Taiwan: MOENV's yearly hourly archive (tw/moenv_<year>.csv, 1990-), >= 75 % of hours, gases from ppb at 20 °C;
+  stations matched by name to data/tw/stations_moenv.csv, which gives coordinates and type.
 - OpenAQ (dl/ea/openaq_ea_yearly.csv, ea_stations.py rules: >= 75 % coverage, ppb x 1.91): Korea, Taiwan, Hong Kong,
   Mongolia, and Japan for years the NIES file lacks. A sensor within 300 m of an archive station continues it (keeps its
   type). Hong Kong's roadside stations (Causeway Bay, Mong Kok) and Taiwan's traffic stations (Sanchong, Zhongli, Yonghe,
@@ -46,6 +51,33 @@ for y in range(2014, 2026):
         v = r.mean * (GAS[y] if r.k in ('no2', 'so2') else 1)
         rows.append((r.k, y, la, lo, 'cn-cnemc', 'urban background', v, f'cn{r.code}'))
 ncn = len(rows) - nj
+# South Korea (AirKorea validated hourly data -> kr/airkorea_<year>.csv; coordinates from data/kr/stations_airkorea.csv)
+KRT = {'도로변대기': 'urban traffic', '도시대기': 'urban background', '교외대기': 'suburban background', '국가배경농도': 'rural background'}
+kr_years = set()
+if os.path.exists(f'{REPO}/data/kr/stations_airkorea.csv'):
+    KS = pd.read_csv(f'{REPO}/data/kr/stations_airkorea.csv', dtype={'code': str}).dropna(subset=['lat']).set_index('code')
+    kf = [l for l in subprocess.run(['git', '-C', REPO, 'ls-tree', '-r', '--name-only', 'origin/monitor-data'], capture_output=True, text=True).stdout.split() if l.startswith('kr/airkorea_')]
+    for f in kf:
+        c = branch(f); c = c[(c.coverage >= 75) & (c['mean'] >= 0) & c.k.isin(['pm', 'pm10', 'no2', 'so2'])]
+        for r in c.itertuples():
+            if r.code not in KS.index: continue
+            q = KS.loc[r.code]
+            rows.append((r.k, int(r.year), q.lat, q.lon, 'kr-airkorea', KRT.get(q.net, 'urban background'), r.mean, f'kr{r.code}'))
+            kr_years.add(int(r.year))
+nkr = len(rows) - nj - ncn
+# Taiwan (MOENV yearly archive -> tw/moenv_<year>.csv; stations matched by name to data/tw/stations_moenv.csv)
+tw_years = set()
+if os.path.exists(f'{REPO}/data/tw/stations_moenv.csv'):
+    TS = pd.read_csv(f'{REPO}/data/tw/stations_moenv.csv').set_index('site')
+    tf = [l for l in subprocess.run(['git', '-C', REPO, 'ls-tree', '-r', '--name-only', 'origin/monitor-data'], capture_output=True, text=True).stdout.split() if l.startswith('tw/moenv_')]
+    for f in tf:
+        c = branch(f); c = c[(c.coverage >= 75) & (c['mean'] >= 0) & c.k.isin(['pm', 'pm10', 'no2', 'so2'])]
+        for r in c.itertuples():
+            if r.site not in TS.index: continue
+            q = TS.loc[r.site]
+            rows.append((r.k, int(r.year), q.lat, q.lon, 'tw-moenv', q.type, r.mean, f'tw{r.site}'))
+            tw_years.add(int(r.year))
+ntw = len(rows) - nj - ncn - nkr
 # OpenAQ
 o = pd.read_csv(f'{DL}/openaq_ea_yearly.csv')
 o = o[(o.year >= 1990) & o['mean'].notna() & (o.coverage >= 75) & (o['mean'] >= 0)].copy()
@@ -59,9 +91,11 @@ TRAFFIC = ('Causeway Bay', 'Mong Kok', '三重', '中壢', '永和', '復興', '
 jy = {int(y) for y in j.fy.unique()}
 for r in o.itertuples():
     if r.cc == 'JP' and r.year in jy: continue          # NIES has these years (with station types)
+    if r.cc == 'KR' and r.year in kr_years: continue    # AirKorea has these years (validated, with station types)
+    if r.cc == 'TW' and r.year in tw_years: continue    # MOENV's archive has these years (with station types)
     t = 'urban traffic' if any(n in str(r.name) for n in TRAFFIC) else 'urban background'
     rows.append((r.k, int(r.year), r.lat, r.lon, r.src, t, r.v, f'oa{r.loc}'))
-noa = len(rows) - nj - ncn
+noa = len(rows) - nj - ncn - nkr - ntw
 d = pd.DataFrame(rows, columns=['k', 'year', 'lat', 'lon', 'src', 'type', 'v', 'key'])
 d = d[(d.lat.between(18, 54)) & (d.lon.between(73, 146))]
 
@@ -85,4 +119,4 @@ for k in ('pm', 'no2', 'pm10', 'so2'):
     json.dump(out, open(f'{OUT}/{k}.json', 'w'), separators=(',', ':'))
     by = {y: len(v) for y, v in sorted(out['v'].items(), key=lambda t: int(t[0]))}
     print(f'{k}: {len(st)} stations ({len(same)} OpenAQ sensors joined to archive stations); station-years:', by)
-print(f'rows: Japan {nj}, China {ncn} ({len(nc_miss)} station codes without coordinates), OpenAQ {noa}')
+print(f'rows: Japan {nj}, China {ncn} ({len(nc_miss)} station codes without coordinates), Korea {nkr}, Taiwan {ntw}, OpenAQ {noa}')
