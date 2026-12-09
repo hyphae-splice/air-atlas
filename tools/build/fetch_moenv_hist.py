@@ -39,17 +39,28 @@ def rows_of(name, b):
 
 L = links(); print('links for', sorted(L), flush=True)
 import gdown
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from o3peak import mda8, Peak
 for y in years:
     if y not in L: print(y, 'no file'); continue
     zp = f'{out}/{y}.zip'; fid = L[y].rsplit('/', 1)[1]
     if not os.path.exists(zp): gdown.download(id=fid, output=zp, quiet=True)
-    acc = defaultdict(lambda: [0.0, 0])
+    acc = defaultdict(lambda: [0.0, 0]); PK = Peak()   # ozone peak-season MDA8 (o3peak.py), ppb x 1.995 = µg/m³ at 20 °C
     def take(df):
         df.columns = [str(c).strip() for c in df.columns]
         hc = [i for i, c in enumerate(df.columns) if re.fullmatch(r'\d{1,2}', c)]
         si = next(i for i, c in enumerate(df.columns) if '測站' in c); ii = next(i for i, c in enumerate(df.columns) if '測項' in c)
+        di = next((i for i, c in enumerate(df.columns) if '日期' in c), None)
         for r in df.itertuples(index=False):
             it = str(r[ii]).strip()
+            if it == 'O3' and di is not None and len(hc) == 24:
+                m = re.search(r'\d{4}\D?(\d{1,2})\D?\d{1,2}', str(r[di]))
+                if m:
+                    hh = []
+                    for i in hc:
+                        try: x = float(r[i])
+                        except (TypeError, ValueError): x = None
+                        hh.append(x * 1.995 if x is not None and x >= 0 else None)
+                    PK.add(str(r[si]).strip(), int(m.group(1)), mda8(hh))
             if it not in ITEM: continue
             k, f = ITEM[it]; a = acc[(str(r[si]).strip(), k)]
             for i in hc:
@@ -78,5 +89,7 @@ for y in years:
     else:
         walk(zipfile.ZipFile(zp))
     nh = (366 if y % 4 == 0 else 365) * 24
-    pd.DataFrame([dict(site=s, k=k, year=y, mean=round(t / n, 2), hours=n, coverage=round(100 * n / nh, 1)) for (s, k), (t, n) in sorted(acc.items()) if n]).to_csv(f'{out}/moenv_{y}.csv', index=False)
+    rows_ = [dict(site=s, k=k, year=y, mean=round(t / n, 2), hours=n, coverage=round(100 * n / nh, 1)) for (s, k), (t, n) in sorted(acc.items()) if n]
+    rows_ += [dict(site=s, k='o3', year=y, mean=v, hours=nd, coverage=round(100 * nd / (nh / 24), 1)) for s, (v, nd) in sorted(PK.result().items())]   # hours = valid days
+    pd.DataFrame(rows_).to_csv(f'{out}/moenv_{y}.csv', index=False)
     os.remove(zp); print(y, 'done', len({s for s, _ in acc}), 'stations', flush=True)

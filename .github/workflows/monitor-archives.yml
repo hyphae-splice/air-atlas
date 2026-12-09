@@ -3,6 +3,7 @@ name: Monitor archives (Mexico, China, Japan, Korea, Taiwan, US embassies in Chi
 # Yearly means per monitoring station from national archives, saved to the monitor-data branch:
 #   mx/sinaica_<shard>.csv  Mexico, SINAICA (INECC), validated hourly data, 1997-2016  (tools/build/fetch_sinaica.py)
 #   cn/quotsoft_<year>.csv  China, national network via quotsoft.net daily files, 2014-  (tools/build/fetch_quotsoft.py)
+#   (China, Korea and Taiwan files also hold the ozone peak-season MDA8, rows k = o3, from tools/build/o3peak.py)
 #   jp/nies_yearly.csv      Japan, NIES annual values, fiscal years 1990-2024          (tools/build/fetch_nies.py)
 #   kr/airkorea_<year>.csv  South Korea, AirKorea validated hourly data, 2001-          (tools/build/fetch_airkorea.py)
 #   tw/moenv_<year>.csv     Taiwan, MOENV yearly hourly archive, 1990-                 (tools/build/fetch_moenv_hist.py)
@@ -48,6 +49,7 @@ jobs:
         with:
           sparse-checkout: |
             tools/build/fetch_quotsoft.py
+            tools/build/o3peak.py
             .github/save.sh
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
@@ -85,6 +87,7 @@ jobs:
         with:
           sparse-checkout: |
             tools/build/fetch_airkorea.py
+            tools/build/o3peak.py
             .github/save.sh
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
@@ -104,6 +107,7 @@ jobs:
         with:
           sparse-checkout: |
             tools/build/fetch_moenv_hist.py
+            tools/build/o3peak.py
             .github/save.sh
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }

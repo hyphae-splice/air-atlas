@@ -31,6 +31,7 @@ def field(Xs, r, L, lam, g, chunk=40000):
         w = np.exp(-d2 / (2 * L * L)); out[i:i + chunk] = b0 + (w @ rr) / (w.sum(1) + lam)
     return up(out)
 
+P2 = [float(x) for x in __import__('os').environ.get('EA_PASS2', '15,0.3').split(',')] if __import__('os').environ.get('EA_PASS2', '15,0.3') != 'off' else None   # km, lambda; 'off' for one pass
 KS = __import__('os').environ.get('EA_KS', 'pm,no2').split(',')   # pm10, so2 after ea_base2.py
 old = dict(np.load(f'{D}/fin.npz')) if KS != ['pm', 'no2'] else {}; oldn = dict(np.load(f'{D}/near.npz')) if old else {}
 fin, near = {k_: v for k_, v in old.items() if k_.split('_')[0] not in KS}, {k_: v for k_, v in oldn.items() if k_.split('_')[0] not in KS}
@@ -46,6 +47,10 @@ for k, f in [(k, {'pm': 'pm25_sat', 'no2': 'no2_sat', 'pm10': 'base_pm10', 'so2'
         la, lo, v = (np.array(t) for t in zip(*o)); fo = at(b, la, lo); ok = np.isfinite(fo)
         Xs = xyz(la[ok], lo[ok]); r = np.log(np.clip(v[ok] / fo[ok], .25, 4))
         R = field(Xs, r, s['L'], s['lam'], s['g'])
+        if P2:   # second, short-range pass on what the first leaves at the monitors (9 Dec 2026): monitored places keep their values
+            b0 = np.median(r) * len(r) / (len(r) + 20) if s['g'] else 0.0
+            d2 = np.maximum((Xs ** 2).sum(1)[:, None] + (Xs ** 2).sum(1)[None] - 2.0 * (Xs @ Xs.T), 0); w = np.exp(-d2 / (2 * s['L'] ** 2))
+            r1 = b0 + (w @ (r - b0)) / (w.sum(1) + s['lam']); R = R + field(Xs, r - r1, P2[0], P2[1], 0)
         fin[f'{k}_{y}'] = (b.reshape(-1) * np.exp(R)).reshape(NY, NX).astype(np.float32)   # NaN (sea, no data) stays NaN
         dist, _ = cKDTree(Xs).query(G); near[f'{k}_{y}'] = np.minimum(dist, 65000).reshape(NY, NX).astype(np.uint16)
     print(k, s, {y: round(float(np.nanmean(fin[f'{k}_{y}'])), 1) for y in (YS[0], 2013, 2019, YS[-1], last) if f'{k}_{y}' in fin}, flush=True)
