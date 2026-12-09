@@ -9,7 +9,7 @@ satellite towns around big cities first, then free-standing towns.
 Europe: candidates must have the site's 1 km NO2 field (the model's input) at their centre. North America:
 candidates must be in the US, Canada or Mexico.
 Writes data/lur_more_<region>.json [{n, c, lat, lon, pop}] (n = name of the nearest place, for reading the list).
-    python3 tools/build/lur_expand.py <region> [N] [MINPOP]"""
+    python3 tools/build/lur_expand.py <region> [N] [MINPOP]      APPEND=1 adds the new picks after the existing list"""
 import json, math, os, sys, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lur_windows import windows, HALF, REPO
@@ -73,4 +73,7 @@ while len(picked) < N:
     picked.append(dict(n=f'{la:.2f}, {lo:.2f}', c='', lat=la, lon=lo, pop=int(v)))
     if len(picked) % 10 == 0: print(len(picked), int(v), la, lo, flush=True)
 print(f'picked {len(picked)}; interiors now cover {P[cov].sum() / 1e6:.1f} M people (some of it outside the region)')
-json.dump(picked, open(os.path.join(REPO, 'data', f'lur_more_{REG}.json'), 'w'), indent=0)
+OUTF = os.path.join(REPO, 'data', f'lur_more_{REG}.json')
+if os.environ.get('APPEND') == '1' and os.path.exists(OUTF):   # keep the windows added before, so their numbers stay the same
+    picked = json.load(open(OUTF)) + picked
+json.dump(picked, open(OUTF, 'w'), indent=0)
