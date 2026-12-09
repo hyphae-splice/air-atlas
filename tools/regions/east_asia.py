@@ -87,7 +87,7 @@ POLLUTANTS = """<h2>What's in the air</h2>
    <h3>PM10 and SO₂</h3>
    <p><b>PM10</b> is PM2.5 plus coarser dust, pollen, sea salt and wear from brakes, tyres and roads, up to 10 thousandths of a millimetre. Desert dust makes it especially high in north-western China.</p>
    <p><b>SO₂</b> comes from burning coal and oil that contain sulphur. Coal made it a major problem across China until the 2000s and 2010s, when power plants fitted scrubbers. The WHO sets only a daily level for it (40 µg/m³), so the map uses 20 µg/m³ as its yearly level, as on the Europe page.</p>
-   <p><b>Ozone</b> is not on this page yet: it needs the WHO's peak-season measure from hourly monitor data, which is still being added.</p>
+   <p><b>Ozone</b> forms in sunlight from NO₂ and other gases, so it peaks in summer and downwind of cities. The map shows the WHO's peak-season measure (the highest six-month average of daily 8-hour maxima), from the hourly data of China's, Korea's and Taiwan's monitors; Japan publishes only yearly summaries, so it is blank there.</p>
   </div>
   <div>
    <h3>How much is too much</h3>

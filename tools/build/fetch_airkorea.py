@@ -19,6 +19,8 @@ html = op.open(PAGE, timeout=60).read().decode('utf-8', 'ignore')
 seg = html[html.find('tblList download'):]
 LINKS = {int(y): u for y, u in re.findall(r'(\d{4})년\*?\s*</[^>]+>.*?href="([^"]+)"', seg[:20000], re.S)}
 COL = {'SO2': ('so2', 2660), 'NO2': ('no2', 1910), 'PM10': ('pm10', 1), 'PM25': ('pm', 1), 'O3': ('o3ppm', 1)}
+O3F = 1995.0   # ppm -> µg/m³ at 20 °C (48 g/mol / 24.06 l/mol)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from o3peak import mda8, Peak
 
 for y in years:
     if y not in LINKS: print(y, 'no file'); continue
@@ -29,7 +31,7 @@ for y in years:
                 b = r.read(1 << 20)
                 if not b: break
                 f.write(b)
-    S = defaultdict(lambda: [0.0, 0]); meta = {}
+    S = defaultdict(lambda: [0.0, 0]); meta = {}; D3 = {}
     z = zipfile.ZipFile(zp)
     for n in sorted(z.namelist()):
         if not n.lower().endswith(('.xlsx', '.csv')): continue
@@ -48,6 +50,9 @@ for y in years:
                 ix = {c: hdr.index(c) for c in COL if c in hdr}
                 ic = next(i for i, c in enumerate(hdr) if '코드' in c); inm = next(i for i, c in enumerate(hdr) if '측정소명' in c)
                 inet = next((i for i, c in enumerate(hdr) if c == '망'), None); iad = next((i for i, c in enumerate(hdr) if '주소' in c), None)
+                it = next((i for i, c in enumerate(hdr) if any(t in c for t in ('측정일시', '일시', '시간', '일자', '측정일'))), None)
+                if it is None:   # some years have no header name for it: the column whose values look like YYYYMMDDHH
+                    it = None
                 continue
             if not r or r[ic] is None: continue
             code = str(r[ic]).strip()
@@ -58,11 +63,21 @@ for y in years:
                 except (TypeError, ValueError): continue
                 if v < 0: continue
                 k, f = COL[c]; a = S[(code, k)]; a[0] += v * f; a[1] += 1
+                if c == 'O3' and it is None:
+                    it = next((j for j, x in enumerate(r) if isinstance(x, (int, float, str)) and re.fullmatch(r'(19|20)\d{8}', str(x).split('.')[0] or '')), None)
+                if c == 'O3' and it is not None:   # hourly ozone for the peak-season metric; hour 01-24 = the hour ending then
+                    t = str(r[it]).strip()[:10]
+                    if len(t) == 10 and t.isdigit(): D3.setdefault((code, t[:8]), [None] * 24)[min(max(int(t[8:]), 1), 24) - 1] = v * O3F
         print(y, n, len(meta), flush=True)
+    PK = Peak()
+    for (code, day), hh in D3.items(): PK.add(code, int(day[4:6]), mda8(hh))
+    D3.clear()
     nh = (366 if y % 4 == 0 else 365) * 24
     with open(f'{out}/airkorea_{y}.csv', 'w', newline='') as f:
         w = csv.writer(f); w.writerow(['code', 'name', 'net', 'addr', 'k', 'year', 'mean', 'hours', 'coverage'])
         for (code, k), (s, n) in sorted(S.items()):
             if k == 'o3ppm' or n == 0: continue
             nm, net, ad = meta[code]; w.writerow([code, nm, net, ad, k, y, round(s / n, 2), n, round(100 * n / nh, 1)])
+        for code, (v, nd) in sorted(PK.result().items()):   # ozone peak-season MDA8 (µg/m³); 'hours' = valid days
+            nm, net, ad = meta[code]; w.writerow([code, nm, net, ad, 'o3', y, v, nd, round(100 * nd / (nh / 24), 1)])
     os.remove(zp); print(y, 'done', len(meta), 'stations', flush=True)

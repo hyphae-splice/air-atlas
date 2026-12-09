@@ -201,3 +201,29 @@ Government Data License) and OpenAQ are fine with credit.
   0.23–0.26). So the range stays. Known limit: a monitored city's own value is not reproduced exactly when its neighbours
   differ — Beijing 2013 reads 118 against 89 (official city mean) and 102 (embassy), pulled up by Hebei. A second,
   short-range pass on the remaining residuals would fix this at monitored places without changing the held-out error much.
+
+## Second correction pass, ozone, Hong Kong history (9 Dec 2026)
+
+- **Second, short-range correction pass** (`ea_build.py`, `EA_PASS2=15,0.3`, `off` to disable). After the first,
+  cross-validated kernel (L 50–200 km), what it leaves at the monitors is spread again with a 15 km kernel (λ 0.3), so
+  monitored places keep close to their own values. Held-out test (each of up to 150 monitors left out of both passes;
+  error of log concentration), first pass → with the second pass: PM2.5 2013 0.093 → 0.084, 2014 0.081 → 0.075,
+  2019 0.099 → 0.091; NO₂ 2011 0.268 → 0.240, 2019 0.209 → 0.187; SO₂ 2008 0.476 → 0.409, 2019 0.318 → 0.227. At the
+  monitors themselves 0.086 → 0.053 (PM2.5 2013). Beijing PM2.5 2013 now reads 100 (monitors: 89 official city mean,
+  102 embassy) instead of 118. (Europe and North America might gain the same way; not tested yet.)
+- **Ozone (peak-season MDA8, the WHO 2021 metric)**, new layer. `tools/build/o3peak.py` (shared): daily maximum 8-hour
+  mean from the hourly values (17 windows ending 07–23 h, ≥ 6 valid hours each, ≥ 13 windows), monthly means of ≥ 15
+  valid days, then the highest mean of 6 consecutive months within the year. Added to the hourly archive fetchers for
+  China (quotsoft, 2014–; gases converted to 20 °C as before), Korea (AirKorea, ppm × 1995) and Taiwan (MOENV, ppb ×
+  1.995); rows `k = o3` on the monitor-data branch, 'hours' = valid days, kept at ≥ 50 % of days. Japan's NIES archive
+  has only yearly summaries of photochemical oxidants, so Japan is blank. Map: smooth regional level (as SO₂), then the
+  monitor correction; blank > 250 km from a monitor. 2,485 stations (1990–: Taiwan; 2001–: Korea; 2014–: China).
+  Held-out error 2015–25 (2 × 2° blocks): MAE 9.32 → 7.91 µg/m³, R² 0.62 → 0.69 (L 50 km, λ 0.5). Map mean 98.8 µg/m³
+  (2013) → 112.0 (2019) → 110.8 (2025). Korea 2004 had no ozone rows (its files name the time column differently);
+  the detection was widened and Korea re-run.
+- **Hong Kong 1990–2025** (EPD's EPIC portal, yearly means by station; `data/hk/epd_yearly.csv`, `ea_hk_st.py`):
+  15 general stations (Tap Mun rural, the others urban background); SO₂ and NO₂ from 1990, PM10 from 1993, PM2.5 from
+  2000. Replaces the Hong Kong stations that came through OpenAQ (recent years only).
+- **Build order** (the station files are regenerated from the archives by `ea_stations2.py`, so the additions follow it):
+  `ea_stations2.py` → `ea_yearbook_st.py` → `ea_embassy_st.py` → `ea_hk_st.py` → `EA_KS=pm ea_build.py` →
+  `ea_base2.py` → `EA_KS=no2,so2,o3 ea_build.py` → `ea_base2.py ratio` → `EA_KS=pm10 ea_build.py` → `ea_export.py`.

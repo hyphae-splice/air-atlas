@@ -44,11 +44,11 @@ S = S.drop_duplicates('station_code'); S = S.set_index('station_code')[['lat', '
 GAS = {y: (273.15 / 293.15 if y < 2018 else 298.15 / 293.15 if y > 2018 else (243 * 273.15 + 122 * 298.15) / 365 / 293.15) for y in range(2014, 2026)}
 nc_miss = set()
 for y in range(2014, 2026):
-    c = branch(f'cn/quotsoft_{y}.csv'); c = c[(c.coverage >= 75) & (c['mean'] >= 0) & c.k.isin(['pm', 'pm10', 'no2', 'so2'])]
+    c = branch(f'cn/quotsoft_{y}.csv'); c = c[(((c.coverage >= 75) & c.k.isin(['pm', 'pm10', 'no2', 'so2'])) | ((c.coverage >= 50) & (c.k == 'o3'))) & (c['mean'] >= 0)]   # o3: peak-season MDA8, coverage = % of days
     for r in c.itertuples():
         if r.code not in S.index: nc_miss.add(r.code); continue
         la, lo = S.loc[r.code]
-        v = r.mean * (GAS[y] if r.k in ('no2', 'so2') else 1)
+        v = r.mean * (GAS[y] if r.k in ('no2', 'so2', 'o3') else 1)
         rows.append((r.k, y, la, lo, 'cn-cnemc', 'urban background', v, f'cn{r.code}'))
 ncn = len(rows) - nj
 # South Korea (AirKorea validated hourly data -> kr/airkorea_<year>.csv; coordinates from data/kr/stations_airkorea.csv)
@@ -58,7 +58,7 @@ if os.path.exists(f'{REPO}/data/kr/stations_airkorea.csv'):
     KS = pd.read_csv(f'{REPO}/data/kr/stations_airkorea.csv', dtype={'code': str}).dropna(subset=['lat']).set_index('code')
     kf = [l for l in subprocess.run(['git', '-C', REPO, 'ls-tree', '-r', '--name-only', 'origin/monitor-data'], capture_output=True, text=True).stdout.split() if l.startswith('kr/airkorea_')]
     for f in kf:
-        c = branch(f); c = c[(c.coverage >= 75) & (c['mean'] >= 0) & c.k.isin(['pm', 'pm10', 'no2', 'so2'])]
+        c = branch(f); c = c[(((c.coverage >= 75) & c.k.isin(['pm', 'pm10', 'no2', 'so2'])) | ((c.coverage >= 50) & (c.k == 'o3'))) & (c['mean'] >= 0)]   # o3: peak-season MDA8, coverage = % of days
         for r in c.itertuples():
             if r.code not in KS.index: continue
             q = KS.loc[r.code]
@@ -71,7 +71,7 @@ if os.path.exists(f'{REPO}/data/tw/stations_moenv.csv'):
     TS = pd.read_csv(f'{REPO}/data/tw/stations_moenv.csv'); TS['site'] = TS.site.str.replace('台', '臺'); TS = TS.set_index('site')   # 台/臺: both spellings occur
     tf = [l for l in subprocess.run(['git', '-C', REPO, 'ls-tree', '-r', '--name-only', 'origin/monitor-data'], capture_output=True, text=True).stdout.split() if l.startswith('tw/moenv_')]
     for f in tf:
-        c = branch(f); c = c[(c.coverage >= 75) & (c['mean'] >= 0) & c.k.isin(['pm', 'pm10', 'no2', 'so2'])]
+        c = branch(f); c = c[(((c.coverage >= 75) & c.k.isin(['pm', 'pm10', 'no2', 'so2'])) | ((c.coverage >= 50) & (c.k == 'o3'))) & (c['mean'] >= 0)]   # o3: peak-season MDA8, coverage = % of days
         for r in c.itertuples():
             site = str(r.site).replace('台', '臺')
             if site not in TS.index: continue
@@ -100,7 +100,7 @@ noa = len(rows) - nj - ncn - nkr - ntw
 d = pd.DataFrame(rows, columns=['k', 'year', 'lat', 'lon', 'src', 'type', 'v', 'key'])
 d = d[(d.lat.between(18, 54)) & (d.lon.between(73, 146))]
 
-for k in ('pm', 'no2', 'pm10', 'so2'):
+for k in ('pm', 'no2', 'pm10', 'so2', 'o3'):
     q = d[d.k == k]
     st = q.drop_duplicates('key')[['key', 'lat', 'lon', 'src', 'type']].reset_index(drop=True)
     # OpenAQ sensors within 300 m of an archive station continue it

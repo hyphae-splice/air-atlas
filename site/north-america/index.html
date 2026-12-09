@@ -1130,7 +1130,8 @@ async function init(){
   GL=requestAnimationFrame(step);return true}
  function settle(){gesturing=false;buildLook();draw();cv.style.transform='';UC.style.visibility='hidden';rz={k:zoomT.k,x:zoomT.x,y:zoomT.y}}box.insertBefore(UC,cv);const zs=d3.select(box).call(zb);
  flyTo=(c,kk)=>{const k=kk||Math.max(zoomT.k,5),q=proj([c.lon,c.lat]),fy=innerWidth<=700&&!$('pcard').hidden?.22:.5;zs.transition().duration(900).call(zb.transform,d3.zoomIdentity.translate(W/2-q[0]*k,H*fy-q[1]*k).scale(k))};
- viewTo=(lat,lon,k)=>{const q=proj([lon,lat]);if(q)zs.call(zb.transform,d3.zoomIdentity.translate(W/2-q[0]*k,H/2-q[1]*k).scale(k))};
+ viewTo=(lat,lon,k)=>{if(typeof proj!=='function'){let n=0;const t=()=>{if(typeof proj==='function')viewTo(lat,lon,k);else if(n++<200)requestAnimationFrame(t)};requestAnimationFrame(t);return}   /* a shared view link can arrive before the map is laid out */
+  const q=proj([lon,lat]);if(q)zs.call(zb.transform,d3.zoomIdentity.translate(W/2-q[0]*k,H/2-q[1]*k).scale(k))};
  if(window.__dbg)Object.assign(window.__dbg,{ppd:()=>ppdNow(),zoomTo:(k,lon,lat)=>{const q=proj([lon,lat]);zs.call(zb.transform,d3.zoomIdentity.translate(W/2-q[0]*k,H/2-q[1]*k).scale(k))},setInd,res:()=>$('res').textContent,lvl:()=>level()});
  $('zin').onclick=()=>zs.transition().duration(250).call(zb.scaleBy,2);$('zout').onclick=()=>zs.transition().duration(250).call(zb.scaleBy,.5);resetView=()=>zs.transition().duration(300).call(zb.transform,d3.zoomIdentity);$('zmore').onclick=()=>{const z=$('zmore').closest('.zoom'),o=!z.classList.contains('open');z.classList.toggle('open',o);$('zmore').setAttribute('aria-expanded',o)};
  cv.addEventListener('pointermove',hover);cv.addEventListener('pointerleave',()=>tip.style.display='none');
