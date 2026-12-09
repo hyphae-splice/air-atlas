@@ -148,3 +148,28 @@ Built on the draft branch `draft/east-asia` (not deployed) while the monitor dat
 China's from the quotsoft.net archive (terms not stated; ask its maintainer, or use the University of Leeds CNEMC
 dataset, CC BY 4.0, where it covers the years) and AirKorea's (terms to confirm). Japan (NIES), Taiwan (MOENV, Open
 Government Data License) and OpenAQ are fine with credit.
+
+## Chinese monitor data: Leeds archive, Statistical Yearbook (9 Dec 2026)
+
+- **Station values shown for China** now come only from the University of Leeds archive (Silver et al. 2020,
+  doi:10.5518/878, CC BY 4.0): 197 stations of the national network, May 2014 – June 2020 (full years 2015–2019,
+  ~180 stations a year), at Leeds's coordinates. Its values match our quotsoft copy to within 1 % (median ratio 1.000 for
+  all four pollutants over ~330 matched station-years). The full network (quotsoft.net, 2014–2025, ~1,500 stations) still
+  corrects the maps; its station values are not republished. Leeds credits the same archive (Xiaolei Wang, quotsoft.net).
+- **AirKorea:** Korea's public data portal lists AirKorea's air quality data as free to use without restriction
+  ("이용허락범위 제한 없음"); credited as Korea Environment Corporation, AirKorea.
+- **China Statistical Yearbook** (National Bureau of Statistics, table "Ambient Air Quality in Major Cities";
+  `tools/build/fetch_cn_yearbook.py` → `data/cn/yearbook_cities.csv`): yearly city averages of PM10, SO₂ and NO₂ for 30
+  provincial capitals, data years 2003–2011 (the 2013–2015 editions use a different page layout and are not read yet;
+  Xi'an is skipped by the name parser). Added as one urban-background monitor per city (`ea_yearbook_st.py`; gases ×
+  273.15/293.15). Checks: PM10 yearbook ÷ map at the city, median 1.02; NO₂ 0.79 over 2003–11, but the change from the
+  2011 yearbook to the 2015 national network (−1 %) matches the satellite's change (−2 %), so the gap is in the early
+  satellite years, not the yearbook; SO₂ 5.0 (the map had no Chinese monitors before 2014).
+- **SO₂ starting level** is now a smooth regional field (Gaussian ~400 km weighted geometric mean of the year's
+  monitors) instead of one regional median, which Japan's many monitors set at ~7 µg/m³ and which capped the correction
+  for Chinese cities. Held-out error 2015–25: MAE 2.81 → 2.75 µg/m³ (L 100 km, λ 2). City-centre values in 2003–06 read
+  about 70 % of the yearbook figure (the correction blends each city with its surroundings); by 2011 they agree.
+- **Earlier Chinese sources not used yet:** daily API reports (2000–2013, 42–120 cities; PM10 can be recovered on days
+  it was the main pollutant) and the US embassy and consulate PM2.5 monitors (Beijing 2008–, Shanghai and Guangzhou
+  2011–, Chengdu 2012–, Shenyang 2013–; US government data). The embassy files' host is not reachable from the build
+  workspace; a GitHub Action could fetch them.

@@ -14,7 +14,7 @@ UA = {'User-Agent': 'Mozilla/5.0 (airatlas.cc build)'}
 
 def get(u):
     try:
-        b = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=40).read()
+        b = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=15).read()
     except Exception:
         return None
     for enc in ('utf-8', 'gb18030'):

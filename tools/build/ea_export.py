@@ -59,7 +59,7 @@ def src(k, y):
     if k == 'pm': return 'satu' if y < 2014 else ('sat25' if y > 2024 else 'sat')
     if k == 'no2': return 'none' if y < 2005 else ('satu' if y < 2014 else ('sat25' if y > 2024 else 'sat'))
     if k == 'pm10': return 'ratio'
-    return 'mon'
+    return 'mon'   # SO2: from 2003-2011 China's 30 provincial capitals come in through the Statistical Yearbook
 
 
 def grid(k, y):
