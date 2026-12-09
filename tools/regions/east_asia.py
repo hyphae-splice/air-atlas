@@ -16,6 +16,7 @@ REGION = {
     "search": [73, 18, 146, 54], "tl0": [73, 54],
     "box": [73.1, 18.1, 145.9, 53.9],
     "city": "Beijing",
+    "cmp0": 2014,          # the city card measures change from this year (when monitors start correcting the maps over China)
     "res": "10 km",
     "marks": {"so2": [{"v": 20, "l": "Yearly level 20"}]},
     "feat": {"live": False, "fires": False, "health": False, "photos": False, "emis": False, "regions": False},
