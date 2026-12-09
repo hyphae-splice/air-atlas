@@ -1,29 +1,29 @@
-city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,so2_ugm3,so2_method,life_expectancy_lost_years
-Kumamoto,Japan,32.803,130.708,1998,14.6,satellite only (mostly),,,40.0,derived from pm2.5,10.4,from monitors,0.94
-Kumamoto,Japan,32.803,130.708,1999,13.6,satellite only (mostly),,,40.3,derived from pm2.5,10.1,from monitors,0.84
-Kumamoto,Japan,32.803,130.708,2000,17.4,satellite only (mostly),,,40.3,derived from pm2.5,9.8,from monitors,1.22
-Kumamoto,Japan,32.803,130.708,2001,17.4,satellite only (mostly),,,46.7,derived from pm2.5,10.1,from monitors,1.22
-Kumamoto,Japan,32.803,130.708,2002,17.9,satellite only (mostly),,,52.8,derived from pm2.5,9.2,from monitors,1.26
-Kumamoto,Japan,32.803,130.708,2003,18.2,satellite only (mostly),,,41.1,derived from pm2.5,9.2,from monitors,1.29
-Kumamoto,Japan,32.803,130.708,2004,16.4,satellite only (mostly),,,44.4,derived from pm2.5,8.8,from monitors,1.12
-Kumamoto,Japan,32.803,130.708,2005,17.7,satellite only (mostly),33.5,satellite only (mostly),43.2,derived from pm2.5,9.0,from monitors,1.24
-Kumamoto,Japan,32.803,130.708,2006,17.8,satellite only (mostly),29.9,satellite only (mostly),41.6,derived from pm2.5,8.7,from monitors,1.25
-Kumamoto,Japan,32.803,130.708,2007,18.4,satellite only (mostly),27.7,satellite only (mostly),44.3,derived from pm2.5,8.3,from monitors,1.31
-Kumamoto,Japan,32.803,130.708,2008,19.1,satellite only (mostly),25.9,satellite only (mostly),43.1,derived from pm2.5,7.2,from monitors,1.38
-Kumamoto,Japan,32.803,130.708,2009,17.2,satellite only (mostly),26.2,satellite only (mostly),38.2,derived from pm2.5,7.0,from monitors,1.2
-Kumamoto,Japan,32.803,130.708,2010,18.3,satellite only (mostly),25.1,satellite only (mostly),37.8,derived from pm2.5,6.6,from monitors,1.3
-Kumamoto,Japan,32.803,130.708,2011,18.8,satellite only (mostly),22.6,satellite only (mostly),37.8,derived from pm2.5,6.9,from monitors,1.35
-Kumamoto,Japan,32.803,130.708,2012,18.7,satellite only (mostly),21.8,satellite only (mostly),36.1,derived from pm2.5,7.0,from monitors,1.34
-Kumamoto,Japan,32.803,130.708,2013,17.8,satellite only (mostly),20.7,satellite only (mostly),34.1,derived from pm2.5,6.3,from monitors,1.25
-Kumamoto,Japan,32.803,130.708,2014,17.9,satellite-based,20.6,satellite-based,34.7,derived from pm2.5,6.2,from monitors,1.26
-Kumamoto,Japan,32.803,130.708,2015,15.5,satellite-based,18.5,satellite-based,28.8,derived from pm2.5,4.8,from monitors,1.03
-Kumamoto,Japan,32.803,130.708,2016,15.1,satellite-based,18.8,satellite-based,27.5,derived from pm2.5,4.6,from monitors,0.99
-Kumamoto,Japan,32.803,130.708,2017,14.7,satellite-based,17.8,satellite-based,27.5,derived from pm2.5,4.4,from monitors,0.95
-Kumamoto,Japan,32.803,130.708,2018,14.6,satellite-based,15.2,satellite-based,28.0,derived from pm2.5,4.4,from monitors,0.94
-Kumamoto,Japan,32.803,130.708,2019,13.3,satellite-based,15.2,satellite-based,24.9,derived from pm2.5,4.4,from monitors,0.81
-Kumamoto,Japan,32.803,130.708,2020,13.1,satellite-based,13.2,satellite-based,23.4,derived from pm2.5,3.7,from monitors,0.79
-Kumamoto,Japan,32.803,130.708,2021,11.8,satellite-based,12.3,satellite-based,24.0,derived from pm2.5,3.8,from monitors,0.67
-Kumamoto,Japan,32.803,130.708,2022,12.2,satellite-based,11.9,satellite-based,22.2,derived from pm2.5,3.6,from monitors,0.71
-Kumamoto,Japan,32.803,130.708,2023,11.9,satellite-based,11.2,satellite-based,23.7,derived from pm2.5,3.6,from monitors,0.68
-Kumamoto,Japan,32.803,130.708,2024,10.1,satellite-based,11.3,satellite-based,19.3,derived from pm2.5,3.4,from monitors,0.5
-Kumamoto,Japan,32.803,130.708,2025,11.0,satellite-based,11.4,satellite-based,20.9,derived from pm2.5,,,0.59
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years
+Kumamoto,Japan,32.803,130.708,1998,14.6,satellite only (mostly),,,38.9,derived from pm2.5,,,10.8,from monitors,0.94
+Kumamoto,Japan,32.803,130.708,1999,13.6,satellite only (mostly),,,40.6,derived from pm2.5,,,11.1,from monitors,0.84
+Kumamoto,Japan,32.803,130.708,2000,17.4,satellite only (mostly),,,27.1,derived from pm2.5,,,10.6,from monitors,1.22
+Kumamoto,Japan,32.803,130.708,2001,17.4,satellite only (mostly),,,40.6,derived from pm2.5,,,11.6,from monitors,1.22
+Kumamoto,Japan,32.803,130.708,2002,17.9,satellite only (mostly),,,50.3,derived from pm2.5,,,10.9,from monitors,1.26
+Kumamoto,Japan,32.803,130.708,2003,18.2,satellite only (mostly),,,37.2,derived from pm2.5,,,10.9,from monitors,1.29
+Kumamoto,Japan,32.803,130.708,2004,16.4,satellite only (mostly),,,41.4,derived from pm2.5,,,10.2,from monitors,1.12
+Kumamoto,Japan,32.803,130.708,2005,17.7,satellite only (mostly),33.8,satellite only (mostly),41.6,derived from pm2.5,,,9.5,from monitors,1.24
+Kumamoto,Japan,32.803,130.708,2006,17.8,satellite only (mostly),30.1,satellite only (mostly),40.5,derived from pm2.5,,,8.1,from monitors,1.25
+Kumamoto,Japan,32.803,130.708,2007,18.4,satellite only (mostly),28.6,satellite only (mostly),43.3,derived from pm2.5,,,8.6,from monitors,1.31
+Kumamoto,Japan,32.803,130.708,2008,19.1,satellite only (mostly),27.0,satellite only (mostly),41.7,derived from pm2.5,,,6.9,from monitors,1.38
+Kumamoto,Japan,32.803,130.708,2009,17.2,satellite only (mostly),25.3,satellite only (mostly),37.3,derived from pm2.5,,,7.0,from monitors,1.2
+Kumamoto,Japan,32.803,130.708,2010,19.3,satellite only (mostly),24.4,satellite only (mostly),38.8,derived from pm2.5,,,6.9,from monitors,1.4
+Kumamoto,Japan,32.803,130.708,2011,20.0,satellite only (mostly),23.3,satellite only (mostly),39.2,derived from pm2.5,,,7.9,from monitors,1.47
+Kumamoto,Japan,32.803,130.708,2012,19.5,satellite only (mostly),22.5,satellite only (mostly),36.6,derived from pm2.5,,,7.2,from monitors,1.42
+Kumamoto,Japan,32.803,130.708,2013,18.4,satellite only (mostly),20.8,satellite only (mostly),34.0,derived from pm2.5,,,5.5,from monitors,1.31
+Kumamoto,Japan,32.803,130.708,2014,17.9,satellite-based,20.7,satellite-based,33.6,derived from pm2.5,,,7.2,from monitors,1.26
+Kumamoto,Japan,32.803,130.708,2015,15.6,satellite-based,18.5,satellite-based,27.7,derived from pm2.5,,,4.4,from monitors,1.04
+Kumamoto,Japan,32.803,130.708,2016,15.2,satellite-based,18.2,satellite-based,26.1,derived from pm2.5,,,4.3,from monitors,1.0
+Kumamoto,Japan,32.803,130.708,2017,14.6,satellite-based,17.9,satellite-based,25.7,derived from pm2.5,,,4.4,from monitors,0.94
+Kumamoto,Japan,32.803,130.708,2018,14.4,satellite-based,15.1,satellite-based,26.4,derived from pm2.5,,,4.0,from monitors,0.92
+Kumamoto,Japan,32.803,130.708,2019,13.4,satellite-based,15.7,satellite-based,24.0,derived from pm2.5,,,3.9,from monitors,0.82
+Kumamoto,Japan,32.803,130.708,2020,13.0,satellite-based,13.3,satellite-based,23.0,derived from pm2.5,,,3.1,from monitors,0.78
+Kumamoto,Japan,32.803,130.708,2021,11.0,satellite-based,12.3,satellite-based,21.6,derived from pm2.5,,,3.7,from monitors,0.59
+Kumamoto,Japan,32.803,130.708,2022,11.2,satellite-based,11.8,satellite-based,19.8,derived from pm2.5,,,3.0,from monitors,0.61
+Kumamoto,Japan,32.803,130.708,2023,10.7,satellite-based,10.8,satellite-based,20.7,derived from pm2.5,,,3.4,from monitors,0.56
+Kumamoto,Japan,32.803,130.708,2024,10.4,satellite-based,10.7,satellite-based,19.2,derived from pm2.5,,,3.7,from monitors,0.53
+Kumamoto,Japan,32.803,130.708,2025,11.3,satellite-based,11.6,satellite-based,20.4,derived from pm2.5,,,,,0.62

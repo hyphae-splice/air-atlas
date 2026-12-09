@@ -1,29 +1,29 @@
-city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,so2_ugm3,so2_method,life_expectancy_lost_years
-Lanzhou,China,36.061,103.834,1998,25.1,satellite only (mostly),,,85.9,derived from pm2.5,,,1.97
-Lanzhou,China,36.061,103.834,1999,26.0,satellite only (mostly),,,96.3,derived from pm2.5,,,2.06
-Lanzhou,China,36.061,103.834,2000,33.5,satellite only (mostly),,,97.5,derived from pm2.5,,,2.79
-Lanzhou,China,36.061,103.834,2001,36.2,satellite only (mostly),,,116.7,derived from pm2.5,,,3.06
-Lanzhou,China,36.061,103.834,2002,34.9,satellite only (mostly),,,124.0,derived from pm2.5,,,2.93
-Lanzhou,China,36.061,103.834,2003,36.2,satellite only (mostly),,,146.2,derived from pm2.5,59.8,from monitors,3.06
-Lanzhou,China,36.061,103.834,2004,35.9,satellite only (mostly),,,148.5,derived from pm2.5,51.1,from monitors,3.03
-Lanzhou,China,36.061,103.834,2005,43.0,satellite only (mostly),44.2,satellite only (mostly),144.5,derived from pm2.5,51.0,from monitors,3.72
-Lanzhou,China,36.061,103.834,2006,46.7,satellite only (mostly),48.0,satellite only (mostly),168.1,derived from pm2.5,45.1,from monitors,4.09
-Lanzhou,China,36.061,103.834,2007,45.0,satellite only (mostly),45.5,satellite only (mostly),129.3,derived from pm2.5,47.3,from monitors,3.92
-Lanzhou,China,36.061,103.834,2008,44.8,satellite only (mostly),49.1,satellite only (mostly),127.8,derived from pm2.5,50.0,from monitors,3.9
-Lanzhou,China,36.061,103.834,2009,43.4,satellite only (mostly),46.3,satellite only (mostly),141.0,derived from pm2.5,47.6,from monitors,3.76
-Lanzhou,China,36.061,103.834,2010,42.5,satellite only (mostly),45.6,satellite only (mostly),138.5,derived from pm2.5,44.5,from monitors,3.68
-Lanzhou,China,36.061,103.834,2011,52.4,satellite only (mostly),46.3,satellite only (mostly),134.6,derived from pm2.5,41.2,from monitors,4.65
-Lanzhou,China,36.061,103.834,2012,47.3,satellite only (mostly),51.7,satellite only (mostly),127.1,derived from pm2.5,37.2,from monitors,4.15
-Lanzhou,China,36.061,103.834,2013,60.9,satellite only (mostly),42.6,satellite only (mostly),149.8,derived from pm2.5,39.2,from monitors,5.48
-Lanzhou,China,36.061,103.834,2014,63.2,satellite-based,47.1,satellite-based,132.0,derived from pm2.5,32.1,from monitors,5.7
-Lanzhou,China,36.061,103.834,2015,50.7,satellite-based,52.1,satellite-based,114.4,derived from pm2.5,23.7,from monitors,4.48
-Lanzhou,China,36.061,103.834,2016,52.6,satellite-based,50.8,satellite-based,120.8,derived from pm2.5,20.1,from monitors,4.66
-Lanzhou,China,36.061,103.834,2017,50.5,satellite-based,51.4,satellite-based,121.1,derived from pm2.5,20.2,from monitors,4.46
-Lanzhou,China,36.061,103.834,2018,47.7,satellite-based,46.7,satellite-based,122.9,derived from pm2.5,18.0,from monitors,4.18
-Lanzhou,China,36.061,103.834,2019,37.7,satellite-based,52.4,satellite-based,88.8,derived from pm2.5,15.2,from monitors,3.2
-Lanzhou,China,36.061,103.834,2020,35.1,satellite-based,47.8,satellite-based,81.5,derived from pm2.5,12.8,from monitors,2.95
-Lanzhou,China,36.061,103.834,2021,37.2,satellite-based,47.2,satellite-based,97.9,derived from pm2.5,13.3,from monitors,3.16
-Lanzhou,China,36.061,103.834,2022,39.0,satellite-based,40.5,satellite-based,90.4,derived from pm2.5,12.8,from monitors,3.33
-Lanzhou,China,36.061,103.834,2023,44.1,satellite-based,44.5,satellite-based,106.7,derived from pm2.5,12.7,from monitors,3.83
-Lanzhou,China,36.061,103.834,2024,43.2,satellite-based,39.9,satellite-based,93.2,derived from pm2.5,12.1,from monitors,3.74
-Lanzhou,China,36.061,103.834,2025,42.4,satellite-based,33.4,satellite-based,98.6,derived from pm2.5,11.9,from monitors,3.67
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years
+Lanzhou,China,36.061,103.834,1998,25.1,satellite only (mostly),,,89.6,derived from pm2.5,,,,,1.97
+Lanzhou,China,36.061,103.834,1999,26.0,satellite only (mostly),,,103.9,derived from pm2.5,,,,,2.06
+Lanzhou,China,36.061,103.834,2000,33.5,satellite only (mostly),,,70.2,derived from pm2.5,,,,,2.79
+Lanzhou,China,36.061,103.834,2001,36.2,satellite only (mostly),,,103.3,derived from pm2.5,,,,,3.06
+Lanzhou,China,36.061,103.834,2002,34.9,satellite only (mostly),,,123.4,derived from pm2.5,,,,,2.93
+Lanzhou,China,36.061,103.834,2003,36.2,satellite only (mostly),,,163.5,derived from pm2.5,,,73.1,from monitors,3.06
+Lanzhou,China,36.061,103.834,2004,35.9,satellite only (mostly),,,163.7,derived from pm2.5,,,61.0,from monitors,3.03
+Lanzhou,China,36.061,103.834,2005,43.0,satellite only (mostly),37.3,satellite only (mostly),153.9,derived from pm2.5,,,59.2,from monitors,3.72
+Lanzhou,China,36.061,103.834,2006,46.7,satellite only (mostly),48.4,satellite only (mostly),184.6,derived from pm2.5,,,50.5,from monitors,4.09
+Lanzhou,China,36.061,103.834,2007,45.0,satellite only (mostly),41.1,satellite only (mostly),129.5,derived from pm2.5,,,53.1,from monitors,3.92
+Lanzhou,China,36.061,103.834,2008,44.8,satellite only (mostly),50.0,satellite only (mostly),130.9,derived from pm2.5,,,60.0,from monitors,3.9
+Lanzhou,China,36.061,103.834,2009,43.4,satellite only (mostly),42.0,satellite only (mostly),147.5,derived from pm2.5,,,52.6,from monitors,3.76
+Lanzhou,China,36.061,103.834,2010,42.5,satellite only (mostly),45.0,satellite only (mostly),150.0,derived from pm2.5,,,50.2,from monitors,3.68
+Lanzhou,China,36.061,103.834,2011,52.4,satellite only (mostly),41.3,satellite only (mostly),137.3,derived from pm2.5,,,43.6,from monitors,4.65
+Lanzhou,China,36.061,103.834,2012,47.3,satellite only (mostly),51.9,satellite only (mostly),133.5,derived from pm2.5,,,37.9,from monitors,4.15
+Lanzhou,China,36.061,103.834,2013,65.0,satellite only (mostly),35.5,satellite only (mostly),152.9,derived from pm2.5,,,33.2,from monitors,5.88
+Lanzhou,China,36.061,103.834,2014,61.7,satellite-based,45.5,satellite-based,127.6,derived from pm2.5,77.2,from monitors,28.5,from monitors,5.56
+Lanzhou,China,36.061,103.834,2015,49.7,satellite-based,50.6,satellite-based,115.8,derived from pm2.5,96.0,from monitors,21.5,from monitors,4.38
+Lanzhou,China,36.061,103.834,2016,51.7,satellite-based,51.6,satellite-based,129.2,derived from pm2.5,113.5,from monitors,18.1,from monitors,4.58
+Lanzhou,China,36.061,103.834,2017,50.4,satellite-based,52.1,satellite-based,125.9,derived from pm2.5,116.0,from monitors,18.8,from monitors,4.45
+Lanzhou,China,36.061,103.834,2018,47.2,satellite-based,51.1,satellite-based,124.4,derived from pm2.5,110.0,from monitors,18.4,from monitors,4.14
+Lanzhou,China,36.061,103.834,2019,37.1,satellite-based,53.7,satellite-based,88.5,derived from pm2.5,121.7,from monitors,16.9,from monitors,3.15
+Lanzhou,China,36.061,103.834,2020,35.0,satellite-based,49.4,satellite-based,83.1,derived from pm2.5,124.6,from monitors,14.5,from monitors,2.94
+Lanzhou,China,36.061,103.834,2021,40.2,satellite-based,49.9,satellite-based,101.4,derived from pm2.5,120.9,from monitors,15.0,from monitors,3.45
+Lanzhou,China,36.061,103.834,2022,37.5,satellite-based,41.7,satellite-based,88.7,derived from pm2.5,126.7,from monitors,14.4,from monitors,3.19
+Lanzhou,China,36.061,103.834,2023,44.2,satellite-based,45.4,satellite-based,102.7,derived from pm2.5,129.4,from monitors,13.3,from monitors,3.84
+Lanzhou,China,36.061,103.834,2024,42.8,satellite-based,42.4,satellite-based,87.6,derived from pm2.5,129.5,from monitors,12.9,from monitors,3.7
+Lanzhou,China,36.061,103.834,2025,40.9,satellite-based,34.5,satellite-based,91.6,derived from pm2.5,118.5,from monitors,11.0,from monitors,3.52

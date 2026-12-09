@@ -1,29 +1,29 @@
-city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,so2_ugm3,so2_method,life_expectancy_lost_years
-Kunming,China,25.038,102.718,1998,16.2,satellite only (mostly),,,44.3,derived from pm2.5,,,1.1
-Kunming,China,25.038,102.718,1999,19.4,satellite only (mostly),,,57.3,derived from pm2.5,,,1.41
-Kunming,China,25.038,102.718,2000,20.7,satellite only (mostly),,,47.9,derived from pm2.5,,,1.54
-Kunming,China,25.038,102.718,2001,21.6,satellite only (mostly),,,55.3,derived from pm2.5,,,1.63
-Kunming,China,25.038,102.718,2002,21.8,satellite only (mostly),,,61.7,derived from pm2.5,,,1.65
-Kunming,China,25.038,102.718,2003,22.5,satellite only (mostly),,,72.6,derived from pm2.5,48.5,from monitors,1.72
-Kunming,China,25.038,102.718,2004,24.4,satellite only (mostly),,,76.9,derived from pm2.5,64.6,from monitors,1.9
-Kunming,China,25.038,102.718,2005,24.4,satellite only (mostly),41.6,satellite only (mostly),72.4,derived from pm2.5,52.7,from monitors,1.9
-Kunming,China,25.038,102.718,2006,26.8,satellite only (mostly),43.3,satellite only (mostly),78.9,derived from pm2.5,56.1,from monitors,2.14
-Kunming,China,25.038,102.718,2007,27.5,satellite only (mostly),44.6,satellite only (mostly),70.8,derived from pm2.5,56.6,from monitors,2.21
-Kunming,China,25.038,102.718,2008,27.0,satellite only (mostly),44.0,satellite only (mostly),63.8,derived from pm2.5,46.4,from monitors,2.16
-Kunming,China,25.038,102.718,2009,26.3,satellite only (mostly),47.1,satellite only (mostly),63.8,derived from pm2.5,38.1,from monitors,2.09
-Kunming,China,25.038,102.718,2010,26.3,satellite only (mostly),46.4,satellite only (mostly),65.8,derived from pm2.5,36.2,from monitors,2.09
-Kunming,China,25.038,102.718,2011,27.4,satellite only (mostly),44.7,satellite only (mostly),61.3,derived from pm2.5,33.1,from monitors,2.2
-Kunming,China,25.038,102.718,2012,27.4,satellite only (mostly),42.5,satellite only (mostly),61.5,derived from pm2.5,28.4,from monitors,2.2
-Kunming,China,25.038,102.718,2013,37.4,satellite only (mostly),42.2,satellite only (mostly),76.8,derived from pm2.5,24.8,from monitors,3.18
-Kunming,China,25.038,102.718,2014,35.4,satellite-based,36.3,satellite-based,64.1,derived from pm2.5,22.9,from monitors,2.98
-Kunming,China,25.038,102.718,2015,30.2,satellite-based,28.5,satellite-based,54.6,derived from pm2.5,16.4,from monitors,2.47
-Kunming,China,25.038,102.718,2016,28.4,satellite-based,26.5,satellite-based,50.7,derived from pm2.5,16.3,from monitors,2.29
-Kunming,China,25.038,102.718,2017,28.7,satellite-based,32.6,satellite-based,55.5,derived from pm2.5,14.2,from monitors,2.32
-Kunming,China,25.038,102.718,2018,28.7,satellite-based,33.2,satellite-based,55.4,derived from pm2.5,12.2,from monitors,2.32
-Kunming,China,25.038,102.718,2019,25.7,satellite-based,33.6,satellite-based,44.2,derived from pm2.5,11.3,from monitors,2.03
-Kunming,China,25.038,102.718,2020,23.6,satellite-based,27.6,satellite-based,38.8,derived from pm2.5,9.5,from monitors,1.82
-Kunming,China,25.038,102.718,2021,24.6,satellite-based,26.7,satellite-based,39.2,derived from pm2.5,9.1,from monitors,1.92
-Kunming,China,25.038,102.718,2022,22.6,satellite-based,23.0,satellite-based,34.0,derived from pm2.5,8.7,from monitors,1.72
-Kunming,China,25.038,102.718,2023,25.6,satellite-based,23.1,satellite-based,37.2,derived from pm2.5,8.4,from monitors,2.02
-Kunming,China,25.038,102.718,2024,21.9,satellite-based,20.3,satellite-based,34.0,derived from pm2.5,7.7,from monitors,1.66
-Kunming,China,25.038,102.718,2025,22.1,satellite-based,20.5,satellite-based,34.2,derived from pm2.5,6.1,from monitors,1.68
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years
+Kunming,China,25.038,102.718,1998,16.2,satellite only (mostly),,,47.4,derived from pm2.5,,,,,1.1
+Kunming,China,25.038,102.718,1999,19.4,satellite only (mostly),,,63.3,derived from pm2.5,,,,,1.41
+Kunming,China,25.038,102.718,2000,20.7,satellite only (mostly),,,35.4,derived from pm2.5,,,,,1.54
+Kunming,China,25.038,102.718,2001,21.6,satellite only (mostly),,,50.2,derived from pm2.5,,,,,1.63
+Kunming,China,25.038,102.718,2002,21.8,satellite only (mostly),,,62.9,derived from pm2.5,,,,,1.65
+Kunming,China,25.038,102.718,2003,22.5,satellite only (mostly),,,80.8,derived from pm2.5,,,43.1,from monitors,1.72
+Kunming,China,25.038,102.718,2004,24.4,satellite only (mostly),,,82.1,derived from pm2.5,,,63.3,from monitors,1.9
+Kunming,China,25.038,102.718,2005,24.4,satellite only (mostly),37.4,satellite only (mostly),79.0,derived from pm2.5,,,50.8,from monitors,1.9
+Kunming,China,25.038,102.718,2006,26.8,satellite only (mostly),41.8,satellite only (mostly),87.2,derived from pm2.5,,,56.2,from monitors,2.14
+Kunming,China,25.038,102.718,2007,27.5,satellite only (mostly),40.9,satellite only (mostly),74.0,derived from pm2.5,,,60.0,from monitors,2.21
+Kunming,China,25.038,102.718,2008,27.0,satellite only (mostly),38.7,satellite only (mostly),66.2,derived from pm2.5,,,46.4,from monitors,2.16
+Kunming,China,25.038,102.718,2009,26.3,satellite only (mostly),44.3,satellite only (mostly),66.3,derived from pm2.5,,,37.4,from monitors,2.09
+Kunming,China,25.038,102.718,2010,26.3,satellite only (mostly),44.1,satellite only (mostly),70.2,derived from pm2.5,,,36.1,from monitors,2.09
+Kunming,China,25.038,102.718,2011,27.4,satellite only (mostly),42.2,satellite only (mostly),64.1,derived from pm2.5,,,33.4,from monitors,2.2
+Kunming,China,25.038,102.718,2012,27.4,satellite only (mostly),42.6,satellite only (mostly),65.4,derived from pm2.5,,,30.0,from monitors,2.2
+Kunming,China,25.038,102.718,2013,40.4,satellite only (mostly),38.9,satellite only (mostly),81.2,derived from pm2.5,,,25.4,from monitors,3.47
+Kunming,China,25.038,102.718,2014,35.1,satellite-based,34.4,satellite-based,68.6,derived from pm2.5,71.6,from monitors,19.9,from monitors,2.95
+Kunming,China,25.038,102.718,2015,29.3,satellite-based,28.1,satellite-based,60.0,derived from pm2.5,88.7,from monitors,16.0,from monitors,2.38
+Kunming,China,25.038,102.718,2016,26.9,satellite-based,25.5,satellite-based,54.1,derived from pm2.5,88.5,from monitors,15.6,from monitors,2.15
+Kunming,China,25.038,102.718,2017,28.4,satellite-based,31.2,satellite-based,57.9,derived from pm2.5,87.5,from monitors,13.4,from monitors,2.29
+Kunming,China,25.038,102.718,2018,28.5,satellite-based,33.0,satellite-based,57.0,derived from pm2.5,95.7,from monitors,11.9,from monitors,2.3
+Kunming,China,25.038,102.718,2019,26.8,satellite-based,33.0,satellite-based,45.9,derived from pm2.5,104.4,from monitors,12.0,from monitors,2.14
+Kunming,China,25.038,102.718,2020,24.0,satellite-based,26.7,satellite-based,41.8,derived from pm2.5,99.9,from monitors,9.1,from monitors,1.86
+Kunming,China,25.038,102.718,2021,24.1,satellite-based,26.2,satellite-based,41.3,derived from pm2.5,106.0,from monitors,9.4,from monitors,1.87
+Kunming,China,25.038,102.718,2022,20.4,satellite-based,22.4,satellite-based,33.2,derived from pm2.5,100.6,from monitors,8.8,from monitors,1.51
+Kunming,China,25.038,102.718,2023,22.7,satellite-based,22.2,satellite-based,35.4,derived from pm2.5,116.5,from monitors,8.3,from monitors,1.73
+Kunming,China,25.038,102.718,2024,19.7,satellite-based,20.0,satellite-based,32.3,derived from pm2.5,107.3,from monitors,7.4,from monitors,1.44
+Kunming,China,25.038,102.718,2025,20.6,satellite-based,20.7,satellite-based,33.5,derived from pm2.5,101.6,from monitors,5.5,from monitors,1.53

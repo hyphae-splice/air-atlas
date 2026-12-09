@@ -1,29 +1,29 @@
-city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,so2_ugm3,so2_method,life_expectancy_lost_years
-Pyongyang,North Korea,39.039,125.763,1998,25.5,satellite only (mostly),,,70.5,derived from pm2.5,,,2.01
-Pyongyang,North Korea,39.039,125.763,1999,23.6,satellite only (mostly),,,70.5,derived from pm2.5,,,1.82
-Pyongyang,North Korea,39.039,125.763,2000,26.5,satellite only (mostly),,,62.2,derived from pm2.5,,,2.11
-Pyongyang,North Korea,39.039,125.763,2001,31.5,satellite only (mostly),,,87.5,derived from pm2.5,16.1,from monitors,2.6
-Pyongyang,North Korea,39.039,125.763,2002,25.2,satellite only (mostly),,,89.2,derived from pm2.5,13.5,from monitors,1.98
-Pyongyang,North Korea,39.039,125.763,2003,32.9,satellite only (mostly),,,81.0,derived from pm2.5,14.4,from monitors,2.73
-Pyongyang,North Korea,39.039,125.763,2004,28.1,satellite only (mostly),,,79.4,derived from pm2.5,14.4,from monitors,2.26
-Pyongyang,North Korea,39.039,125.763,2005,31.2,satellite only (mostly),25.4,satellite only (mostly),84.0,derived from pm2.5,14.9,from monitors,2.57
-Pyongyang,North Korea,39.039,125.763,2006,35.7,satellite only (mostly),26.1,satellite only (mostly),88.2,derived from pm2.5,15.3,from monitors,3.01
-Pyongyang,North Korea,39.039,125.763,2007,31.1,satellite only (mostly),25.4,satellite only (mostly),79.7,derived from pm2.5,18.0,from monitors,2.56
-Pyongyang,North Korea,39.039,125.763,2008,35.0,satellite only (mostly),25.2,satellite only (mostly),79.1,derived from pm2.5,16.2,from monitors,2.94
-Pyongyang,North Korea,39.039,125.763,2009,31.9,satellite only (mostly),25.2,satellite only (mostly),78.6,derived from pm2.5,15.4,from monitors,2.64
-Pyongyang,North Korea,39.039,125.763,2010,27.5,satellite only (mostly),22.6,satellite only (mostly),67.4,derived from pm2.5,14.3,from monitors,2.21
-Pyongyang,North Korea,39.039,125.763,2011,33.7,satellite only (mostly),22.8,satellite only (mostly),77.0,derived from pm2.5,14.4,from monitors,2.81
-Pyongyang,North Korea,39.039,125.763,2012,29.5,satellite only (mostly),22.9,satellite only (mostly),60.9,derived from pm2.5,14.7,from monitors,2.4
-Pyongyang,North Korea,39.039,125.763,2013,39.3,satellite only (mostly),19.5,satellite only (mostly),73.4,derived from pm2.5,15.1,from monitors,3.36
-Pyongyang,North Korea,39.039,125.763,2014,38.8,satellite-based,17.9,satellite-based,71.4,derived from pm2.5,15.0,from monitors,3.31
-Pyongyang,North Korea,39.039,125.763,2015,34.5,satellite-based,17.5,satellite-based,67.1,derived from pm2.5,16.2,from monitors,2.89
-Pyongyang,North Korea,39.039,125.763,2016,34.8,satellite-based,18.1,satellite-based,63.6,derived from pm2.5,14.7,from monitors,2.92
-Pyongyang,North Korea,39.039,125.763,2017,32.2,satellite-based,18.8,satellite-based,59.8,derived from pm2.5,13.6,from monitors,2.67
-Pyongyang,North Korea,39.039,125.763,2018,28.6,satellite-based,19.3,satellite-based,49.1,derived from pm2.5,11.5,from monitors,2.31
-Pyongyang,North Korea,39.039,125.763,2019,30.1,satellite-based,20.2,satellite-based,52.5,derived from pm2.5,10.6,from monitors,2.46
-Pyongyang,North Korea,39.039,125.763,2020,28.8,satellite-based,21.6,satellite-based,49.8,derived from pm2.5,9.0,from monitors,2.33
-Pyongyang,North Korea,39.039,125.763,2021,26.2,satellite-based,18.5,satellite-based,50.8,derived from pm2.5,8.1,from monitors,2.08
-Pyongyang,North Korea,39.039,125.763,2022,25.3,satellite-based,17.8,satellite-based,43.8,derived from pm2.5,7.0,from monitors,1.99
-Pyongyang,North Korea,39.039,125.763,2023,27.6,satellite-based,17.9,satellite-based,51.3,derived from pm2.5,7.0,from monitors,2.21
-Pyongyang,North Korea,39.039,125.763,2024,24.0,satellite-based,19.2,satellite-based,42.0,derived from pm2.5,6.8,from monitors,1.86
-Pyongyang,North Korea,39.039,125.763,2025,24.4,satellite-based,18.7,satellite-based,41.4,derived from pm2.5,6.7,from monitors,1.9
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years
+Pyongyang,North Korea,39.039,125.763,1998,25.5,satellite only (mostly),,,73.4,derived from pm2.5,,,,,2.01
+Pyongyang,North Korea,39.039,125.763,1999,23.6,satellite only (mostly),,,75.9,derived from pm2.5,,,,,1.82
+Pyongyang,North Korea,39.039,125.763,2000,26.5,satellite only (mostly),,,44.7,derived from pm2.5,,,,,2.11
+Pyongyang,North Korea,39.039,125.763,2001,31.5,satellite only (mostly),,,85.9,derived from pm2.5,75.9,from monitors,16.1,from monitors,2.6
+Pyongyang,North Korea,39.039,125.763,2002,25.2,satellite only (mostly),,,88.3,derived from pm2.5,74.1,from monitors,13.5,from monitors,1.98
+Pyongyang,North Korea,39.039,125.763,2003,32.9,satellite only (mostly),,,80.0,derived from pm2.5,77.5,from monitors,14.4,from monitors,2.73
+Pyongyang,North Korea,39.039,125.763,2004,28.1,satellite only (mostly),,,78.5,derived from pm2.5,,,14.4,from monitors,2.26
+Pyongyang,North Korea,39.039,125.763,2005,31.2,satellite only (mostly),25.4,satellite only (mostly),83.2,derived from pm2.5,83.3,from monitors,14.9,from monitors,2.57
+Pyongyang,North Korea,39.039,125.763,2006,35.7,satellite only (mostly),26.2,satellite only (mostly),87.4,derived from pm2.5,80.8,from monitors,15.3,from monitors,3.01
+Pyongyang,North Korea,39.039,125.763,2007,31.1,satellite only (mostly),25.5,satellite only (mostly),79.0,derived from pm2.5,84.7,from monitors,18.0,from monitors,2.56
+Pyongyang,North Korea,39.039,125.763,2008,35.0,satellite only (mostly),25.3,satellite only (mostly),78.4,derived from pm2.5,89.2,from monitors,16.2,from monitors,2.94
+Pyongyang,North Korea,39.039,125.763,2009,31.9,satellite only (mostly),25.2,satellite only (mostly),77.9,derived from pm2.5,96.1,from monitors,15.4,from monitors,2.64
+Pyongyang,North Korea,39.039,125.763,2010,27.5,satellite only (mostly),22.6,satellite only (mostly),66.8,derived from pm2.5,85.6,from monitors,14.3,from monitors,2.21
+Pyongyang,North Korea,39.039,125.763,2011,33.7,satellite only (mostly),22.9,satellite only (mostly),76.3,derived from pm2.5,86.8,from monitors,14.4,from monitors,2.81
+Pyongyang,North Korea,39.039,125.763,2012,29.5,satellite only (mostly),22.9,satellite only (mostly),60.4,derived from pm2.5,95.5,from monitors,14.7,from monitors,2.4
+Pyongyang,North Korea,39.039,125.763,2013,39.3,satellite only (mostly),19.6,satellite only (mostly),72.7,derived from pm2.5,98.2,from monitors,15.1,from monitors,3.36
+Pyongyang,North Korea,39.039,125.763,2014,38.8,satellite-based,18.0,satellite-based,70.8,derived from pm2.5,104.9,from monitors,15.0,from monitors,3.31
+Pyongyang,North Korea,39.039,125.763,2015,34.5,satellite-based,17.5,satellite-based,68.8,derived from pm2.5,105.0,from monitors,16.2,from monitors,2.89
+Pyongyang,North Korea,39.039,125.763,2016,34.8,satellite-based,18.2,satellite-based,64.6,derived from pm2.5,106.6,from monitors,14.7,from monitors,2.92
+Pyongyang,North Korea,39.039,125.763,2017,32.2,satellite-based,18.9,satellite-based,60.7,derived from pm2.5,108.5,from monitors,13.6,from monitors,2.67
+Pyongyang,North Korea,39.039,125.763,2018,28.6,satellite-based,19.3,satellite-based,50.2,derived from pm2.5,102.9,from monitors,11.5,from monitors,2.31
+Pyongyang,North Korea,39.039,125.763,2019,30.1,satellite-based,20.3,satellite-based,53.5,derived from pm2.5,112.2,from monitors,10.6,from monitors,2.46
+Pyongyang,North Korea,39.039,125.763,2020,28.8,satellite-based,21.6,satellite-based,51.6,derived from pm2.5,104.4,from monitors,9.0,from monitors,2.33
+Pyongyang,North Korea,39.039,125.763,2021,26.2,satellite-based,18.5,satellite-based,52.0,derived from pm2.5,109.7,from monitors,8.1,from monitors,2.08
+Pyongyang,North Korea,39.039,125.763,2022,25.3,satellite-based,17.8,satellite-based,45.7,derived from pm2.5,109.9,from monitors,7.0,from monitors,1.99
+Pyongyang,North Korea,39.039,125.763,2023,27.6,satellite-based,17.9,satellite-based,54.4,derived from pm2.5,112.9,from monitors,7.0,from monitors,2.21
+Pyongyang,North Korea,39.039,125.763,2024,24.0,satellite-based,19.2,satellite-based,44.5,derived from pm2.5,114.4,from monitors,6.8,from monitors,1.86
+Pyongyang,North Korea,39.039,125.763,2025,24.4,satellite-based,18.7,satellite-based,44.1,derived from pm2.5,112.1,from monitors,6.7,from monitors,1.9

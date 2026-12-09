@@ -1,29 +1,29 @@
-city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,so2_ugm3,so2_method,life_expectancy_lost_years
-Yinchuan,China,38.487,106.231,1998,28.1,satellite only (mostly),,,97.3,derived from pm2.5,,,2.26
-Yinchuan,China,38.487,106.231,1999,27.2,satellite only (mostly),,,102.1,derived from pm2.5,,,2.18
-Yinchuan,China,38.487,106.231,2000,33.2,satellite only (mostly),,,97.7,derived from pm2.5,,,2.76
-Yinchuan,China,38.487,106.231,2001,35.8,satellite only (mostly),,,116.8,derived from pm2.5,,,3.02
-Yinchuan,China,38.487,106.231,2002,34.1,satellite only (mostly),,,122.9,derived from pm2.5,,,2.85
-Yinchuan,China,38.487,106.231,2003,36.8,satellite only (mostly),,,123.5,derived from pm2.5,57.7,from monitors,3.12
-Yinchuan,China,38.487,106.231,2004,35.7,satellite only (mostly),,,120.5,derived from pm2.5,50.0,from monitors,3.01
-Yinchuan,China,38.487,106.231,2005,37.8,satellite only (mostly),30.1,satellite only (mostly),96.8,derived from pm2.5,49.5,from monitors,3.21
-Yinchuan,China,38.487,106.231,2006,44.1,satellite only (mostly),30.5,satellite only (mostly),105.6,derived from pm2.5,45.7,from monitors,3.83
-Yinchuan,China,38.487,106.231,2007,43.3,satellite only (mostly),32.7,satellite only (mostly),102.4,derived from pm2.5,47.4,from monitors,3.75
-Yinchuan,China,38.487,106.231,2008,40.1,satellite only (mostly),29.2,satellite only (mostly),91.9,derived from pm2.5,46.8,from monitors,3.44
-Yinchuan,China,38.487,106.231,2009,39.0,satellite only (mostly),33.8,satellite only (mostly),96.1,derived from pm2.5,44.3,from monitors,3.33
-Yinchuan,China,38.487,106.231,2010,41.9,satellite only (mostly),31.6,satellite only (mostly),99.0,derived from pm2.5,40.5,from monitors,3.62
-Yinchuan,China,38.487,106.231,2011,46.1,satellite only (mostly),37.8,satellite only (mostly),101.9,derived from pm2.5,39.5,from monitors,4.03
-Yinchuan,China,38.487,106.231,2012,47.0,satellite only (mostly),44.1,satellite only (mostly),103.5,derived from pm2.5,40.5,from monitors,4.12
-Yinchuan,China,38.487,106.231,2013,50.4,satellite only (mostly),43.6,satellite only (mostly),117.3,derived from pm2.5,58.7,from monitors,4.45
-Yinchuan,China,38.487,106.231,2014,55.5,satellite-based,42.5,satellite-based,128.4,derived from pm2.5,53.3,from monitors,4.95
-Yinchuan,China,38.487,106.231,2015,53.8,satellite-based,32.8,satellite-based,127.1,derived from pm2.5,29.5,from monitors,4.78
-Yinchuan,China,38.487,106.231,2016,52.6,satellite-based,34.4,satellite-based,117.9,derived from pm2.5,32.5,from monitors,4.66
-Yinchuan,China,38.487,106.231,2017,50.6,satellite-based,37.4,satellite-based,121.6,derived from pm2.5,28.8,from monitors,4.47
-Yinchuan,China,38.487,106.231,2018,44.1,satellite-based,33.6,satellite-based,115.1,derived from pm2.5,20.5,from monitors,3.83
-Yinchuan,China,38.487,106.231,2019,38.3,satellite-based,37.7,satellite-based,87.2,derived from pm2.5,15.7,from monitors,3.26
-Yinchuan,China,38.487,106.231,2020,41.3,satellite-based,34.8,satellite-based,89.8,derived from pm2.5,14.0,from monitors,3.56
-Yinchuan,China,38.487,106.231,2021,39.0,satellite-based,30.4,satellite-based,108.4,derived from pm2.5,13.2,from monitors,3.33
-Yinchuan,China,38.487,106.231,2022,42.6,satellite-based,31.6,satellite-based,98.2,derived from pm2.5,13.9,from monitors,3.68
-Yinchuan,China,38.487,106.231,2023,41.9,satellite-based,33.8,satellite-based,105.8,derived from pm2.5,14.2,from monitors,3.62
-Yinchuan,China,38.487,106.231,2024,42.5,satellite-based,30.8,satellite-based,99.9,derived from pm2.5,12.9,from monitors,3.68
-Yinchuan,China,38.487,106.231,2025,40.1,satellite-based,28.3,satellite-based,108.6,derived from pm2.5,11.7,from monitors,3.44
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years
+Yinchuan,China,38.487,106.231,1998,28.1,satellite only (mostly),,,96.9,derived from pm2.5,,,,,2.26
+Yinchuan,China,38.487,106.231,1999,27.2,satellite only (mostly),,,105.2,derived from pm2.5,,,,,2.18
+Yinchuan,China,38.487,106.231,2000,33.2,satellite only (mostly),,,67.1,derived from pm2.5,,,,,2.76
+Yinchuan,China,38.487,106.231,2001,35.8,satellite only (mostly),,,98.7,derived from pm2.5,,,,,3.02
+Yinchuan,China,38.487,106.231,2002,34.1,satellite only (mostly),,,116.7,derived from pm2.5,,,,,2.85
+Yinchuan,China,38.487,106.231,2003,36.8,satellite only (mostly),,,127.4,derived from pm2.5,,,58.4,from monitors,3.12
+Yinchuan,China,38.487,106.231,2004,35.7,satellite only (mostly),,,120.3,derived from pm2.5,,,50.2,from monitors,3.01
+Yinchuan,China,38.487,106.231,2005,37.8,satellite only (mostly),25.4,satellite only (mostly),91.8,derived from pm2.5,,,50.1,from monitors,3.21
+Yinchuan,China,38.487,106.231,2006,44.1,satellite only (mostly),26.8,satellite only (mostly),99.4,derived from pm2.5,,,45.0,from monitors,3.83
+Yinchuan,China,38.487,106.231,2007,43.3,satellite only (mostly),26.1,satellite only (mostly),95.1,derived from pm2.5,,,46.2,from monitors,3.75
+Yinchuan,China,38.487,106.231,2008,40.1,satellite only (mostly),22.4,satellite only (mostly),86.2,derived from pm2.5,,,46.0,from monitors,3.44
+Yinchuan,China,38.487,106.231,2009,39.0,satellite only (mostly),30.4,satellite only (mostly),91.7,derived from pm2.5,,,42.0,from monitors,3.33
+Yinchuan,China,38.487,106.231,2010,41.9,satellite only (mostly),26.4,satellite only (mostly),94.6,derived from pm2.5,,,37.6,from monitors,3.62
+Yinchuan,China,38.487,106.231,2011,46.1,satellite only (mostly),30.9,satellite only (mostly),96.9,derived from pm2.5,,,36.7,from monitors,4.03
+Yinchuan,China,38.487,106.231,2012,47.0,satellite only (mostly),44.2,satellite only (mostly),100.2,derived from pm2.5,,,40.8,from monitors,4.12
+Yinchuan,China,38.487,106.231,2013,50.8,satellite only (mostly),41.2,satellite only (mostly),117.3,derived from pm2.5,,,67.2,from monitors,4.49
+Yinchuan,China,38.487,106.231,2014,53.9,satellite-based,40.2,satellite-based,115.2,derived from pm2.5,82.3,from monitors,60.7,from monitors,4.79
+Yinchuan,China,38.487,106.231,2015,53.9,satellite-based,34.6,satellite-based,114.1,derived from pm2.5,101.2,from monitors,45.9,from monitors,4.79
+Yinchuan,China,38.487,106.231,2016,52.7,satellite-based,35.8,satellite-based,109.5,derived from pm2.5,107.5,from monitors,45.6,from monitors,4.67
+Yinchuan,China,38.487,106.231,2017,48.3,satellite-based,38.8,satellite-based,116.7,derived from pm2.5,131.0,from monitors,37.7,from monitors,4.24
+Yinchuan,China,38.487,106.231,2018,41.6,satellite-based,34.8,satellite-based,108.0,derived from pm2.5,125.7,from monitors,24.9,from monitors,3.59
+Yinchuan,China,38.487,106.231,2019,34.0,satellite-based,38.6,satellite-based,76.0,derived from pm2.5,130.1,from monitors,15.5,from monitors,2.84
+Yinchuan,China,38.487,106.231,2020,37.6,satellite-based,36.8,satellite-based,81.3,derived from pm2.5,123.8,from monitors,13.9,from monitors,3.19
+Yinchuan,China,38.487,106.231,2021,34.1,satellite-based,32.9,satellite-based,92.8,derived from pm2.5,127.0,from monitors,13.5,from monitors,2.85
+Yinchuan,China,38.487,106.231,2022,35.6,satellite-based,32.8,satellite-based,81.0,derived from pm2.5,128.7,from monitors,13.5,from monitors,3.0
+Yinchuan,China,38.487,106.231,2023,37.0,satellite-based,35.5,satellite-based,90.3,derived from pm2.5,137.1,from monitors,13.7,from monitors,3.14
+Yinchuan,China,38.487,106.231,2024,41.4,satellite-based,32.0,satellite-based,90.3,derived from pm2.5,131.9,from monitors,12.8,from monitors,3.57
+Yinchuan,China,38.487,106.231,2025,37.4,satellite-based,31.2,satellite-based,93.7,derived from pm2.5,121.9,from monitors,10.9,from monitors,3.18

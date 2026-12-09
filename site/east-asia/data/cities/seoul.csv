@@ -1,29 +1,29 @@
-city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,so2_ugm3,so2_method,life_expectancy_lost_years
-Seoul,South Korea,37.567,126.978,1998,17.9,satellite only (mostly),,,49.7,derived from pm2.5,,,1.26
-Seoul,South Korea,37.567,126.978,1999,18.4,satellite only (mostly),,,55.2,derived from pm2.5,,,1.31
-Seoul,South Korea,37.567,126.978,2000,22.1,satellite only (mostly),,,52.0,derived from pm2.5,,,1.68
-Seoul,South Korea,37.567,126.978,2001,23.2,satellite only (mostly),,,65.4,derived from pm2.5,16.1,from monitors,1.78
-Seoul,South Korea,37.567,126.978,2002,19.0,satellite only (mostly),,,67.2,derived from pm2.5,13.4,from monitors,1.37
-Seoul,South Korea,37.567,126.978,2003,25.6,satellite only (mostly),,,61.7,derived from pm2.5,14.0,from monitors,2.02
-Seoul,South Korea,37.567,126.978,2004,21.2,satellite only (mostly),,,59.6,derived from pm2.5,13.7,from monitors,1.59
-Seoul,South Korea,37.567,126.978,2005,21.8,satellite only (mostly),70.2,satellite only (mostly),58.1,derived from pm2.5,14.3,from monitors,1.65
-Seoul,South Korea,37.567,126.978,2006,24.5,satellite only (mostly),73.3,satellite only (mostly),60.4,derived from pm2.5,14.5,from monitors,1.91
-Seoul,South Korea,37.567,126.978,2007,24.0,satellite only (mostly),73.3,satellite only (mostly),61.3,derived from pm2.5,16.6,from monitors,1.86
-Seoul,South Korea,37.567,126.978,2008,24.3,satellite only (mostly),72.9,satellite only (mostly),55.0,derived from pm2.5,14.9,from monitors,1.89
-Seoul,South Korea,37.567,126.978,2009,22.7,satellite only (mostly),71.4,satellite only (mostly),55.4,derived from pm2.5,14.2,from monitors,1.73
-Seoul,South Korea,37.567,126.978,2010,21.5,satellite only (mostly),71.8,satellite only (mostly),51.9,derived from pm2.5,13.1,from monitors,1.62
-Seoul,South Korea,37.567,126.978,2011,22.6,satellite only (mostly),69.7,satellite only (mostly),51.0,derived from pm2.5,13.1,from monitors,1.72
-Seoul,South Korea,37.567,126.978,2012,21.4,satellite only (mostly),66.1,satellite only (mostly),44.0,derived from pm2.5,13.6,from monitors,1.61
-Seoul,South Korea,37.567,126.978,2013,26.4,satellite only (mostly),68.9,satellite only (mostly),49.3,derived from pm2.5,13.7,from monitors,2.1
-Seoul,South Korea,37.567,126.978,2014,26.3,satellite-based,71.5,satellite-based,48.6,derived from pm2.5,13.6,from monitors,2.09
-Seoul,South Korea,37.567,126.978,2015,24.5,satellite-based,69.0,satellite-based,47.7,derived from pm2.5,12.8,from monitors,1.91
-Seoul,South Korea,37.567,126.978,2016,27.2,satellite-based,63.8,satellite-based,49.5,derived from pm2.5,11.8,from monitors,2.18
-Seoul,South Korea,37.567,126.978,2017,25.6,satellite-based,62.3,satellite-based,47.6,derived from pm2.5,11.3,from monitors,2.02
-Seoul,South Korea,37.567,126.978,2018,23.6,satellite-based,58.0,satellite-based,41.1,derived from pm2.5,10.0,from monitors,1.82
-Seoul,South Korea,37.567,126.978,2019,25.2,satellite-based,59.8,satellite-based,44.0,derived from pm2.5,9.4,from monitors,1.98
-Seoul,South Korea,37.567,126.978,2020,21.8,satellite-based,47.7,satellite-based,38.2,derived from pm2.5,8.1,from monitors,1.65
-Seoul,South Korea,37.567,126.978,2021,20.9,satellite-based,47.8,satellite-based,41.3,derived from pm2.5,7.6,from monitors,1.56
-Seoul,South Korea,37.567,126.978,2022,20.6,satellite-based,41.5,satellite-based,36.2,derived from pm2.5,6.5,from monitors,1.53
-Seoul,South Korea,37.567,126.978,2023,21.9,satellite-based,44.0,satellite-based,41.8,derived from pm2.5,6.4,from monitors,1.66
-Seoul,South Korea,37.567,126.978,2024,19.3,satellite-based,42.7,satellite-based,34.4,derived from pm2.5,6.3,from monitors,1.4
-Seoul,South Korea,37.567,126.978,2025,19.8,satellite-based,39.8,satellite-based,34.1,derived from pm2.5,6.6,from monitors,1.45
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years
+Seoul,South Korea,37.567,126.978,1998,17.9,satellite only (mostly),,,52.4,derived from pm2.5,,,,,1.26
+Seoul,South Korea,37.567,126.978,1999,18.4,satellite only (mostly),,,60.3,derived from pm2.5,,,,,1.31
+Seoul,South Korea,37.567,126.978,2000,22.1,satellite only (mostly),,,37.8,derived from pm2.5,,,,,1.68
+Seoul,South Korea,37.567,126.978,2001,23.2,satellite only (mostly),,,68.2,derived from pm2.5,69.4,from monitors,15.1,from monitors,1.78
+Seoul,South Korea,37.567,126.978,2002,19.0,satellite only (mostly),,,71.9,derived from pm2.5,67.0,from monitors,13.1,from monitors,1.37
+Seoul,South Korea,37.567,126.978,2003,25.6,satellite only (mostly),,,66.3,derived from pm2.5,69.6,from monitors,13.9,from monitors,2.02
+Seoul,South Korea,37.567,126.978,2004,21.2,satellite only (mostly),,,61.7,derived from pm2.5,,,14.0,from monitors,1.59
+Seoul,South Korea,37.567,126.978,2005,21.8,satellite only (mostly),68.4,satellite only (mostly),59.2,derived from pm2.5,78.2,from monitors,14.8,from monitors,1.65
+Seoul,South Korea,37.567,126.978,2006,24.5,satellite only (mostly),71.6,satellite only (mostly),60.9,derived from pm2.5,77.5,from monitors,15.4,from monitors,1.91
+Seoul,South Korea,37.567,126.978,2007,24.0,satellite only (mostly),72.7,satellite only (mostly),62.5,derived from pm2.5,81.3,from monitors,17.5,from monitors,1.86
+Seoul,South Korea,37.567,126.978,2008,24.3,satellite only (mostly),72.5,satellite only (mostly),55.7,derived from pm2.5,83.3,from monitors,15.8,from monitors,1.89
+Seoul,South Korea,37.567,126.978,2009,22.7,satellite only (mostly),69.4,satellite only (mostly),56.5,derived from pm2.5,93.4,from monitors,14.7,from monitors,1.73
+Seoul,South Korea,37.567,126.978,2010,21.5,satellite only (mostly),68.5,satellite only (mostly),52.6,derived from pm2.5,81.5,from monitors,13.7,from monitors,1.62
+Seoul,South Korea,37.567,126.978,2011,22.6,satellite only (mostly),67.0,satellite only (mostly),50.7,derived from pm2.5,81.2,from monitors,13.7,from monitors,1.72
+Seoul,South Korea,37.567,126.978,2012,21.4,satellite only (mostly),63.0,satellite only (mostly),43.9,derived from pm2.5,91.5,from monitors,14.2,from monitors,1.61
+Seoul,South Korea,37.567,126.978,2013,26.4,satellite only (mostly),66.9,satellite only (mostly),48.1,derived from pm2.5,93.0,from monitors,14.4,from monitors,2.1
+Seoul,South Korea,37.567,126.978,2014,26.3,satellite-based,68.6,satellite-based,48.1,derived from pm2.5,99.4,from monitors,14.5,from monitors,2.09
+Seoul,South Korea,37.567,126.978,2015,23.5,satellite-based,65.9,satellite-based,47.5,derived from pm2.5,98.8,from monitors,13.7,from monitors,1.81
+Seoul,South Korea,37.567,126.978,2016,26.7,satellite-based,62.1,satellite-based,49.8,derived from pm2.5,102.9,from monitors,12.4,from monitors,2.13
+Seoul,South Korea,37.567,126.978,2017,25.0,satellite-based,59.9,satellite-based,46.7,derived from pm2.5,101.0,from monitors,12.0,from monitors,1.96
+Seoul,South Korea,37.567,126.978,2018,23.1,satellite-based,55.3,satellite-based,40.6,derived from pm2.5,97.3,from monitors,10.7,from monitors,1.77
+Seoul,South Korea,37.567,126.978,2019,24.7,satellite-based,56.3,satellite-based,44.0,derived from pm2.5,104.6,from monitors,9.9,from monitors,1.93
+Seoul,South Korea,37.567,126.978,2020,20.9,satellite-based,46.1,satellite-based,37.4,derived from pm2.5,98.1,from monitors,8.3,from monitors,1.56
+Seoul,South Korea,37.567,126.978,2021,20.0,satellite-based,45.9,satellite-based,40.3,derived from pm2.5,108.5,from monitors,7.8,from monitors,1.47
+Seoul,South Korea,37.567,126.978,2022,19.0,satellite-based,40.3,satellite-based,34.0,derived from pm2.5,108.0,from monitors,6.7,from monitors,1.37
+Seoul,South Korea,37.567,126.978,2023,20.1,satellite-based,40.7,satellite-based,39.2,derived from pm2.5,114.0,from monitors,6.7,from monitors,1.48
+Seoul,South Korea,37.567,126.978,2024,17.6,satellite-based,38.6,satellite-based,32.4,derived from pm2.5,119.7,from monitors,6.5,from monitors,1.23
+Seoul,South Korea,37.567,126.978,2025,18.1,satellite-based,36.0,satellite-based,32.4,derived from pm2.5,114.3,from monitors,6.8,from monitors,1.28

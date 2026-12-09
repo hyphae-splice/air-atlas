@@ -1,29 +1,29 @@
-city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,so2_ugm3,so2_method,life_expectancy_lost_years
-Ningbo,China,29.868,121.544,1998,25.9,satellite only (mostly),,,62.1,derived from pm2.5,,,2.05
-Ningbo,China,29.868,121.544,1999,24.8,satellite only (mostly),,,64.5,derived from pm2.5,,,1.94
-Ningbo,China,29.868,121.544,2000,29.8,satellite only (mostly),,,60.6,derived from pm2.5,,,2.43
-Ningbo,China,29.868,121.544,2001,31.2,satellite only (mostly),,,70.4,derived from pm2.5,,,2.57
-Ningbo,China,29.868,121.544,2002,35.5,satellite only (mostly),,,88.3,derived from pm2.5,,,2.99
-Ningbo,China,29.868,121.544,2003,36.9,satellite only (mostly),,,84.2,derived from pm2.5,14.2,from monitors,3.13
-Ningbo,China,29.868,121.544,2004,35.3,satellite only (mostly),,,85.3,derived from pm2.5,15.5,from monitors,2.97
-Ningbo,China,29.868,121.544,2005,39.3,satellite only (mostly),54.7,satellite only (mostly),86.1,derived from pm2.5,17.4,from monitors,3.36
-Ningbo,China,29.868,121.544,2006,45.9,satellite only (mostly),61.8,satellite only (mostly),94.0,derived from pm2.5,16.9,from monitors,4.01
-Ningbo,China,29.868,121.544,2007,51.4,satellite only (mostly),60.3,satellite only (mostly),98.7,derived from pm2.5,17.4,from monitors,4.55
-Ningbo,China,29.868,121.544,2008,53.9,satellite only (mostly),58.2,satellite only (mostly),97.1,derived from pm2.5,16.0,from monitors,4.79
-Ningbo,China,29.868,121.544,2009,47.6,satellite only (mostly),57.7,satellite only (mostly),86.5,derived from pm2.5,14.0,from monitors,4.17
-Ningbo,China,29.868,121.544,2010,40.4,satellite only (mostly),57.5,satellite only (mostly),78.0,derived from pm2.5,13.0,from monitors,3.47
-Ningbo,China,29.868,121.544,2011,48.8,satellite only (mostly),54.0,satellite only (mostly),84.7,derived from pm2.5,13.3,from monitors,4.29
-Ningbo,China,29.868,121.544,2012,42.2,satellite only (mostly),51.7,satellite only (mostly),66.3,derived from pm2.5,12.2,from monitors,3.65
-Ningbo,China,29.868,121.544,2013,60.7,satellite only (mostly),48.0,satellite only (mostly),92.0,derived from pm2.5,17.5,from monitors,5.46
-Ningbo,China,29.868,121.544,2014,50.1,satellite-based,46.0,satellite-based,75.9,derived from pm2.5,15.5,from monitors,4.42
-Ningbo,China,29.868,121.544,2015,47.5,satellite-based,48.0,satellite-based,73.4,derived from pm2.5,13.6,from monitors,4.17
-Ningbo,China,29.868,121.544,2016,40.0,satellite-based,43.4,satellite-based,65.8,derived from pm2.5,11.6,from monitors,3.43
-Ningbo,China,29.868,121.544,2017,38.0,satellite-based,42.6,satellite-based,63.0,derived from pm2.5,9.9,from monitors,3.23
-Ningbo,China,29.868,121.544,2018,33.9,satellite-based,40.0,satellite-based,56.9,derived from pm2.5,8.3,from monitors,2.83
-Ningbo,China,29.868,121.544,2019,31.3,satellite-based,42.8,satellite-based,51.8,derived from pm2.5,6.9,from monitors,2.58
-Ningbo,China,29.868,121.544,2020,26.7,satellite-based,36.8,satellite-based,43.8,derived from pm2.5,6.3,from monitors,2.13
-Ningbo,China,29.868,121.544,2021,24.3,satellite-based,37.8,satellite-based,44.4,derived from pm2.5,6.5,from monitors,1.89
-Ningbo,China,29.868,121.544,2022,25.6,satellite-based,28.9,satellite-based,43.4,derived from pm2.5,6.3,from monitors,2.02
-Ningbo,China,29.868,121.544,2023,27.7,satellite-based,31.7,satellite-based,49.4,derived from pm2.5,6.4,from monitors,2.22
-Ningbo,China,29.868,121.544,2024,28.4,satellite-based,31.1,satellite-based,47.5,derived from pm2.5,6.7,from monitors,2.29
-Ningbo,China,29.868,121.544,2025,27.8,satellite-based,28.1,satellite-based,49.8,derived from pm2.5,6.3,from monitors,2.23
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years
+Ningbo,China,29.868,121.544,1998,25.9,satellite only (mostly),,,63.2,derived from pm2.5,,,,,2.05
+Ningbo,China,29.868,121.544,1999,24.8,satellite only (mostly),,,67.9,derived from pm2.5,,,,,1.94
+Ningbo,China,29.868,121.544,2000,30.0,satellite only (mostly),,,42.8,derived from pm2.5,,,,,2.45
+Ningbo,China,29.868,121.544,2001,31.9,satellite only (mostly),,,62.3,derived from pm2.5,,,,,2.64
+Ningbo,China,29.868,121.544,2002,36.5,satellite only (mostly),,,88.1,derived from pm2.5,,,,,3.09
+Ningbo,China,29.868,121.544,2003,38.5,satellite only (mostly),,,83.4,derived from pm2.5,,,14.3,from monitors,3.28
+Ningbo,China,29.868,121.544,2004,36.7,satellite only (mostly),,,85.6,derived from pm2.5,,,15.5,from monitors,3.11
+Ningbo,China,29.868,121.544,2005,39.3,satellite only (mostly),54.8,satellite only (mostly),85.5,derived from pm2.5,,,17.5,from monitors,3.36
+Ningbo,China,29.868,121.544,2006,45.9,satellite only (mostly),62.0,satellite only (mostly),93.7,derived from pm2.5,,,16.9,from monitors,4.01
+Ningbo,China,29.868,121.544,2007,51.4,satellite only (mostly),60.5,satellite only (mostly),98.7,derived from pm2.5,,,17.5,from monitors,4.55
+Ningbo,China,29.868,121.544,2008,53.9,satellite only (mostly),58.4,satellite only (mostly),96.4,derived from pm2.5,,,16.0,from monitors,4.79
+Ningbo,China,29.868,121.544,2009,47.6,satellite only (mostly),57.8,satellite only (mostly),86.4,derived from pm2.5,,,14.0,from monitors,4.17
+Ningbo,China,29.868,121.544,2010,40.4,satellite only (mostly),57.6,satellite only (mostly),77.7,derived from pm2.5,,,13.0,from monitors,3.47
+Ningbo,China,29.868,121.544,2011,48.8,satellite only (mostly),54.2,satellite only (mostly),84.4,derived from pm2.5,,,13.3,from monitors,4.29
+Ningbo,China,29.868,121.544,2012,42.2,satellite only (mostly),51.9,satellite only (mostly),63.8,derived from pm2.5,,,12.2,from monitors,3.65
+Ningbo,China,29.868,121.544,2013,56.0,satellite only (mostly),43.2,satellite only (mostly),85.9,derived from pm2.5,,,19.5,from monitors,5.0
+Ningbo,China,29.868,121.544,2014,47.3,satellite-based,40.6,satellite-based,72.6,derived from pm2.5,100.7,from monitors,15.7,from monitors,4.15
+Ningbo,China,29.868,121.544,2015,48.8,satellite-based,45.0,satellite-based,73.1,derived from pm2.5,108.4,from monitors,14.6,from monitors,4.29
+Ningbo,China,29.868,121.544,2016,41.6,satellite-based,41.2,satellite-based,66.9,derived from pm2.5,101.1,from monitors,12.1,from monitors,3.59
+Ningbo,China,29.868,121.544,2017,39.2,satellite-based,39.9,satellite-based,63.8,derived from pm2.5,114.4,from monitors,9.5,from monitors,3.35
+Ningbo,China,29.868,121.544,2018,34.4,satellite-based,36.8,satellite-based,55.9,derived from pm2.5,101.9,from monitors,8.3,from monitors,2.88
+Ningbo,China,29.868,121.544,2019,31.4,satellite-based,39.4,satellite-based,51.7,derived from pm2.5,119.9,from monitors,8.2,from monitors,2.59
+Ningbo,China,29.868,121.544,2020,25.4,satellite-based,34.6,satellite-based,42.0,derived from pm2.5,111.1,from monitors,8.1,from monitors,2.0
+Ningbo,China,29.868,121.544,2021,23.2,satellite-based,35.9,satellite-based,42.8,derived from pm2.5,105.6,from monitors,9.0,from monitors,1.78
+Ningbo,China,29.868,121.544,2022,24.6,satellite-based,27.1,satellite-based,41.5,derived from pm2.5,123.9,from monitors,8.0,from monitors,1.92
+Ningbo,China,29.868,121.544,2023,24.7,satellite-based,28.9,satellite-based,46.2,derived from pm2.5,113.8,from monitors,6.6,from monitors,1.93
+Ningbo,China,29.868,121.544,2024,25.7,satellite-based,28.7,satellite-based,45.5,derived from pm2.5,116.6,from monitors,7.4,from monitors,2.03
+Ningbo,China,29.868,121.544,2025,25.2,satellite-based,24.7,satellite-based,47.5,derived from pm2.5,110.8,from monitors,6.5,from monitors,1.98

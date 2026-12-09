@@ -1,29 +1,29 @@
-city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,so2_ugm3,so2_method,life_expectancy_lost_years
-Changsha,China,28.228,112.939,1998,34.4,satellite only (mostly),,,83.0,derived from pm2.5,,,2.88
-Changsha,China,28.228,112.939,1999,33.4,satellite only (mostly),,,87.1,derived from pm2.5,,,2.78
-Changsha,China,28.228,112.939,2000,39.6,satellite only (mostly),,,81.2,derived from pm2.5,,,3.39
-Changsha,China,28.228,112.939,2001,40.4,satellite only (mostly),,,91.7,derived from pm2.5,,,3.47
-Changsha,China,28.228,112.939,2002,44.1,satellite only (mostly),,,110.4,derived from pm2.5,,,3.83
-Changsha,China,28.228,112.939,2003,47.7,satellite only (mostly),,,120.9,derived from pm2.5,29.0,from monitors,4.18
-Changsha,China,28.228,112.939,2004,51.3,satellite only (mostly),,,131.7,derived from pm2.5,32.2,from monitors,4.54
-Changsha,China,28.228,112.939,2005,55.6,satellite only (mostly),37.1,satellite only (mostly),119.2,derived from pm2.5,34.6,from monitors,4.96
-Changsha,China,28.228,112.939,2006,58.5,satellite only (mostly),40.4,satellite only (mostly),112.3,derived from pm2.5,34.4,from monitors,5.24
-Changsha,China,28.228,112.939,2007,58.0,satellite only (mostly),40.8,satellite only (mostly),108.5,derived from pm2.5,31.5,from monitors,5.19
-Changsha,China,28.228,112.939,2008,65.2,satellite only (mostly),42.3,satellite only (mostly),105.4,derived from pm2.5,28.0,from monitors,5.9
-Changsha,China,28.228,112.939,2009,57.8,satellite only (mostly),42.5,satellite only (mostly),98.4,derived from pm2.5,23.3,from monitors,5.17
-Changsha,China,28.228,112.939,2010,58.7,satellite only (mostly),43.2,satellite only (mostly),91.2,derived from pm2.5,22.9,from monitors,5.26
-Changsha,China,28.228,112.939,2011,63.7,satellite only (mostly),44.1,satellite only (mostly),92.0,derived from pm2.5,22.3,from monitors,5.75
-Changsha,China,28.228,112.939,2012,62.8,satellite only (mostly),42.8,satellite only (mostly),93.6,derived from pm2.5,17.7,from monitors,5.66
-Changsha,China,28.228,112.939,2013,76.4,satellite only (mostly),42.7,satellite only (mostly),102.9,derived from pm2.5,21.7,from monitors,7.0
-Changsha,China,28.228,112.939,2014,77.2,satellite-based,42.4,satellite-based,110.7,derived from pm2.5,25.1,from monitors,7.08
-Changsha,China,28.228,112.939,2015,60.1,satellite-based,37.1,satellite-based,97.0,derived from pm2.5,20.4,from monitors,5.4
-Changsha,China,28.228,112.939,2016,53.5,satellite-based,36.9,satellite-based,88.3,derived from pm2.5,17.9,from monitors,4.75
-Changsha,China,28.228,112.939,2017,54.4,satellite-based,37.6,satellite-based,88.7,derived from pm2.5,14.3,from monitors,4.84
-Changsha,China,28.228,112.939,2018,45.6,satellite-based,33.3,satellite-based,78.4,derived from pm2.5,11.5,from monitors,3.98
-Changsha,China,28.228,112.939,2019,48.9,satellite-based,36.5,satellite-based,73.2,derived from pm2.5,9.1,from monitors,4.3
-Changsha,China,28.228,112.939,2020,40.6,satellite-based,29.3,satellite-based,57.8,derived from pm2.5,8.0,from monitors,3.49
-Changsha,China,28.228,112.939,2021,41.9,satellite-based,29.6,satellite-based,61.8,derived from pm2.5,8.0,from monitors,3.62
-Changsha,China,28.228,112.939,2022,41.8,satellite-based,25.2,satellite-based,59.5,derived from pm2.5,7.4,from monitors,3.61
-Changsha,China,28.228,112.939,2023,44.6,satellite-based,24.4,satellite-based,68.2,derived from pm2.5,7.3,from monitors,3.88
-Changsha,China,28.228,112.939,2024,43.1,satellite-based,23.1,satellite-based,65.4,derived from pm2.5,7.2,from monitors,3.73
-Changsha,China,28.228,112.939,2025,42.9,satellite-based,22.8,satellite-based,68.2,derived from pm2.5,6.8,from monitors,3.71
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years
+Changsha,China,28.228,112.939,1998,34.4,satellite only (mostly),,,85.6,derived from pm2.5,,,,,2.88
+Changsha,China,28.228,112.939,1999,33.4,satellite only (mostly),,,92.9,derived from pm2.5,,,,,2.78
+Changsha,China,28.228,112.939,2000,40.0,satellite only (mostly),,,58.3,derived from pm2.5,,,,,3.43
+Changsha,China,28.228,112.939,2001,40.8,satellite only (mostly),,,81.0,derived from pm2.5,,,,,3.51
+Changsha,China,28.228,112.939,2002,44.5,satellite only (mostly),,,109.5,derived from pm2.5,,,,,3.87
+Changsha,China,28.228,112.939,2003,48.0,satellite only (mostly),,,129.0,derived from pm2.5,,,53.3,from monitors,4.21
+Changsha,China,28.228,112.939,2004,51.9,satellite only (mostly),,,136.6,derived from pm2.5,,,59.2,from monitors,4.6
+Changsha,China,28.228,112.939,2005,56.2,satellite only (mostly),34.6,satellite only (mostly),121.2,derived from pm2.5,,,58.5,from monitors,5.02
+Changsha,China,28.228,112.939,2006,59.0,satellite only (mostly),37.6,satellite only (mostly),111.6,derived from pm2.5,,,58.9,from monitors,5.29
+Changsha,China,28.228,112.939,2007,58.5,satellite only (mostly),39.0,satellite only (mostly),105.7,derived from pm2.5,,,48.9,from monitors,5.24
+Changsha,China,28.228,112.939,2008,65.7,satellite only (mostly),40.9,satellite only (mostly),99.7,derived from pm2.5,,,41.0,from monitors,5.95
+Changsha,China,28.228,112.939,2009,58.0,satellite only (mostly),40.2,satellite only (mostly),94.2,derived from pm2.5,,,31.0,from monitors,5.19
+Changsha,China,28.228,112.939,2010,59.1,satellite only (mostly),43.0,satellite only (mostly),85.7,derived from pm2.5,,,31.3,from monitors,5.3
+Changsha,China,28.228,112.939,2011,64.1,satellite only (mostly),43.9,satellite only (mostly),85.9,derived from pm2.5,,,31.3,from monitors,5.79
+Changsha,China,28.228,112.939,2012,63.0,satellite only (mostly),42.9,satellite only (mostly),89.9,derived from pm2.5,,,22.8,from monitors,5.68
+Changsha,China,28.228,112.939,2013,80.8,satellite only (mostly),42.9,satellite only (mostly),97.3,derived from pm2.5,,,27.1,from monitors,7.43
+Changsha,China,28.228,112.939,2014,75.3,satellite-based,40.3,satellite-based,92.6,derived from pm2.5,76.0,from monitors,23.7,from monitors,6.89
+Changsha,China,28.228,112.939,2015,62.2,satellite-based,36.3,satellite-based,100.2,derived from pm2.5,99.5,from monitors,17.3,from monitors,5.61
+Changsha,China,28.228,112.939,2016,54.3,satellite-based,35.9,satellite-based,86.4,derived from pm2.5,103.1,from monitors,14.6,from monitors,4.83
+Changsha,China,28.228,112.939,2017,54.6,satellite-based,37.0,satellite-based,83.0,derived from pm2.5,105.3,from monitors,12.2,from monitors,4.86
+Changsha,China,28.228,112.939,2018,47.3,satellite-based,32.3,satellite-based,82.1,derived from pm2.5,103.0,from monitors,9.9,from monitors,4.15
+Changsha,China,28.228,112.939,2019,49.3,satellite-based,34.6,satellite-based,64.0,derived from pm2.5,124.9,from monitors,7.5,from monitors,4.34
+Changsha,China,28.228,112.939,2020,43.1,satellite-based,28.1,satellite-based,50.0,derived from pm2.5,109.3,from monitors,6.8,from monitors,3.73
+Changsha,China,28.228,112.939,2021,44.4,satellite-based,28.9,satellite-based,55.5,derived from pm2.5,111.7,from monitors,7.2,from monitors,3.86
+Changsha,China,28.228,112.939,2022,39.3,satellite-based,24.0,satellite-based,52.1,derived from pm2.5,118.0,from monitors,6.3,from monitors,3.36
+Changsha,China,28.228,112.939,2023,39.2,satellite-based,22.7,satellite-based,60.5,derived from pm2.5,109.8,from monitors,5.7,from monitors,3.35
+Changsha,China,28.228,112.939,2024,40.6,satellite-based,21.2,satellite-based,60.9,derived from pm2.5,114.7,from monitors,5.5,from monitors,3.49
+Changsha,China,28.228,112.939,2025,38.5,satellite-based,21.8,satellite-based,62.7,derived from pm2.5,109.0,from monitors,5.4,from monitors,3.28

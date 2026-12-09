@@ -1,29 +1,29 @@
-city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,so2_ugm3,so2_method,life_expectancy_lost_years
-Chengdu,China,30.659,104.066,1998,40.2,satellite only (mostly),,,99.4,derived from pm2.5,,,3.45
-Chengdu,China,30.659,104.066,1999,37.6,satellite only (mostly),,,100.5,derived from pm2.5,,,3.19
-Chengdu,China,30.659,104.066,2000,41.6,satellite only (mostly),,,87.4,derived from pm2.5,,,3.59
-Chengdu,China,30.659,104.066,2001,42.1,satellite only (mostly),,,98.0,derived from pm2.5,,,3.64
-Chengdu,China,30.659,104.066,2002,45.9,satellite only (mostly),,,117.8,derived from pm2.5,,,4.01
-Chengdu,China,30.659,104.066,2003,48.3,satellite only (mostly),,,112.6,derived from pm2.5,57.1,from monitors,4.24
-Chengdu,China,30.659,104.066,2004,51.0,satellite only (mostly),,,116.9,derived from pm2.5,64.5,from monitors,4.51
-Chengdu,China,30.659,104.066,2005,55.9,satellite only (mostly),59.1,satellite only (mostly),122.6,derived from pm2.5,62.3,from monitors,4.99
-Chengdu,China,30.659,104.066,2006,60.5,satellite only (mostly),58.2,satellite only (mostly),122.4,derived from pm2.5,57.6,from monitors,5.44
-Chengdu,China,30.659,104.066,2007,55.8,satellite only (mostly),59.4,satellite only (mostly),112.6,derived from pm2.5,54.9,from monitors,4.98
-Chengdu,China,30.659,104.066,2008,62.0,satellite only (mostly),57.8,satellite only (mostly),114.2,derived from pm2.5,48.2,from monitors,5.59
-Chengdu,China,30.659,104.066,2009,58.6,satellite only (mostly),60.8,satellite only (mostly),112.9,derived from pm2.5,40.3,from monitors,5.25
-Chengdu,China,30.659,104.066,2010,65.9,satellite only (mostly),58.4,satellite only (mostly),110.8,derived from pm2.5,35.2,from monitors,5.97
-Chengdu,China,30.659,104.066,2011,59.2,satellite only (mostly),57.0,satellite only (mostly),102.1,derived from pm2.5,33.2,from monitors,5.31
-Chengdu,China,30.659,104.066,2012,55.0,satellite only (mostly),60.9,satellite only (mostly),109.6,derived from pm2.5,31.8,from monitors,4.9
-Chengdu,China,30.659,104.066,2013,91.0,satellite only (mostly),57.5,satellite only (mostly),149.4,derived from pm2.5,30.6,from monitors,8.43
-Chengdu,China,30.659,104.066,2014,78.2,satellite-based,60.7,satellite-based,120.0,derived from pm2.5,20.4,from monitors,7.17
-Chengdu,China,30.659,104.066,2015,62.5,satellite-based,55.6,satellite-based,102.9,derived from pm2.5,15.3,from monitors,5.63
-Chengdu,China,30.659,104.066,2016,62.2,satellite-based,54.8,satellite-based,103.7,derived from pm2.5,13.4,from monitors,5.61
-Chengdu,China,30.659,104.066,2017,56.3,satellite-based,55.5,satellite-based,95.3,derived from pm2.5,10.5,from monitors,5.03
-Chengdu,China,30.659,104.066,2018,52.6,satellite-based,51.2,satellite-based,89.4,derived from pm2.5,8.8,from monitors,4.66
-Chengdu,China,30.659,104.066,2019,45.6,satellite-based,50.9,satellite-based,70.5,derived from pm2.5,7.2,from monitors,3.98
-Chengdu,China,30.659,104.066,2020,42.2,satellite-based,42.9,satellite-based,65.9,derived from pm2.5,7.0,from monitors,3.65
-Chengdu,China,30.659,104.066,2021,44.3,satellite-based,43.0,satellite-based,69.4,derived from pm2.5,7.0,from monitors,3.85
-Chengdu,China,30.659,104.066,2022,46.4,satellite-based,36.2,satellite-based,70.0,derived from pm2.5,6.4,from monitors,4.06
-Chengdu,China,30.659,104.066,2023,47.6,satellite-based,35.7,satellite-based,71.3,derived from pm2.5,5.3,from monitors,4.17
-Chengdu,China,30.659,104.066,2024,42.0,satellite-based,33.4,satellite-based,62.2,derived from pm2.5,5.1,from monitors,3.63
-Chengdu,China,30.659,104.066,2025,41.1,satellite-based,34.7,satellite-based,66.2,derived from pm2.5,5.6,from monitors,3.54
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years
+Chengdu,China,30.659,104.066,1998,40.2,satellite only (mostly),,,104.4,derived from pm2.5,,,,,3.45
+Chengdu,China,30.659,104.066,1999,37.6,satellite only (mostly),,,109.1,derived from pm2.5,,,,,3.19
+Chengdu,China,30.659,104.066,2000,41.6,satellite only (mostly),,,63.3,derived from pm2.5,,,,,3.59
+Chengdu,China,30.659,104.066,2001,42.1,satellite only (mostly),,,87.4,derived from pm2.5,,,,,3.64
+Chengdu,China,30.659,104.066,2002,45.9,satellite only (mostly),,,118.0,derived from pm2.5,,,,,4.01
+Chengdu,China,30.659,104.066,2003,48.3,satellite only (mostly),,,115.3,derived from pm2.5,,,50.9,from monitors,4.24
+Chengdu,China,30.659,104.066,2004,51.0,satellite only (mostly),,,115.2,derived from pm2.5,,,62.9,from monitors,4.51
+Chengdu,China,30.659,104.066,2005,55.9,satellite only (mostly),51.7,satellite only (mostly),124.5,derived from pm2.5,,,68.3,from monitors,4.99
+Chengdu,China,30.659,104.066,2006,60.5,satellite only (mostly),49.4,satellite only (mostly),123.2,derived from pm2.5,,,59.5,from monitors,5.44
+Chengdu,China,30.659,104.066,2007,55.8,satellite only (mostly),49.8,satellite only (mostly),111.9,derived from pm2.5,,,56.7,from monitors,4.98
+Chengdu,China,30.659,104.066,2008,62.0,satellite only (mostly),51.4,satellite only (mostly),112.2,derived from pm2.5,,,46.4,from monitors,5.59
+Chengdu,China,30.659,104.066,2009,58.6,satellite only (mostly),54.1,satellite only (mostly),112.0,derived from pm2.5,,,36.8,from monitors,5.25
+Chengdu,China,30.659,104.066,2010,65.9,satellite only (mostly),50.8,satellite only (mostly),106.4,derived from pm2.5,,,30.7,from monitors,5.97
+Chengdu,China,30.659,104.066,2011,59.2,satellite only (mostly),50.4,satellite only (mostly),101.0,derived from pm2.5,,,30.1,from monitors,5.31
+Chengdu,China,30.659,104.066,2012,55.0,satellite only (mostly),61.0,satellite only (mostly),116.3,derived from pm2.5,,,30.9,from monitors,4.9
+Chengdu,China,30.659,104.066,2013,96.1,satellite only (mostly),58.4,satellite only (mostly),150.9,derived from pm2.5,,,29.4,from monitors,8.93
+Chengdu,China,30.659,104.066,2014,79.4,satellite-based,56.8,satellite-based,122.7,derived from pm2.5,84.4,from monitors,18.5,from monitors,7.29
+Chengdu,China,30.659,104.066,2015,67.3,satellite-based,53.4,satellite-based,113.2,derived from pm2.5,123.1,from monitors,14.3,from monitors,6.11
+Chengdu,China,30.659,104.066,2016,64.9,satellite-based,55.5,satellite-based,108.9,derived from pm2.5,118.8,from monitors,13.5,from monitors,5.87
+Chengdu,China,30.659,104.066,2017,57.2,satellite-based,53.3,satellite-based,91.6,derived from pm2.5,119.5,from monitors,10.5,from monitors,5.12
+Chengdu,China,30.659,104.066,2018,53.4,satellite-based,50.3,satellite-based,87.7,derived from pm2.5,112.7,from monitors,8.8,from monitors,4.74
+Chengdu,China,30.659,104.066,2019,45.5,satellite-based,47.9,satellite-based,72.6,derived from pm2.5,116.7,from monitors,6.5,from monitors,3.97
+Chengdu,China,30.659,104.066,2020,43.3,satellite-based,40.6,satellite-based,68.0,derived from pm2.5,124.6,from monitors,6.1,from monitors,3.75
+Chengdu,China,30.659,104.066,2021,43.7,satellite-based,42.4,satellite-based,68.5,derived from pm2.5,116.2,from monitors,5.7,from monitors,3.79
+Chengdu,China,30.659,104.066,2022,42.7,satellite-based,34.3,satellite-based,63.7,derived from pm2.5,135.2,from monitors,4.3,from monitors,3.69
+Chengdu,China,30.659,104.066,2023,42.3,satellite-based,32.6,satellite-based,64.7,derived from pm2.5,130.2,from monitors,3.2,from monitors,3.66
+Chengdu,China,30.659,104.066,2024,34.6,satellite-based,29.4,satellite-based,54.6,derived from pm2.5,133.3,from monitors,3.1,from monitors,2.9
+Chengdu,China,30.659,104.066,2025,36.0,satellite-based,31.1,satellite-based,60.2,derived from pm2.5,127.0,from monitors,4.5,from monitors,3.04

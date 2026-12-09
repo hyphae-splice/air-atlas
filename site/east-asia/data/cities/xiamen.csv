@@ -1,29 +1,29 @@
-city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,so2_ugm3,so2_method,life_expectancy_lost_years
-Xiamen,China,24.48,118.089,1998,18.8,satellite only (mostly),,,53.5,derived from pm2.5,10.6,from monitors,1.35
-Xiamen,China,24.48,118.089,1999,16.8,satellite only (mostly),,,53.8,derived from pm2.5,9.8,from monitors,1.16
-Xiamen,China,24.48,118.089,2000,23.6,satellite only (mostly),,,54.5,derived from pm2.5,8.8,from monitors,1.82
-Xiamen,China,24.48,118.089,2001,26.6,satellite only (mostly),,,63.1,derived from pm2.5,8.7,from monitors,2.12
-Xiamen,China,24.48,118.089,2002,28.0,satellite only (mostly),,,66.7,derived from pm2.5,8.0,from monitors,2.25
-Xiamen,China,24.48,118.089,2003,30.6,satellite only (mostly),,,69.2,derived from pm2.5,8.2,from monitors,2.51
-Xiamen,China,24.48,118.089,2004,30.9,satellite only (mostly),,,74.9,derived from pm2.5,10.8,from monitors,2.54
-Xiamen,China,24.48,118.089,2005,48.9,satellite only (mostly),19.2,satellite only (mostly),81.1,derived from pm2.5,14.1,from monitors,4.3
-Xiamen,China,24.48,118.089,2006,50.9,satellite only (mostly),20.3,satellite only (mostly),86.5,derived from pm2.5,13.2,from monitors,4.5
-Xiamen,China,24.48,118.089,2007,52.7,satellite only (mostly),21.7,satellite only (mostly),86.1,derived from pm2.5,13.7,from monitors,4.67
-Xiamen,China,24.48,118.089,2008,56.4,satellite only (mostly),22.3,satellite only (mostly),96.0,derived from pm2.5,13.4,from monitors,5.04
-Xiamen,China,24.48,118.089,2009,50.4,satellite only (mostly),20.3,satellite only (mostly),86.4,derived from pm2.5,11.8,from monitors,4.45
-Xiamen,China,24.48,118.089,2010,39.0,satellite only (mostly),20.7,satellite only (mostly),71.9,derived from pm2.5,11.3,from monitors,3.33
-Xiamen,China,24.48,118.089,2011,51.4,satellite only (mostly),20.0,satellite only (mostly),85.5,derived from pm2.5,11.2,from monitors,4.55
-Xiamen,China,24.48,118.089,2012,43.2,satellite only (mostly),20.2,satellite only (mostly),72.9,derived from pm2.5,9.7,from monitors,3.74
-Xiamen,China,24.48,118.089,2013,45.4,satellite only (mostly),22.9,satellite only (mostly),71.6,derived from pm2.5,12.1,from monitors,3.96
-Xiamen,China,24.48,118.089,2014,38.8,satellite-based,19.5,satellite-based,68.0,derived from pm2.5,10.7,from monitors,3.31
-Xiamen,China,24.48,118.089,2015,35.6,satellite-based,15.3,satellite-based,59.6,derived from pm2.5,9.0,from monitors,3.0
-Xiamen,China,24.48,118.089,2016,35.6,satellite-based,14.8,satellite-based,58.6,derived from pm2.5,8.8,from monitors,3.0
-Xiamen,China,24.48,118.089,2017,30.8,satellite-based,17.3,satellite-based,54.7,derived from pm2.5,9.1,from monitors,2.53
-Xiamen,China,24.48,118.089,2018,29.4,satellite-based,16.0,satellite-based,52.3,derived from pm2.5,8.3,from monitors,2.39
-Xiamen,China,24.48,118.089,2019,27.3,satellite-based,15.1,satellite-based,47.3,derived from pm2.5,7.1,from monitors,2.19
-Xiamen,China,24.48,118.089,2020,22.5,satellite-based,12.0,satellite-based,39.0,derived from pm2.5,5.9,from monitors,1.72
-Xiamen,China,24.48,118.089,2021,23.6,satellite-based,11.1,satellite-based,41.1,derived from pm2.5,5.7,from monitors,1.82
-Xiamen,China,24.48,118.089,2022,19.6,satellite-based,12.5,satellite-based,35.2,derived from pm2.5,5.7,from monitors,1.43
-Xiamen,China,24.48,118.089,2023,23.7,satellite-based,12.9,satellite-based,42.1,derived from pm2.5,5.3,from monitors,1.83
-Xiamen,China,24.48,118.089,2024,22.7,satellite-based,12.0,satellite-based,36.5,derived from pm2.5,4.2,from monitors,1.73
-Xiamen,China,24.48,118.089,2025,22.1,satellite-based,12.1,satellite-based,38.4,derived from pm2.5,4.1,from monitors,1.68
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years
+Xiamen,China,24.48,118.089,1998,18.8,satellite only (mostly),,,56.8,derived from pm2.5,84.3,from monitors,10.8,from monitors,1.35
+Xiamen,China,24.48,118.089,1999,16.8,satellite only (mostly),,,57.9,derived from pm2.5,89.4,from monitors,10.3,from monitors,1.16
+Xiamen,China,24.48,118.089,2000,34.3,satellite only (mostly),,,53.0,derived from pm2.5,90.7,from monitors,9.3,from monitors,2.87
+Xiamen,China,24.48,118.089,2001,37.8,satellite only (mostly),,,67.2,derived from pm2.5,93.4,from monitors,9.2,from monitors,3.21
+Xiamen,China,24.48,118.089,2002,41.1,satellite only (mostly),,,73.7,derived from pm2.5,89.9,from monitors,8.6,from monitors,3.54
+Xiamen,China,24.48,118.089,2003,47.1,satellite only (mostly),,,74.3,derived from pm2.5,99.2,from monitors,8.7,from monitors,4.13
+Xiamen,China,24.48,118.089,2004,48.3,satellite only (mostly),,,80.8,derived from pm2.5,102.2,from monitors,13.9,from monitors,4.24
+Xiamen,China,24.48,118.089,2005,47.1,satellite only (mostly),23.3,satellite only (mostly),85.2,derived from pm2.5,117.9,from monitors,16.8,from monitors,4.13
+Xiamen,China,24.48,118.089,2006,50.2,satellite only (mostly),24.2,satellite only (mostly),93.5,derived from pm2.5,101.5,from monitors,16.5,from monitors,4.43
+Xiamen,China,24.48,118.089,2007,51.5,satellite only (mostly),27.0,satellite only (mostly),91.9,derived from pm2.5,101.0,from monitors,17.5,from monitors,4.56
+Xiamen,China,24.48,118.089,2008,57.9,satellite only (mostly),28.3,satellite only (mostly),105.1,derived from pm2.5,99.4,from monitors,17.9,from monitors,5.18
+Xiamen,China,24.48,118.089,2009,48.7,satellite only (mostly),25.0,satellite only (mostly),92.5,derived from pm2.5,102.9,from monitors,14.8,from monitors,4.28
+Xiamen,China,24.48,118.089,2010,40.7,satellite only (mostly),26.3,satellite only (mostly),82.8,derived from pm2.5,95.3,from monitors,13.7,from monitors,3.5
+Xiamen,China,24.48,118.089,2011,50.8,satellite only (mostly),25.0,satellite only (mostly),92.7,derived from pm2.5,98.8,from monitors,14.1,from monitors,4.49
+Xiamen,China,24.48,118.089,2012,42.1,satellite only (mostly),24.3,satellite only (mostly),78.1,derived from pm2.5,101.8,from monitors,12.3,from monitors,3.64
+Xiamen,China,24.48,118.089,2013,40.1,satellite only (mostly),32.5,satellite only (mostly),66.9,derived from pm2.5,102.5,from monitors,16.1,from monitors,3.44
+Xiamen,China,24.48,118.089,2014,37.6,satellite-based,27.8,satellite-based,65.1,derived from pm2.5,87.6,from monitors,13.5,from monitors,3.19
+Xiamen,China,24.48,118.089,2015,31.4,satellite-based,22.7,satellite-based,54.4,derived from pm2.5,71.2,from monitors,8.5,from monitors,2.59
+Xiamen,China,24.48,118.089,2016,29.4,satellite-based,21.4,satellite-based,52.1,derived from pm2.5,75.5,from monitors,9.5,from monitors,2.39
+Xiamen,China,24.48,118.089,2017,29.1,satellite-based,25.0,satellite-based,52.4,derived from pm2.5,84.2,from monitors,9.6,from monitors,2.36
+Xiamen,China,24.48,118.089,2018,26.2,satellite-based,23.8,satellite-based,48.5,derived from pm2.5,89.3,from monitors,8.4,from monitors,2.08
+Xiamen,China,24.48,118.089,2019,26.0,satellite-based,20.8,satellite-based,43.7,derived from pm2.5,104.7,from monitors,6.0,from monitors,2.06
+Xiamen,China,24.48,118.089,2020,19.9,satellite-based,16.5,satellite-based,35.6,derived from pm2.5,95.4,from monitors,5.5,from monitors,1.46
+Xiamen,China,24.48,118.089,2021,20.9,satellite-based,15.6,satellite-based,37.6,derived from pm2.5,99.0,from monitors,5.4,from monitors,1.56
+Xiamen,China,24.48,118.089,2022,17.9,satellite-based,17.9,satellite-based,33.0,derived from pm2.5,98.0,from monitors,4.3,from monitors,1.26
+Xiamen,China,24.48,118.089,2023,21.1,satellite-based,17.2,satellite-based,38.1,derived from pm2.5,91.0,from monitors,3.4,from monitors,1.58
+Xiamen,China,24.48,118.089,2024,19.6,satellite-based,14.9,satellite-based,33.4,derived from pm2.5,80.6,from monitors,2.9,from monitors,1.43
+Xiamen,China,24.48,118.089,2025,19.0,satellite-based,16.1,satellite-based,34.8,derived from pm2.5,103.3,from monitors,2.9,from monitors,1.37

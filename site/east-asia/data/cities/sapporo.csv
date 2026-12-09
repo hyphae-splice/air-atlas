@@ -1,29 +1,29 @@
-city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,so2_ugm3,so2_method,life_expectancy_lost_years
-Sapporo,Japan,43.062,141.354,1998,10.1,satellite only (mostly),,,26.4,derived from pm2.5,9.9,from monitors,0.5
-Sapporo,Japan,43.062,141.354,1999,7.3,satellite only (mostly),,,20.6,derived from pm2.5,10.6,from monitors,0.23
-Sapporo,Japan,43.062,141.354,2000,9.4,satellite only (mostly),,,20.8,derived from pm2.5,9.5,from monitors,0.43
-Sapporo,Japan,43.062,141.354,2001,11.1,satellite only (mostly),,,27.4,derived from pm2.5,9.3,from monitors,0.6
-Sapporo,Japan,43.062,141.354,2002,10.1,satellite only (mostly),,,27.6,derived from pm2.5,8.6,from monitors,0.5
-Sapporo,Japan,43.062,141.354,2003,13.7,satellite only (mostly),,,30.3,derived from pm2.5,9.0,from monitors,0.85
-Sapporo,Japan,43.062,141.354,2004,9.5,satellite only (mostly),,,23.5,derived from pm2.5,8.8,from monitors,0.44
-Sapporo,Japan,43.062,141.354,2005,9.7,satellite only (mostly),45.0,satellite only (mostly),21.7,derived from pm2.5,8.5,from monitors,0.46
-Sapporo,Japan,43.062,141.354,2006,10.0,satellite only (mostly),39.1,satellite only (mostly),21.2,derived from pm2.5,7.9,from monitors,0.49
-Sapporo,Japan,43.062,141.354,2007,9.0,satellite only (mostly),39.1,satellite only (mostly),19.9,derived from pm2.5,8.1,from monitors,0.39
-Sapporo,Japan,43.062,141.354,2008,13.7,satellite only (mostly),31.8,satellite only (mostly),28.4,derived from pm2.5,7.5,from monitors,0.85
-Sapporo,Japan,43.062,141.354,2009,12.9,satellite only (mostly),28.8,satellite only (mostly),27.3,derived from pm2.5,7.0,from monitors,0.77
-Sapporo,Japan,43.062,141.354,2010,10.8,satellite only (mostly),31.2,satellite only (mostly),21.8,derived from pm2.5,6.7,from monitors,0.57
-Sapporo,Japan,43.062,141.354,2011,12.8,satellite only (mostly),29.9,satellite only (mostly),24.5,derived from pm2.5,6.7,from monitors,0.76
-Sapporo,Japan,43.062,141.354,2012,11.1,satellite only (mostly),27.9,satellite only (mostly),20.2,derived from pm2.5,6.6,from monitors,0.6
-Sapporo,Japan,43.062,141.354,2013,9.7,satellite only (mostly),29.3,satellite only (mostly),16.9,derived from pm2.5,4.8,from monitors,0.46
-Sapporo,Japan,43.062,141.354,2014,11.0,satellite-based,28.5,satellite-based,19.4,derived from pm2.5,4.9,from monitors,0.59
-Sapporo,Japan,43.062,141.354,2015,10.1,satellite-based,24.1,satellite-based,17.8,derived from pm2.5,5.1,from monitors,0.5
-Sapporo,Japan,43.062,141.354,2016,8.6,satellite-based,24.6,satellite-based,15.1,derived from pm2.5,5.0,from monitors,0.35
-Sapporo,Japan,43.062,141.354,2017,8.1,satellite-based,22.9,satellite-based,14.4,derived from pm2.5,4.9,from monitors,0.3
-Sapporo,Japan,43.062,141.354,2018,8.0,satellite-based,21.7,satellite-based,14.5,derived from pm2.5,4.9,from monitors,0.29
-Sapporo,Japan,43.062,141.354,2019,7.6,satellite-based,21.8,satellite-based,13.3,derived from pm2.5,5.1,from monitors,0.25
-Sapporo,Japan,43.062,141.354,2020,6.9,satellite-based,20.0,satellite-based,11.8,derived from pm2.5,4.5,from monitors,0.19
-Sapporo,Japan,43.062,141.354,2021,6.4,satellite-based,17.8,satellite-based,12.1,derived from pm2.5,4.3,from monitors,0.14
-Sapporo,Japan,43.062,141.354,2022,6.9,satellite-based,21.1,satellite-based,12.2,derived from pm2.5,4.5,from monitors,0.19
-Sapporo,Japan,43.062,141.354,2023,6.7,satellite-based,17.4,satellite-based,12.7,derived from pm2.5,4.6,from monitors,0.17
-Sapporo,Japan,43.062,141.354,2024,6.6,satellite-based,20.6,satellite-based,11.6,derived from pm2.5,3.6,from monitors,0.16
-Sapporo,Japan,43.062,141.354,2025,7.0,satellite-based,19.7,satellite-based,12.8,derived from pm2.5,,,0.2
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years
+Sapporo,Japan,43.062,141.354,1998,10.1,satellite only (mostly),,,26.8,derived from pm2.5,,,10.7,from monitors,0.5
+Sapporo,Japan,43.062,141.354,1999,7.3,satellite only (mostly),,,21.7,derived from pm2.5,,,11.9,from monitors,0.23
+Sapporo,Japan,43.062,141.354,2000,9.4,satellite only (mostly),,,14.6,derived from pm2.5,,,10.0,from monitors,0.43
+Sapporo,Japan,43.062,141.354,2001,11.1,satellite only (mostly),,,23.6,derived from pm2.5,,,9.9,from monitors,0.6
+Sapporo,Japan,43.062,141.354,2002,10.1,satellite only (mostly),,,26.7,derived from pm2.5,,,9.4,from monitors,0.5
+Sapporo,Japan,43.062,141.354,2003,13.7,satellite only (mostly),,,27.2,derived from pm2.5,,,10.7,from monitors,0.85
+Sapporo,Japan,43.062,141.354,2004,9.5,satellite only (mostly),,,21.9,derived from pm2.5,,,10.1,from monitors,0.44
+Sapporo,Japan,43.062,141.354,2005,9.7,satellite only (mostly),41.8,satellite only (mostly),21.3,derived from pm2.5,,,9.2,from monitors,0.46
+Sapporo,Japan,43.062,141.354,2006,10.0,satellite only (mostly),39.2,satellite only (mostly),21.1,derived from pm2.5,,,8.7,from monitors,0.49
+Sapporo,Japan,43.062,141.354,2007,9.0,satellite only (mostly),38.7,satellite only (mostly),19.9,derived from pm2.5,,,8.7,from monitors,0.39
+Sapporo,Japan,43.062,141.354,2008,13.7,satellite only (mostly),31.8,satellite only (mostly),27.9,derived from pm2.5,,,6.9,from monitors,0.85
+Sapporo,Japan,43.062,141.354,2009,12.9,satellite only (mostly),30.6,satellite only (mostly),27.2,derived from pm2.5,,,5.4,from monitors,0.77
+Sapporo,Japan,43.062,141.354,2010,10.8,satellite only (mostly),32.1,satellite only (mostly),21.6,derived from pm2.5,,,4.6,from monitors,0.57
+Sapporo,Japan,43.062,141.354,2011,12.9,satellite only (mostly),31.1,satellite only (mostly),24.5,derived from pm2.5,,,4.6,from monitors,0.77
+Sapporo,Japan,43.062,141.354,2012,10.6,satellite only (mostly),29.1,satellite only (mostly),19.2,derived from pm2.5,,,4.1,from monitors,0.55
+Sapporo,Japan,43.062,141.354,2013,8.5,satellite only (mostly),29.3,satellite only (mostly),14.4,derived from pm2.5,,,3.9,from monitors,0.34
+Sapporo,Japan,43.062,141.354,2014,10.1,satellite-based,28.3,satellite-based,17.4,derived from pm2.5,,,3.9,from monitors,0.5
+Sapporo,Japan,43.062,141.354,2015,8.4,satellite-based,25.8,satellite-based,14.7,derived from pm2.5,,,3.5,from monitors,0.33
+Sapporo,Japan,43.062,141.354,2016,7.5,satellite-based,26.1,satellite-based,13.1,derived from pm2.5,,,3.8,from monitors,0.24
+Sapporo,Japan,43.062,141.354,2017,7.2,satellite-based,25.8,satellite-based,12.7,derived from pm2.5,,,3.8,from monitors,0.22
+Sapporo,Japan,43.062,141.354,2018,7.2,satellite-based,24.0,satellite-based,12.9,derived from pm2.5,,,3.5,from monitors,0.22
+Sapporo,Japan,43.062,141.354,2019,6.6,satellite-based,22.8,satellite-based,11.6,derived from pm2.5,,,3.6,from monitors,0.16
+Sapporo,Japan,43.062,141.354,2020,5.6,satellite-based,21.7,satellite-based,9.7,derived from pm2.5,,,3.4,from monitors,0.06
+Sapporo,Japan,43.062,141.354,2021,5.9,satellite-based,21.3,satellite-based,11.3,derived from pm2.5,,,3.2,from monitors,0.09
+Sapporo,Japan,43.062,141.354,2022,6.5,satellite-based,23.4,satellite-based,11.5,derived from pm2.5,,,3.1,from monitors,0.15
+Sapporo,Japan,43.062,141.354,2023,6.2,satellite-based,19.8,satellite-based,11.7,derived from pm2.5,,,2.9,from monitors,0.12
+Sapporo,Japan,43.062,141.354,2024,5.9,satellite-based,21.7,satellite-based,10.5,derived from pm2.5,,,2.9,from monitors,0.09
+Sapporo,Japan,43.062,141.354,2025,6.2,satellite-based,21.6,satellite-based,11.3,derived from pm2.5,,,,,0.12
