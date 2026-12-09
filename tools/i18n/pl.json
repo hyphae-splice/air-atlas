@@ -543,14 +543,6 @@
 "where_m": "w Wielkiej Brytanii",
 "refl": "reszta Europy"
 },
-"seca": {
-"t": "Niskosiarkowe paliwo żeglugowe na Morzu Północnym i Bałtyku",
-"where": "Morze Północne, Bałtyk, kanał La Manche",
-"what": "Statki na Morzu Północnym, Bałtyku i w kanale La Manche musiały przejść na paliwo o zawartości 0,1% siarki zamiast 1%.",
-"found": "Badanie dla NABU wykazało, że stężenia SO₂ w pobliżu szlaków żeglugowych spadły o 50% lub więcej.",
-"where_m": "wokół Morza Północnego i Bałtyku",
-"refl": "reszta Europy"
-},
 "ied": {
 "t": "Surowsze limity dla elektrowni i dużych zakładów",
 "where": "UE",
@@ -589,14 +581,6 @@
 "found": "PM2.5 i PM10 w sezonie grzewczym 2019/20 były o około 45% niższe niż w 2012/13, co jest znacznie większą poprawą niż w pozostałej części województwa.",
 "where_m": "w Krakowie",
 "refl": "25–150 km wokół Krakowa"
-},
-"imo2020": {
-"t": "Światowy limit siarki w paliwie żeglugowym",
-"where": "Wszystkie morza",
-"what": "Poza specjalnymi obszarami kontroli statki na całym świecie musiały obniżyć zawartość siarki w paliwie z 3,5% do 0,5%.",
-"found": "Według IMO limit zmniejszył emisje tlenków siarki z żeglugi o 70%.",
-"where_m": "w śródziemnomorskich miastach portowych",
-"refl": "reszta Europy"
 },
 "escoal": {
 "t": "Hiszpania zamyka połowę elektrowni węglowych",
@@ -638,14 +622,6 @@
 "found": "Nie każda regulacja jest wyraźnie widoczna: badanie Fraser Institute powiązało wycofanie węgla z niższym o 6–12% miejskim PM2.5, nieistotnym statystycznie w Toronto i Hamilton, i stwierdziło, że spadek emisji w USA miał większe znaczenie.",
 "where_m": "w południowym Ontario",
 "refl": "sąsiednie stany USA"
-},
-"naeca": {
-"t": "Niskosiarkowe paliwo żeglugowe u wybrzeży Ameryki Północnej",
-"where": "Wybrzeża USA i Kanady",
-"what": "W pasie 200 mil morskich od wybrzeży USA i Kanady statki musiały spalać paliwo o zawartości siarki najwyżej 1% od sierpnia 2012 roku i 0,1% od stycznia 2015 roku, zamiast 3,5%.",
-"found": "W kanadyjskich miastach portowych godzinowe SO₂ spadło o 28–83%, najbardziej w miastach nadmorskich po wejściu w życie limitu 0,1%.",
-"where_m": "w promieniu 25 km od 15 dużych portów",
-"refl": "reszta Ameryki Północnej"
 },
 "mats": {
 "t": "Wchodzą w życie przepisy o toksynach z elektrowni i zanieczyszczeniach między stanami",

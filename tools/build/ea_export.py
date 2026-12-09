@@ -34,6 +34,26 @@ assert len(geo) == len(COUNTRIES), len(geo)
 MASK = shapely.contains_xy(shapely.union_all(geo).buffer(0.08), LOg, LAg)   # ~8 km margin keeps coastal cells
 
 
+LEEDS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'data', 'cn', 'leeds_cnemc_yearly.json')))
+
+
+def public_stations(st, k):
+    """Station values published on the page. China's national network: only the stations and years in the University of
+    Leeds archive (Silver et al. 2020, doi:10.5518/878, CC BY 4.0: 197 stations, May 2014 - June 2020, so full years
+    2015-2019), at Leeds's coordinates and with Leeds's values (yearly means from the hourly files, >= 75 % of hours, gases
+    at 20 deg C as ours). The full network (quotsoft.net archive, 2014-2025) still corrects the maps, but its station
+    values are not republished until its terms are known. Other networks are published as they are."""
+    S = st['s']; used = sorted({i for y, L in st['v'].items() if int(y) >= Y[0] for i, _ in L if S[i][2] != 'cn-cnemc'})
+    new = {i: j for j, i in enumerate(used)}; S2 = [S[i] for i in used]
+    v = {y: [[new[i], x] for i, x in L if i in new] for y, L in st['v'].items() if int(y) >= Y[0]}
+    for c, r in sorted(LEEDS.items()):
+        vals = r['v'].get(k, {})
+        if not vals: continue
+        S2.append([round(r['lat'], 4), round(r['lon'], 4), 'cn-leeds', 'urban background']); n = len(S2) - 1
+        for y, x in vals.items(): v.setdefault(y, []).append([n, x])
+    return dict(st, s=S2, v={y: L for y, L in v.items() if L})
+
+
 def src(k, y):
     # before China's national network (2014), the PM2.5 and NO2 maps over most of the region are the satellite estimate alone
     if k == 'pm': return 'satu' if y < 2014 else ('sat25' if y > 2024 else 'sat')
@@ -78,8 +98,7 @@ for k in KS:
     with np.errstate(all='ignore'): mm = np.nanmean(vals, 0)
     means[k] = [round(float(x), 2) if np.isfinite(x) else None for x in mm]
     layers.append(dict(id=k, years=Y, q=Q[k], src=[src(k, y) for y in Y]))
-    st = json.load(open(f'{D}/st/{k}.json'))
-    st['v'] = {y: L for y, L in st['v'].items() if int(y) >= Y[0]}
+    st = public_stations(json.load(open(f'{D}/st/{k}.json')), k)
     json.dump(st, open(f'{OUT}/st/{k}.json', 'w'), separators=(',', ':'))
     print(k, 'city mean', Y[0], means[k][0], '2025', means[k][-1])
 val = {}

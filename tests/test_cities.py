@@ -8,7 +8,9 @@ R = []
 def check(name, ok): R.append((name, ok)); print(("PASS " if ok else "FAIL ") + name)
 sm = open(os.path.join(SITE, 'sitemap.xml')).read()
 for region, cfg in REGIONS.items():
-    base = os.path.join(SITE, region); meta = json.load(open(os.path.join(base, 'meta.json')))
+    base = os.path.join(SITE, region)
+    if not os.path.exists(os.path.join(base, 'meta.json')): continue   # a region not built on this branch (East Asia lives on draft/east-asia)
+    meta = json.load(open(os.path.join(base, 'meta.json')))
     cities = meta['cities']; Y = meta['years']
     pages = [os.path.join(base, 'cities', slug(c['n']), 'index.html') for c in cities]
     check(f'{region}: a page for every city', all(os.path.exists(p) for p in pages))

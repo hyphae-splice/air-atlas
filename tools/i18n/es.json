@@ -531,14 +531,6 @@
 "where_m": "en Gran Bretaña",
 "refl": "el resto de Europa"
 },
-"seca": {
-"t": "Combustible marino con poco azufre en el mar del Norte y el Báltico",
-"where": "Mar del Norte, Báltico, canal de la Mancha",
-"what": "Los barcos en el mar del Norte, el Báltico y el canal de la Mancha tuvieron que pasar a un combustible con un 0,1 % de azufre, frente al 1 %.",
-"found": "Un estudio para NABU halló que las concentraciones de SO₂ cerca de las rutas marítimas bajaron un 50 % o más.",
-"where_m": "alrededor del mar del Norte y el Báltico",
-"refl": "el resto de Europa"
-},
 "ied": {
 "t": "Límites más estrictos para centrales y grandes instalaciones",
 "where": "UE",
@@ -577,14 +569,6 @@
 "found": "Las PM2.5 y PM10 en la temporada de calefacción 2019/20 fueron alrededor de un 45 % menores que en 2012/13, una mejora mucho mayor que en el resto de la provincia.",
 "where_m": "en Cracovia",
 "refl": "25–150 km alrededor de Cracovia"
-},
-"imo2020": {
-"t": "Límite mundial de azufre en el combustible marino",
-"where": "Todos los mares",
-"what": "Fuera de las zonas de control especiales, los barcos de todo el mundo tuvieron que reducir el azufre de su combustible del 3,5 % al 0,5 %.",
-"found": "La OMI afirma que el límite redujo un 70 % las emisiones de óxidos de azufre del transporte marítimo.",
-"where_m": "en las ciudades portuarias del Mediterráneo",
-"refl": "el resto de Europa"
 },
 "escoal": {
 "t": "España cierra la mitad de sus centrales de carbón",
@@ -626,14 +610,6 @@
 "found": "No todas las medidas se notan claramente: un estudio del Fraser Institute asoció el abandono del carbón a un 6–12 % menos de PM2.5 urbanas, sin significación estadística en Toronto ni en Hamilton, y concluyó que la caída de las emisiones de EE. UU. pesó más.",
 "where_m": "en el sur de Ontario",
 "refl": "los estados vecinos de EE. UU."
-},
-"naeca": {
-"t": "Combustible marino con poco azufre frente a las costas de Norteamérica",
-"where": "Costas de EE. UU. y Canadá",
-"what": "Hasta 200 millas náuticas de las costas de EE. UU. y Canadá, los barcos tuvieron que quemar combustible con un máximo del 1 % de azufre desde agosto de 2012 y del 0,1 % desde enero de 2015, frente al 3,5 %.",
-"found": "En las ciudades portuarias canadienses, el SO₂ horario bajó entre un 28 % y un 83 %, con las mayores caídas en las ciudades costeras una vez en vigor el límite del 0,1 %.",
-"where_m": "a menos de 25 km de 15 grandes puertos",
-"refl": "el resto de Norteamérica"
 },
 "mats": {
 "t": "Entran en vigor las normas sobre tóxicos de centrales y contaminación entre estados",

@@ -296,47 +296,6 @@
   }
  },
  {
-  "id": "naeca",
-  "y": 2015,
-  "m": 1,
-  "t": "Low-sulphur ship fuel off North American coasts",
-  "where": "US and Canadian coasts",
-  "pol": [
-   "so2"
-  ],
-  "at": [
-   42.0,
-   -95.0,
-   1
-  ],
-  "what": "Within 200 nautical miles of the US and Canadian coasts, ships had to burn fuel with at most 1% sulphur from August 2012 and 0.1% from January 2015, down from 3.5%.",
-  "found": "At Canadian port cities, hourly SO₂ fell 28% to 83%, with the biggest drops in coastal cities once the 0.1% limit took effect.",
-  "src": [
-   "Anastasopolos et al., Environment and Climate Change Canada, 2021",
-   "https://science.gc.ca/site/science/en/node/875"
-  ],
-  "where_m": "within 25 km of 15 major ports",
-  "x": {
-   "n": 35,
-   "b": 6.4,
-   "a": 2.1,
-   "pct": -67,
-   "pol": "so2",
-   "b0": 2009,
-   "b1": 2011,
-   "a0": 2016,
-   "a1": 2018,
-   "where": "within 25 km of 15 major ports",
-   "ref": {
-    "n": 302,
-    "b": 7.6,
-    "a": 3.3,
-    "pct": -57
-   },
-   "refl": "the rest of North America"
-  }
- },
- {
   "id": "mats",
   "y": 2015,
   "m": 4,
