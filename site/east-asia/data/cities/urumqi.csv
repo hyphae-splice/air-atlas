@@ -4,18 +4,18 @@ city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm
 Ürümqi,China,43.825,87.617,2000,36.8,satellite only (mostly),,,86.3,derived from pm2.5,,,3.12
 Ürümqi,China,43.825,87.617,2001,35.8,satellite only (mostly),,,92.8,derived from pm2.5,,,3.02
 Ürümqi,China,43.825,87.617,2002,37.5,satellite only (mostly),,,107.2,derived from pm2.5,,,3.19
-Ürümqi,China,43.825,87.617,2003,36.8,satellite only (mostly),,,111.3,derived from pm2.5,90.3,from monitors,3.12
+Ürümqi,China,43.825,87.617,2003,36.8,satellite only (mostly),,,111.4,derived from pm2.5,90.3,from monitors,3.12
 Ürümqi,China,43.825,87.617,2004,38.4,satellite only (mostly),,,109.1,derived from pm2.5,94.9,from monitors,3.27
-Ürümqi,China,43.825,87.617,2005,37.0,satellite only (mostly),55.9,satellite only (mostly),104.2,derived from pm2.5,108.0,from monitors,3.14
+Ürümqi,China,43.825,87.617,2005,37.0,satellite only (mostly),55.9,satellite only (mostly),104.1,derived from pm2.5,108.0,from monitors,3.14
 Ürümqi,China,43.825,87.617,2006,41.1,satellite only (mostly),58.5,satellite only (mostly),128.6,derived from pm2.5,105.2,from monitors,3.54
-Ürümqi,China,43.825,87.617,2007,39.1,satellite only (mostly),59.5,satellite only (mostly),118.9,derived from pm2.5,81.9,from monitors,3.34
+Ürümqi,China,43.825,87.617,2007,39.1,satellite only (mostly),59.5,satellite only (mostly),118.8,derived from pm2.5,81.9,from monitors,3.34
 Ürümqi,China,43.825,87.617,2008,41.0,satellite only (mostly),57.7,satellite only (mostly),123.2,derived from pm2.5,97.7,from monitors,3.53
-Ürümqi,China,43.825,87.617,2009,42.2,satellite only (mostly),61.6,satellite only (mostly),122.5,derived from pm2.5,86.6,from monitors,3.65
+Ürümqi,China,43.825,87.617,2009,42.2,satellite only (mostly),61.6,satellite only (mostly),122.4,derived from pm2.5,86.6,from monitors,3.65
 Ürümqi,China,43.825,87.617,2010,41.3,satellite only (mostly),59.0,satellite only (mostly),115.6,derived from pm2.5,82.8,from monitors,3.56
 Ürümqi,China,43.825,87.617,2011,47.2,satellite only (mostly),61.2,satellite only (mostly),118.3,derived from pm2.5,73.5,from monitors,4.14
-Ürümqi,China,43.825,87.617,2012,47.1,satellite only (mostly),60.4,satellite only (mostly),90.3,derived from pm2.5,,,4.13
-Ürümqi,China,43.825,87.617,2013,44.6,satellite only (mostly),61.3,satellite only (mostly),81.4,derived from pm2.5,,,3.88
-Ürümqi,China,43.825,87.617,2014,49.1,satellite-based,63.5,satellite-based,93.0,derived from pm2.5,,,4.32
+Ürümqi,China,43.825,87.617,2012,47.1,satellite only (mostly),60.4,satellite only (mostly),123.6,derived from pm2.5,54.0,from monitors,4.13
+Ürümqi,China,43.825,87.617,2013,70.1,satellite only (mostly),59.4,satellite only (mostly),139.7,derived from pm2.5,27.0,from monitors,6.38
+Ürümqi,China,43.825,87.617,2014,60.8,satellite-based,58.9,satellite-based,133.8,derived from pm2.5,16.9,from monitors,5.47
 Ürümqi,China,43.825,87.617,2015,65.4,satellite-based,50.5,satellite-based,132.3,derived from pm2.5,13.9,from monitors,5.92
 Ürümqi,China,43.825,87.617,2016,74.1,satellite-based,50.5,satellite-based,126.3,derived from pm2.5,13.6,from monitors,6.77
 Ürümqi,China,43.825,87.617,2017,79.2,satellite-based,50.1,satellite-based,141.5,derived from pm2.5,11.6,from monitors,7.27
