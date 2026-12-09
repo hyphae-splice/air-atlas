@@ -17,4 +17,4 @@ def job(i):
     os.rename(out+'.tmp',out); return i,'ok'
 if __name__=='__main__':
     with ThreadPoolExecutor(int(os.environ.get('JOBS',4))) as ex:
-        for r in ex.map(job,range(len(C))): print(*r,flush=True)
+        for r in ex.map(job,__import__("lur_windows").todo(len(C))): print(*r,flush=True)

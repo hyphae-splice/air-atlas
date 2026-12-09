@@ -18,4 +18,4 @@ def job(i):
     np.save(out, np.asarray(a['w'], np.uint8)); return i, round(float(a['w'].mean()), 1)
 if __name__ == '__main__':
     with ThreadPoolExecutor(4) as ex:
-        for r in ex.map(job, range(len(W))): print(*r, flush=True)
+        for r in ex.map(job, __import__("lur_windows").todo(len(W))): print(*r, flush=True)
