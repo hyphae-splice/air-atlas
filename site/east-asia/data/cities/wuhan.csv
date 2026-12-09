@@ -4,25 +4,25 @@ Wuhan,China,30.593,114.305,1999,29.5,satellite only (mostly),,,76.5,derived from
 Wuhan,China,30.593,114.305,2000,38.3,satellite only (mostly),,,77.9,derived from pm2.5,,,3.26
 Wuhan,China,30.593,114.305,2001,41.3,satellite only (mostly),,,93.2,derived from pm2.5,,,3.56
 Wuhan,China,30.593,114.305,2002,45.4,satellite only (mostly),,,112.9,derived from pm2.5,,,3.96
-Wuhan,China,30.593,114.305,2003,50.4,satellite only (mostly),,,100.0,derived from pm2.5,,,4.45
-Wuhan,China,30.593,114.305,2004,50.7,satellite only (mostly),,,112.9,derived from pm2.5,,,4.48
-Wuhan,China,30.593,114.305,2005,52.2,satellite only (mostly),58.5,satellite only (mostly),105.8,derived from pm2.5,,,4.63
-Wuhan,China,30.593,114.305,2006,51.4,satellite only (mostly),57.8,satellite only (mostly),100.2,derived from pm2.5,,,4.55
-Wuhan,China,30.593,114.305,2007,55.6,satellite only (mostly),59.5,satellite only (mostly),113.5,derived from pm2.5,,,4.96
-Wuhan,China,30.593,114.305,2008,59.8,satellite only (mostly),56.2,satellite only (mostly),113.9,derived from pm2.5,,,5.37
-Wuhan,China,30.593,114.305,2009,55.3,satellite only (mostly),61.0,satellite only (mostly),107.9,derived from pm2.5,,,4.93
-Wuhan,China,30.593,114.305,2010,60.1,satellite only (mostly),55.7,satellite only (mostly),110.8,derived from pm2.5,,,5.4
-Wuhan,China,30.593,114.305,2011,63.6,satellite only (mostly),55.3,satellite only (mostly),112.2,derived from pm2.5,,,5.74
+Wuhan,China,30.593,114.305,2003,50.4,satellite only (mostly),,,121.5,derived from pm2.5,27.3,from monitors,4.45
+Wuhan,China,30.593,114.305,2004,50.7,satellite only (mostly),,,124.3,derived from pm2.5,29.0,from monitors,4.48
+Wuhan,China,30.593,114.305,2005,52.2,satellite only (mostly),54.2,satellite only (mostly),114.2,derived from pm2.5,32.6,from monitors,4.63
+Wuhan,China,30.593,114.305,2006,51.4,satellite only (mostly),53.3,satellite only (mostly),112.6,derived from pm2.5,33.2,from monitors,4.55
+Wuhan,China,30.593,114.305,2007,55.6,satellite only (mostly),56.5,satellite only (mostly),118.1,derived from pm2.5,33.9,from monitors,4.96
+Wuhan,China,30.593,114.305,2008,59.8,satellite only (mostly),54.0,satellite only (mostly),112.1,derived from pm2.5,30.2,from monitors,5.37
+Wuhan,China,30.593,114.305,2009,55.3,satellite only (mostly),57.1,satellite only (mostly),104.9,derived from pm2.5,26.4,from monitors,4.93
+Wuhan,China,30.593,114.305,2010,60.1,satellite only (mostly),54.7,satellite only (mostly),108.6,derived from pm2.5,25.1,from monitors,5.4
+Wuhan,China,30.593,114.305,2011,63.6,satellite only (mostly),54.2,satellite only (mostly),103.4,derived from pm2.5,24.4,from monitors,5.74
 Wuhan,China,30.593,114.305,2012,54.6,satellite only (mostly),53.9,satellite only (mostly),91.0,derived from pm2.5,,,4.86
 Wuhan,China,30.593,114.305,2013,66.3,satellite only (mostly),53.9,satellite only (mostly),105.3,derived from pm2.5,,,6.01
 Wuhan,China,30.593,114.305,2014,79.5,satellite-based,65.6,satellite-based,131.1,derived from pm2.5,,,7.3
-Wuhan,China,30.593,114.305,2015,70.6,satellite-based,49.1,satellite-based,114.0,derived from pm2.5,17.6,from monitors,6.43
-Wuhan,China,30.593,114.305,2016,58.2,satellite-based,43.5,satellite-based,93.9,derived from pm2.5,12.5,from monitors,5.21
-Wuhan,China,30.593,114.305,2017,55.6,satellite-based,48.0,satellite-based,89.9,derived from pm2.5,10.6,from monitors,4.96
-Wuhan,China,30.593,114.305,2018,48.6,satellite-based,44.6,satellite-based,82.3,derived from pm2.5,8.8,from monitors,4.27
-Wuhan,China,30.593,114.305,2019,47.9,satellite-based,46.4,satellite-based,76.2,derived from pm2.5,9.2,from monitors,4.2
+Wuhan,China,30.593,114.305,2015,70.6,satellite-based,49.1,satellite-based,114.0,derived from pm2.5,18.1,from monitors,6.43
+Wuhan,China,30.593,114.305,2016,58.2,satellite-based,43.5,satellite-based,93.9,derived from pm2.5,13.0,from monitors,5.21
+Wuhan,China,30.593,114.305,2017,55.6,satellite-based,48.0,satellite-based,89.9,derived from pm2.5,10.9,from monitors,4.96
+Wuhan,China,30.593,114.305,2018,48.6,satellite-based,44.6,satellite-based,82.3,derived from pm2.5,8.9,from monitors,4.27
+Wuhan,China,30.593,114.305,2019,47.9,satellite-based,46.4,satellite-based,76.2,derived from pm2.5,9.3,from monitors,4.2
 Wuhan,China,30.593,114.305,2020,39.8,satellite-based,37.1,satellite-based,61.0,derived from pm2.5,8.8,from monitors,3.41
-Wuhan,China,30.593,114.305,2021,39.6,satellite-based,39.4,satellite-based,66.6,derived from pm2.5,8.6,from monitors,3.39
+Wuhan,China,30.593,114.305,2021,39.6,satellite-based,39.4,satellite-based,66.6,derived from pm2.5,8.7,from monitors,3.39
 Wuhan,China,30.593,114.305,2022,40.5,satellite-based,33.5,satellite-based,65.6,derived from pm2.5,8.6,from monitors,3.48
 Wuhan,China,30.593,114.305,2023,42.9,satellite-based,34.9,satellite-based,71.5,derived from pm2.5,8.2,from monitors,3.71
 Wuhan,China,30.593,114.305,2024,42.0,satellite-based,30.6,satellite-based,63.5,derived from pm2.5,8.3,from monitors,3.63

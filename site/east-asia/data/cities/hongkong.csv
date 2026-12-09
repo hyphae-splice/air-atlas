@@ -4,26 +4,26 @@ Hong Kong,Hong Kong,22.32,114.17,1999,15.5,satellite only (mostly),,,39.9,derive
 Hong Kong,Hong Kong,22.32,114.17,2000,20.1,satellite only (mostly),,,40.6,derived from pm2.5,,,1.48
 Hong Kong,Hong Kong,22.32,114.17,2001,21.9,satellite only (mostly),,,49.2,derived from pm2.5,,,1.66
 Hong Kong,Hong Kong,22.32,114.17,2002,20.6,satellite only (mostly),,,50.9,derived from pm2.5,,,1.53
-Hong Kong,Hong Kong,22.32,114.17,2003,23.2,satellite only (mostly),,,45.8,derived from pm2.5,,,1.78
-Hong Kong,Hong Kong,22.32,114.17,2004,27.9,satellite only (mostly),,,61.8,derived from pm2.5,,,2.24
-Hong Kong,Hong Kong,22.32,114.17,2005,28.7,satellite only (mostly),36.2,satellite only (mostly),57.7,derived from pm2.5,,,2.32
-Hong Kong,Hong Kong,22.32,114.17,2006,29.7,satellite only (mostly),37.6,satellite only (mostly),57.6,derived from pm2.5,,,2.42
-Hong Kong,Hong Kong,22.32,114.17,2007,30.2,satellite only (mostly),37.3,satellite only (mostly),61.2,derived from pm2.5,,,2.47
-Hong Kong,Hong Kong,22.32,114.17,2008,29.8,satellite only (mostly),37.5,satellite only (mostly),56.3,derived from pm2.5,,,2.43
-Hong Kong,Hong Kong,22.32,114.17,2009,29.0,satellite only (mostly),37.8,satellite only (mostly),56.3,derived from pm2.5,,,2.35
-Hong Kong,Hong Kong,22.32,114.17,2010,22.3,satellite only (mostly),33.0,satellite only (mostly),40.9,derived from pm2.5,,,1.7
-Hong Kong,Hong Kong,22.32,114.17,2011,31.9,satellite only (mostly),34.4,satellite only (mostly),55.8,derived from pm2.5,,,2.64
+Hong Kong,Hong Kong,22.32,114.17,2003,23.2,satellite only (mostly),,,55.0,derived from pm2.5,12.4,from monitors,1.78
+Hong Kong,Hong Kong,22.32,114.17,2004,27.9,satellite only (mostly),,,66.3,derived from pm2.5,15.0,from monitors,2.24
+Hong Kong,Hong Kong,22.32,114.17,2005,28.7,satellite only (mostly),36.1,satellite only (mostly),61.3,derived from pm2.5,18.1,from monitors,2.32
+Hong Kong,Hong Kong,22.32,114.17,2006,29.7,satellite only (mostly),37.3,satellite only (mostly),55.1,derived from pm2.5,16.9,from monitors,2.42
+Hong Kong,Hong Kong,22.32,114.17,2007,30.2,satellite only (mostly),37.0,satellite only (mostly),56.1,derived from pm2.5,16.7,from monitors,2.47
+Hong Kong,Hong Kong,22.32,114.17,2008,29.8,satellite only (mostly),37.2,satellite only (mostly),52.4,derived from pm2.5,15.8,from monitors,2.43
+Hong Kong,Hong Kong,22.32,114.17,2009,29.0,satellite only (mostly),37.3,satellite only (mostly),52.4,derived from pm2.5,14.2,from monitors,2.35
+Hong Kong,Hong Kong,22.32,114.17,2010,22.3,satellite only (mostly),32.7,satellite only (mostly),42.0,derived from pm2.5,13.6,from monitors,1.7
+Hong Kong,Hong Kong,22.32,114.17,2011,31.9,satellite only (mostly),34.1,satellite only (mostly),53.2,derived from pm2.5,12.7,from monitors,2.64
 Hong Kong,Hong Kong,22.32,114.17,2012,28.6,satellite only (mostly),35.5,satellite only (mostly),47.4,derived from pm2.5,,,2.31
 Hong Kong,Hong Kong,22.32,114.17,2013,30.1,satellite only (mostly),33.2,satellite only (mostly),47.6,derived from pm2.5,,,2.46
 Hong Kong,Hong Kong,22.32,114.17,2014,25.5,satellite-based,27.8,satellite-based,41.8,derived from pm2.5,,,2.01
-Hong Kong,Hong Kong,22.32,114.17,2015,23.4,satellite-based,25.4,satellite-based,37.8,derived from pm2.5,9.9,from monitors,1.8
-Hong Kong,Hong Kong,22.32,114.17,2016,20.4,satellite-based,26.3,satellite-based,32.6,derived from pm2.5,9.0,from monitors,1.51
-Hong Kong,Hong Kong,22.32,114.17,2017,22.2,satellite-based,23.7,satellite-based,35.6,derived from pm2.5,8.8,from monitors,1.69
-Hong Kong,Hong Kong,22.32,114.17,2018,20.8,satellite-based,31.4,satellite-based,34.4,derived from pm2.5,8.0,from monitors,1.55
-Hong Kong,Hong Kong,22.32,114.17,2019,19.4,satellite-based,32.4,satellite-based,33.6,derived from pm2.5,6.7,from monitors,1.41
-Hong Kong,Hong Kong,22.32,114.17,2020,15.2,satellite-based,22.4,satellite-based,27.2,derived from pm2.5,6.6,from monitors,1.0
-Hong Kong,Hong Kong,22.32,114.17,2021,15.0,satellite-based,22.1,satellite-based,28.5,derived from pm2.5,6.9,from monitors,0.98
+Hong Kong,Hong Kong,22.32,114.17,2015,23.4,satellite-based,25.4,satellite-based,37.8,derived from pm2.5,9.7,from monitors,1.8
+Hong Kong,Hong Kong,22.32,114.17,2016,20.4,satellite-based,26.3,satellite-based,32.6,derived from pm2.5,8.9,from monitors,1.51
+Hong Kong,Hong Kong,22.32,114.17,2017,22.2,satellite-based,23.7,satellite-based,35.6,derived from pm2.5,8.7,from monitors,1.69
+Hong Kong,Hong Kong,22.32,114.17,2018,20.8,satellite-based,31.4,satellite-based,34.4,derived from pm2.5,7.9,from monitors,1.55
+Hong Kong,Hong Kong,22.32,114.17,2019,19.4,satellite-based,32.4,satellite-based,33.6,derived from pm2.5,6.6,from monitors,1.41
+Hong Kong,Hong Kong,22.32,114.17,2020,15.2,satellite-based,22.4,satellite-based,27.2,derived from pm2.5,6.5,from monitors,1.0
+Hong Kong,Hong Kong,22.32,114.17,2021,15.0,satellite-based,22.1,satellite-based,28.5,derived from pm2.5,6.8,from monitors,0.98
 Hong Kong,Hong Kong,22.32,114.17,2022,12.6,satellite-based,24.5,satellite-based,21.6,derived from pm2.5,6.0,from monitors,0.74
-Hong Kong,Hong Kong,22.32,114.17,2023,13.2,satellite-based,20.4,satellite-based,23.4,derived from pm2.5,6.0,from monitors,0.8
-Hong Kong,Hong Kong,22.32,114.17,2024,13.2,satellite-based,24.6,satellite-based,22.5,derived from pm2.5,6.2,from monitors,0.8
-Hong Kong,Hong Kong,22.32,114.17,2025,13.4,satellite-based,24.5,satellite-based,24.1,derived from pm2.5,6.5,from monitors,0.82
+Hong Kong,Hong Kong,22.32,114.17,2023,13.2,satellite-based,20.4,satellite-based,23.4,derived from pm2.5,5.9,from monitors,0.8
+Hong Kong,Hong Kong,22.32,114.17,2024,13.2,satellite-based,24.6,satellite-based,22.5,derived from pm2.5,6.1,from monitors,0.8
+Hong Kong,Hong Kong,22.32,114.17,2025,13.4,satellite-based,24.5,satellite-based,24.1,derived from pm2.5,6.4,from monitors,0.82

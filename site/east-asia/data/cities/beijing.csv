@@ -4,26 +4,26 @@ Beijing,China,39.904,116.407,1999,37.3,satellite only (mostly),,,103.8,derived f
 Beijing,China,39.904,116.407,2000,50.0,satellite only (mostly),,,109.2,derived from pm2.5,,,4.41
 Beijing,China,39.904,116.407,2001,52.5,satellite only (mostly),,,127.1,derived from pm2.5,,,4.66
 Beijing,China,39.904,116.407,2002,52.7,satellite only (mostly),,,140.7,derived from pm2.5,,,4.67
-Beijing,China,39.904,116.407,2003,65.3,satellite only (mostly),,,138.8,derived from pm2.5,,,5.91
-Beijing,China,39.904,116.407,2004,59.0,satellite only (mostly),,,140.9,derived from pm2.5,,,5.29
-Beijing,China,39.904,116.407,2005,61.0,satellite only (mostly),79.4,satellite only (mostly),132.6,derived from pm2.5,,,5.49
-Beijing,China,39.904,116.407,2006,70.2,satellite only (mostly),77.8,satellite only (mostly),146.7,derived from pm2.5,,,6.39
-Beijing,China,39.904,116.407,2007,71.7,satellite only (mostly),75.5,satellite only (mostly),157.0,derived from pm2.5,,,6.54
-Beijing,China,39.904,116.407,2008,68.6,satellite only (mostly),69.2,satellite only (mostly),140.0,derived from pm2.5,,,6.23
-Beijing,China,39.904,116.407,2009,85.2,satellite only (mostly),71.6,satellite only (mostly),178.4,derived from pm2.5,,,7.86
-Beijing,China,39.904,116.407,2010,83.5,satellite only (mostly),70.2,satellite only (mostly),165.0,derived from pm2.5,,,7.69
-Beijing,China,39.904,116.407,2011,88.5,satellite only (mostly),69.6,satellite only (mostly),167.4,derived from pm2.5,,,8.18
+Beijing,China,39.904,116.407,2003,65.3,satellite only (mostly),,,140.1,derived from pm2.5,41.1,from monitors,5.91
+Beijing,China,39.904,116.407,2004,59.0,satellite only (mostly),,,134.3,derived from pm2.5,38.0,from monitors,5.29
+Beijing,China,39.904,116.407,2005,61.0,satellite only (mostly),72.2,satellite only (mostly),126.3,derived from pm2.5,36.6,from monitors,5.49
+Beijing,China,39.904,116.407,2006,70.2,satellite only (mostly),71.1,satellite only (mostly),141.7,derived from pm2.5,35.5,from monitors,6.39
+Beijing,China,39.904,116.407,2007,71.7,satellite only (mostly),69.6,satellite only (mostly),131.4,derived from pm2.5,35.2,from monitors,6.54
+Beijing,China,39.904,116.407,2008,68.6,satellite only (mostly),59.6,satellite only (mostly),115.8,derived from pm2.5,30.7,from monitors,6.23
+Beijing,China,39.904,116.407,2009,85.2,satellite only (mostly),62.4,satellite only (mostly),131.8,derived from pm2.5,28.8,from monitors,7.86
+Beijing,China,39.904,116.407,2010,83.5,satellite only (mostly),63.3,satellite only (mostly),130.3,derived from pm2.5,27.4,from monitors,7.69
+Beijing,China,39.904,116.407,2011,88.5,satellite only (mostly),62.3,satellite only (mostly),124.1,derived from pm2.5,25.1,from monitors,8.18
 Beijing,China,39.904,116.407,2012,77.2,satellite only (mostly),69.0,satellite only (mostly),137.9,derived from pm2.5,,,7.08
 Beijing,China,39.904,116.407,2013,88.5,satellite only (mostly),67.8,satellite only (mostly),150.8,derived from pm2.5,,,8.18
 Beijing,China,39.904,116.407,2014,86.6,satellite-based,76.9,satellite-based,153.1,derived from pm2.5,,,8.0
-Beijing,China,39.904,116.407,2015,84.6,satellite-based,53.4,satellite-based,147.0,derived from pm2.5,19.4,from monitors,7.8
-Beijing,China,39.904,116.407,2016,75.7,satellite-based,50.7,satellite-based,127.7,derived from pm2.5,14.9,from monitors,6.93
-Beijing,China,39.904,116.407,2017,59.7,satellite-based,49.7,satellite-based,101.2,derived from pm2.5,11.8,from monitors,5.36
-Beijing,China,39.904,116.407,2018,53.4,satellite-based,45.6,satellite-based,94.8,derived from pm2.5,9.7,from monitors,4.74
-Beijing,China,39.904,116.407,2019,45.8,satellite-based,42.5,satellite-based,76.0,derived from pm2.5,8.1,from monitors,4.0
-Beijing,China,39.904,116.407,2020,41.7,satellite-based,34.1,satellite-based,64.5,derived from pm2.5,6.8,from monitors,3.6
-Beijing,China,39.904,116.407,2021,39.8,satellite-based,32.8,satellite-based,75.6,derived from pm2.5,5.5,from monitors,3.41
-Beijing,China,39.904,116.407,2022,37.8,satellite-based,27.9,satellite-based,68.6,derived from pm2.5,4.9,from monitors,3.21
-Beijing,China,39.904,116.407,2023,43.1,satellite-based,33.0,satellite-based,87.3,derived from pm2.5,5.1,from monitors,3.73
+Beijing,China,39.904,116.407,2015,84.6,satellite-based,53.4,satellite-based,147.0,derived from pm2.5,20.8,from monitors,7.8
+Beijing,China,39.904,116.407,2016,75.7,satellite-based,50.7,satellite-based,127.7,derived from pm2.5,15.9,from monitors,6.93
+Beijing,China,39.904,116.407,2017,59.7,satellite-based,49.7,satellite-based,101.2,derived from pm2.5,12.5,from monitors,5.36
+Beijing,China,39.904,116.407,2018,53.4,satellite-based,45.6,satellite-based,94.8,derived from pm2.5,10.1,from monitors,4.74
+Beijing,China,39.904,116.407,2019,45.8,satellite-based,42.5,satellite-based,76.0,derived from pm2.5,8.5,from monitors,4.0
+Beijing,China,39.904,116.407,2020,41.7,satellite-based,34.1,satellite-based,64.5,derived from pm2.5,7.0,from monitors,3.6
+Beijing,China,39.904,116.407,2021,39.8,satellite-based,32.8,satellite-based,75.6,derived from pm2.5,5.6,from monitors,3.41
+Beijing,China,39.904,116.407,2022,37.8,satellite-based,27.9,satellite-based,68.6,derived from pm2.5,5.0,from monitors,3.21
+Beijing,China,39.904,116.407,2023,43.1,satellite-based,33.0,satellite-based,87.3,derived from pm2.5,5.2,from monitors,3.73
 Beijing,China,39.904,116.407,2024,37.9,satellite-based,33.5,satellite-based,70.7,derived from pm2.5,4.5,from monitors,3.22
-Beijing,China,39.904,116.407,2025,34.4,satellite-based,31.5,satellite-based,63.7,derived from pm2.5,5.4,from monitors,2.88
+Beijing,China,39.904,116.407,2025,34.4,satellite-based,31.5,satellite-based,63.7,derived from pm2.5,5.5,from monitors,2.88

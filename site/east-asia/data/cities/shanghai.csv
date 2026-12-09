@@ -4,26 +4,26 @@ Shanghai,China,31.23,121.474,1999,25.5,satellite only (mostly),,,64.8,derived fr
 Shanghai,China,31.23,121.474,2000,28.4,satellite only (mostly),,,56.7,derived from pm2.5,,,2.29
 Shanghai,China,31.23,121.474,2001,31.2,satellite only (mostly),,,69.0,derived from pm2.5,,,2.57
 Shanghai,China,31.23,121.474,2002,37.5,satellite only (mostly),,,91.2,derived from pm2.5,,,3.19
-Shanghai,China,31.23,121.474,2003,39.0,satellite only (mostly),,,75.8,derived from pm2.5,,,3.33
-Shanghai,China,31.23,121.474,2004,36.2,satellite only (mostly),,,79.0,derived from pm2.5,,,3.06
-Shanghai,China,31.23,121.474,2005,36.5,satellite only (mostly),72.7,satellite only (mostly),72.4,derived from pm2.5,,,3.09
-Shanghai,China,31.23,121.474,2006,40.3,satellite only (mostly),77.4,satellite only (mostly),76.8,derived from pm2.5,,,3.46
-Shanghai,China,31.23,121.474,2007,43.9,satellite only (mostly),77.6,satellite only (mostly),87.7,derived from pm2.5,,,3.81
-Shanghai,China,31.23,121.474,2008,46.3,satellite only (mostly),70.4,satellite only (mostly),86.2,derived from pm2.5,,,4.05
-Shanghai,China,31.23,121.474,2009,44.1,satellite only (mostly),66.8,satellite only (mostly),84.2,derived from pm2.5,,,3.83
-Shanghai,China,31.23,121.474,2010,38.2,satellite only (mostly),63.8,satellite only (mostly),68.9,derived from pm2.5,,,3.25
-Shanghai,China,31.23,121.474,2011,39.7,satellite only (mostly),62.3,satellite only (mostly),68.5,derived from pm2.5,,,3.4
+Shanghai,China,31.23,121.474,2003,39.0,satellite only (mostly),,,90.4,derived from pm2.5,18.5,from monitors,3.33
+Shanghai,China,31.23,121.474,2004,36.2,satellite only (mostly),,,90.6,derived from pm2.5,19.8,from monitors,3.06
+Shanghai,China,31.23,121.474,2005,36.5,satellite only (mostly),67.0,satellite only (mostly),81.9,derived from pm2.5,21.3,from monitors,3.09
+Shanghai,China,31.23,121.474,2006,40.3,satellite only (mostly),67.4,satellite only (mostly),82.7,derived from pm2.5,20.8,from monitors,3.46
+Shanghai,China,31.23,121.474,2007,43.9,satellite only (mostly),67.3,satellite only (mostly),85.2,derived from pm2.5,21.7,from monitors,3.81
+Shanghai,China,31.23,121.474,2008,46.3,satellite only (mostly),63.7,satellite only (mostly),82.9,derived from pm2.5,19.9,from monitors,4.05
+Shanghai,China,31.23,121.474,2009,44.1,satellite only (mostly),60.3,satellite only (mostly),79.9,derived from pm2.5,16.7,from monitors,3.83
+Shanghai,China,31.23,121.474,2010,38.2,satellite only (mostly),57.5,satellite only (mostly),74.8,derived from pm2.5,15.1,from monitors,3.25
+Shanghai,China,31.23,121.474,2011,39.7,satellite only (mostly),56.9,satellite only (mostly),72.7,derived from pm2.5,15.4,from monitors,3.4
 Shanghai,China,31.23,121.474,2012,28.7,satellite only (mostly),61.1,satellite only (mostly),46.8,derived from pm2.5,,,2.32
 Shanghai,China,31.23,121.474,2013,51.9,satellite only (mostly),59.0,satellite only (mostly),80.7,derived from pm2.5,,,4.6
 Shanghai,China,31.23,121.474,2014,49.6,satellite-based,60.6,satellite-based,80.1,derived from pm2.5,,,4.37
-Shanghai,China,31.23,121.474,2015,51.7,satellite-based,49.7,satellite-based,80.0,derived from pm2.5,17.9,from monitors,4.58
-Shanghai,China,31.23,121.474,2016,43.9,satellite-based,46.3,satellite-based,69.6,derived from pm2.5,14.9,from monitors,3.81
-Shanghai,China,31.23,121.474,2017,38.7,satellite-based,45.3,satellite-based,61.9,derived from pm2.5,12.1,from monitors,3.3
-Shanghai,China,31.23,121.474,2018,36.6,satellite-based,43.6,satellite-based,59.1,derived from pm2.5,9.8,from monitors,3.1
-Shanghai,China,31.23,121.474,2019,34.6,satellite-based,46.6,satellite-based,53.7,derived from pm2.5,7.5,from monitors,2.9
-Shanghai,China,31.23,121.474,2020,29.9,satellite-based,39.6,satellite-based,46.1,derived from pm2.5,6.7,from monitors,2.44
-Shanghai,China,31.23,121.474,2021,27.6,satellite-based,39.9,satellite-based,48.2,derived from pm2.5,6.4,from monitors,2.21
-Shanghai,China,31.23,121.474,2022,27.4,satellite-based,28.7,satellite-based,43.6,derived from pm2.5,6.4,from monitors,2.2
-Shanghai,China,31.23,121.474,2023,31.8,satellite-based,36.9,satellite-based,54.6,derived from pm2.5,7.1,from monitors,2.63
-Shanghai,China,31.23,121.474,2024,30.9,satellite-based,37.1,satellite-based,49.8,derived from pm2.5,7.1,from monitors,2.54
+Shanghai,China,31.23,121.474,2015,51.7,satellite-based,49.7,satellite-based,80.0,derived from pm2.5,17.1,from monitors,4.58
+Shanghai,China,31.23,121.474,2016,43.9,satellite-based,46.3,satellite-based,69.6,derived from pm2.5,14.3,from monitors,3.81
+Shanghai,China,31.23,121.474,2017,38.7,satellite-based,45.3,satellite-based,61.9,derived from pm2.5,11.7,from monitors,3.3
+Shanghai,China,31.23,121.474,2018,36.6,satellite-based,43.6,satellite-based,59.1,derived from pm2.5,9.6,from monitors,3.1
+Shanghai,China,31.23,121.474,2019,34.6,satellite-based,46.6,satellite-based,53.7,derived from pm2.5,7.4,from monitors,2.9
+Shanghai,China,31.23,121.474,2020,29.9,satellite-based,39.6,satellite-based,46.1,derived from pm2.5,6.6,from monitors,2.44
+Shanghai,China,31.23,121.474,2021,27.6,satellite-based,39.9,satellite-based,48.2,derived from pm2.5,6.3,from monitors,2.21
+Shanghai,China,31.23,121.474,2022,27.4,satellite-based,28.7,satellite-based,43.6,derived from pm2.5,6.3,from monitors,2.2
+Shanghai,China,31.23,121.474,2023,31.8,satellite-based,36.9,satellite-based,54.6,derived from pm2.5,7.0,from monitors,2.63
+Shanghai,China,31.23,121.474,2024,30.9,satellite-based,37.1,satellite-based,49.8,derived from pm2.5,7.0,from monitors,2.54
 Shanghai,China,31.23,121.474,2025,30.4,satellite-based,35.7,satellite-based,52.8,derived from pm2.5,6.7,from monitors,2.49
