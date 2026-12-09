@@ -25,6 +25,7 @@ year,city,pm10,so2,no2
 2003,Guiyang,104,89,19
 2003,Kunming,86,45,33
 2003,Lhasa,65,2,29
+2003,Xi'an,136,57,35
 2003,Lanzhou,174,86,50
 2003,Xining,139,31,31
 2003,Yinchuan,132,63,37
@@ -55,6 +56,7 @@ year,city,pm10,so2,no2
 2004,Guiyang,83,94,24
 2004,Kunming,85,69,40
 2004,Lhasa,52,3,20
+2004,Xi'an,142,49,33
 2004,Lanzhou,172,71,45
 2004,Xining,127,24,27
 2004,Yinchuan,122,54,40
@@ -85,6 +87,7 @@ year,city,pm10,so2,no2
 2005,Guiyang,76,63,13
 2005,Kunming,82,55,38
 2005,Lhasa,70,10,25
+2005,Xi'an,129,44,32
 2005,Lanzhou,158,68,37
 2005,Xining,114,29,26
 2005,Yinchuan,90,54,25
@@ -115,6 +118,7 @@ year,city,pm10,so2,no2
 2006,Guiyang,83,65,17
 2006,Kunming,91,62,44
 2006,Lhasa,62,9,26
+2006,Xi'an,133,56,42
 2006,Lanzhou,192,57,52
 2006,Xining,135,24,29
 2006,Yinchuan,97,48,27
@@ -145,6 +149,7 @@ year,city,pm10,so2,no2
 2007,Guiyang,85,55,23
 2007,Kunming,75,68,42
 2007,Lhasa,57,7,25
+2007,Xi'an,135,53,43
 2007,Lanzhou,129,60,42
 2007,Xining,115,28,35
 2007,Yinchuan,92,49,25
@@ -175,6 +180,7 @@ year,city,pm10,so2,no2
 2008,Guiyang,82,64,23
 2008,Kunming,67,51,39
 2008,Lhasa,51,5,24
+2008,Xi'an,113,50,44
 2008,Lanzhou,132,70,54
 2008,Xining,118,29,30
 2008,Yinchuan,84,49,21
@@ -205,6 +211,7 @@ year,city,pm10,so2,no2
 2009,Guiyang,74,58,26
 2009,Kunming,67,41,46
 2009,Lhasa,50,8,21
+2009,Xi'an,113,48,46
 2009,Lanzhou,150,59,43
 2009,Xining,141,42,32
 2009,Yinchuan,90,44,31
@@ -235,6 +242,7 @@ year,city,pm10,so2,no2
 2010,Guiyang,75,57,27
 2010,Kunming,72,40,46
 2010,Lhasa,48,7,21
+2010,Xi'an,126,43,45
 2010,Lanzhou,155,57,48
 2010,Xining,124,39,26
 2010,Yinchuan,93,39,26
@@ -265,6 +273,7 @@ year,city,pm10,so2,no2
 2011,Guiyang,79,49,30
 2011,Kunming,65,37,44
 2011,Lhasa,40,9,23
+2011,Xi'an,118,42,41
 2011,Lanzhou,138,48,42
 2011,Xining,105,43,26
 2011,Yinchuan,95,38,30

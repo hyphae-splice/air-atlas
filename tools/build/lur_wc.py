@@ -22,4 +22,4 @@ def job(i):
     np.savez_compressed(out,b=B,g=G,geo=np.array([x0,y0,dx,dy])); return i
 if __name__=='__main__':
     with ThreadPoolExecutor(4) as ex:
-        for r in ex.map(job,range(len(C))): print(r,flush=True)
+        for r in ex.map(job,__import__("lur_windows").todo(len(C))): print(r,flush=True)

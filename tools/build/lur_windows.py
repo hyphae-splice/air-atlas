@@ -18,3 +18,10 @@ def windows(region):
     more = os.path.join(REPO, 'data', f'lur_more_{region}.json')
     if os.path.exists(more): W += [dict(p, page=False, more=True) for p in json.load(open(more))]
     return W
+
+
+def todo(n):
+    """Window indices to process: all, or LUR_RANGE=a-b (inclusive) to work in batches when disk is short."""
+    r = os.environ.get('LUR_RANGE')
+    if not r: return range(n)
+    a, b = map(int, r.split('-')); return range(max(0, a), min(n, b + 1))

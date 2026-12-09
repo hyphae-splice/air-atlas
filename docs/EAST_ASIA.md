@@ -173,3 +173,31 @@ Government Data License) and OpenAQ are fine with credit.
   it was the main pollutant) and the US embassy and consulate PM2.5 monitors (Beijing 2008–, Shanghai and Guangzhou
   2011–, Chengdu 2012–, Shenyang 2013–; US government data). The embassy files' host is not reachable from the build
   workspace; a GitHub Action could fetch them.
+
+## Earlier Chinese data, part 2 (9 Dec 2026)
+
+- **US Embassy and consulate PM2.5** (`tools/build/fetch_embassy.py` → `data/cn/embassy_pm25.csv`). The old host
+  dosairnowdata.org no longer resolves; the same hourly files are public at
+  `s3-us-west-1.amazonaws.com/files.airnowtech.org/airnow/EmbassyHistorical/<City>/<year>/<City>_PM2.5_<year>_YTD.csv`
+  (the files behind EPA's embassy map; US government data). The State Department stopped publishing in March 2025.
+  56 city-years with ≥ 75 % of hours: Beijing 2009–2024, Shanghai 2012–2022 (+2024), Guangzhou 2012–2025, Chengdu
+  2013–2019, Shenyang 2013–2025. Against national-network stations within 15 km (2015+): median ratio 1.00 (5–95 %
+  0.91–1.16, 42 city-years). Added to the PM2.5 monitors for years up to 2014 (`ea_embassy_st.py`; 14 monitor-years).
+  Beijing: about 100 µg/m³ every year 2009–2014 (99–104), then 83 (2015), 59 (2017), 39 (2020).
+- **Environment statistics** (National Bureau of Statistics, 环境统计资料; `tools/build/fetch_cn_envstats.py` →
+  `data/cn/envstats_cities.csv`): the same 31-city table as the yearbook for 2004–2012 (several of its old tables lack the
+  NO₂ column; the fifth figure is the number of good days, so NO₂ above 300 is dropped), and the new-network cities for
+  2013 (73) and 2014 (113) with SO₂, NO₂, PM10, CO, O₃ and PM2.5. Used for 2012–2014 (`ea_yearbook_st.py`, which now
+  merges both sources; cities outside `ea_cities.py` are placed with GeoNames cities15000, most populous match). With the
+  yearbook (2003–2011, 31 cities now that Xi'an parses): 133 cities, 486 city-years for PM10 and SO₂, 455 for NO₂, 185
+  for PM2.5. The 2009 environment-statistics page is not found; the yearbook covers that year.
+- **Daily air pollution index (2000–2013):** no open copy found (the ministry's data centre is offline; remaining copies
+  are research datasets with restricted terms, or aqicn, whose terms do not allow reuse). Not used.
+- **Effect on the maps (city centre, PM2.5 µg/m³, before → after):** Beijing 2013 88.5 → 118, 2014 86.6 → 94.5;
+  Shijiazhuang 2013 105 → 147; Chengdu 2013 75 → 91; Guangzhou 2013 48 → 53.
+- **Correction range in sparse years, tested.** Holding out each Chinese city in turn (2013–14 PM2.5, 194 city-years),
+  the error of log PM2.5 is 0.211 with no correction, 0.098 with the cross-validated range (L 200 km, λ 0.5), 0.124 at
+  100 km and 0.138–0.157 at 50–75 km; SO₂ (2006/08/11) and NO₂ (2008/11/13) differ little between ranges (0.52–0.57 and
+  0.23–0.26). So the range stays. Known limit: a monitored city's own value is not reproduced exactly when its neighbours
+  differ — Beijing 2013 reads 118 against 89 (official city mean) and 102 (embassy), pulled up by Hebei. A second,
+  short-range pass on the remaining residuals would fix this at monitored places without changing the held-out error much.
