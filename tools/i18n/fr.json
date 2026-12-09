@@ -522,14 +522,6 @@
 "where_m": "en Grande-Bretagne",
 "refl": "le reste de l’Europe"
 },
-"seca": {
-"t": "Carburant marin à basse teneur en soufre en mer du Nord et Baltique",
-"where": "Mer du Nord, Baltique, Manche",
-"what": "Les navires en mer du Nord, en Baltique et dans la Manche ont dû passer à un carburant à 0,1 % de soufre, contre 1 %.",
-"found": "Une étude pour le NABU a montré que les concentrations de SO₂ près des voies maritimes ont baissé de 50 % ou plus.",
-"where_m": "autour de la mer du Nord et de la Baltique",
-"refl": "le reste de l’Europe"
-},
 "ied": {
 "t": "Limites plus strictes pour les centrales et les grandes installations",
 "where": "UE",
@@ -568,14 +560,6 @@
 "found": "Les PM2.5 et PM10 de la saison de chauffage 2019/20 étaient inférieures d’environ 45 % à celles de 2012/13, une amélioration bien plus forte que dans le reste de la voïvodie.",
 "where_m": "à Cracovie",
 "refl": "25–150 km autour de Cracovie"
-},
-"imo2020": {
-"t": "Plafond mondial du soufre dans le carburant marin",
-"where": "Toutes les mers",
-"what": "Hors des zones de contrôle spéciales, les navires du monde entier ont dû réduire la teneur en soufre de leur carburant de 3,5 % à 0,5 %.",
-"found": "Selon l’OMI, le plafond a réduit de 70 % les émissions d’oxydes de soufre du transport maritime.",
-"where_m": "dans les villes portuaires méditerranéennes",
-"refl": "le reste de l’Europe"
 },
 "escoal": {
 "t": "L’Espagne ferme la moitié de ses centrales à charbon",
@@ -617,14 +601,6 @@
 "found": "Toutes les mesures ne se voient pas nettement : une étude de l’Institut Fraser a associé la sortie du charbon à 6–12 % de PM2.5 en moins en ville, sans signification statistique à Toronto ni à Hamilton, et a conclu que la baisse des émissions américaines a davantage compté.",
 "where_m": "dans le sud de l’Ontario",
 "refl": "les États américains voisins"
-},
-"naeca": {
-"t": "Carburant marin à basse teneur en soufre au large de l’Amérique du Nord",
-"where": "Côtes des États-Unis et du Canada",
-"what": "Jusqu’à 200 milles marins des côtes américaines et canadiennes, les navires ont dû brûler un carburant à 1 % de soufre au plus à partir d’août 2012 et à 0,1 % à partir de janvier 2015, contre 3,5 %.",
-"found": "Dans les villes portuaires canadiennes, le SO₂ horaire a baissé de 28 % à 83 %, avec les plus fortes baisses dans les villes côtières une fois la limite de 0,1 % en vigueur.",
-"where_m": "dans un rayon de 25 km autour de 15 grands ports",
-"refl": "le reste de l’Amérique du Nord"
 },
 "mats": {
 "t": "Entrée en vigueur des règles sur les toxiques des centrales et la pollution entre États",

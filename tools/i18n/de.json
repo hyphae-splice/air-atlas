@@ -511,14 +511,6 @@
 "where_m": "in Großbritannien",
 "refl": "übriges Europa"
 },
-"seca": {
-"t": "Schwefelarmer Schiffskraftstoff in Nord- und Ostsee",
-"where": "Nordsee, Ostsee, Ärmelkanal",
-"what": "Schiffe in Nordsee, Ostsee und Ärmelkanal mussten auf Kraftstoff mit 0,1 % Schwefel umsteigen, statt 1 %.",
-"found": "Eine Studie für den NABU fand, dass die SO₂-Konzentrationen nahe den Schifffahrtswegen um 50 % oder mehr sanken.",
-"where_m": "rund um Nord- und Ostsee",
-"refl": "übriges Europa"
-},
 "ied": {
 "t": "Strengere Grenzwerte für Kraftwerke und Großanlagen",
 "where": "EU",
@@ -557,14 +549,6 @@
 "found": "PM2.5 und PM10 lagen in der Heizsaison 2019/20 etwa 45 % niedriger als 2012/13, eine viel stärkere Verbesserung als im übrigen Woiwodschaftsgebiet.",
 "where_m": "in Krakau",
 "refl": "25–150 km um Krakau"
-},
-"imo2020": {
-"t": "Weltweite Schwefelobergrenze für Schiffskraftstoff",
-"where": "Alle Meere",
-"what": "Außerhalb der besonderen Emissions-Überwachungsgebiete mussten Schiffe weltweit den Schwefelgehalt ihres Kraftstoffs von 3,5 % auf 0,5 % senken.",
-"found": "Laut IMO senkte die Obergrenze die Schwefeloxid-Emissionen der Schifffahrt um 70 %.",
-"where_m": "in Mittelmeer-Hafenstädten",
-"refl": "übriges Europa"
 },
 "escoal": {
 "t": "Spanien schließt die Hälfte seiner Kohlekraftwerke",
@@ -606,14 +590,6 @@
 "found": "Nicht jede Maßnahme zeigt sich deutlich: Eine Studie des Fraser Institute brachte den Ausstieg mit 6–12 % weniger PM2.5 in Städten in Verbindung, in Toronto und Hamilton nicht statistisch signifikant, und fand, dass sinkende US-Emissionen wichtiger waren.",
 "where_m": "im Süden Ontarios",
 "refl": "benachbarte US-Bundesstaaten"
-},
-"naeca": {
-"t": "Schwefelarmer Schiffskraftstoff vor Nordamerikas Küsten",
-"where": "Küsten der USA und Kanadas",
-"what": "Bis 200 Seemeilen vor den Küsten der USA und Kanadas mussten Schiffe ab August 2012 Kraftstoff mit höchstens 1 % Schwefel und ab Januar 2015 mit 0,1 % verbrennen, statt 3,5 %.",
-"found": "In kanadischen Hafenstädten sank das stündliche SO₂ um 28 % bis 83 %, am stärksten in Küstenstädten, sobald die 0,1-%-Grenze galt.",
-"where_m": "im Umkreis von 25 km um 15 große Häfen",
-"refl": "übriges Nordamerika"
 },
 "mats": {
 "t": "Regeln zu Kraftwerksgiften und grenzüberschreitender Luftverschmutzung treten in Kraft",

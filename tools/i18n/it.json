@@ -535,14 +535,6 @@
 "where_m": "in Gran Bretagna",
 "refl": "il resto d’Europa"
 },
-"seca": {
-"t": "Carburante navale a basso zolfo nel Mare del Nord e nel Baltico",
-"where": "Mare del Nord, Baltico, Manica",
-"what": "Le navi nel Mare del Nord, nel Baltico e nella Manica dovettero passare a carburante con lo 0,1% di zolfo, invece dell’1%.",
-"found": "Uno studio per il NABU ha rilevato che le concentrazioni di SO₂ vicino alle rotte navali sono calate del 50% o più.",
-"where_m": "intorno al Mare del Nord e al Baltico",
-"refl": "il resto d’Europa"
-},
 "ied": {
 "t": "Limiti più severi per centrali e grandi impianti",
 "where": "UE",
@@ -581,14 +573,6 @@
 "found": "PM2.5 e PM10 nella stagione di riscaldamento 2019/20 erano circa il 45% più bassi rispetto al 2012/13, un miglioramento molto maggiore che nel resto del voivodato.",
 "where_m": "a Cracovia",
 "refl": "25–150 km intorno a Cracovia"
-},
-"imo2020": {
-"t": "Tetto globale allo zolfo nel carburante navale",
-"where": "Tutti i mari",
-"what": "Fuori dalle aree di controllo speciali, le navi di tutto il mondo dovettero ridurre lo zolfo nel carburante dal 3,5% allo 0,5%.",
-"found": "L’IMO afferma che il tetto ha ridotto del 70% le emissioni di ossidi di zolfo del trasporto marittimo.",
-"where_m": "nelle città portuali del Mediterraneo",
-"refl": "il resto d’Europa"
 },
 "escoal": {
 "t": "La Spagna chiude metà delle sue centrali a carbone",
@@ -630,14 +614,6 @@
 "found": "Non tutte le misure si vedono chiaramente: uno studio del Fraser Institute ha collegato l’uscita dal carbone a un PM2.5 urbano più basso del 6–12%, non statisticamente significativo a Toronto né ad Hamilton, e ha concluso che il calo delle emissioni statunitensi ha contato di più.",
 "where_m": "nell’Ontario meridionale",
 "refl": "gli stati USA confinanti"
-},
-"naeca": {
-"t": "Carburante navale a basso zolfo al largo del Nord America",
-"where": "Coste di Stati Uniti e Canada",
-"what": "Entro 200 miglia nautiche dalle coste di Stati Uniti e Canada, le navi dovettero bruciare carburante con al massimo l’1% di zolfo dall’agosto 2012 e lo 0,1% dal gennaio 2015, invece del 3,5%.",
-"found": "Nelle città portuali canadesi l’SO₂ orario è calato dal 28% all’83%, con i cali maggiori nelle città costiere una volta entrato in vigore il limite dello 0,1%.",
-"where_m": "entro 25 km da 15 grandi porti",
-"refl": "il resto del Nord America"
 },
 "mats": {
 "t": "Entrano in vigore le norme su sostanze tossiche delle centrali e inquinamento tra stati",
