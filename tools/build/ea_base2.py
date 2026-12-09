@@ -1,8 +1,9 @@
 """East Asia starting maps for PM10 and SO2 (as North America: PM10 derived from PM2.5, SO2 from monitors only).
 
   stage 1 (default):  base_pm10 = 1.6 x the corrected PM2.5 map (dl/ea/fin.npz), 1998-2025
-                      base_so2  = that year's median of background monitors, on land (flat, so the map is the monitors'
-                                  interpolation; ea_export.py blanks it far from any monitor)
+                      base_so2  = a smooth regional level (Gaussian ~400 km weighted geometric mean of that year's background monitors;
+                                  the year's median where none are near), so the correction adds only local detail and is
+                                  not capped by a level set by Japan's many monitors; ea_export.py blanks it far from any monitor
   stage 2 (after ea_build.py has corrected PM10 with stage 1):  python3 ea_base2.py ratio
                       before 2015 China, and Japan in every year, have no PM10 monitors, so 1.6 would stand unchecked there.
                       R = the 2015-17 mean of corrected PM10 / PM2.5 (smoothed ~50 km, clipped 1.2-4); base_pm10(y < 2015)
@@ -29,7 +30,14 @@ else:
     np.savez_compressed(f'{D}/base_pm10.npz', pm10=np.stack([1.6 * F[f'pm_{y}'] for y in Y]).astype(np.float32), years=np.array(Y))
     st = json.load(open(f'{D}/st/so2.json')); S = st['s']; SY = sorted(int(y) for y in st['v'] if int(y) >= Y[0])
     out = []
-    for y in SY:
-        v = [x for i, x in st['v'][str(y)] if S[i][3].endswith('background') and x > 0]
-        out.append(np.where(land, np.median(v), np.nan).astype(np.float32)); print('so2', y, len(v), 'monitors, median', round(float(np.median(v)), 1))
+    for y in SY:   # a smooth regional level: Gaussian (sigma ~400 km) weighted geometric mean of the background monitors
+        L = [(S[i][0], S[i][1], x) for i, x in st['v'][str(y)] if S[i][3].endswith('background') and x > 0]
+        sm = np.zeros(land.shape); w = np.zeros(land.shape)
+        for la, lo, x in L:
+            r, c = int(round((la - 18.05) / 0.1)), int(round((lo - 73.05) / 0.1))
+            if 0 <= r < land.shape[0] and 0 <= c < land.shape[1]: sm[r, c] += np.log(x); w[r, c] += 1
+        sig = (400 / 11.1, 400 / 9.1); S_, W_ = gaussian_filter(sm, sig, mode='constant'), gaussian_filter(w, sig, mode='constant')
+        med = float(np.median([x for *_, x in L]))
+        with np.errstate(all='ignore'): lvl = np.where(W_ > 1e-4, np.exp(S_ / W_), med)
+        out.append(np.where(land, lvl, np.nan).astype(np.float32)); print('so2', y, len(L), 'monitors, median', round(med, 1))
     np.savez_compressed(f'{D}/base_so2.npz', so2=np.stack(out), years=np.array(SY))
