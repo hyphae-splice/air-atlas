@@ -35,7 +35,7 @@ P2 = [float(x) for x in __import__('os').environ.get('EA_PASS2', '15,0.3').split
 KS = __import__('os').environ.get('EA_KS', 'pm,no2').split(',')   # pm10, so2 after ea_base2.py
 old = dict(np.load(f'{D}/fin.npz')) if KS != ['pm', 'no2'] else {}; oldn = dict(np.load(f'{D}/near.npz')) if old else {}
 fin, near = {k_: v for k_, v in old.items() if k_.split('_')[0] not in KS}, {k_: v for k_, v in oldn.items() if k_.split('_')[0] not in KS}
-for k, f in [(k, {'pm': 'pm25_sat', 'no2': 'no2_sat', 'pm10': 'base_pm10', 'so2': 'base_so2'}[k]) for k in KS]:
+for k, f in [(k, {'pm': 'pm25_sat', 'no2': 'no2_sat', 'pm10': 'base_pm10', 'so2': 'base_so2', 'o3': 'base_o3'}[k]) for k in KS]:
     Z = np.load(f'{D}/{f}.npz'); YS = [int(y) for y in Z['years']]; A = Z[k]
     s = json.load(open(f'{W}/ea_cv_{k}.json'))['settings']; st = json.load(open(f'{D}/st/{k}.json'))
     last = max(int(y) for y in st['v'])            # monitor years after the last satellite year (2025): the latest satellite map as base

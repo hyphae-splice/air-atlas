@@ -208,8 +208,9 @@ def predict():
     lo, hi = dict((l['id'], l['q']) for l in json.load(open(meta))['layers'])['no2']
     q = lambda v: np.clip(np.round(1 + 254 * np.log(np.maximum(v, lo) / lo) / math.log(hi / lo)), 1, 255).astype(np.uint8)
     k, n = map(int, os.environ.get('LUR_SHARD', '0/1').split('/')); os.makedirs(f'{D}/y', exist_ok=True)
+    from lur_windows import todo; RANGE = set(todo(len(C)))   # LUR_RANGE=a-b: one batch
     for i, c in enumerate(C):
-        if i % n != k or os.path.exists(f'{D}/y/g{i}.json') or not os.path.exists(f'{D}/wc_{i}.npz'): continue
+        if i % n != k or i not in RANGE or os.path.exists(f'{D}/y/g{i}.json') or not os.path.exists(f'{D}/wc_{i}.npz'): continue
         F, lat, lon = city_features(i); hx = HALF / math.cos(math.radians(c['lat']))
         ri = np.where(abs(lat - c['lat']) < HALF)[0]; ci = np.where(abs(lon - c['lon']) < hx)[0]
         ri = ri[:len(ri) // 5 * 5]; ci = ci[:len(ci) // 5 * 5]

@@ -50,7 +50,9 @@ for y in years:
                 ix = {c: hdr.index(c) for c in COL if c in hdr}
                 ic = next(i for i, c in enumerate(hdr) if '코드' in c); inm = next(i for i, c in enumerate(hdr) if '측정소명' in c)
                 inet = next((i for i, c in enumerate(hdr) if c == '망'), None); iad = next((i for i, c in enumerate(hdr) if '주소' in c), None)
-                it = next((i for i, c in enumerate(hdr) if '측정일시' in c or '일시' in c), None)
+                it = next((i for i, c in enumerate(hdr) if any(t in c for t in ('측정일시', '일시', '시간', '일자', '측정일'))), None)
+                if it is None:   # some years have no header name for it: the column whose values look like YYYYMMDDHH
+                    it = None
                 continue
             if not r or r[ic] is None: continue
             code = str(r[ic]).strip()
@@ -61,6 +63,8 @@ for y in years:
                 except (TypeError, ValueError): continue
                 if v < 0: continue
                 k, f = COL[c]; a = S[(code, k)]; a[0] += v * f; a[1] += 1
+                if c == 'O3' and it is None:
+                    it = next((j for j, x in enumerate(r) if isinstance(x, (int, float, str)) and re.fullmatch(r'(19|20)\d{8}', str(x).split('.')[0] or '')), None)
                 if c == 'O3' and it is not None:   # hourly ozone for the peak-season metric; hour 01-24 = the hour ending then
                     t = str(r[it]).strip()[:10]
                     if len(t) == 10 and t.isdigit(): D3.setdefault((code, t[:8]), [None] * 24)[min(max(int(t[8:]), 1), 24) - 1] = v * O3F

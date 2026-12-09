@@ -9,7 +9,7 @@ import json, sys, numpy as np
 from scipy.ndimage import map_coordinates
 
 k = sys.argv[1]; D = '/home/claude/dl/ea'
-Z = np.load(f'{D}/' + {'pm': 'pm25_sat', 'no2': 'no2_sat', 'pm10': 'base_pm10', 'so2': 'base_so2'}[k] + '.npz'); YS = list(Z['years']); A = Z[k]
+Z = np.load(f'{D}/' + {'pm': 'pm25_sat', 'no2': 'no2_sat', 'pm10': 'base_pm10', 'so2': 'base_so2', 'o3': 'base_o3'}[k] + '.npz'); YS = list(Z['years']); A = Z[k]
 st = json.load(open(f'{D}/st/{k}.json'))
 LA0, LO0 = 18.05, 73.05
 def xyz(la, lo):
@@ -22,7 +22,7 @@ def at(a, la, lo):
 def country(src): return src.split('-')[0]
 
 data = []
-for y in range(2015, 2026 if k in ('pm10', 'so2') else 2025):
+for y in range(2015, 2026 if k in ('pm10', 'so2', 'o3') else 2025):
     if y not in YS: continue
     o = [(st['s'][i][0], st['s'][i][1], v, country(st['s'][i][2])) for i, v in st['v'].get(str(y), []) if st['s'][i][3].endswith('background') and v > 0]
     la = np.array([x[0] for x in o]); lo = np.array([x[1] for x in o]); v = np.array([x[2] for x in o]); cc = np.array([x[3] for x in o])

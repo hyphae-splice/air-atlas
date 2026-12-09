@@ -21,9 +21,9 @@ from ea_cities import CITIES
 D = '/home/claude/dl/ea'; W = '/home/claude/work'
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..', '..', 'site', 'east-asia')
 Y = list(range(1998, 2026))
-KS = ['pm', 'no2', 'pm10', 'so2']
+KS = ['pm', 'no2', 'pm10', 'so2'] + (['o3'] if os.path.exists('/home/claude/dl/ea/st/o3.json') else [])   # o3 once the archives carry it
 Q = {'pm': [0.5, 150], 'no2': [0.5, 150], 'pm10': [0.5, 200], 'o3': [20, 200], 'so2': [0.05, 100]}   # same as Europe
-NEAR_KM = {'so2': 250}
+NEAR_KM = {'so2': 250, 'o3': 250}
 LA0, LO0, DD, NY, NX = 18.05, 73.05, 0.1, 360, 730
 COUNTRIES = {'China', 'Hong Kong', 'Macao', 'Taiwan', 'Japan', 'South Korea', 'North Korea', 'Mongolia'}
 
