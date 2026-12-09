@@ -89,3 +89,27 @@ Workflow `monitor-archives.yml` saves yearly means per station to the `monitor-d
 - **Taiwan**: MOENV open data (Open Government Data License, version 1) needs a free API key, registered by the site
   owner on data.moenv.gov.tw and stored as the GitHub secret `MOENV_API_KEY`; the workflow step is added once it exists.
 - **South Korea**: AirKorea's validated yearly data, next.
+
+## EDGAR emissions as a guide to NO₂ before 2005: tested, not adopted (9 Dec 2026)
+
+East Asia has no NO₂ map before 2005 (the satellite record starts then; China's monitors start in 2013–15). EDGAR v8.1
+(JRC, NOx emissions 1970–2022 on the same 0.1° grid, CC BY 4.0; `tools/build/fetch_edgar.py`) was tested as a way to carry
+the 2005–07 map back: map(y) = map(2005–07) × (EDGAR(y) ÷ EDGAR(2005–07))^b, with EDGAR smoothed over 0–200 km
+(`tools/build/edgar_test.py`, results in `work/edgar_test.json`).
+
+- **Monitors 1990–2004** (20,287 background station-years: Japan 18,961, Taiwan 683, Korea 643), error in log(NO₂ ÷ 2005–07):
+  carrying the 2005–07 map back unchanged 0.164; EDGAR with b = 1 0.173–0.224; EDGAR with b fitted on the other countries
+  0.14–0.30 (the fitted b changes sign between countries); the country's own monitor median 0.111. Correlation of EDGAR's
+  change with the monitors' change: 0.08–0.12.
+- **National levels are off:** Japan 1990→2005–07, monitors −10 %, EDGAR −39 %; Taiwan monitors −10 %, EDGAR +45 %;
+  Korea 2001→2005–07 monitors −3 %, EDGAR −11 %. (NO₂ falls more slowly than NOx because a growing share of NOx is emitted
+  as NO₂, and EDGAR's national totals differ from national inventories.)
+- **China:** against the satellite maps 2014–21 EDGAR does no better than no change (correlation −0.47 to 0.09); against
+  China's monitors from 2015–16 it gets the national median about right to 2020 (−12 % both) but not to 2022 (monitors −22 %,
+  EDGAR −10 %), and has no skill station by station (correlation −0.09 to 0.11).
+
+So EDGAR adds no reliable information about how NO₂ changed, nationally or locally, and East Asia's NO₂ maps keep starting in
+2005. Europe does not need it either: its pre-2005 years come from the EMEP model, which already runs on emission inventories
+at the same 0.1° resolution, so EDGAR could not add detail inside a cell. If earlier East Asian NO₂ is wanted, the better
+route is the monitors themselves (Japan from 1990, Taiwan 1994, Korea 2001 — the "country monitor median" row is the
+benchmark), shown only where monitors exist.
