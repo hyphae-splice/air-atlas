@@ -38,10 +38,10 @@ def parse(t):
     for tr in re.findall(r'<tr[^>]*>(.*?)</tr>', t, re.S | re.I):
         cells = [html.unescape(re.sub(r'<[^>]+>', '', c)).replace('\xa0', ' ').strip() for c in re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>', tr, re.S | re.I)]
         cells = [c for c in cells if c]
-        if len(cells) >= 4 and re.match(r'^[A-Za-z][A-Za-z \-\.]+$', cells[0]):
+        if len(cells) >= 4 and re.match(r"^[A-Za-z][A-Za-z' \-\.]+$", cells[0]):
             try: v = [float(x) for x in cells[1:4]]
             except ValueError: continue
-            if all(0 < x < 1.5 for x in v): rows.append((cells[0].replace(' ', ''), *[round(x * 1000) for x in v]))
+            if all(0 < x < 1.5 for x in v): rows.append((cells[0].replace(' ', '').replace('\u2019', "'"), *[round(x * 1000) for x in v]))
     return rows
 
 
