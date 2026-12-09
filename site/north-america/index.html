@@ -795,14 +795,15 @@ function lblTile(z,x,y,st){const u=`https://basemaps.cartocdn.com/${st||'rastert
  while(LBL.tile.size>260)LBL.tile.delete(LBL.tile.keys().next().value);return null}
 let DRQ=0;
 /* countries outside the data area (RG.nofade, ISO codes) fade out gradually across their borders (~250 km), so the data
-   edge follows borders instead of a straight line of longitude. Parts west of RG.nofadeW[code] are kept (Kaliningrad). */
+   edge follows borders instead of a straight line of longitude. Parts west of RG.nofadeW[code] are kept (Kaliningrad), and circles RG.nofadeKeep [lon, lat, km] around cities with
+   street-level data (Moscow, St Petersburg, Nizhny Novgorod) stay visible, fading out beyond them. */
 let NOFADE=null;function nofade(p,w,h,fd){const L=RG.nofade;if(!L||!L.length||!TOPO)return;
  try{if(!NOFADE){const o=TOPO.objects[Object.keys(TOPO.objects)[0]],keep=RG.nofadeW||{};NOFADE=[];
    for(const g of o.geometries){const c=g.properties&&g.properties.ADM0_A3;if(!L.includes(c))continue;const f=topojson.feature(TOPO,g);
     if(keep[c]!=null&&f.geometry.type==='MultiPolygon')f.geometry.coordinates=f.geometry.coordinates.filter(pg=>{const r=pg[0];return r.reduce((t,q)=>t+q[0],0)/r.length>keep[c]});NOFADE.push(f)}}
   const a=document.createElement('canvas');a.width=w;a.height=h;const x=a.getContext('2d');if(!('filter' in x))return;
   const k1=p([30,55]),k2=p([31,55]);if(!k1||!k2)return;const pxkm=Math.hypot(k2[0]-k1[0],k2[1]-k1[1])*RS/64,b=Math.max(2,Math.min(160,250*pxkm/2.5));   /* the projection gives screen pixels; this canvas is RS of that */
-  const m=document.createElement('canvas');m.width=w;m.height=h;const mx=m.getContext('2d');mx.fillStyle='#fff';mx.fillRect(0,0,w,h);mx.fillStyle='#000';mx.setTransform(RS,0,0,RS,0,0);const gp=d3.geoPath(p,mx);mx.beginPath();for(const f of NOFADE)gp(f);mx.fill();
+  const m=document.createElement('canvas');m.width=w;m.height=h;const mx=m.getContext('2d');mx.fillStyle='#fff';mx.fillRect(0,0,w,h);mx.fillStyle='#000';mx.setTransform(RS,0,0,RS,0,0);const gp=d3.geoPath(p,mx);mx.beginPath();for(const f of NOFADE)gp(f);mx.fill();mx.fillStyle='#fff';for(const [lo,la,km] of RG.nofadeKeep||[]){mx.beginPath();gp(d3.geoCircle().center([lo,la]).radius(km/111.2)());mx.fill()}
   x.filter=`blur(${b}px)`;x.drawImage(m,0,0);x.filter='none';const d=x.getImageData(0,0,w,h).data;
   for(let i=0,n=w*h;i<n;i++){const v=d[i*4]/255;if(v<1)fd[i]*=v*v*(3-2*v)}}catch(e){}}
 function drawSoon(){if(!DRQ)DRQ=requestAnimationFrame(()=>{DRQ=0;draw()})}
