@@ -1,0 +1,29 @@
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,so2_ugm3,so2_method,life_expectancy_lost_years
+Haikou,China,20.044,110.199,1998,17.5,satellite only (mostly),,,43.6,derived from pm2.5,,,1.23
+Haikou,China,20.044,110.199,1999,15.0,satellite only (mostly),,,40.6,derived from pm2.5,,,0.98
+Haikou,China,20.044,110.199,2000,16.7,satellite only (mostly),,,35.4,derived from pm2.5,,,1.15
+Haikou,China,20.044,110.199,2001,19.3,satellite only (mostly),,,45.3,derived from pm2.5,,,1.4
+Haikou,China,20.044,110.199,2002,17.2,satellite only (mostly),,,44.4,derived from pm2.5,,,1.2
+Haikou,China,20.044,110.199,2003,19.4,satellite only (mostly),,,40.0,derived from pm2.5,,,1.41
+Haikou,China,20.044,110.199,2004,23.8,satellite only (mostly),,,55.2,derived from pm2.5,,,1.84
+Haikou,China,20.044,110.199,2005,22.4,satellite only (mostly),7.1,satellite only (mostly),47.1,derived from pm2.5,,,1.71
+Haikou,China,20.044,110.199,2006,22.4,satellite only (mostly),6.9,satellite only (mostly),45.4,derived from pm2.5,,,1.71
+Haikou,China,20.044,110.199,2007,26.0,satellite only (mostly),6.9,satellite only (mostly),55.1,derived from pm2.5,,,2.06
+Haikou,China,20.044,110.199,2008,23.9,satellite only (mostly),6.4,satellite only (mostly),47.2,derived from pm2.5,,,1.85
+Haikou,China,20.044,110.199,2009,21.0,satellite only (mostly),6.4,satellite only (mostly),42.6,derived from pm2.5,,,1.57
+Haikou,China,20.044,110.199,2010,19.8,satellite only (mostly),6.3,satellite only (mostly),38.0,derived from pm2.5,,,1.45
+Haikou,China,20.044,110.199,2011,24.9,satellite only (mostly),7.2,satellite only (mostly),45.6,derived from pm2.5,,,1.95
+Haikou,China,20.044,110.199,2012,20.6,satellite only (mostly),7.5,satellite only (mostly),35.7,derived from pm2.5,,,1.53
+Haikou,China,20.044,110.199,2013,23.5,satellite only (mostly),6.5,satellite only (mostly),38.8,derived from pm2.5,,,1.81
+Haikou,China,20.044,110.199,2014,23.6,satellite-based,5.9,satellite-based,40.4,derived from pm2.5,,,1.82
+Haikou,China,20.044,110.199,2015,23.7,satellite-based,7.4,satellite-based,40.0,derived from pm2.5,6.6,from monitors,1.83
+Haikou,China,20.044,110.199,2016,22.1,satellite-based,8.4,satellite-based,37.3,derived from pm2.5,6.9,from monitors,1.68
+Haikou,China,20.044,110.199,2017,22.0,satellite-based,6.4,satellite-based,36.7,derived from pm2.5,7.1,from monitors,1.67
+Haikou,China,20.044,110.199,2018,18.8,satellite-based,7.0,satellite-based,32.9,derived from pm2.5,6.2,from monitors,1.35
+Haikou,China,20.044,110.199,2019,18.2,satellite-based,7.6,satellite-based,32.2,derived from pm2.5,6.5,from monitors,1.29
+Haikou,China,20.044,110.199,2020,15.9,satellite-based,6.9,satellite-based,29.0,derived from pm2.5,5.8,from monitors,1.07
+Haikou,China,20.044,110.199,2021,15.9,satellite-based,6.2,satellite-based,28.9,derived from pm2.5,5.9,from monitors,1.07
+Haikou,China,20.044,110.199,2022,16.3,satellite-based,5.6,satellite-based,28.6,derived from pm2.5,5.8,from monitors,1.11
+Haikou,China,20.044,110.199,2023,17.4,satellite-based,6.8,satellite-based,32.0,derived from pm2.5,6.3,from monitors,1.22
+Haikou,China,20.044,110.199,2024,16.6,satellite-based,6.3,satellite-based,29.9,derived from pm2.5,7.1,from monitors,1.14
+Haikou,China,20.044,110.199,2025,17.0,satellite-based,6.0,satellite-based,32.5,derived from pm2.5,6.1,from monitors,1.18

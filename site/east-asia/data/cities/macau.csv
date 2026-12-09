@@ -1,0 +1,29 @@
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,so2_ugm3,so2_method,life_expectancy_lost_years
+Macau,Macau,22.199,113.544,1998,19.4,satellite only (mostly),,,45.8,derived from pm2.5,,,1.41
+Macau,Macau,22.199,113.544,1999,17.8,satellite only (mostly),,,45.6,derived from pm2.5,,,1.25
+Macau,Macau,22.199,113.544,2000,24.9,satellite only (mostly),,,50.0,derived from pm2.5,,,1.95
+Macau,Macau,22.199,113.544,2001,25.9,satellite only (mostly),,,57.5,derived from pm2.5,,,2.05
+Macau,Macau,22.199,113.544,2002,24.9,satellite only (mostly),,,60.9,derived from pm2.5,,,1.95
+Macau,Macau,22.199,113.544,2003,28.3,satellite only (mostly),,,55.3,derived from pm2.5,,,2.28
+Macau,Macau,22.199,113.544,2004,33.7,satellite only (mostly),,,74.0,derived from pm2.5,,,2.81
+Macau,Macau,22.199,113.544,2005,33.0,satellite only (mostly),27.8,satellite only (mostly),65.8,derived from pm2.5,,,2.74
+Macau,Macau,22.199,113.544,2006,35.8,satellite only (mostly),29.1,satellite only (mostly),68.7,derived from pm2.5,,,3.02
+Macau,Macau,22.199,113.544,2007,34.7,satellite only (mostly),29.1,satellite only (mostly),69.9,derived from pm2.5,,,2.91
+Macau,Macau,22.199,113.544,2008,34.3,satellite only (mostly),27.9,satellite only (mostly),64.4,derived from pm2.5,,,2.87
+Macau,Macau,22.199,113.544,2009,33.7,satellite only (mostly),29.1,satellite only (mostly),64.9,derived from pm2.5,,,2.81
+Macau,Macau,22.199,113.544,2010,26.2,satellite only (mostly),24.9,satellite only (mostly),47.6,derived from pm2.5,,,2.08
+Macau,Macau,22.199,113.544,2011,35.3,satellite only (mostly),25.8,satellite only (mostly),61.4,derived from pm2.5,,,2.97
+Macau,Macau,22.199,113.544,2012,34.2,satellite only (mostly),26.3,satellite only (mostly),56.1,derived from pm2.5,,,2.86
+Macau,Macau,22.199,113.544,2013,35.8,satellite only (mostly),25.5,satellite only (mostly),56.0,derived from pm2.5,,,3.02
+Macau,Macau,22.199,113.544,2014,31.0,satellite-based,20.9,satellite-based,50.3,derived from pm2.5,,,2.55
+Macau,Macau,22.199,113.544,2015,29.8,satellite-based,18.5,satellite-based,47.8,derived from pm2.5,10.7,from monitors,2.43
+Macau,Macau,22.199,113.544,2016,26.5,satellite-based,19.5,satellite-based,42.0,derived from pm2.5,9.6,from monitors,2.11
+Macau,Macau,22.199,113.544,2017,28.6,satellite-based,19.4,satellite-based,45.5,derived from pm2.5,9.2,from monitors,2.31
+Macau,Macau,22.199,113.544,2018,26.0,satellite-based,19.7,satellite-based,42.8,derived from pm2.5,8.3,from monitors,2.06
+Macau,Macau,22.199,113.544,2019,25.1,satellite-based,20.1,satellite-based,43.1,derived from pm2.5,6.8,from monitors,1.97
+Macau,Macau,22.199,113.544,2020,19.2,satellite-based,14.7,satellite-based,34.0,derived from pm2.5,6.6,from monitors,1.39
+Macau,Macau,22.199,113.544,2021,18.5,satellite-based,15.5,satellite-based,34.9,derived from pm2.5,7.0,from monitors,1.32
+Macau,Macau,22.199,113.544,2022,17.4,satellite-based,15.0,satellite-based,29.2,derived from pm2.5,6.3,from monitors,1.22
+Macau,Macau,22.199,113.544,2023,17.8,satellite-based,13.6,satellite-based,31.0,derived from pm2.5,6.2,from monitors,1.25
+Macau,Macau,22.199,113.544,2024,17.0,satellite-based,15.1,satellite-based,28.6,derived from pm2.5,6.3,from monitors,1.18
+Macau,Macau,22.199,113.544,2025,17.3,satellite-based,14.8,satellite-based,30.8,derived from pm2.5,6.4,from monitors,1.21

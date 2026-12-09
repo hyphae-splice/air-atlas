@@ -1,0 +1,29 @@
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,so2_ugm3,so2_method,life_expectancy_lost_years
+Suzhou,China,31.299,120.585,1998,27.5,satellite only (mostly),,,65.0,derived from pm2.5,,,2.21
+Suzhou,China,31.299,120.585,1999,29.7,satellite only (mostly),,,75.9,derived from pm2.5,,,2.42
+Suzhou,China,31.299,120.585,2000,34.0,satellite only (mostly),,,68.1,derived from pm2.5,,,2.84
+Suzhou,China,31.299,120.585,2001,37.7,satellite only (mostly),,,83.8,derived from pm2.5,,,3.2
+Suzhou,China,31.299,120.585,2002,43.1,satellite only (mostly),,,105.7,derived from pm2.5,,,3.73
+Suzhou,China,31.299,120.585,2003,45.3,satellite only (mostly),,,88.6,derived from pm2.5,,,3.95
+Suzhou,China,31.299,120.585,2004,43.9,satellite only (mostly),,,96.4,derived from pm2.5,,,3.81
+Suzhou,China,31.299,120.585,2005,46.5,satellite only (mostly),60.2,satellite only (mostly),92.9,derived from pm2.5,,,4.07
+Suzhou,China,31.299,120.585,2006,47.6,satellite only (mostly),64.9,satellite only (mostly),91.4,derived from pm2.5,,,4.17
+Suzhou,China,31.299,120.585,2007,53.6,satellite only (mostly),65.5,satellite only (mostly),107.8,derived from pm2.5,,,4.76
+Suzhou,China,31.299,120.585,2008,56.2,satellite only (mostly),62.3,satellite only (mostly),105.4,derived from pm2.5,,,5.02
+Suzhou,China,31.299,120.585,2009,52.2,satellite only (mostly),64.3,satellite only (mostly),100.4,derived from pm2.5,,,4.63
+Suzhou,China,31.299,120.585,2010,47.0,satellite only (mostly),61.5,satellite only (mostly),85.3,derived from pm2.5,,,4.12
+Suzhou,China,31.299,120.585,2011,51.6,satellite only (mostly),60.3,satellite only (mostly),89.7,derived from pm2.5,,,4.57
+Suzhou,China,31.299,120.585,2012,40.5,satellite only (mostly),56.5,satellite only (mostly),66.5,derived from pm2.5,,,3.48
+Suzhou,China,31.299,120.585,2013,60.5,satellite only (mostly),56.4,satellite only (mostly),94.7,derived from pm2.5,,,5.44
+Suzhou,China,31.299,120.585,2014,62.5,satellite-based,59.2,satellite-based,101.5,derived from pm2.5,,,5.63
+Suzhou,China,31.299,120.585,2015,58.5,satellite-based,47.0,satellite-based,91.4,derived from pm2.5,19.2,from monitors,5.24
+Suzhou,China,31.299,120.585,2016,49.0,satellite-based,46.4,satellite-based,78.1,derived from pm2.5,15.8,from monitors,4.31
+Suzhou,China,31.299,120.585,2017,45.5,satellite-based,44.0,satellite-based,73.5,derived from pm2.5,12.8,from monitors,3.97
+Suzhou,China,31.299,120.585,2018,43.2,satellite-based,43.7,satellite-based,70.1,derived from pm2.5,10.2,from monitors,3.74
+Suzhou,China,31.299,120.585,2019,40.7,satellite-based,44.4,satellite-based,64.5,derived from pm2.5,7.9,from monitors,3.5
+Suzhou,China,31.299,120.585,2020,32.9,satellite-based,36.5,satellite-based,51.7,derived from pm2.5,6.8,from monitors,2.73
+Suzhou,China,31.299,120.585,2021,31.7,satellite-based,36.4,satellite-based,55.9,derived from pm2.5,6.6,from monitors,2.62
+Suzhou,China,31.299,120.585,2022,31.2,satellite-based,28.6,satellite-based,50.6,derived from pm2.5,6.7,from monitors,2.57
+Suzhou,China,31.299,120.585,2023,33.2,satellite-based,32.1,satellite-based,57.5,derived from pm2.5,7.1,from monitors,2.76
+Suzhou,China,31.299,120.585,2024,32.0,satellite-based,29.5,satellite-based,51.7,derived from pm2.5,7.0,from monitors,2.65
+Suzhou,China,31.299,120.585,2025,31.7,satellite-based,29.7,satellite-based,55.6,derived from pm2.5,6.9,from monitors,2.62

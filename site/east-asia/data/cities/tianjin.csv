@@ -1,0 +1,29 @@
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,so2_ugm3,so2_method,life_expectancy_lost_years
+Tianjin,China,39.125,117.19,1998,39.5,satellite only (mostly),,,97.0,derived from pm2.5,,,3.38
+Tianjin,China,39.125,117.19,1999,36.1,satellite only (mostly),,,96.0,derived from pm2.5,,,3.05
+Tianjin,China,39.125,117.19,2000,49.0,satellite only (mostly),,,102.3,derived from pm2.5,,,4.31
+Tianjin,China,39.125,117.19,2001,51.6,satellite only (mostly),,,119.5,derived from pm2.5,,,4.57
+Tianjin,China,39.125,117.19,2002,57.1,satellite only (mostly),,,145.6,derived from pm2.5,,,5.11
+Tianjin,China,39.125,117.19,2003,66.5,satellite only (mostly),,,135.2,derived from pm2.5,,,6.03
+Tianjin,China,39.125,117.19,2004,64.0,satellite only (mostly),,,146.4,derived from pm2.5,,,5.78
+Tianjin,China,39.125,117.19,2005,68.1,satellite only (mostly),66.2,satellite only (mostly),141.5,derived from pm2.5,,,6.18
+Tianjin,China,39.125,117.19,2006,76.6,satellite only (mostly),66.6,satellite only (mostly),153.2,derived from pm2.5,,,7.02
+Tianjin,China,39.125,117.19,2007,76.0,satellite only (mostly),64.9,satellite only (mostly),159.2,derived from pm2.5,,,6.96
+Tianjin,China,39.125,117.19,2008,71.1,satellite only (mostly),63.8,satellite only (mostly),138.9,derived from pm2.5,,,6.48
+Tianjin,China,39.125,117.19,2009,75.4,satellite only (mostly),64.4,satellite only (mostly),151.0,derived from pm2.5,,,6.9
+Tianjin,China,39.125,117.19,2010,68.4,satellite only (mostly),63.4,satellite only (mostly),129.4,derived from pm2.5,,,6.21
+Tianjin,China,39.125,117.19,2011,75.2,satellite only (mostly),64.9,satellite only (mostly),136.0,derived from pm2.5,,,6.88
+Tianjin,China,39.125,117.19,2012,65.3,satellite only (mostly),65.0,satellite only (mostly),111.6,derived from pm2.5,,,5.91
+Tianjin,China,39.125,117.19,2013,76.6,satellite only (mostly),64.0,satellite only (mostly),124.8,derived from pm2.5,,,7.02
+Tianjin,China,39.125,117.19,2014,89.1,satellite-based,63.0,satellite-based,150.6,derived from pm2.5,,,8.24
+Tianjin,China,39.125,117.19,2015,81.9,satellite-based,46.0,satellite-based,136.3,derived from pm2.5,24.7,from monitors,7.54
+Tianjin,China,39.125,117.19,2016,80.0,satellite-based,52.0,satellite-based,127.3,derived from pm2.5,19.3,from monitors,7.35
+Tianjin,China,39.125,117.19,2017,70.0,satellite-based,51.2,satellite-based,116.5,derived from pm2.5,15.0,from monitors,6.37
+Tianjin,China,39.125,117.19,2018,62.1,satellite-based,47.6,satellite-based,105.1,derived from pm2.5,11.9,from monitors,5.6
+Tianjin,China,39.125,117.19,2019,60.4,satellite-based,46.2,satellite-based,95.3,derived from pm2.5,10.5,from monitors,5.43
+Tianjin,China,39.125,117.19,2020,56.4,satellite-based,41.6,satellite-based,83.9,derived from pm2.5,8.4,from monitors,5.04
+Tianjin,China,39.125,117.19,2021,48.3,satellite-based,39.7,satellite-based,91.5,derived from pm2.5,7.2,from monitors,4.24
+Tianjin,China,39.125,117.19,2022,47.0,satellite-based,31.9,satellite-based,83.3,derived from pm2.5,6.7,from monitors,4.12
+Tianjin,China,39.125,117.19,2023,51.6,satellite-based,37.7,satellite-based,103.8,derived from pm2.5,6.6,from monitors,4.57
+Tianjin,China,39.125,117.19,2024,49.0,satellite-based,37.3,satellite-based,91.2,derived from pm2.5,5.6,from monitors,4.31
+Tianjin,China,39.125,117.19,2025,44.7,satellite-based,35.7,satellite-based,84.1,derived from pm2.5,6.5,from monitors,3.89

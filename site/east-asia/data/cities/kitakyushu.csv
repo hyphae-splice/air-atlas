@@ -1,0 +1,29 @@
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,so2_ugm3,so2_method,life_expectancy_lost_years
+Kitakyushu,Japan,33.883,130.875,1998,14.8,satellite only (mostly),,,42.0,derived from pm2.5,11.1,from monitors,0.96
+Kitakyushu,Japan,33.883,130.875,1999,13.2,satellite only (mostly),,,40.4,derived from pm2.5,10.8,from monitors,0.8
+Kitakyushu,Japan,33.883,130.875,2000,17.2,satellite only (mostly),,,41.4,derived from pm2.5,10.5,from monitors,1.2
+Kitakyushu,Japan,33.883,130.875,2001,16.8,satellite only (mostly),,,50.6,derived from pm2.5,10.8,from monitors,1.16
+Kitakyushu,Japan,33.883,130.875,2002,16.5,satellite only (mostly),,,52.7,derived from pm2.5,9.7,from monitors,1.13
+Kitakyushu,Japan,33.883,130.875,2003,17.9,satellite only (mostly),,,39.2,derived from pm2.5,9.9,from monitors,1.26
+Kitakyushu,Japan,33.883,130.875,2004,16.0,satellite only (mostly),,,47.2,derived from pm2.5,9.5,from monitors,1.08
+Kitakyushu,Japan,33.883,130.875,2005,17.1,satellite only (mostly),36.3,satellite only (mostly),45.5,derived from pm2.5,9.4,from monitors,1.19
+Kitakyushu,Japan,33.883,130.875,2006,17.5,satellite only (mostly),37.0,satellite only (mostly),44.4,derived from pm2.5,8.9,from monitors,1.23
+Kitakyushu,Japan,33.883,130.875,2007,18.1,satellite only (mostly),32.8,satellite only (mostly),46.9,derived from pm2.5,8.4,from monitors,1.28
+Kitakyushu,Japan,33.883,130.875,2008,18.8,satellite only (mostly),33.1,satellite only (mostly),46.7,derived from pm2.5,7.4,from monitors,1.35
+Kitakyushu,Japan,33.883,130.875,2009,16.5,satellite only (mostly),30.5,satellite only (mostly),38.2,derived from pm2.5,6.7,from monitors,1.13
+Kitakyushu,Japan,33.883,130.875,2010,18.9,satellite only (mostly),30.1,satellite only (mostly),39.1,derived from pm2.5,6.5,from monitors,1.36
+Kitakyushu,Japan,33.883,130.875,2011,18.2,satellite only (mostly),29.7,satellite only (mostly),38.0,derived from pm2.5,6.7,from monitors,1.29
+Kitakyushu,Japan,33.883,130.875,2012,17.6,satellite only (mostly),28.5,satellite only (mostly),35.7,derived from pm2.5,6.9,from monitors,1.23
+Kitakyushu,Japan,33.883,130.875,2013,17.9,satellite only (mostly),27.0,satellite only (mostly),37.3,derived from pm2.5,6.2,from monitors,1.26
+Kitakyushu,Japan,33.883,130.875,2014,17.9,satellite-based,27.3,satellite-based,37.8,derived from pm2.5,5.7,from monitors,1.26
+Kitakyushu,Japan,33.883,130.875,2015,15.8,satellite-based,25.8,satellite-based,30.9,derived from pm2.5,5.2,from monitors,1.06
+Kitakyushu,Japan,33.883,130.875,2016,15.2,satellite-based,23.5,satellite-based,28.4,derived from pm2.5,4.9,from monitors,1.0
+Kitakyushu,Japan,33.883,130.875,2017,14.5,satellite-based,23.2,satellite-based,28.3,derived from pm2.5,4.9,from monitors,0.93
+Kitakyushu,Japan,33.883,130.875,2018,13.9,satellite-based,22.4,satellite-based,27.7,derived from pm2.5,4.6,from monitors,0.87
+Kitakyushu,Japan,33.883,130.875,2019,12.3,satellite-based,21.9,satellite-based,24.6,derived from pm2.5,4.6,from monitors,0.72
+Kitakyushu,Japan,33.883,130.875,2020,12.1,satellite-based,19.3,satellite-based,22.7,derived from pm2.5,3.8,from monitors,0.7
+Kitakyushu,Japan,33.883,130.875,2021,11.4,satellite-based,18.6,satellite-based,24.3,derived from pm2.5,3.9,from monitors,0.63
+Kitakyushu,Japan,33.883,130.875,2022,11.6,satellite-based,17.8,satellite-based,21.9,derived from pm2.5,3.7,from monitors,0.65
+Kitakyushu,Japan,33.883,130.875,2023,11.6,satellite-based,16.8,satellite-based,24.0,derived from pm2.5,3.5,from monitors,0.65
+Kitakyushu,Japan,33.883,130.875,2024,10.0,satellite-based,15.0,satellite-based,20.3,derived from pm2.5,3.4,from monitors,0.49
+Kitakyushu,Japan,33.883,130.875,2025,10.9,satellite-based,15.0,satellite-based,21.5,derived from pm2.5,7.6,from monitors,0.58

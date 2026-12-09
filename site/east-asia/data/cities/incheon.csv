@@ -1,0 +1,29 @@
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,so2_ugm3,so2_method,life_expectancy_lost_years
+Incheon,South Korea,37.456,126.705,1998,19.9,satellite only (mostly),,,55.1,derived from pm2.5,,,1.46
+Incheon,South Korea,37.456,126.705,1999,19.3,satellite only (mostly),,,57.9,derived from pm2.5,,,1.4
+Incheon,South Korea,37.456,126.705,2000,22.8,satellite only (mostly),,,53.7,derived from pm2.5,,,1.74
+Incheon,South Korea,37.456,126.705,2001,23.0,satellite only (mostly),,,64.9,derived from pm2.5,16.0,from monitors,1.76
+Incheon,South Korea,37.456,126.705,2002,19.1,satellite only (mostly),,,67.5,derived from pm2.5,13.4,from monitors,1.38
+Incheon,South Korea,37.456,126.705,2003,26.5,satellite only (mostly),,,63.8,derived from pm2.5,14.1,from monitors,2.11
+Incheon,South Korea,37.456,126.705,2004,22.0,satellite only (mostly),,,61.6,derived from pm2.5,13.8,from monitors,1.67
+Incheon,South Korea,37.456,126.705,2005,22.3,satellite only (mostly),60.3,satellite only (mostly),59.6,derived from pm2.5,14.3,from monitors,1.7
+Incheon,South Korea,37.456,126.705,2006,25.7,satellite only (mostly),63.6,satellite only (mostly),63.3,derived from pm2.5,14.5,from monitors,2.03
+Incheon,South Korea,37.456,126.705,2007,24.7,satellite only (mostly),65.6,satellite only (mostly),62.8,derived from pm2.5,16.5,from monitors,1.93
+Incheon,South Korea,37.456,126.705,2008,25.7,satellite only (mostly),65.7,satellite only (mostly),58.0,derived from pm2.5,14.7,from monitors,2.03
+Incheon,South Korea,37.456,126.705,2009,24.3,satellite only (mostly),62.4,satellite only (mostly),59.1,derived from pm2.5,14.2,from monitors,1.89
+Incheon,South Korea,37.456,126.705,2010,22.5,satellite only (mostly),61.4,satellite only (mostly),54.2,derived from pm2.5,13.0,from monitors,1.72
+Incheon,South Korea,37.456,126.705,2011,23.0,satellite only (mostly),61.7,satellite only (mostly),51.8,derived from pm2.5,13.1,from monitors,1.76
+Incheon,South Korea,37.456,126.705,2012,21.7,satellite only (mostly),57.1,satellite only (mostly),44.6,derived from pm2.5,13.6,from monitors,1.64
+Incheon,South Korea,37.456,126.705,2013,26.0,satellite only (mostly),59.5,satellite only (mostly),49.1,derived from pm2.5,13.6,from monitors,2.06
+Incheon,South Korea,37.456,126.705,2014,26.9,satellite-based,61.4,satellite-based,50.1,derived from pm2.5,13.4,from monitors,2.15
+Incheon,South Korea,37.456,126.705,2015,27.2,satellite-based,58.4,satellite-based,52.7,derived from pm2.5,12.7,from monitors,2.18
+Incheon,South Korea,37.456,126.705,2016,28.5,satellite-based,56.2,satellite-based,51.6,derived from pm2.5,11.7,from monitors,2.3
+Incheon,South Korea,37.456,126.705,2017,26.0,satellite-based,52.7,satellite-based,48.3,derived from pm2.5,11.2,from monitors,2.06
+Incheon,South Korea,37.456,126.705,2018,25.0,satellite-based,51.1,satellite-based,43.6,derived from pm2.5,9.9,from monitors,1.96
+Incheon,South Korea,37.456,126.705,2019,26.2,satellite-based,51.5,satellite-based,45.8,derived from pm2.5,9.4,from monitors,2.08
+Incheon,South Korea,37.456,126.705,2020,21.9,satellite-based,44.4,satellite-based,38.3,derived from pm2.5,8.1,from monitors,1.66
+Incheon,South Korea,37.456,126.705,2021,22.6,satellite-based,45.4,satellite-based,44.7,derived from pm2.5,7.6,from monitors,1.72
+Incheon,South Korea,37.456,126.705,2022,20.8,satellite-based,39.9,satellite-based,36.7,derived from pm2.5,6.5,from monitors,1.55
+Incheon,South Korea,37.456,126.705,2023,22.5,satellite-based,42.8,satellite-based,43.0,derived from pm2.5,6.4,from monitors,1.72
+Incheon,South Korea,37.456,126.705,2024,19.7,satellite-based,39.7,satellite-based,35.0,derived from pm2.5,6.3,from monitors,1.44
+Incheon,South Korea,37.456,126.705,2025,20.2,satellite-based,36.9,satellite-based,34.6,derived from pm2.5,6.6,from monitors,1.49

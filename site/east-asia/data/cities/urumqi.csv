@@ -1,0 +1,29 @@
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,so2_ugm3,so2_method,life_expectancy_lost_years
+Ürümqi,China,43.825,87.617,1998,30.5,satellite only (mostly),,,84.0,derived from pm2.5,,,2.5
+Ürümqi,China,43.825,87.617,1999,31.8,satellite only (mostly),,,95.0,derived from pm2.5,,,2.63
+Ürümqi,China,43.825,87.617,2000,36.8,satellite only (mostly),,,86.3,derived from pm2.5,,,3.12
+Ürümqi,China,43.825,87.617,2001,35.8,satellite only (mostly),,,92.8,derived from pm2.5,,,3.02
+Ürümqi,China,43.825,87.617,2002,37.5,satellite only (mostly),,,107.2,derived from pm2.5,,,3.19
+Ürümqi,China,43.825,87.617,2003,36.8,satellite only (mostly),,,84.0,derived from pm2.5,,,3.12
+Ürümqi,China,43.825,87.617,2004,38.4,satellite only (mostly),,,98.3,derived from pm2.5,,,3.27
+Ürümqi,China,43.825,87.617,2005,37.0,satellite only (mostly),57.9,satellite only (mostly),86.1,derived from pm2.5,,,3.14
+Ürümqi,China,43.825,87.617,2006,41.1,satellite only (mostly),58.3,satellite only (mostly),92.2,derived from pm2.5,,,3.54
+Ürümqi,China,43.825,87.617,2007,39.1,satellite only (mostly),58.4,satellite only (mostly),91.9,derived from pm2.5,,,3.34
+Ürümqi,China,43.825,87.617,2008,41.0,satellite only (mostly),56.6,satellite only (mostly),89.8,derived from pm2.5,,,3.53
+Ürümqi,China,43.825,87.617,2009,42.2,satellite only (mostly),61.0,satellite only (mostly),94.8,derived from pm2.5,,,3.65
+Ürümqi,China,43.825,87.617,2010,41.3,satellite only (mostly),57.7,satellite only (mostly),87.4,derived from pm2.5,,,3.56
+Ürümqi,China,43.825,87.617,2011,47.2,satellite only (mostly),60.4,satellite only (mostly),95.8,derived from pm2.5,,,4.14
+Ürümqi,China,43.825,87.617,2012,47.1,satellite only (mostly),60.4,satellite only (mostly),90.3,derived from pm2.5,,,4.13
+Ürümqi,China,43.825,87.617,2013,44.6,satellite only (mostly),61.3,satellite only (mostly),81.4,derived from pm2.5,,,3.88
+Ürümqi,China,43.825,87.617,2014,49.1,satellite-based,63.5,satellite-based,93.0,derived from pm2.5,,,4.32
+Ürümqi,China,43.825,87.617,2015,65.4,satellite-based,50.5,satellite-based,132.3,derived from pm2.5,14.1,from monitors,5.92
+Ürümqi,China,43.825,87.617,2016,74.1,satellite-based,50.5,satellite-based,126.3,derived from pm2.5,13.9,from monitors,6.77
+Ürümqi,China,43.825,87.617,2017,79.2,satellite-based,50.1,satellite-based,141.5,derived from pm2.5,11.6,from monitors,7.27
+Ürümqi,China,43.825,87.617,2018,67.5,satellite-based,49.6,satellite-based,133.2,derived from pm2.5,10.8,from monitors,6.12
+Ürümqi,China,43.825,87.617,2019,59.2,satellite-based,48.2,satellite-based,106.1,derived from pm2.5,8.8,from monitors,5.31
+Ürümqi,China,43.825,87.617,2020,55.3,satellite-based,41.6,satellite-based,97.5,derived from pm2.5,8.8,from monitors,4.93
+Ürümqi,China,43.825,87.617,2021,51.1,satellite-based,43.8,satellite-based,95.7,derived from pm2.5,8.0,from monitors,4.52
+Ürümqi,China,43.825,87.617,2022,53.8,satellite-based,35.3,satellite-based,95.8,derived from pm2.5,7.0,from monitors,4.78
+Ürümqi,China,43.825,87.617,2023,47.2,satellite-based,41.6,satellite-based,92.6,derived from pm2.5,6.3,from monitors,4.14
+Ürümqi,China,43.825,87.617,2024,43.9,satellite-based,37.4,satellite-based,83.3,derived from pm2.5,6.2,from monitors,3.81
+Ürümqi,China,43.825,87.617,2025,44.9,satellite-based,36.3,satellite-based,84.3,derived from pm2.5,6.1,from monitors,3.91

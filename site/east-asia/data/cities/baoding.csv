@@ -1,0 +1,29 @@
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,so2_ugm3,so2_method,life_expectancy_lost_years
+Baoding,China,38.874,115.465,1998,49.3,satellite only (mostly),,,126.3,derived from pm2.5,,,4.34
+Baoding,China,38.874,115.465,1999,46.5,satellite only (mostly),,,129.1,derived from pm2.5,,,4.07
+Baoding,China,38.874,115.465,2000,59.7,satellite only (mostly),,,130.1,derived from pm2.5,,,5.36
+Baoding,China,38.874,115.465,2001,63.0,satellite only (mostly),,,152.1,derived from pm2.5,,,5.68
+Baoding,China,38.874,115.465,2002,63.6,satellite only (mostly),,,169.0,derived from pm2.5,,,5.74
+Baoding,China,38.874,115.465,2003,72.4,satellite only (mostly),,,153.6,derived from pm2.5,,,6.61
+Baoding,China,38.874,115.465,2004,69.1,satellite only (mostly),,,164.7,derived from pm2.5,,,6.28
+Baoding,China,38.874,115.465,2005,75.0,satellite only (mostly),48.4,satellite only (mostly),162.4,derived from pm2.5,,,6.86
+Baoding,China,38.874,115.465,2006,82.9,satellite only (mostly),48.7,satellite only (mostly),172.8,derived from pm2.5,,,7.63
+Baoding,China,38.874,115.465,2007,84.7,satellite only (mostly),47.7,satellite only (mostly),184.9,derived from pm2.5,,,7.81
+Baoding,China,38.874,115.465,2008,76.0,satellite only (mostly),45.3,satellite only (mostly),154.8,derived from pm2.5,,,6.96
+Baoding,China,38.874,115.465,2009,75.8,satellite only (mostly),50.0,satellite only (mostly),158.2,derived from pm2.5,,,6.94
+Baoding,China,38.874,115.465,2010,72.5,satellite only (mostly),45.0,satellite only (mostly),142.8,derived from pm2.5,,,6.62
+Baoding,China,38.874,115.465,2011,89.6,satellite only (mostly),48.7,satellite only (mostly),169.1,derived from pm2.5,,,8.29
+Baoding,China,38.874,115.465,2012,74.6,satellite only (mostly),49.4,satellite only (mostly),132.8,derived from pm2.5,,,6.82
+Baoding,China,38.874,115.465,2013,83.8,satellite only (mostly),49.9,satellite only (mostly),142.5,derived from pm2.5,,,7.72
+Baoding,China,38.874,115.465,2014,116.2,satellite-based,59.4,satellite-based,204.8,derived from pm2.5,,,10.9
+Baoding,China,38.874,115.465,2015,101.6,satellite-based,50.0,satellite-based,175.1,derived from pm2.5,29.8,from monitors,9.47
+Baoding,China,38.874,115.465,2016,92.5,satellite-based,54.1,satellite-based,154.6,derived from pm2.5,24.3,from monitors,8.58
+Baoding,China,38.874,115.465,2017,81.6,satellite-based,47.9,satellite-based,141.8,derived from pm2.5,18.6,from monitors,7.51
+Baoding,China,38.874,115.465,2018,68.5,satellite-based,44.2,satellite-based,122.2,derived from pm2.5,14.1,from monitors,6.22
+Baoding,China,38.874,115.465,2019,61.5,satellite-based,42.6,satellite-based,103.5,derived from pm2.5,11.7,from monitors,5.54
+Baoding,China,38.874,115.465,2020,57.0,satellite-based,37.3,satellite-based,90.3,derived from pm2.5,9.5,from monitors,5.1
+Baoding,China,38.874,115.465,2021,48.4,satellite-based,36.5,satellite-based,96.1,derived from pm2.5,7.7,from monitors,4.25
+Baoding,China,38.874,115.465,2022,44.4,satellite-based,36.2,satellite-based,81.4,derived from pm2.5,7.1,from monitors,3.86
+Baoding,China,38.874,115.465,2023,47.1,satellite-based,34.5,satellite-based,96.9,derived from pm2.5,7.0,from monitors,4.13
+Baoding,China,38.874,115.465,2024,45.8,satellite-based,30.3,satellite-based,86.7,derived from pm2.5,5.4,from monitors,4.0
+Baoding,China,38.874,115.465,2025,41.1,satellite-based,29.4,satellite-based,79.1,derived from pm2.5,6.0,from monitors,3.54

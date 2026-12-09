@@ -1,0 +1,29 @@
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,so2_ugm3,so2_method,life_expectancy_lost_years
+Harbin,China,45.803,126.535,1998,27.2,satellite only (mostly),,,62.8,derived from pm2.5,,,2.18
+Harbin,China,45.803,126.535,1999,24.2,satellite only (mostly),,,60.7,derived from pm2.5,,,1.88
+Harbin,China,45.803,126.535,2000,27.0,satellite only (mostly),,,53.0,derived from pm2.5,,,2.16
+Harbin,China,45.803,126.535,2001,30.6,satellite only (mostly),,,66.6,derived from pm2.5,,,2.51
+Harbin,China,45.803,126.535,2002,32.2,satellite only (mostly),,,77.2,derived from pm2.5,,,2.67
+Harbin,China,45.803,126.535,2003,38.7,satellite only (mostly),,,74.0,derived from pm2.5,,,3.3
+Harbin,China,45.803,126.535,2004,29.7,satellite only (mostly),,,63.9,derived from pm2.5,,,2.42
+Harbin,China,45.803,126.535,2005,30.9,satellite only (mostly),33.9,satellite only (mostly),60.5,derived from pm2.5,,,2.54
+Harbin,China,45.803,126.535,2006,37.0,satellite only (mostly),37.0,satellite only (mostly),69.7,derived from pm2.5,,,3.14
+Harbin,China,45.803,126.535,2007,39.4,satellite only (mostly),36.7,satellite only (mostly),77.7,derived from pm2.5,,,3.37
+Harbin,China,45.803,126.535,2008,42.0,satellite only (mostly),34.9,satellite only (mostly),77.1,derived from pm2.5,,,3.63
+Harbin,China,45.803,126.535,2009,33.0,satellite only (mostly),35.8,satellite only (mostly),62.2,derived from pm2.5,,,2.74
+Harbin,China,45.803,126.535,2010,38.6,satellite only (mostly),35.6,satellite only (mostly),68.7,derived from pm2.5,,,3.29
+Harbin,China,45.803,126.535,2011,49.2,satellite only (mostly),37.7,satellite only (mostly),83.8,derived from pm2.5,,,4.33
+Harbin,China,45.803,126.535,2012,36.9,satellite only (mostly),37.1,satellite only (mostly),59.2,derived from pm2.5,,,3.13
+Harbin,China,45.803,126.535,2013,41.2,satellite only (mostly),37.0,satellite only (mostly),63.2,derived from pm2.5,,,3.55
+Harbin,China,45.803,126.535,2014,61.8,satellite-based,44.2,satellite-based,98.3,derived from pm2.5,,,5.57
+Harbin,China,45.803,126.535,2015,67.0,satellite-based,41.0,satellite-based,102.9,derived from pm2.5,27.7,from monitors,6.08
+Harbin,China,45.803,126.535,2016,47.4,satellite-based,35.6,satellite-based,74.8,derived from pm2.5,20.9,from monitors,4.16
+Harbin,China,45.803,126.535,2017,56.6,satellite-based,37.1,satellite-based,87.2,derived from pm2.5,18.4,from monitors,5.06
+Harbin,China,45.803,126.535,2018,39.2,satellite-based,31.3,satellite-based,67.0,derived from pm2.5,14.0,from monitors,3.35
+Harbin,China,45.803,126.535,2019,44.1,satellite-based,30.3,satellite-based,73.1,derived from pm2.5,13.6,from monitors,3.83
+Harbin,China,45.803,126.535,2020,43.5,satellite-based,30.1,satellite-based,66.0,derived from pm2.5,14.2,from monitors,3.77
+Harbin,China,45.803,126.535,2021,37.8,satellite-based,28.3,satellite-based,59.8,derived from pm2.5,13.1,from monitors,3.21
+Harbin,China,45.803,126.535,2022,35.4,satellite-based,25.0,satellite-based,57.5,derived from pm2.5,10.9,from monitors,2.98
+Harbin,China,45.803,126.535,2023,35.2,satellite-based,27.3,satellite-based,64.4,derived from pm2.5,9.5,from monitors,2.96
+Harbin,China,45.803,126.535,2024,42.4,satellite-based,27.0,satellite-based,63.8,derived from pm2.5,9.0,from monitors,3.67
+Harbin,China,45.803,126.535,2025,42.8,satellite-based,24.9,satellite-based,63.2,derived from pm2.5,8.5,from monitors,3.7

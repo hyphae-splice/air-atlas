@@ -1,0 +1,29 @@
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,so2_ugm3,so2_method,life_expectancy_lost_years
+Dongguan,China,23.021,113.752,1998,22.1,satellite only (mostly),,,52.3,derived from pm2.5,,,1.68
+Dongguan,China,23.021,113.752,1999,19.7,satellite only (mostly),,,50.5,derived from pm2.5,,,1.44
+Dongguan,China,23.021,113.752,2000,26.5,satellite only (mostly),,,53.3,derived from pm2.5,,,2.11
+Dongguan,China,23.021,113.752,2001,28.1,satellite only (mostly),,,62.5,derived from pm2.5,,,2.26
+Dongguan,China,23.021,113.752,2002,29.0,satellite only (mostly),,,71.3,derived from pm2.5,,,2.35
+Dongguan,China,23.021,113.752,2003,32.3,satellite only (mostly),,,63.2,derived from pm2.5,,,2.68
+Dongguan,China,23.021,113.752,2004,36.8,satellite only (mostly),,,81.0,derived from pm2.5,,,3.12
+Dongguan,China,23.021,113.752,2005,38.4,satellite only (mostly),62.3,satellite only (mostly),76.8,derived from pm2.5,,,3.27
+Dongguan,China,23.021,113.752,2006,42.6,satellite only (mostly),65.5,satellite only (mostly),82.0,derived from pm2.5,,,3.68
+Dongguan,China,23.021,113.752,2007,44.6,satellite only (mostly),74.3,satellite only (mostly),89.9,derived from pm2.5,,,3.88
+Dongguan,China,23.021,113.752,2008,42.5,satellite only (mostly),61.0,satellite only (mostly),80.0,derived from pm2.5,,,3.68
+Dongguan,China,23.021,113.752,2009,40.5,satellite only (mostly),68.8,satellite only (mostly),78.1,derived from pm2.5,,,3.48
+Dongguan,China,23.021,113.752,2010,33.4,satellite only (mostly),57.1,satellite only (mostly),60.7,derived from pm2.5,,,2.78
+Dongguan,China,23.021,113.752,2011,43.3,satellite only (mostly),59.9,satellite only (mostly),75.5,derived from pm2.5,,,3.75
+Dongguan,China,23.021,113.752,2012,45.9,satellite only (mostly),56.5,satellite only (mostly),75.5,derived from pm2.5,,,4.01
+Dongguan,China,23.021,113.752,2013,46.5,satellite only (mostly),55.4,satellite only (mostly),72.9,derived from pm2.5,,,4.07
+Dongguan,China,23.021,113.752,2014,40.4,satellite-based,50.8,satellite-based,65.7,derived from pm2.5,,,3.47
+Dongguan,China,23.021,113.752,2015,36.8,satellite-based,38.4,satellite-based,58.9,derived from pm2.5,11.0,from monitors,3.12
+Dongguan,China,23.021,113.752,2016,35.5,satellite-based,37.0,satellite-based,56.3,derived from pm2.5,9.7,from monitors,2.99
+Dongguan,China,23.021,113.752,2017,36.4,satellite-based,42.4,satellite-based,58.3,derived from pm2.5,9.5,from monitors,3.08
+Dongguan,China,23.021,113.752,2018,33.5,satellite-based,40.9,satellite-based,55.4,derived from pm2.5,8.6,from monitors,2.79
+Dongguan,China,23.021,113.752,2019,30.0,satellite-based,42.9,satellite-based,51.8,derived from pm2.5,7.2,from monitors,2.45
+Dongguan,China,23.021,113.752,2020,23.5,satellite-based,31.4,satellite-based,41.6,derived from pm2.5,6.9,from monitors,1.81
+Dongguan,China,23.021,113.752,2021,23.6,satellite-based,34.3,satellite-based,44.2,derived from pm2.5,7.2,from monitors,1.82
+Dongguan,China,23.021,113.752,2022,24.6,satellite-based,28.6,satellite-based,41.3,derived from pm2.5,6.3,from monitors,1.92
+Dongguan,China,23.021,113.752,2023,26.3,satellite-based,29.0,satellite-based,45.2,derived from pm2.5,6.3,from monitors,2.09
+Dongguan,China,23.021,113.752,2024,24.8,satellite-based,28.8,satellite-based,41.0,derived from pm2.5,6.3,from monitors,1.94
+Dongguan,China,23.021,113.752,2025,25.3,satellite-based,29.1,satellite-based,44.5,derived from pm2.5,6.5,from monitors,1.99

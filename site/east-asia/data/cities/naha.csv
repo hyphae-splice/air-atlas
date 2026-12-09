@@ -1,0 +1,29 @@
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,so2_ugm3,so2_method,life_expectancy_lost_years
+Naha,Japan,26.212,127.681,1998,13.2,satellite only (mostly),,,34.5,derived from pm2.5,5.8,from monitors,0.8
+Naha,Japan,26.212,127.681,1999,11.7,satellite only (mostly),,,33.2,derived from pm2.5,4.4,from monitors,0.66
+Naha,Japan,26.212,127.681,2000,16.2,satellite only (mostly),,,36.2,derived from pm2.5,5.6,from monitors,1.1
+Naha,Japan,26.212,127.681,2001,15.4,satellite only (mostly),,,38.1,derived from pm2.5,5.3,from monitors,1.02
+Naha,Japan,26.212,127.681,2002,14.3,satellite only (mostly),,,38.8,derived from pm2.5,5.4,from monitors,0.91
+Naha,Japan,26.212,127.681,2003,16.7,satellite only (mostly),,,36.2,derived from pm2.5,6.1,from monitors,1.15
+Naha,Japan,26.212,127.681,2004,13.7,satellite only (mostly),,,33.4,derived from pm2.5,5.4,from monitors,0.85
+Naha,Japan,26.212,127.681,2005,14.0,satellite only (mostly),15.7,satellite only (mostly),31.0,derived from pm2.5,5.0,from monitors,0.88
+Naha,Japan,26.212,127.681,2006,17.5,satellite only (mostly),15.8,satellite only (mostly),37.4,derived from pm2.5,6.0,from monitors,1.23
+Naha,Japan,26.212,127.681,2007,17.9,satellite only (mostly),15.5,satellite only (mostly),40.0,derived from pm2.5,6.1,from monitors,1.26
+Naha,Japan,26.212,127.681,2008,16.9,satellite only (mostly),14.4,satellite only (mostly),35.3,derived from pm2.5,5.6,from monitors,1.17
+Naha,Japan,26.212,127.681,2009,16.7,satellite only (mostly),15.4,satellite only (mostly),35.7,derived from pm2.5,4.6,from monitors,1.15
+Naha,Japan,26.212,127.681,2010,14.6,satellite only (mostly),10.6,satellite only (mostly),29.5,derived from pm2.5,5.2,from monitors,0.94
+Naha,Japan,26.212,127.681,2011,14.4,satellite only (mostly),12.4,satellite only (mostly),27.7,derived from pm2.5,5.6,from monitors,0.92
+Naha,Japan,26.212,127.681,2012,14.3,satellite only (mostly),10.4,satellite only (mostly),26.1,derived from pm2.5,5.6,from monitors,0.91
+Naha,Japan,26.212,127.681,2013,15.5,satellite only (mostly),12.2,satellite only (mostly),26.9,derived from pm2.5,5.7,from monitors,1.03
+Naha,Japan,26.212,127.681,2014,13.4,satellite-based,12.5,satellite-based,24.1,derived from pm2.5,3.2,from monitors,0.82
+Naha,Japan,26.212,127.681,2015,11.9,satellite-based,10.7,satellite-based,21.0,derived from pm2.5,3.8,from monitors,0.68
+Naha,Japan,26.212,127.681,2016,10.6,satellite-based,8.7,satellite-based,18.7,derived from pm2.5,3.3,from monitors,0.55
+Naha,Japan,26.212,127.681,2017,9.2,satellite-based,8.2,satellite-based,16.4,derived from pm2.5,4.3,from monitors,0.41
+Naha,Japan,26.212,127.681,2018,8.8,satellite-based,7.9,satellite-based,16.0,derived from pm2.5,4.0,from monitors,0.37
+Naha,Japan,26.212,127.681,2019,8.5,satellite-based,8.1,satellite-based,14.8,derived from pm2.5,3.9,from monitors,0.34
+Naha,Japan,26.212,127.681,2020,8.6,satellite-based,6.3,satellite-based,14.8,derived from pm2.5,3.9,from monitors,0.35
+Naha,Japan,26.212,127.681,2021,7.5,satellite-based,6.3,satellite-based,14.2,derived from pm2.5,3.8,from monitors,0.24
+Naha,Japan,26.212,127.681,2022,7.3,satellite-based,5.6,satellite-based,12.9,derived from pm2.5,3.3,from monitors,0.23
+Naha,Japan,26.212,127.681,2023,8.8,satellite-based,6.1,satellite-based,16.7,derived from pm2.5,3.8,from monitors,0.37
+Naha,Japan,26.212,127.681,2024,7.8,satellite-based,6.3,satellite-based,13.9,derived from pm2.5,3.8,from monitors,0.27
+Naha,Japan,26.212,127.681,2025,7.3,satellite-based,7.0,satellite-based,13.4,derived from pm2.5,,,0.23
