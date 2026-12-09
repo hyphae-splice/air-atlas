@@ -4,12 +4,12 @@ Base: the ACAG satellite maps (dl/ea/pm25_sat.npz 1998-2024, no2_sat.npz 2005-20
 Correction: Gaussian-kernel average of log(monitor / base) over background monitors (length L, damping lam, optional
 shrink towards the median g). Every monitor is predicted with its whole 2 x 2 deg block left out (5 folds by block).
 Scored on 2015-2024 (when China's network is in), overall and by country.
-    python3 tools/build/ea_resid_cv.py <pm|no2>   ->  /home/claude/work/ea_cv_<k>.json"""
+    python3 tools/build/ea_resid_cv.py <pm|no2|pm10|so2>   (pm10, so2: bases from ea_base2.py; scored 2015-2025)   ->  /home/claude/work/ea_cv_<k>.json"""
 import json, sys, numpy as np
 from scipy.ndimage import map_coordinates
 
 k = sys.argv[1]; D = '/home/claude/dl/ea'
-Z = np.load(f'{D}/{"pm25" if k == "pm" else "no2"}_sat.npz'); YS = list(Z['years']); A = Z[k]
+Z = np.load(f'{D}/' + {'pm': 'pm25_sat', 'no2': 'no2_sat', 'pm10': 'base_pm10', 'so2': 'base_so2'}[k] + '.npz'); YS = list(Z['years']); A = Z[k]
 st = json.load(open(f'{D}/st/{k}.json'))
 LA0, LO0 = 18.05, 73.05
 def xyz(la, lo):
@@ -22,7 +22,7 @@ def at(a, la, lo):
 def country(src): return src.split('-')[0]
 
 data = []
-for y in range(2015, 2025):
+for y in range(2015, 2026 if k in ('pm10', 'so2') else 2025):
     if y not in YS: continue
     o = [(st['s'][i][0], st['s'][i][1], v, country(st['s'][i][2])) for i, v in st['v'].get(str(y), []) if st['s'][i][3].endswith('background') and v > 0]
     la = np.array([x[0] for x in o]); lo = np.array([x[1] for x in o]); v = np.array([x[2] for x in o]); cc = np.array([x[3] for x in o])
@@ -61,5 +61,5 @@ for L in tuple(int(x) for x in __import__("os").environ.get("LS", "25,50,100,200
             s = score(np.concatenate(pred)); res.append(dict(L=L, lam=lam, g=g, **{'mae': s['all']['mae'], 'rmse': s['all']['rmse']}))
             print(L, lam, g, s['all'], flush=True)
             if best is None or s['all']['mae'] < best[1]['all']['mae']: best = (dict(L=L, lam=lam, g=g), s)
-json.dump(dict(settings=best[0], after=best[1], before=base, grid=res), open(f'/home/claude/work/ea_cv_{k}.json', 'w'), indent=1)
+json.dump(dict(settings=best[0], after=best[1], before=base, grid=res), open(f'/home/claude/work/ea_cv_{k}' + __import__('os').environ.get('TAG', '') + '.json', 'w'), indent=1)
 print('\nbefore', json.dumps(base)); print('best', best[0], json.dumps(best[1]))

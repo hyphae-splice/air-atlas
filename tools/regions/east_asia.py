@@ -1,0 +1,118 @@
+"""East Asia page: region settings and the text blocks that differ from Europe.
+Used by tools/make_region.py, which builds site/east-asia/index.html from site/europe/index.html.
+Data: tools/build/ea_export.py (maps, cities, monitors), tools/build/ea_borders/ (borders)."""
+
+import json
+
+SLUG = 'east-asia'
+NAME = 'East Asia'
+PREVIEW = True          # noindex and a preview note until launch
+
+REGION = {
+    "id": "east-asia", "name": "East Asia", "lat0": 18, "lon0": 73,
+    "rotate": [-112, -36],
+    "fit": [[75.5, 39.5], [80, 44.5], [87, 48.5], [96, 49.5], [106, 50.5], [116, 49.5], [125, 53], [135, 48],
+            [145.5, 44], [141, 36], [131, 31], [128, 26.5], [121.5, 22], [110, 18.5], [100, 21.5], [92, 27.5], [80, 31]],
+    "search": [73, 18, 146, 54], "tl0": [73, 54],
+    "box": [73.1, 18.1, 145.9, 53.9],
+    "city": "Beijing",
+    "res": "10 km",
+    "marks": {"so2": [{"v": 20, "l": "Yearly level 20"}]},
+    "feat": {"live": False, "fires": False, "health": False, "photos": False, "emis": False, "regions": False},
+    "langs": ["en"],
+    "aqi": "us",
+    "liveSt": False,
+    "cn": {"CN": "China", "HK": "Hong Kong", "MO": "Macau", "TW": "Taiwan", "JP": "Japan", "KR": "South Korea",
+           "KP": "North Korea", "MN": "Mongolia"},
+    "est": ["satu"],
+    "src": {
+        "satu": "Satellite-based estimate; corrected with monitors only in Japan, Korea and Taiwan (China's network starts in 2014)",
+        "sat": "Satellite-based estimate, station-corrected",
+        "sat25": "2024 satellite pattern, station-corrected",
+        "none": "No map: satellite NO₂ starts in 2005",
+        "ratio": "PM2.5 map × PM10/PM2.5 ratio at monitors, station-corrected",
+        "mon": "Interpolated between monitors (blank far from any monitor)",
+    },
+    "srcs": {"satu": "Satellite only (mostly)", "sat": "Satellite-based", "sat25": "Satellite-based", "none": "No map yet", "ratio": "Derived from PM2.5",
+             "mon": "From monitors"},
+    "noteSome": ". Dashed line: years before China's monitoring network (2014), mostly uncorrected satellite estimates.",
+}
+
+HEAD = ('<title>East Asia’s air pollution since 1998 - Air Atlas</title>\n'
+        '<meta name="description" content="Interactive map of air pollution in China, Japan, Korea, Taiwan and Mongolia, 1998–2025: '
+        'PM2.5, NO₂, PM10 and SO₂, from satellites and 6,000+ monitoring stations.">'
+        '\n<link rel="canonical" href="https://airatlas.cc/east-asia/">'
+        '\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="Air Atlas">'
+        '\n<meta property="og:title" content="East Asia’s air pollution since 1998">'
+        '\n<meta property="og:url" content="https://airatlas.cc/east-asia/">'
+        '\n<meta property="og:description" content="Air quality in China, Japan, Korea, Taiwan and Mongolia since 1998, mapped from space and 6,000+ monitoring stations.">'
+        '\n<meta name="twitter:card" content="summary">'
+        + ('\n<meta name="robots" content="noindex">' if PREVIEW else ''))
+
+MAST = ('<h1 class="brand"><span class="ttl">East Asia’s air pollution since 1998</span></h1>\n'
+        ' <p class="intro" data-i18n="intro">Air quality in China, Japan, Korea, Taiwan and Mongolia since 1998, mapped from space and 6,000+ monitoring stations.'
+        + (' <b>Preview</b>: being checked before launch.' if PREVIEW else ''))   # the page closes the </p>
+
+ICON = '<svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px" role="img" aria-label="{l}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">{p}</svg>'
+I_FS = ICON.format(l='full screen', p='<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')
+I_CMP = ICON.format(l='compare', p='<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M12 3v18"/><path d="M8 10l-2 2 2 2M16 10l2 2-2 2"/>')
+I_FIRE = ICON.format(l='wildfires', p='<path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.4 2.4-5.4 3.9-8.3.4 1.9 1.5 3 2.6 3.4-.2-2.6.9-4.9 3-6.9.3 3.3 4.5 5.7 4.5 10.6 0 4.3-3.1 7.4-7.5 7.4Z"/>')
+I_BG = ICON.format(l='background map', p='<path d="M12 3.4 21 7.6 12 11.8 3 7.6Z"/><path d="M5.6 10.2 3 11.4l9 4.2 9-4.2-2.6-1.2"/>')
+I_SH = ICON.format(l='share', p='<path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>')
+
+HOWTO = f"""<details class="howto" id="howto">
+  <summary><h2>Using the map</h2></summary>
+  <div class="cols c4" data-i18n="howto">
+   <p><b>Colours</b> are yearly averages. Green meets the WHO guideline; yellow, orange, red and purple mean more pollution. <b>Squares</b> are monitoring stations (China's national network from 2014, Japan's from 1990, Korea's from 2001, Taiwan's from 1994, Hong Kong and Mongolia) and <b>dots</b> are 79 large cities. Hover or tap anywhere for the value, and pick a city to see its trend.</p>
+   <p><b>Detail</b>: the map is drawn in 10 km squares. SO₂ comes from monitors alone, so it's left blank more than 250 km from a monitor; before 2014 that leaves mainland China empty. PM10 is the PM2.5 map times the PM10/PM2.5 ratio measured at monitors; Japan measures a different particle size (SPM), so its PM10 comes from that ratio alone.</p>
+   <p class="hy"><b>Years</b>: press ▶ to play from 1998, drag along the bars or use the ← → keys. Satellite PM2.5 starts in 1998 and satellite NO₂ in 2005, so the NO₂ map is empty before then. Striped bars are years before China's monitoring network started (2014): over China the map is then the satellite estimate alone, which is less certain and probably too low in the most polluted years. 2025 uses the 2024 satellite pattern, corrected with 2025's monitors.</p>
+   <p><b>Tools</b>: {I_FS} goes full screen. Next to the timeline, {I_CMP} compares two years side by side and {I_SH} shares this view.</p>
+  </div>
+</details>"""
+
+POLLUTANTS = """<h2>What's in the air</h2>
+ <div class="cols c4 wia" data-i18n="wia">
+  <div>
+   <h3>PM2.5: fine particles</h3>
+   <p>Specks of soot, dust and droplets smaller than 2.5 thousandths of a millimetre, about thirty times thinner than a hair. In East Asia they come from coal burned in power plants, industry and home heating, from traffic, farming and crop burning, and in spring from dust blown off the Gobi and Taklamakan deserts.</p>
+   <p class="why"><b>Why it's harmful:</b> they're small enough to get deep into the lungs and into the blood. Breathing them for years raises the risk of heart attacks, strokes, lung cancer and lung disease. It's the air pollutant that causes the most early deaths.</p>
+  </div>
+  <div>
+   <h3>NO₂: nitrogen dioxide</h3>
+   <p>A gas made when fuel burns hot, above all in vehicle engines, so it's highest along busy roads and in city centres. Coal power plants and heavy industry add more, which is why it's high across the North China Plain.</p>
+   <p class="why"><b>Why it's harmful:</b> it irritates and inflames the airways, makes asthma worse and is linked to children developing asthma. It also helps form fine particles and ozone. Because it drops off quickly away from roads, it varies street by street.</p>
+  </div>
+  <div>
+   <h3>PM10 and SO₂</h3>
+   <p><b>PM10</b> is PM2.5 plus coarser dust, pollen, sea salt and wear from brakes, tyres and roads, up to 10 thousandths of a millimetre. Desert dust makes it especially high in north-western China.</p>
+   <p><b>SO₂</b> comes from burning coal and oil that contain sulphur. Coal made it a major problem across China until the 2000s and 2010s, when power plants fitted scrubbers. The WHO sets only a daily level for it (40 µg/m³), so the map uses 20 µg/m³ as its yearly level, as on the Europe page.</p>
+   <p><b>Ozone</b> is not on this page yet: it needs the WHO's peak-season measure from hourly monitor data, which is still being added.</p>
+  </div>
+  <div>
+   <h3>How much is too much</h3>
+   <p>The WHO's 2021 guidelines say yearly averages should stay below <b>5 µg/m³</b> for PM2.5 and <b>10 µg/m³</b> for NO₂ (µg/m³: micrograms, or millionths of a gram, in each cubic metre of air). There's no level known to be completely safe; those are the points where clear harm shows up in studies.</p>
+   <p>National yearly standards for PM2.5 are looser: 35 µg/m³ in China (Grade II, from 2016), and 15 µg/m³ in Japan, South Korea and Taiwan. On this map, green means a place meets the WHO guideline.</p>
+   <p>The marks on the legend's colour bar come from the same WHO guidelines. <b>AQG</b> is the guideline itself. <b>IT‑1 to IT‑4</b> are interim targets: steps towards the guideline for places still far above it. IT‑1 is the loosest (35 µg/m³ for PM2.5, 40 for NO₂) and each step after it is stricter.</p>
+  </div>
+ </div>
+"""
+
+REFS = """<h2>References</h2>
+ <div>
+  <div>
+   <ol class="refs">
+    <li>Shen S, Li C, van Donkelaar A, Jacobs N, Wang C, Martin RV (2024). Enhancing global estimation of fine particulate matter concentrations by including geophysical a priori information in deep learning. <i>ACS ES&amp;T Air</i>. <a href="https://doi.org/10.1021/acsestair.3c00054">doi:10.1021/acsestair.3c00054</a> (satellite PM2.5, 1998–2024)</li>
+    <li>Cooper MJ, Martin RV, Hammer MS et al. (2022). Global fine-scale changes in ambient NO₂ during COVID-19 lockdowns. <i>Nature</i> 601, 380–387. <a href="https://doi.org/10.1038/s41586-021-04229-0">doi:10.1038/s41586-021-04229-0</a> (satellite NO₂, 2005–2024)</li>
+    <li>Horálek J et al. European air quality maps (annual ETC reports), regression – interpolation – merging mapping, e.g. <a href="https://www.eionet.europa.eu/etcs/etc-he/products/etc-he-products/etc-he-reports/etc-he-report-2024-4-air-quality-maps-of-eea-member-and-cooperating-countries-for-2022-pm10-pm2-5-o3-no2-nox-and-bap-spatial-estimates-and-their-uncertainties">ETC HE Report 2024/4</a> (the station-correction method)</li>
+    <li>Roberts DR et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. <i>Ecography</i> 40, 913–929. <a href="https://doi.org/10.1111/ecog.02881">doi:10.1111/ecog.02881</a></li>
+    <li>World Health Organization (2021). WHO global air quality guidelines. <a href="https://www.who.int/publications/i/item/9789240034228">who.int</a></li>
+   </ol></div>
+ </div>
+"""
+
+FOOT = """<h2>Data, sources and code</h2>
+ <p class="links"><a href="https://tenbou.nies.go.jp/download/">NIES (Japan)</a> · <a href="https://www.airkorea.or.kr/">AirKorea</a> · <a href="https://airtw.moenv.gov.tw/">MOENV (Taiwan)</a> · <a href="https://quotsoft.net/air/">China national network (quotsoft.net archive)</a> · <a href="https://www.aqhi.gov.hk/">Hong Kong EPD</a> · <a href="https://openaq.org/">OpenAQ</a> · <a href="https://sites.wustl.edu/acag/datasets/">ACAG</a> · <a href="https://www.who.int/publications/i/item/9789240034228">WHO guidelines 2021</a> · <a href="https://www.naturalearthdata.com/">Natural Earth</a> · <a href="https://github.com/hyphae-splice/air-atlas">GitHub</a></p>
+ <p class="lic" data-i18n="lic">Japanese monitor data: National Institute for Environmental Studies, air pollution monitoring data (yearly values; fiscal years April–March). Korean monitor data: Korea Environment Corporation, AirKorea validated data, 2001–2025; yearly means computed from the hourly files (at least 75 % of hours). Taiwanese monitor data: Ministry of Environment, Taiwan (Open Government Data License); yearly means computed from the hourly files. Chinese monitor data: China National Environmental Monitoring Centre, hourly data 2014–2025 as archived by quotsoft.net; yearly means computed from the hourly files (at least 75 % of hours), gases converted to 20 °C. Hong Kong and Mongolian monitor data via OpenAQ, from the Hong Kong Environmental Protection Department and Mongolia's air quality agency. Satellite PM2.5 and NO₂: Atmospheric Composition Analysis Group, Washington University in St. Louis (PM2.5 CC BY 4.0). Map and labels © <a href="https://carto.com/attributions">CARTO</a>, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL). Natural Earth: public domain. Place search: Photon by komoot, data © OpenStreetMap contributors (ODbL).</p>
+"""
+
+POLICIES = []   # timeline markers: to add (China 2013 Action Plan, 2018 Blue Sky plan, Japan 2001 NOx-PM law, Korea 2019 fine-dust act)

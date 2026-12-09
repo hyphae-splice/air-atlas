@@ -113,3 +113,38 @@ So EDGAR adds no reliable information about how NO₂ changed, nationally or loc
 at the same 0.1° resolution, so EDGAR could not add detail inside a cell. If earlier East Asian NO₂ is wanted, the better
 route is the monitors themselves (Japan from 1990, Taiwan 1994, Korea 2001 — the "country monitor median" row is the
 benchmark), shown only where monitors exist.
+
+## Stage 3: the page, first preview (9 Dec 2026)
+
+Built on the draft branch `draft/east-asia` (not deployed) while the monitor data terms are settled (see below).
+
+- **Layers.** PM2.5 (1998–2025) and NO₂ (2005–2025) as before; **PM10** and **SO₂** added the North America way
+  (`tools/build/ea_base2.py`, then `EA_KS=pm10,so2 ea_build.py`): PM10 starts from 1.6 × the corrected PM2.5 map and is
+  corrected with PM10 monitors (China, Korea, Taiwan; Japan measures SPM instead, so Japan's PM10 rests on the ratio);
+  before 2015, when China has no PM10 monitors, the start is PM2.5 × the 2015–17 corrected PM10/PM2.5 ratio (smoothed
+  ~50 km; median 1.77, 5–95 % 1.64–2.29). SO₂ starts flat (the year's monitor median) and is the monitors' interpolation,
+  blank more than 250 km from a monitor (mainland China is empty before 2014). Held-out error (2 × 2° blocks, 2015–25):
+  PM10 MAE 9.59 → 6.48 µg/m³ (L 100 km), SO₂ 4.25 → 2.81 µg/m³ (L 100 km). Ozone waits for a peak-season metric
+  from hourly monitor data.
+- **Area shown.** Maps are cut to China (with Hong Kong and Macau), Taiwan, Japan, both Koreas and Mongolia (Natural
+  Earth 1:50m, 8 km margin); borders of the neighbours are drawn (`tools/build/ea_borders/`, 34 kB).
+- **Cities.** 79 (`tools/build/ea_cities.py`): 50 in mainland China spread across the provinces, Hong Kong, Macau,
+  14 in Japan, 7 in South Korea, Pyongyang, 4 in Taiwan, Ulaanbaatar.
+- **Data export.** `tools/build/ea_export.py` → `site/east-asia/` (meta.json, b/<k>/<y>.png, st/<k>.json).
+  Page: `tools/regions/east_asia.py` + `make_region.py east_asia` (PREVIEW: noindex, English only, no live forecast,
+  fires, health, photos or emissions yet; no policy markers yet). City pages: `make_cities.py` (noindex).
+- **Years before China's network.** Before 2014 the PM2.5 and NO₂ maps over China (and Japan's PM2.5 before 2010) are
+  the satellite estimate alone. They look low in the most polluted places: Beijing reads 41 µg/m³ in 1998 and 53 in
+  2002, against roughly 100 measured in studies of that time. These years are labelled "satellite only (mostly)",
+  drawn striped/dashed, and city pages measure changes from 2014 (`cmp0`). Options to improve them: Japan's SPM
+  monitors (from 1990) and Taiwan's/Korea's PM10 as a trend guide for PM2.5, and the US embassy monitors in Beijing,
+  Shanghai, Guangzhou, Chengdu and Shenyang (2008–2017).
+- **Page code changes (all regions):** the pollutant chips show only the layers a region has, a link to a missing
+  layer falls back to the default, and an empty city list in a year with no map says so ("No map for this year.").
+  `make_region.py` builds the region menu for any number of regions (a region in preview links to the others; they
+  don't link back until launch).
+
+**Open: data terms before going live.** The page republishes yearly station values (the squares and st/*.json):
+China's from the quotsoft.net archive (terms not stated; ask its maintainer, or use the University of Leeds CNEMC
+dataset, CC BY 4.0, where it covers the years) and AirKorea's (terms to confirm). Japan (NIES), Taiwan (MOENV, Open
+Government Data License) and OpenAQ are fine with credit.

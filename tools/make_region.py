@@ -48,8 +48,10 @@ if n != 1:
     sys.exit('policy markers not found')
 swap('aria-label="Heat map of air pollution in Europe"', f'aria-label="Heat map of air pollution in {R.NAME}"')
 # region switcher: the current region gets aria-current
+_regs = [('europe', 'Europe'), ('north-america', 'North America')]
+if R.SLUG not in dict(_regs): _regs.append((R.SLUG, R.NAME))          # a region in preview links back to the others; they don't link to it yet
 swap('<nav class="regions" aria-label="Regions"><a href="/europe/" aria-current="page">Europe</a><a href="/north-america/">North America</a></nav>',
-     '<nav class="regions" aria-label="Regions"><a href="/europe/">Europe</a><a href="/north-america/" aria-current="page">North America</a></nav>')
+     '<nav class="regions" aria-label="Regions">' + ''.join(f'<a href="/{s_}/"' + (' aria-current="page"' if s_ == R.SLUG else '') + f'>{n_}</a>' for s_, n_ in _regs) + '</nav>')
 # the city card's starting link (before the script fills it) names the region's default city
 _c = R.REGION.get('city', 'London')
 swap('<h2 id="cityname"><a href="cities/london/">London</a></h2>', f'<h2 id="cityname"><a href="cities/{re.sub(r"[^a-z0-9]", "", _c.lower())}/">{_c}</a></h2>')

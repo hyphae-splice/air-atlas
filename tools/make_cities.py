@@ -35,6 +35,9 @@ REGIONS = {
         name='North America', index=True, est={'meng', 'back'}, src=None,   # short labels read from the page (RG.srcs)
         so2_mark=None, std={'pm': (9, 'US standard'), 'no2': (101, 'US standard'), 'so2': (27, 'US secondary standard')},
         est_note='years reconstructed before satellite data (PM2.5 from Meng et al. 2019; NO₂ from the 2005 satellite pattern and monitor trends)'),
+    'east-asia': dict(
+        name='East Asia', index=False, est={'satu'}, cmp0=2014, src=None, so2_mark=(20, 'yearly level'), std={},
+        est_note="years before China's national monitoring network (2014): mostly the satellite estimate alone, without monitor correction"),
 }
 
 
@@ -275,9 +278,10 @@ def build(region):
     for i, (c, s) in enumerate(zip(cities, slugs)):
         cname, country = c['n'], CN.get(c['c'], c['c'])
         V = c['v']; pm = V['pm'][j_last]; no2 = V['no2'][j_last]
-        first_pm = next((j for j, v in enumerate(V['pm']) if v is not None), None)
+        J0 = next((j for j, y_ in enumerate(years) if y_ >= R.get('cmp0', 0)), 0)   # changes are measured from this year (East Asia: 2014, when monitors correct the maps)
+        first_pm = next((j for j, v in enumerate(V['pm']) if v is not None and j >= J0), None)
         def chg(k):
-            a = next((j for j, v in enumerate(V[k]) if v is not None), None); z = V[k][j_last]
+            a = next((j for j, v in enumerate(V[k]) if v is not None and j >= J0), None); z = V[k][j_last]
             if a is None or z is None or a == j_last: return None, None
             return years[a], round((z / V[k][a] - 1) * 100)
         txt = []; rest = []   # the lead keeps two sentences (PM2.5, life expectancy); the cards below carry the other numbers
@@ -300,7 +304,7 @@ def build(region):
         le = le_text(max(0, pm - 5) * LE_PER_UG) if pm is not None else None
         if le: txt.append(T('le', f'At that PM2.5 level, people living here lose about <b>{le} of life expectancy</b> on average, compared with air that meets the WHO guideline.',
                             le=le_arg(max(0, pm - 5) * LE_PER_UG)))
-        cs = change_sentence(c, years, keys, POLS)
+        cs = change_sentence(dict(c, v={k_: v_[J0:] for k_, v_ in c['v'].items()}), years[J0:], keys, POLS) if J0 else change_sentence(c, years, keys, POLS)
         if cs: txt.append(cs)
         h = health['cities'].get(cname) if health else None
         hd = None
@@ -314,7 +318,7 @@ def build(region):
         if no2 is not None: stats.append((f'{num(no2)}', f'NO₂ in {last}, µg/m³ (WHO: 10)'))
         if first_pm is not None and pm is not None and first_pm < j_last:
             pc = round((pm / V['pm'][first_pm] - 1) * 100); stats.append((f'{"+" if pc > 0 else "−" if pc < 0 else ""}{abs(pc)}%', f'PM2.5 change since {years[first_pm]}'))
-        first_no2 = next((j for j, v in enumerate(V['no2']) if v is not None), None)   # NO2, as on the map (4 Dec 2026; was life expectancy, still in the text)
+        first_no2 = next((j for j, v in enumerate(V['no2']) if v is not None and j >= J0), None)   # NO2, as on the map (4 Dec 2026; was life expectancy, still in the text)
         if first_no2 is not None and no2 is not None and first_no2 < j_last:
             nc = round((no2 / V['no2'][first_no2] - 1) * 100); stats.append((f'{"+" if nc > 0 else "−" if nc < 0 else ""}{abs(nc)}%', f'NO₂ change since {years[first_no2]}'))
         if hd and hd[0] > 0: stats.append((fmtk(hd[0]), f'early deaths a year within 15 km'))

@@ -65,7 +65,7 @@ S = [
     "Loading the map…", "Show the interactive map", "Try again", "Show", "More map buttons", "Policies",
     "Our monitors:", "What studies found:", "Source:", "Previous policy", "Next policy", "Close",
     "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
-    "Use two fingers to move the map", "Use Ctrl + scroll to zoom the map", "No city matches.", "Link copied",
+    "Use two fingers to move the map", "Use Ctrl + scroll to zoom the map", "No city matches.", "No map for this year.", "Link copied",
     "Copy this link:", "Show city panel", "Breadcrumb", "Open the full map ↗", "background map", "Monitoring station", "Data",
     # references and data links (citations themselves stay in English)
     "(satellite PM2.5, 1998–2024)", "(satellite NO₂, 2005–2024)",
