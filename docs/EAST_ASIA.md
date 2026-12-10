@@ -259,3 +259,24 @@ Government Data License) and OpenAQ are fine with credit.
 - **Known gap**: Beijing has no PM10 station-years in 2015–16 (PM2.5 and NO₂ have 9 stations each), so those two years
   are the base map (154, 140 µg/m³, against the official ~100). To check in the quotsoft/Leeds PM10 coverage.
 - City pages for English-only regions have no language menu.
+
+## Ozone coverage (10 Dec 2026)
+
+The ozone map had been blanked more than 250 km from a monitor, which left Japan (it reports photochemical oxidants,
+not ozone), Mongolia, North Korea and western China empty. Tested two ways of filling it, by predicting areas whose
+monitors were left out (2015–24, typical error in µg/m³):
+
+| left out | monitors' smooth level, extended | CAMS EAC4 adjusted to monitors | CAMS scaled alone |
+|---|---|---|---|
+| China west of 105°E | 10.5 | 11.5 | 14.8 |
+| China west of 100°E | 9.4 | 11.3 | 13.7 |
+| China west of 95°E | 10.1 | 11.9 | 12.2 |
+| Korea | 12.2 | 13.0 | – |
+| Taiwan | 9.8 | 10.8 | – |
+
+Near monitors, CAMS as the starting map was worse too (held-out MAE 14.6 → 11.5 after correction, against 9.3 → 7.9):
+raw EAC4 peak-season ozone (scaled ×1.59 to the MDA8 metric) is ~+20 µg/m³ too high in Korea and Taiwan and ~−9 in
+China. So CAMS was not adopted (`tools/build/ea_o3_cams.py` kept as a record; `tools/cams_global.py ... ea` fetches
+EAC4 for 17–55 N, 72–147 E; data in dl/ea/cams, 2003–2025). Instead the ozone map is no longer blanked from 2015,
+when China's network covers the region (label "From monitors, extended"; the page explains it is a broad estimate
+far from monitors). Before 2015 only Korea and Taiwan have ozone monitors, so the 250 km blanking stays.
