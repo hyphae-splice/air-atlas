@@ -1,29 +1,29 @@
-city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years
-Shantou,China,23.354,116.682,1998,18.0,satellite only (mostly),,,47.8,derived from pm2.5,,,11.0,from monitors,1.27
-Shantou,China,23.354,116.682,1999,15.8,satellite only (mostly),,,47.8,derived from pm2.5,,,11.3,from monitors,1.06
-Shantou,China,23.354,116.682,2000,30.1,satellite only (mostly),,,46.3,derived from pm2.5,,,10.3,from monitors,2.46
-Shantou,China,23.354,116.682,2001,35.0,satellite only (mostly),,,65.3,derived from pm2.5,,,10.3,from monitors,2.94
-Shantou,China,23.354,116.682,2002,35.7,satellite only (mostly),,,76.9,derived from pm2.5,96.5,from monitors,9.7,from monitors,3.01
-Shantou,China,23.354,116.682,2003,39.1,satellite only (mostly),,,69.5,derived from pm2.5,,,10.0,from monitors,3.34
-Shantou,China,23.354,116.682,2004,44.8,satellite only (mostly),,,82.6,derived from pm2.5,103.8,from monitors,12.7,from monitors,3.9
-Shantou,China,23.354,116.682,2005,43.7,satellite only (mostly),18.8,satellite only (mostly),79.6,derived from pm2.5,99.2,from monitors,15.1,from monitors,3.79
-Shantou,China,23.354,116.682,2006,44.5,satellite only (mostly),21.0,satellite only (mostly),80.5,derived from pm2.5,103.3,from monitors,14.3,from monitors,3.87
-Shantou,China,23.354,116.682,2007,47.4,satellite only (mostly),21.6,satellite only (mostly),87.1,derived from pm2.5,103.5,from monitors,14.3,from monitors,4.16
-Shantou,China,23.354,116.682,2008,48.1,satellite only (mostly),22.4,satellite only (mostly),85.2,derived from pm2.5,100.4,from monitors,13.7,from monitors,4.22
-Shantou,China,23.354,116.682,2009,41.8,satellite only (mostly),20.9,satellite only (mostly),77.6,derived from pm2.5,106.0,from monitors,11.7,from monitors,3.61
-Shantou,China,23.354,116.682,2010,35.2,satellite only (mostly),22.4,satellite only (mostly),65.0,derived from pm2.5,95.7,from monitors,11.1,from monitors,2.96
-Shantou,China,23.354,116.682,2011,46.2,satellite only (mostly),24.4,satellite only (mostly),79.5,derived from pm2.5,100.7,from monitors,11.0,from monitors,4.04
-Shantou,China,23.354,116.682,2012,37.9,satellite only (mostly),23.0,satellite only (mostly),63.7,derived from pm2.5,99.6,from monitors,9.4,from monitors,3.22
-Shantou,China,23.354,116.682,2013,38.2,satellite only (mostly),23.0,satellite only (mostly),60.8,derived from pm2.5,98.9,from monitors,11.5,from monitors,3.25
-Shantou,China,23.354,116.682,2014,38.9,satellite-based,19.8,satellite-based,63.1,derived from pm2.5,89.5,from monitors,12.3,from monitors,3.32
-Shantou,China,23.354,116.682,2015,31.0,satellite-based,16.8,satellite-based,51.6,derived from pm2.5,95.2,from monitors,11.1,from monitors,2.55
-Shantou,China,23.354,116.682,2016,30.2,satellite-based,17.5,satellite-based,50.3,derived from pm2.5,88.9,from monitors,11.1,from monitors,2.47
-Shantou,China,23.354,116.682,2017,27.6,satellite-based,17.8,satellite-based,48.9,derived from pm2.5,91.4,from monitors,10.0,from monitors,2.21
-Shantou,China,23.354,116.682,2018,25.2,satellite-based,16.2,satellite-based,43.9,derived from pm2.5,104.8,from monitors,10.0,from monitors,1.98
-Shantou,China,23.354,116.682,2019,23.0,satellite-based,17.0,satellite-based,38.8,derived from pm2.5,110.9,from monitors,9.4,from monitors,1.76
-Shantou,China,23.354,116.682,2020,19.7,satellite-based,14.8,satellite-based,34.1,derived from pm2.5,97.3,from monitors,8.4,from monitors,1.44
-Shantou,China,23.354,116.682,2021,19.6,satellite-based,14.4,satellite-based,34.6,derived from pm2.5,102.3,from monitors,8.7,from monitors,1.43
-Shantou,China,23.354,116.682,2022,17.5,satellite-based,13.0,satellite-based,33.0,derived from pm2.5,99.9,from monitors,9.0,from monitors,1.23
-Shantou,China,23.354,116.682,2023,19.6,satellite-based,13.5,satellite-based,34.0,derived from pm2.5,101.2,from monitors,8.1,from monitors,1.43
-Shantou,China,23.354,116.682,2024,19.6,satellite-based,12.0,satellite-based,33.4,derived from pm2.5,97.1,from monitors,6.7,from monitors,1.43
-Shantou,China,23.354,116.682,2025,19.2,satellite-based,11.7,satellite-based,35.2,derived from pm2.5,101.1,from monitors,6.0,from monitors,1.39
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
+Shantou,China,23.354,116.682,1998,18.0,satellite only (mostly),,,47.8,derived from pm2.5,,,11.0,from monitors,1.27,1909507,1155,885,1285,,,
+Shantou,China,23.354,116.682,1999,15.8,satellite only (mostly),,,47.8,derived from pm2.5,,,11.3,from monitors,1.06,1926112,953,729,1062,,,
+Shantou,China,23.354,116.682,2000,30.1,satellite only (mostly),,,46.3,derived from pm2.5,,,10.3,from monitors,2.46,1941349,2089,1618,2313,,,
+Shantou,China,23.354,116.682,2001,35.0,satellite only (mostly),,,65.3,derived from pm2.5,,,10.3,from monitors,2.94,1955502,2410,1873,2663,,,
+Shantou,China,23.354,116.682,2002,35.7,satellite only (mostly),,,76.9,derived from pm2.5,96.5,from monitors,9.7,from monitors,3.01,1968648,2511,1955,2774,,,
+Shantou,China,23.354,116.682,2003,39.1,satellite only (mostly),,,69.5,derived from pm2.5,,,10.0,from monitors,3.34,1980948,2776,2167,3062,,,
+Shantou,China,23.354,116.682,2004,44.8,satellite only (mostly),,,82.6,derived from pm2.5,103.8,from monitors,12.7,from monitors,3.9,1992749,3206,2516,3528,,,
+Shantou,China,23.354,116.682,2005,43.7,satellite only (mostly),18.8,satellite only (mostly),79.6,derived from pm2.5,99.2,from monitors,15.1,from monitors,3.79,2004503,3279,2573,3609,222,112,436
+Shantou,China,23.354,116.682,2006,44.5,satellite only (mostly),21.0,satellite only (mostly),80.5,derived from pm2.5,103.3,from monitors,14.3,from monitors,3.87,2015727,3517,2761,3868,286,145,560
+Shantou,China,23.354,116.682,2007,47.4,satellite only (mostly),21.6,satellite only (mostly),87.1,derived from pm2.5,103.5,from monitors,14.3,from monitors,4.16,2026282,3766,2963,4139,318,161,622
+Shantou,China,23.354,116.682,2008,48.1,satellite only (mostly),22.4,satellite only (mostly),85.2,derived from pm2.5,100.4,from monitors,13.7,from monitors,4.22,2036691,3911,3079,4297,338,171,660
+Shantou,China,23.354,116.682,2009,41.8,satellite only (mostly),20.9,satellite only (mostly),77.6,derived from pm2.5,106.0,from monitors,11.7,from monitors,3.61,2046846,3556,2788,3915,305,154,596
+Shantou,China,23.354,116.682,2010,35.2,satellite only (mostly),22.4,satellite only (mostly),65.0,derived from pm2.5,95.7,from monitors,11.1,from monitors,2.96,2056756,2962,2307,3271,345,175,675
+Shantou,China,23.354,116.682,2011,46.2,satellite only (mostly),24.4,satellite only (mostly),79.5,derived from pm2.5,100.7,from monitors,11.0,from monitors,4.04,2068026,3949,3107,4340,414,210,807
+Shantou,China,23.354,116.682,2012,37.9,satellite only (mostly),23.0,satellite only (mostly),63.7,derived from pm2.5,99.6,from monitors,9.4,from monitors,3.22,2082102,3200,2497,3531,375,190,732
+Shantou,China,23.354,116.682,2013,38.2,satellite only (mostly),23.0,satellite only (mostly),60.8,derived from pm2.5,98.9,from monitors,11.5,from monitors,3.25,2096016,3309,2585,3649,377,191,736
+Shantou,China,23.354,116.682,2014,38.9,satellite-based,19.8,satellite-based,63.1,derived from pm2.5,89.5,from monitors,12.3,from monitors,3.32,2109270,3348,2616,3693,306,155,599
+Shantou,China,23.354,116.682,2015,31.0,satellite-based,16.8,satellite-based,51.6,derived from pm2.5,95.2,from monitors,11.1,from monitors,2.55,2121570,2706,2100,2993,212,107,416
+Shantou,China,23.354,116.682,2016,30.2,satellite-based,17.5,satellite-based,50.3,derived from pm2.5,88.9,from monitors,11.1,from monitors,2.47,2133763,2554,1980,2828,233,118,458
+Shantou,China,23.354,116.682,2017,27.6,satellite-based,17.8,satellite-based,48.9,derived from pm2.5,91.4,from monitors,10.0,from monitors,2.21,2146716,2355,1821,2610,245,124,480
+Shantou,China,23.354,116.682,2018,25.2,satellite-based,16.2,satellite-based,43.9,derived from pm2.5,104.8,from monitors,10.0,from monitors,1.98,2156780,2172,1677,2409,197,99,388
+Shantou,China,23.354,116.682,2019,23.0,satellite-based,17.0,satellite-based,38.8,derived from pm2.5,110.9,from monitors,9.4,from monitors,1.76,2164444,1952,1504,2168,217,109,426
+Shantou,China,23.354,116.682,2020,19.7,satellite-based,14.8,satellite-based,34.1,derived from pm2.5,97.3,from monitors,8.4,from monitors,1.44,2169603,1614,1239,1794,158,79,310
+Shantou,China,23.354,116.682,2021,19.6,satellite-based,14.4,satellite-based,34.6,derived from pm2.5,102.3,from monitors,8.7,from monitors,1.43,2171540,1641,1260,1825,159,80,313
+Shantou,China,23.354,116.682,2022,17.5,satellite-based,13.0,satellite-based,33.0,derived from pm2.5,99.9,from monitors,9.0,from monitors,1.23,2171256,1399,1072,1558,116,58,228
+Shantou,China,23.354,116.682,2023,19.6,satellite-based,13.5,satellite-based,34.0,derived from pm2.5,101.2,from monitors,8.1,from monitors,1.43,2169003,1776,1364,1976,129,65,255
+Shantou,China,23.354,116.682,2024,19.6,satellite-based,12.0,satellite-based,33.4,derived from pm2.5,97.1,from monitors,6.7,from monitors,1.43,2166335,1727,1326,1921,89,45,175
+Shantou,China,23.354,116.682,2025,19.2,satellite-based,11.7,satellite-based,35.2,derived from pm2.5,101.1,from monitors,6.0,from monitors,1.39,2162660,1673,1284,1862,78,39,154

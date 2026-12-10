@@ -1,29 +1,29 @@
-city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years
-Taipei,Taiwan,25.033,121.565,1998,13.3,satellite only (mostly),,,42.9,derived from pm2.5,78.8,from monitors,10.9,from monitors,0.81
-Taipei,Taiwan,25.033,121.565,1999,12.1,satellite only (mostly),,,41.4,derived from pm2.5,84.5,from monitors,9.7,from monitors,0.7
-Taipei,Taiwan,25.033,121.565,2000,23.8,satellite only (mostly),,,43.2,derived from pm2.5,86.2,from monitors,9.2,from monitors,1.84
-Taipei,Taiwan,25.033,121.565,2001,22.4,satellite only (mostly),,,42.3,derived from pm2.5,83.7,from monitors,8.3,from monitors,1.71
-Taipei,Taiwan,25.033,121.565,2002,23.9,satellite only (mostly),,,42.3,derived from pm2.5,87.2,from monitors,8.1,from monitors,1.85
-Taipei,Taiwan,25.033,121.565,2003,29.5,satellite only (mostly),,,42.2,derived from pm2.5,92.5,from monitors,7.3,from monitors,2.4
-Taipei,Taiwan,25.033,121.565,2004,28.6,satellite only (mostly),,,47.5,derived from pm2.5,96.1,from monitors,9.2,from monitors,2.31
-Taipei,Taiwan,25.033,121.565,2005,27.8,satellite only (mostly),47.7,satellite only (mostly),48.0,derived from pm2.5,89.7,from monitors,13.0,from monitors,2.23
-Taipei,Taiwan,25.033,121.565,2006,25.0,satellite only (mostly),46.1,satellite only (mostly),45.1,derived from pm2.5,90.6,from monitors,11.9,from monitors,1.96
-Taipei,Taiwan,25.033,121.565,2007,26.7,satellite only (mostly),45.9,satellite only (mostly),47.2,derived from pm2.5,96.6,from monitors,11.6,from monitors,2.13
-Taipei,Taiwan,25.033,121.565,2008,24.9,satellite only (mostly),44.2,satellite only (mostly),43.6,derived from pm2.5,95.0,from monitors,10.9,from monitors,1.95
-Taipei,Taiwan,25.033,121.565,2009,23.7,satellite only (mostly),39.8,satellite only (mostly),42.7,derived from pm2.5,95.0,from monitors,9.3,from monitors,1.83
-Taipei,Taiwan,25.033,121.565,2010,23.1,satellite only (mostly),44.2,satellite only (mostly),42.9,derived from pm2.5,84.8,from monitors,9.6,from monitors,1.77
-Taipei,Taiwan,25.033,121.565,2011,24.3,satellite only (mostly),40.7,satellite only (mostly),40.1,derived from pm2.5,94.5,from monitors,8.7,from monitors,1.89
-Taipei,Taiwan,25.033,121.565,2012,21.2,satellite only (mostly),36.8,satellite only (mostly),36.1,derived from pm2.5,88.0,from monitors,7.6,from monitors,1.59
-Taipei,Taiwan,25.033,121.565,2013,23.5,satellite only (mostly),37.0,satellite only (mostly),39.3,derived from pm2.5,90.3,from monitors,8.3,from monitors,1.81
-Taipei,Taiwan,25.033,121.565,2014,19.5,satellite-based,37.4,satellite-based,38.8,derived from pm2.5,89.3,from monitors,8.4,from monitors,1.42
-Taipei,Taiwan,25.033,121.565,2015,17.2,satellite-based,36.7,satellite-based,36.1,derived from pm2.5,89.9,from monitors,8.1,from monitors,1.2
-Taipei,Taiwan,25.033,121.565,2016,16.4,satellite-based,34.5,satellite-based,32.8,derived from pm2.5,90.5,from monitors,7.4,from monitors,1.12
-Taipei,Taiwan,25.033,121.565,2017,15.7,satellite-based,34.6,satellite-based,31.4,derived from pm2.5,94.2,from monitors,7.2,from monitors,1.05
-Taipei,Taiwan,25.033,121.565,2018,14.5,satellite-based,30.9,satellite-based,30.8,derived from pm2.5,91.4,from monitors,6.5,from monitors,0.93
-Taipei,Taiwan,25.033,121.565,2019,12.9,satellite-based,29.8,satellite-based,26.7,derived from pm2.5,91.1,from monitors,5.3,from monitors,0.77
-Taipei,Taiwan,25.033,121.565,2020,11.9,satellite-based,27.9,satellite-based,22.6,derived from pm2.5,92.4,from monitors,5.1,from monitors,0.68
-Taipei,Taiwan,25.033,121.565,2021,11.9,satellite-based,25.1,satellite-based,22.8,derived from pm2.5,91.2,from monitors,4.2,from monitors,0.68
-Taipei,Taiwan,25.033,121.565,2022,9.3,satellite-based,23.6,satellite-based,18.7,derived from pm2.5,85.7,from monitors,2.6,from monitors,0.42
-Taipei,Taiwan,25.033,121.565,2023,11.5,satellite-based,23.8,satellite-based,23.1,derived from pm2.5,87.0,from monitors,2.5,from monitors,0.64
-Taipei,Taiwan,25.033,121.565,2024,11.5,satellite-based,23.9,satellite-based,22.2,derived from pm2.5,89.3,from monitors,2.6,from monitors,0.64
-Taipei,Taiwan,25.033,121.565,2025,10.6,satellite-based,22.3,satellite-based,22.6,derived from pm2.5,94.6,from monitors,2.5,from monitors,0.55
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
+Taipei,Taiwan,25.033,121.565,1998,13.3,satellite only (mostly),,,42.9,derived from pm2.5,78.8,from monitors,10.9,from monitors,0.81,5689346,2040,1558,2275,,,
+Taipei,Taiwan,25.033,121.565,1999,12.1,satellite only (mostly),,,41.4,derived from pm2.5,84.5,from monitors,9.7,from monitors,0.7,5689346,1831,1396,2043,,,
+Taipei,Taiwan,25.033,121.565,2000,23.8,satellite only (mostly),,,43.2,derived from pm2.5,86.2,from monitors,9.2,from monitors,1.84,5689346,4588,3541,5090,,,
+Taipei,Taiwan,25.033,121.565,2001,22.4,satellite only (mostly),,,42.3,derived from pm2.5,83.7,from monitors,8.3,from monitors,1.71,5714527,4403,3394,4887,,,
+Taipei,Taiwan,25.033,121.565,2002,23.9,satellite only (mostly),,,42.3,derived from pm2.5,87.2,from monitors,8.1,from monitors,1.85,5739709,4798,3704,5322,,,
+Taipei,Taiwan,25.033,121.565,2003,29.5,satellite only (mostly),,,42.2,derived from pm2.5,92.5,from monitors,7.3,from monitors,2.4,5764890,6037,4682,6680,,,
+Taipei,Taiwan,25.033,121.565,2004,28.6,satellite only (mostly),,,47.5,derived from pm2.5,96.1,from monitors,9.2,from monitors,2.31,5790072,6102,4732,6753,,,
+Taipei,Taiwan,25.033,121.565,2005,27.8,satellite only (mostly),47.7,satellite only (mostly),48.0,derived from pm2.5,89.7,from monitors,13.0,from monitors,2.23,5815254,5963,4620,6602,2194,1121,4204
+Taipei,Taiwan,25.033,121.565,2006,25.0,satellite only (mostly),46.1,satellite only (mostly),45.1,derived from pm2.5,90.6,from monitors,11.9,from monitors,1.96,5835276,5318,4108,5896,2132,1089,4090
+Taipei,Taiwan,25.033,121.565,2007,26.7,satellite only (mostly),45.9,satellite only (mostly),47.2,derived from pm2.5,96.6,from monitors,11.6,from monitors,2.13,5855299,5645,4366,6255,2163,1105,4149
+Taipei,Taiwan,25.033,121.565,2008,24.9,satellite only (mostly),44.2,satellite only (mostly),43.6,derived from pm2.5,95.0,from monitors,10.9,from monitors,1.95,5875321,5400,4171,5988,2021,1031,3886
+Taipei,Taiwan,25.033,121.565,2009,23.7,satellite only (mostly),39.8,satellite only (mostly),42.7,derived from pm2.5,95.0,from monitors,9.3,from monitors,1.83,5895344,5162,3983,5727,1824,929,3518
+Taipei,Taiwan,25.033,121.565,2010,23.1,satellite only (mostly),44.2,satellite only (mostly),42.9,derived from pm2.5,84.8,from monitors,9.6,from monitors,1.77,5915367,5084,3921,5641,2019,1030,3886
+Taipei,Taiwan,25.033,121.565,2011,24.3,satellite only (mostly),40.7,satellite only (mostly),40.1,derived from pm2.5,94.5,from monitors,8.7,from monitors,1.89,5935032,5324,4107,5906,1854,944,3578
+Taipei,Taiwan,25.033,121.565,2012,21.2,satellite only (mostly),36.8,satellite only (mostly),36.1,derived from pm2.5,88.0,from monitors,7.6,from monitors,1.59,5954696,4683,3602,5202,1728,879,3343
+Taipei,Taiwan,25.033,121.565,2013,23.5,satellite only (mostly),37.0,satellite only (mostly),39.3,derived from pm2.5,90.3,from monitors,8.3,from monitors,1.81,5969510,5399,4163,5991,1791,911,3464
+Taipei,Taiwan,25.033,121.565,2014,19.5,satellite-based,37.4,satellite-based,38.8,derived from pm2.5,89.3,from monitors,8.4,from monitors,1.42,5984833,4694,3608,5218,1904,969,3681
+Taipei,Taiwan,25.033,121.565,2015,17.2,satellite-based,36.7,satellite-based,36.1,derived from pm2.5,89.9,from monitors,8.1,from monitors,1.2,5999646,3920,3005,4363,1801,916,3487
+Taipei,Taiwan,25.033,121.565,2016,16.4,satellite-based,34.5,satellite-based,32.8,derived from pm2.5,90.5,from monitors,7.4,from monitors,1.12,6011904,3813,2921,4246,1810,919,3506
+Taipei,Taiwan,25.033,121.565,2017,15.7,satellite-based,34.6,satellite-based,31.4,derived from pm2.5,94.2,from monitors,7.2,from monitors,1.05,6019821,3499,2677,3898,1738,883,3370
+Taipei,Taiwan,25.033,121.565,2018,14.5,satellite-based,30.9,satellite-based,30.8,derived from pm2.5,91.4,from monitors,6.5,from monitors,0.93,6024418,3170,2423,3533,1551,787,3016
+Taipei,Taiwan,25.033,121.565,2019,12.9,satellite-based,29.8,satellite-based,26.7,derived from pm2.5,91.1,from monitors,5.3,from monitors,0.77,6027994,2722,2077,3037,1458,739,2837
+Taipei,Taiwan,25.033,121.565,2020,11.9,satellite-based,27.9,satellite-based,22.6,derived from pm2.5,92.4,from monitors,5.1,from monitors,0.68,6017268,2278,1737,2542,1301,659,2536
+Taipei,Taiwan,25.033,121.565,2021,11.9,satellite-based,25.1,satellite-based,22.8,derived from pm2.5,91.2,from monitors,4.2,from monitors,0.68,5969765,2515,1918,2806,1259,637,2459
+Taipei,Taiwan,25.033,121.565,2022,9.3,satellite-based,23.6,satellite-based,18.7,derived from pm2.5,85.7,from monitors,2.6,from monitors,0.42,5941672,1792,1363,2002,1329,672,2597
+Taipei,Taiwan,25.033,121.565,2023,11.5,satellite-based,23.8,satellite-based,23.1,derived from pm2.5,87.0,from monitors,2.5,from monitors,0.64,5981257,2627,2002,2932,1307,661,2554
+Taipei,Taiwan,25.033,121.565,2024,11.5,satellite-based,23.9,satellite-based,22.2,derived from pm2.5,89.3,from monitors,2.6,from monitors,0.64,5981257,2585,1970,2886,1257,636,2458
+Taipei,Taiwan,25.033,121.565,2025,10.6,satellite-based,22.3,satellite-based,22.6,derived from pm2.5,94.6,from monitors,2.5,from monitors,0.55,5981257,2275,1732,2540,1114,563,2182

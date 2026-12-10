@@ -1,29 +1,29 @@
-city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years
-Tokyo,Japan,35.69,139.692,1998,15.6,satellite only (mostly),,,41.6,derived from pm2.5,,,13.6,from monitors,1.04
-Tokyo,Japan,35.69,139.692,1999,12.7,satellite only (mostly),,,37.7,derived from pm2.5,,,11.7,from monitors,0.75
-Tokyo,Japan,35.69,139.692,2000,19.2,satellite only (mostly),,,30.0,derived from pm2.5,,,12.8,from monitors,1.39
-Tokyo,Japan,35.69,139.692,2001,16.7,satellite only (mostly),,,35.5,derived from pm2.5,,,12.2,from monitors,1.15
-Tokyo,Japan,35.69,139.692,2002,15.6,satellite only (mostly),,,41.2,derived from pm2.5,,,9.3,from monitors,1.04
-Tokyo,Japan,35.69,139.692,2003,16.6,satellite only (mostly),,,33.1,derived from pm2.5,,,8.6,from monitors,1.14
-Tokyo,Japan,35.69,139.692,2004,16.3,satellite only (mostly),,,37.7,derived from pm2.5,,,8.6,from monitors,1.11
-Tokyo,Japan,35.69,139.692,2005,17.5,satellite only (mostly),57.7,satellite only (mostly),38.4,derived from pm2.5,,,7.9,from monitors,1.23
-Tokyo,Japan,35.69,139.692,2006,18.1,satellite only (mostly),56.6,satellite only (mostly),38.4,derived from pm2.5,,,6.5,from monitors,1.28
-Tokyo,Japan,35.69,139.692,2007,17.1,satellite only (mostly),53.4,satellite only (mostly),37.7,derived from pm2.5,,,5.4,from monitors,1.19
-Tokyo,Japan,35.69,139.692,2008,18.9,satellite only (mostly),50.2,satellite only (mostly),38.3,derived from pm2.5,,,5.5,from monitors,1.36
-Tokyo,Japan,35.69,139.692,2009,17.1,satellite only (mostly),47.9,satellite only (mostly),36.1,derived from pm2.5,,,5.5,from monitors,1.19
-Tokyo,Japan,35.69,139.692,2010,16.4,satellite only (mostly),46.3,satellite only (mostly),32.7,derived from pm2.5,,,5.0,from monitors,1.12
-Tokyo,Japan,35.69,139.692,2011,16.4,satellite only (mostly),43.9,satellite only (mostly),31.1,derived from pm2.5,,,4.8,from monitors,1.12
-Tokyo,Japan,35.69,139.692,2012,14.6,satellite only (mostly),41.4,satellite only (mostly),26.4,derived from pm2.5,,,4.2,from monitors,0.94
-Tokyo,Japan,35.69,139.692,2013,16.0,satellite only (mostly),41.0,satellite only (mostly),27.1,derived from pm2.5,,,4.0,from monitors,1.08
-Tokyo,Japan,35.69,139.692,2014,15.7,satellite-based,40.9,satellite-based,27.2,derived from pm2.5,,,4.0,from monitors,1.05
-Tokyo,Japan,35.69,139.692,2015,13.9,satellite-based,39.9,satellite-based,24.3,derived from pm2.5,,,4.1,from monitors,0.87
-Tokyo,Japan,35.69,139.692,2016,12.5,satellite-based,36.0,satellite-based,21.7,derived from pm2.5,,,4.0,from monitors,0.73
-Tokyo,Japan,35.69,139.692,2017,12.9,satellite-based,37.1,satellite-based,22.8,derived from pm2.5,,,3.8,from monitors,0.77
-Tokyo,Japan,35.69,139.692,2018,12.5,satellite-based,33.3,satellite-based,22.5,derived from pm2.5,,,3.6,from monitors,0.73
-Tokyo,Japan,35.69,139.692,2019,10.8,satellite-based,30.9,satellite-based,18.9,derived from pm2.5,,,3.5,from monitors,0.57
-Tokyo,Japan,35.69,139.692,2020,10.2,satellite-based,29.0,satellite-based,17.5,derived from pm2.5,,,3.1,from monitors,0.51
-Tokyo,Japan,35.69,139.692,2021,8.9,satellite-based,27.2,satellite-based,16.8,derived from pm2.5,,,3.2,from monitors,0.38
-Tokyo,Japan,35.69,139.692,2022,9.6,satellite-based,26.7,satellite-based,16.9,derived from pm2.5,,,3.1,from monitors,0.45
-Tokyo,Japan,35.69,139.692,2023,9.2,satellite-based,26.4,satellite-based,17.4,derived from pm2.5,,,3.0,from monitors,0.41
-Tokyo,Japan,35.69,139.692,2024,9.2,satellite-based,27.5,satellite-based,16.4,derived from pm2.5,,,3.1,from monitors,0.41
-Tokyo,Japan,35.69,139.692,2025,10.2,satellite-based,29.2,satellite-based,18.6,derived from pm2.5,,,,,0.51
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
+Tokyo,Japan,35.69,139.692,1998,15.6,satellite only (mostly),,,41.6,derived from pm2.5,,,13.6,from monitors,1.04,9614002,5299,4051,5906,,,
+Tokyo,Japan,35.69,139.692,1999,12.7,satellite only (mostly),,,37.7,derived from pm2.5,,,11.7,from monitors,0.75,9631572,4057,3093,4527,,,
+Tokyo,Japan,35.69,139.692,2000,19.2,satellite only (mostly),,,30.0,derived from pm2.5,,,12.8,from monitors,1.39,9647696,7251,5562,8068,,,
+Tokyo,Japan,35.69,139.692,2001,16.7,satellite only (mostly),,,35.5,derived from pm2.5,,,12.2,from monitors,1.15,9670971,5948,4551,6626,,,
+Tokyo,Japan,35.69,139.692,2002,15.6,satellite only (mostly),,,41.2,derived from pm2.5,,,9.3,from monitors,1.04,9693484,5505,4208,6136,,,
+Tokyo,Japan,35.69,139.692,2003,16.6,satellite only (mostly),,,33.1,derived from pm2.5,,,8.6,from monitors,1.14,9714249,6288,4812,7005,,,
+Tokyo,Japan,35.69,139.692,2004,16.3,satellite only (mostly),,,37.7,derived from pm2.5,,,8.6,from monitors,1.11,9717520,6082,4651,6776,,,
+Tokyo,Japan,35.69,139.692,2005,17.5,satellite only (mostly),57.7,satellite only (mostly),38.4,derived from pm2.5,,,7.9,from monitors,1.23,9718432,7011,5368,7808,6586,3381,12510
+Tokyo,Japan,35.69,139.692,2006,18.1,satellite only (mostly),56.6,satellite only (mostly),38.4,derived from pm2.5,,,6.5,from monitors,1.28,9724594,7478,5729,8325,6443,3306,12250
+Tokyo,Japan,35.69,139.692,2007,17.1,satellite only (mostly),53.4,satellite only (mostly),37.7,derived from pm2.5,,,5.4,from monitors,1.19,9735774,6938,5310,7729,5986,3065,11423
+Tokyo,Japan,35.69,139.692,2008,18.9,satellite only (mostly),50.2,satellite only (mostly),38.3,derived from pm2.5,,,5.5,from monitors,1.36,9740489,8056,6174,8968,5742,2937,10988
+Tokyo,Japan,35.69,139.692,2009,17.1,satellite only (mostly),47.9,satellite only (mostly),36.1,derived from pm2.5,,,5.5,from monitors,1.19,9739272,7180,5494,7997,5484,2802,10510
+Tokyo,Japan,35.69,139.692,2010,16.4,satellite only (mostly),46.3,satellite only (mostly),32.7,derived from pm2.5,,,5.0,from monitors,1.12,9741022,6805,5203,7584,5376,2744,10323
+Tokyo,Japan,35.69,139.692,2011,16.4,satellite only (mostly),43.9,satellite only (mostly),31.1,derived from pm2.5,,,4.8,from monitors,1.12,9722996,7263,5554,8093,5269,2687,10136
+Tokyo,Japan,35.69,139.692,2012,14.6,satellite only (mostly),41.4,satellite only (mostly),26.4,derived from pm2.5,,,4.2,from monitors,0.94,9707480,6259,4779,6979,4817,2453,9290
+Tokyo,Japan,35.69,139.692,2013,16.0,satellite only (mostly),41.0,satellite only (mostly),27.1,derived from pm2.5,,,4.0,from monitors,1.08,9693484,7270,5558,8102,4727,2407,9124
+Tokyo,Japan,35.69,139.692,2014,15.7,satellite-based,40.9,satellite-based,27.2,derived from pm2.5,,,4.0,from monitors,1.05,9680630,7085,5416,7896,4704,2395,9079
+Tokyo,Japan,35.69,139.692,2015,13.9,satellite-based,39.9,satellite-based,24.3,derived from pm2.5,,,4.1,from monitors,0.87,9670362,6035,4605,6731,4614,2348,8915
+Tokyo,Japan,35.69,139.692,2016,12.5,satellite-based,36.0,satellite-based,21.7,derived from pm2.5,,,4.0,from monitors,0.73,9665418,5116,3899,5711,4180,2124,8099
+Tokyo,Japan,35.69,139.692,2017,12.9,satellite-based,37.1,satellite-based,22.8,derived from pm2.5,,,3.8,from monitors,0.77,9657508,5308,4046,5924,4434,2254,8585
+Tokyo,Japan,35.69,139.692,2018,12.5,satellite-based,33.3,satellite-based,22.5,derived from pm2.5,,,3.6,from monitors,0.73,9645262,5211,3971,5816,3894,1976,7562
+Tokyo,Japan,35.69,139.692,2019,10.8,satellite-based,30.9,satellite-based,18.9,derived from pm2.5,,,3.5,from monitors,0.57,9631724,4138,3149,4622,3584,1817,6974
+Tokyo,Japan,35.69,139.692,2020,10.2,satellite-based,29.0,satellite-based,17.5,derived from pm2.5,,,3.1,from monitors,0.51,9603430,3580,2722,4000,3248,1646,6329
+Tokyo,Japan,35.69,139.692,2021,8.9,satellite-based,27.2,satellite-based,16.8,derived from pm2.5,,,3.2,from monitors,0.38,9559360,2909,2210,3251,3190,1615,6223
+Tokyo,Japan,35.69,139.692,2022,9.6,satellite-based,26.7,satellite-based,16.9,derived from pm2.5,,,3.1,from monitors,0.45,9517024,3693,2807,4128,3390,1716,6616
+Tokyo,Japan,35.69,139.692,2023,9.2,satellite-based,26.4,satellite-based,17.4,derived from pm2.5,,,3.0,from monitors,0.41,9470754,3371,2561,3768,3125,1581,6105
+Tokyo,Japan,35.69,139.692,2024,9.2,satellite-based,27.5,satellite-based,16.4,derived from pm2.5,,,3.1,from monitors,0.41,9429584,3503,2662,3916,3100,1569,6056
+Tokyo,Japan,35.69,139.692,2025,10.2,satellite-based,29.2,satellite-based,18.6,derived from pm2.5,,,,,0.51,9383291,4283,3257,4785,3345,1694,6526

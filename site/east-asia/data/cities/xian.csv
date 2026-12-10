@@ -1,29 +1,29 @@
-city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years
-Xi'an,China,34.341,108.94,1998,35.0,satellite only (mostly),,,101.8,derived from pm2.5,,,,,2.94
-Xi'an,China,34.341,108.94,1999,32.7,satellite only (mostly),,,106.7,derived from pm2.5,,,,,2.71
-Xi'an,China,34.341,108.94,2000,41.9,satellite only (mostly),,,71.5,derived from pm2.5,,,,,3.62
-Xi'an,China,34.341,108.94,2001,43.0,satellite only (mostly),,,99.9,derived from pm2.5,,,,,3.72
-Xi'an,China,34.341,108.94,2002,44.0,satellite only (mostly),,,126.8,derived from pm2.5,,,,,3.82
-Xi'an,China,34.341,108.94,2003,49.6,satellite only (mostly),,,132.7,derived from pm2.5,,,54.0,from monitors,4.37
-Xi'an,China,34.341,108.94,2004,50.1,satellite only (mostly),,,140.3,derived from pm2.5,,,47.2,from monitors,4.42
-Xi'an,China,34.341,108.94,2005,65.7,satellite only (mostly),34.8,satellite only (mostly),131.8,derived from pm2.5,,,42.9,from monitors,5.95
-Xi'an,China,34.341,108.94,2006,66.0,satellite only (mostly),43.7,satellite only (mostly),135.0,derived from pm2.5,,,52.0,from monitors,5.98
-Xi'an,China,34.341,108.94,2007,66.7,satellite only (mostly),44.9,satellite only (mostly),137.5,derived from pm2.5,,,49.8,from monitors,6.05
-Xi'an,China,34.341,108.94,2008,60.7,satellite only (mostly),45.0,satellite only (mostly),115.1,derived from pm2.5,,,47.0,from monitors,5.46
-Xi'an,China,34.341,108.94,2009,64.7,satellite only (mostly),47.5,satellite only (mostly),116.4,derived from pm2.5,,,44.7,from monitors,5.85
-Xi'an,China,34.341,108.94,2010,68.9,satellite only (mostly),46.2,satellite only (mostly),128.4,derived from pm2.5,,,40.4,from monitors,6.26
-Xi'an,China,34.341,108.94,2011,79.5,satellite only (mostly),42.8,satellite only (mostly),122.3,derived from pm2.5,,,39.3,from monitors,7.3
-Xi'an,China,34.341,108.94,2012,74.7,satellite only (mostly),60.9,satellite only (mostly),120.8,derived from pm2.5,,,37.3,from monitors,6.83
-Xi'an,China,34.341,108.94,2013,101.0,satellite only (mostly),54.5,satellite only (mostly),188.8,derived from pm2.5,,,43.7,from monitors,9.41
-Xi'an,China,34.341,108.94,2014,77.1,satellite-based,44.0,satellite-based,146.4,derived from pm2.5,85.8,from monitors,30.2,from monitors,7.07
-Xi'an,China,34.341,108.94,2015,58.0,satellite-based,38.1,satellite-based,125.8,derived from pm2.5,97.4,from monitors,21.9,from monitors,5.19
-Xi'an,China,34.341,108.94,2016,77.0,satellite-based,51.1,satellite-based,146.1,derived from pm2.5,118.2,from monitors,18.3,from monitors,7.06
-Xi'an,China,34.341,108.94,2017,77.0,satellite-based,57.6,satellite-based,137.4,derived from pm2.5,127.0,from monitors,17.5,from monitors,7.06
-Xi'an,China,34.341,108.94,2018,65.2,satellite-based,55.3,satellite-based,127.9,derived from pm2.5,113.3,from monitors,13.7,from monitors,5.9
-Xi'an,China,34.341,108.94,2019,61.4,satellite-based,52.5,satellite-based,106.8,derived from pm2.5,128.4,from monitors,8.6,from monitors,5.53
-Xi'an,China,34.341,108.94,2020,52.5,satellite-based,45.6,satellite-based,93.0,derived from pm2.5,120.0,from monitors,8.4,from monitors,4.66
-Xi'an,China,34.341,108.94,2021,46.7,satellite-based,45.3,satellite-based,102.0,derived from pm2.5,116.2,from monitors,8.4,from monitors,4.09
-Xi'an,China,34.341,108.94,2022,55.2,satellite-based,40.9,satellite-based,100.2,derived from pm2.5,136.4,from monitors,7.6,from monitors,4.92
-Xi'an,China,34.341,108.94,2023,51.0,satellite-based,40.8,satellite-based,100.7,derived from pm2.5,131.7,from monitors,7.3,from monitors,4.51
-Xi'an,China,34.341,108.94,2024,46.7,satellite-based,35.1,satellite-based,89.7,derived from pm2.5,141.6,from monitors,6.3,from monitors,4.09
-Xi'an,China,34.341,108.94,2025,44.6,satellite-based,33.1,satellite-based,91.2,derived from pm2.5,128.7,from monitors,4.9,from monitors,3.88
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
+Xi'an,China,34.341,108.94,1998,35.0,satellite only (mostly),,,101.8,derived from pm2.5,,,,,2.94,4001950,5055,3932,5587,,,
+Xi'an,China,34.341,108.94,1999,32.7,satellite only (mostly),,,106.7,derived from pm2.5,,,,,2.71,4036752,4712,3657,5212,,,
+Xi'an,China,34.341,108.94,2000,41.9,satellite only (mostly),,,71.5,derived from pm2.5,,,,,3.62,4068685,6211,4862,6842,,,
+Xi'an,China,34.341,108.94,2001,43.0,satellite only (mostly),,,99.9,derived from pm2.5,,,,,3.72,4098347,6394,5010,7041,,,
+Xi'an,China,34.341,108.94,2002,44.0,satellite only (mostly),,,126.8,derived from pm2.5,,,,,3.82,4125898,6647,5216,7315,,,
+Xi'an,China,34.341,108.94,2003,49.6,satellite only (mostly),,,132.7,derived from pm2.5,,,54.0,from monitors,4.37,4151677,7521,5932,8257,,,
+Xi'an,China,34.341,108.94,2004,50.1,satellite only (mostly),,,140.3,derived from pm2.5,,,47.2,from monitors,4.42,4176408,7549,5952,8288,,,
+Xi'an,China,34.341,108.94,2005,65.7,satellite only (mostly),34.8,satellite only (mostly),131.8,derived from pm2.5,,,42.9,from monitors,5.95,4201043,9832,7855,10726,1355,690,2613
+Xi'an,China,34.341,108.94,2006,66.0,satellite only (mostly),43.7,satellite only (mostly),135.0,derived from pm2.5,,,52.0,from monitors,5.98,4224566,10302,8228,11240,1825,933,3494
+Xi'an,China,34.341,108.94,2007,66.7,satellite only (mostly),44.9,satellite only (mostly),137.5,derived from pm2.5,,,49.8,from monitors,6.05,4246688,10557,8433,11517,1814,927,3478
+Xi'an,China,34.341,108.94,2008,60.7,satellite only (mostly),45.0,satellite only (mostly),115.1,derived from pm2.5,,,47.0,from monitors,5.46,4268503,9996,7948,10930,1927,985,3689
+Xi'an,China,34.341,108.94,2009,64.7,satellite only (mostly),47.5,satellite only (mostly),116.4,derived from pm2.5,,,44.7,from monitors,5.85,4289787,10771,8598,11755,2078,1064,3970
+Xi'an,China,34.341,108.94,2010,68.9,satellite only (mostly),46.2,satellite only (mostly),128.4,derived from pm2.5,,,40.4,from monitors,6.26,4310555,11297,9041,12315,1987,1016,3804
+Xi'an,China,34.341,108.94,2011,79.5,satellite only (mostly),42.8,satellite only (mostly),122.3,derived from pm2.5,,,39.3,from monitors,7.3,4334175,12851,10373,13952,1865,952,3578
+Xi'an,China,34.341,108.94,2012,74.7,satellite only (mostly),60.9,satellite only (mostly),120.8,derived from pm2.5,,,37.3,from monitors,6.83,4363676,12481,10047,13567,2761,1421,5216
+Xi'an,China,34.341,108.94,2013,101.0,satellite only (mostly),54.5,satellite only (mostly),188.8,derived from pm2.5,,,43.7,from monitors,9.41,4392838,15551,12757,16755,2462,1264,4677
+Xi'an,China,34.341,108.94,2014,77.1,satellite-based,44.0,satellite-based,146.4,derived from pm2.5,85.8,from monitors,30.2,from monitors,7.07,4420614,12765,10285,13871,2071,1060,3962
+Xi'an,China,34.341,108.94,2015,58.0,satellite-based,38.1,satellite-based,125.8,derived from pm2.5,97.4,from monitors,21.9,from monitors,5.19,4446393,10098,8014,11051,1769,902,3400
+Xi'an,China,34.341,108.94,2016,77.0,satellite-based,51.1,satellite-based,146.1,derived from pm2.5,118.2,from monitors,18.3,from monitors,7.06,4471946,12259,9847,13339,2294,1176,4372
+Xi'an,China,34.341,108.94,2017,77.0,satellite-based,57.6,satellite-based,137.4,derived from pm2.5,127.0,from monitors,17.5,from monitors,7.06,4499094,12855,10356,13969,2641,1357,5005
+Xi'an,China,34.341,108.94,2018,65.2,satellite-based,55.3,satellite-based,127.9,derived from pm2.5,113.3,from monitors,13.7,from monitors,5.9,4520185,11104,8852,12126,2500,1283,4751
+Xi'an,China,34.341,108.94,2019,61.4,satellite-based,52.5,satellite-based,106.8,derived from pm2.5,128.4,from monitors,8.6,from monitors,5.53,4536248,10651,8468,11647,2365,1212,4505
+Xi'an,China,34.341,108.94,2020,52.5,satellite-based,45.6,satellite-based,93.0,derived from pm2.5,120.0,from monitors,8.4,from monitors,4.66,4547060,9323,7361,10229,1985,1014,3806
+Xi'an,China,34.341,108.94,2021,46.7,satellite-based,45.3,satellite-based,102.0,derived from pm2.5,116.2,from monitors,8.4,from monitors,4.09,4551119,8274,6494,9103,2054,1049,3935
+Xi'an,China,34.341,108.94,2022,55.2,satellite-based,40.9,satellite-based,100.2,derived from pm2.5,136.4,from monitors,7.6,from monitors,4.92,4550524,9903,7825,10860,1933,986,3714
+Xi'an,China,34.341,108.94,2023,51.0,satellite-based,40.8,satellite-based,100.7,derived from pm2.5,131.7,from monitors,7.3,from monitors,4.51,4545802,9844,7753,10813,1966,1002,3782
+Xi'an,China,34.341,108.94,2024,46.7,satellite-based,35.1,satellite-based,89.7,derived from pm2.5,141.6,from monitors,6.3,from monitors,4.09,4540212,8976,7046,9875,1606,817,3106
+Xi'an,China,34.341,108.94,2025,44.6,satellite-based,33.1,satellite-based,91.2,derived from pm2.5,128.7,from monitors,4.9,from monitors,3.88,4532510,8496,6656,9357,1466,745,2841

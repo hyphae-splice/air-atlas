@@ -1,29 +1,29 @@
-city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years
-Nagoya,Japan,35.181,136.906,1998,13.4,satellite only (mostly),,,35.6,derived from pm2.5,,,13.0,from monitors,0.82
-Nagoya,Japan,35.181,136.906,1999,11.1,satellite only (mostly),,,33.2,derived from pm2.5,,,13.1,from monitors,0.6
-Nagoya,Japan,35.181,136.906,2000,17.9,satellite only (mostly),,,27.9,derived from pm2.5,,,16.3,from monitors,1.26
-Nagoya,Japan,35.181,136.906,2001,15.7,satellite only (mostly),,,33.4,derived from pm2.5,,,16.4,from monitors,1.05
-Nagoya,Japan,35.181,136.906,2002,14.8,satellite only (mostly),,,38.9,derived from pm2.5,,,13.0,from monitors,0.96
-Nagoya,Japan,35.181,136.906,2003,15.9,satellite only (mostly),,,31.7,derived from pm2.5,,,11.4,from monitors,1.07
-Nagoya,Japan,35.181,136.906,2004,15.0,satellite only (mostly),,,34.7,derived from pm2.5,,,8.9,from monitors,0.98
-Nagoya,Japan,35.181,136.906,2005,16.4,satellite only (mostly),51.8,satellite only (mostly),36.0,derived from pm2.5,,,8.9,from monitors,1.12
-Nagoya,Japan,35.181,136.906,2006,17.4,satellite only (mostly),50.2,satellite only (mostly),36.9,derived from pm2.5,,,8.2,from monitors,1.22
-Nagoya,Japan,35.181,136.906,2007,15.3,satellite only (mostly),44.9,satellite only (mostly),33.8,derived from pm2.5,,,7.1,from monitors,1.01
-Nagoya,Japan,35.181,136.906,2008,17.4,satellite only (mostly),40.7,satellite only (mostly),35.4,derived from pm2.5,,,6.2,from monitors,1.22
-Nagoya,Japan,35.181,136.906,2009,14.4,satellite only (mostly),38.0,satellite only (mostly),30.5,derived from pm2.5,,,5.2,from monitors,0.92
-Nagoya,Japan,35.181,136.906,2010,15.7,satellite only (mostly),35.9,satellite only (mostly),31.4,derived from pm2.5,,,4.9,from monitors,1.05
-Nagoya,Japan,35.181,136.906,2011,16.5,satellite only (mostly),35.1,satellite only (mostly),31.3,derived from pm2.5,,,4.9,from monitors,1.13
-Nagoya,Japan,35.181,136.906,2012,15.1,satellite only (mostly),33.6,satellite only (mostly),27.3,derived from pm2.5,,,4.6,from monitors,0.99
-Nagoya,Japan,35.181,136.906,2013,15.0,satellite only (mostly),32.0,satellite only (mostly),25.4,derived from pm2.5,,,4.5,from monitors,0.98
-Nagoya,Japan,35.181,136.906,2014,14.8,satellite-based,31.1,satellite-based,25.5,derived from pm2.5,,,4.4,from monitors,0.96
-Nagoya,Japan,35.181,136.906,2015,12.9,satellite-based,30.7,satellite-based,22.5,derived from pm2.5,,,4.5,from monitors,0.77
-Nagoya,Japan,35.181,136.906,2016,11.7,satellite-based,27.6,satellite-based,20.3,derived from pm2.5,,,4.3,from monitors,0.66
-Nagoya,Japan,35.181,136.906,2017,11.4,satellite-based,28.5,satellite-based,20.2,derived from pm2.5,,,4.3,from monitors,0.63
-Nagoya,Japan,35.181,136.906,2018,11.0,satellite-based,26.5,satellite-based,19.9,derived from pm2.5,,,4.3,from monitors,0.59
-Nagoya,Japan,35.181,136.906,2019,9.9,satellite-based,24.3,satellite-based,17.4,derived from pm2.5,,,3.9,from monitors,0.48
-Nagoya,Japan,35.181,136.906,2020,9.1,satellite-based,22.0,satellite-based,15.6,derived from pm2.5,,,3.4,from monitors,0.4
-Nagoya,Japan,35.181,136.906,2021,8.0,satellite-based,20.6,satellite-based,15.2,derived from pm2.5,,,3.3,from monitors,0.29
-Nagoya,Japan,35.181,136.906,2022,8.7,satellite-based,20.4,satellite-based,15.3,derived from pm2.5,,,3.0,from monitors,0.36
-Nagoya,Japan,35.181,136.906,2023,8.3,satellite-based,20.4,satellite-based,15.6,derived from pm2.5,,,2.8,from monitors,0.32
-Nagoya,Japan,35.181,136.906,2024,8.4,satellite-based,18.8,satellite-based,15.0,derived from pm2.5,,,2.8,from monitors,0.33
-Nagoya,Japan,35.181,136.906,2025,9.9,satellite-based,19.7,satellite-based,18.1,derived from pm2.5,,,,,0.48
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
+Nagoya,Japan,35.181,136.906,1998,13.4,satellite only (mostly),,,35.6,derived from pm2.5,,,13.0,from monitors,0.82,3610220,1566,1194,1747,,,
+Nagoya,Japan,35.181,136.906,1999,11.1,satellite only (mostly),,,33.2,derived from pm2.5,,,13.1,from monitors,0.6,3616818,1255,956,1401,,,
+Nagoya,Japan,35.181,136.906,2000,17.9,satellite only (mostly),,,27.9,derived from pm2.5,,,16.3,from monitors,1.26,3622872,2557,1959,2846,,,
+Nagoya,Japan,35.181,136.906,2001,15.7,satellite only (mostly),,,33.4,derived from pm2.5,,,16.4,from monitors,1.05,3631613,2245,1718,2500,,,
+Nagoya,Japan,35.181,136.906,2002,14.8,satellite only (mostly),,,38.9,derived from pm2.5,,,13.0,from monitors,0.96,3640067,2034,1555,2267,,,
+Nagoya,Japan,35.181,136.906,2003,15.9,satellite only (mostly),,,31.7,derived from pm2.5,,,11.4,from monitors,1.07,3647864,2287,1749,2548,,,
+Nagoya,Japan,35.181,136.906,2004,15.0,satellite only (mostly),,,34.7,derived from pm2.5,,,8.9,from monitors,0.98,3649093,2202,1684,2454,,,
+Nagoya,Japan,35.181,136.906,2005,16.4,satellite only (mostly),51.8,satellite only (mostly),36.0,derived from pm2.5,,,8.9,from monitors,1.12,3649435,2679,2051,2983,1939,991,3714
+Nagoya,Japan,35.181,136.906,2006,17.4,satellite only (mostly),50.2,satellite only (mostly),36.9,derived from pm2.5,,,8.2,from monitors,1.22,3651749,2732,2092,3042,1869,955,3583
+Nagoya,Japan,35.181,136.906,2007,15.3,satellite only (mostly),44.9,satellite only (mostly),33.8,derived from pm2.5,,,7.1,from monitors,1.01,3655947,2450,1874,2730,1696,865,3265
+Nagoya,Japan,35.181,136.906,2008,17.4,satellite only (mostly),40.7,satellite only (mostly),35.4,derived from pm2.5,,,6.2,from monitors,1.22,3657718,3057,2343,3403,1532,780,2959
+Nagoya,Japan,35.181,136.906,2009,14.4,satellite only (mostly),38.0,satellite only (mostly),30.5,derived from pm2.5,,,5.2,from monitors,0.92,3657261,2410,1842,2686,1401,712,2713
+Nagoya,Japan,35.181,136.906,2010,15.7,satellite only (mostly),35.9,satellite only (mostly),31.4,derived from pm2.5,,,4.9,from monitors,1.05,3657918,2761,2112,3075,1346,683,2610
+Nagoya,Japan,35.181,136.906,2011,16.5,satellite only (mostly),35.1,satellite only (mostly),31.3,derived from pm2.5,,,4.9,from monitors,1.13,3651149,3090,2366,3441,1364,693,2647
+Nagoya,Japan,35.181,136.906,2012,15.1,satellite only (mostly),33.6,satellite only (mostly),27.3,derived from pm2.5,,,4.6,from monitors,0.99,3645322,2703,2066,3012,1274,647,2476
+Nagoya,Japan,35.181,136.906,2013,15.0,satellite only (mostly),32.0,satellite only (mostly),25.4,derived from pm2.5,,,4.5,from monitors,0.98,3640067,2834,2167,3157,1240,629,2411
+Nagoya,Japan,35.181,136.906,2014,14.8,satellite-based,31.1,satellite-based,25.5,derived from pm2.5,,,4.4,from monitors,0.96,3635240,2696,2061,3005,1157,587,2253
+Nagoya,Japan,35.181,136.906,2015,12.9,satellite-based,30.7,satellite-based,22.5,derived from pm2.5,,,4.5,from monitors,0.77,3631384,2275,1737,2538,1178,597,2293
+Nagoya,Japan,35.181,136.906,2016,11.7,satellite-based,27.6,satellite-based,20.3,derived from pm2.5,,,4.3,from monitors,0.66,3629528,1982,1511,2212,1039,526,2028
+Nagoya,Japan,35.181,136.906,2017,11.4,satellite-based,28.5,satellite-based,20.2,derived from pm2.5,,,4.3,from monitors,0.63,3626557,1947,1484,2173,1102,558,2149
+Nagoya,Japan,35.181,136.906,2018,11.0,satellite-based,26.5,satellite-based,19.9,derived from pm2.5,,,4.3,from monitors,0.59,3621958,1881,1433,2100,1002,507,1957
+Nagoya,Japan,35.181,136.906,2019,9.9,satellite-based,24.3,satellite-based,17.4,derived from pm2.5,,,3.9,from monitors,0.48,3616875,1535,1168,1714,868,439,1700
+Nagoya,Japan,35.181,136.906,2020,9.1,satellite-based,22.0,satellite-based,15.6,derived from pm2.5,,,3.4,from monitors,0.4,3606250,1210,920,1353,728,367,1427
+Nagoya,Japan,35.181,136.906,2021,8.0,satellite-based,20.6,satellite-based,15.2,derived from pm2.5,,,3.3,from monitors,0.29,3589701,977,742,1093,688,347,1351
+Nagoya,Japan,35.181,136.906,2022,8.7,satellite-based,20.4,satellite-based,15.3,derived from pm2.5,,,3.0,from monitors,0.36,3573803,1228,933,1372,767,387,1506
+Nagoya,Japan,35.181,136.906,2023,8.3,satellite-based,20.4,satellite-based,15.6,derived from pm2.5,,,2.8,from monitors,0.32,3556428,1116,848,1248,728,367,1429
+Nagoya,Japan,35.181,136.906,2024,8.4,satellite-based,18.8,satellite-based,15.0,derived from pm2.5,,,2.8,from monitors,0.33,3540968,1245,946,1392,622,313,1222
+Nagoya,Japan,35.181,136.906,2025,9.9,satellite-based,19.7,satellite-based,18.1,derived from pm2.5,,,,,0.48,3523584,1740,1324,1944,703,355,1381

@@ -1,29 +1,29 @@
-city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years
-Kashgar,China,39.47,75.99,1998,57.8,satellite only (mostly),,,215.4,derived from pm2.5,,,,,5.17
-Kashgar,China,39.47,75.99,1999,55.9,satellite only (mostly),,,233.4,derived from pm2.5,,,,,4.99
-Kashgar,China,39.47,75.99,2000,65.2,satellite only (mostly),,,142.6,derived from pm2.5,,,,,5.9
-Kashgar,China,39.47,75.99,2001,71.9,satellite only (mostly),,,214.3,derived from pm2.5,,,,,6.56
-Kashgar,China,39.47,75.99,2002,73.0,satellite only (mostly),,,269.4,derived from pm2.5,,,,,6.66
-Kashgar,China,39.47,75.99,2003,61.9,satellite only (mostly),,,172.3,derived from pm2.5,,,,,5.58
-Kashgar,China,39.47,75.99,2004,64.7,satellite only (mostly),,,210.2,derived from pm2.5,,,,,5.85
-Kashgar,China,39.47,75.99,2005,63.7,satellite only (mostly),26.3,satellite only (mostly),195.9,derived from pm2.5,,,,,5.75
-Kashgar,China,39.47,75.99,2006,81.5,satellite only (mostly),28.8,satellite only (mostly),241.9,derived from pm2.5,,,,,7.5
-Kashgar,China,39.47,75.99,2007,70.9,satellite only (mostly),27.8,satellite only (mostly),219.4,derived from pm2.5,,,,,6.46
-Kashgar,China,39.47,75.99,2008,77.0,satellite only (mostly),26.0,satellite only (mostly),219.1,derived from pm2.5,,,,,7.06
-Kashgar,China,39.47,75.99,2009,68.5,satellite only (mostly),28.0,satellite only (mostly),202.4,derived from pm2.5,,,,,6.22
-Kashgar,China,39.47,75.99,2010,75.5,satellite only (mostly),25.7,satellite only (mostly),211.8,derived from pm2.5,,,,,6.91
-Kashgar,China,39.47,75.99,2011,64.9,satellite only (mostly),27.2,satellite only (mostly),172.7,derived from pm2.5,,,,,5.87
-Kashgar,China,39.47,75.99,2012,76.2,satellite only (mostly),25.2,satellite only (mostly),192.8,derived from pm2.5,,,,,6.98
-Kashgar,China,39.47,75.99,2013,78.4,satellite only (mostly),26.5,satellite only (mostly),185.7,derived from pm2.5,,,,,7.19
-Kashgar,China,39.47,75.99,2014,73.8,satellite-based,24.6,satellite-based,178.8,derived from pm2.5,,,,,6.74
-Kashgar,China,39.47,75.99,2015,114.5,satellite-based,29.5,satellite-based,288.1,derived from pm2.5,95.5,from monitors,16.0,from monitors,10.73
-Kashgar,China,39.47,75.99,2016,120.5,satellite-based,32.1,satellite-based,286.6,derived from pm2.5,102.6,from monitors,11.5,from monitors,11.32
-Kashgar,China,39.47,75.99,2017,93.3,satellite-based,30.7,satellite-based,234.9,derived from pm2.5,120.2,from monitors,8.8,from monitors,8.65
-Kashgar,China,39.47,75.99,2018,91.4,satellite-based,26.3,satellite-based,267.1,derived from pm2.5,121.1,from monitors,7.8,from monitors,8.47
-Kashgar,China,39.47,75.99,2019,87.4,satellite-based,36.3,satellite-based,231.6,derived from pm2.5,121.9,from monitors,8.7,from monitors,8.08
-Kashgar,China,39.47,75.99,2020,82.8,satellite-based,28.2,satellite-based,209.7,derived from pm2.5,108.7,from monitors,7.8,from monitors,7.62
-Kashgar,China,39.47,75.99,2021,79.2,satellite-based,32.5,satellite-based,219.6,derived from pm2.5,120.9,from monitors,6.6,from monitors,7.27
-Kashgar,China,39.47,75.99,2022,75.9,satellite-based,31.0,satellite-based,225.4,derived from pm2.5,118.3,from monitors,7.6,from monitors,6.95
-Kashgar,China,39.47,75.99,2023,75.5,satellite-based,32.0,satellite-based,234.0,derived from pm2.5,124.1,from monitors,5.8,from monitors,6.91
-Kashgar,China,39.47,75.99,2024,55.8,satellite-based,30.4,satellite-based,181.7,derived from pm2.5,120.6,from monitors,4.8,from monitors,4.98
-Kashgar,China,39.47,75.99,2025,89.7,satellite-based,33.2,satellite-based,258.4,derived from pm2.5,116.8,from monitors,6.6,from monitors,8.3
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
+Kashgar,China,39.47,75.99,1998,57.8,satellite only (mostly),,,215.4,derived from pm2.5,,,,,5.17,636499,1326,1053,1451,,,
+Kashgar,China,39.47,75.99,1999,55.9,satellite only (mostly),,,233.4,derived from pm2.5,,,,,4.99,642034,1295,1026,1418,,,
+Kashgar,China,39.47,75.99,2000,65.2,satellite only (mostly),,,142.6,derived from pm2.5,,,,,5.9,647113,1466,1170,1600,,,
+Kashgar,China,39.47,75.99,2001,71.9,satellite only (mostly),,,214.3,derived from pm2.5,,,,,6.56,651831,1575,1262,1716,,,
+Kashgar,China,39.47,75.99,2002,73.0,satellite only (mostly),,,269.4,derived from pm2.5,,,,,6.66,656212,1603,1286,1746,,,
+Kashgar,China,39.47,75.99,2003,61.9,satellite only (mostly),,,172.3,derived from pm2.5,,,,,5.58,660312,1403,1115,1534,,,
+Kashgar,China,39.47,75.99,2004,64.7,satellite only (mostly),,,210.2,derived from pm2.5,,,,,5.85,664246,1482,1182,1619,,,
+Kashgar,China,39.47,75.99,2005,63.7,satellite only (mostly),26.3,satellite only (mostly),195.9,derived from pm2.5,,,,,5.75,668164,1481,1179,1618,106,54,207
+Kashgar,China,39.47,75.99,2006,81.5,satellite only (mostly),28.8,satellite only (mostly),241.9,derived from pm2.5,,,,,7.5,671905,1931,1561,2095,136,69,265
+Kashgar,China,39.47,75.99,2007,70.9,satellite only (mostly),27.8,satellite only (mostly),219.4,derived from pm2.5,,,,,6.46,675424,1732,1386,1888,121,61,236
+Kashgar,China,39.47,75.99,2008,77.0,satellite only (mostly),26.0,satellite only (mostly),219.1,derived from pm2.5,,,,,7.06,678893,1932,1556,2100,111,56,217
+Kashgar,China,39.47,75.99,2009,68.5,satellite only (mostly),28.0,satellite only (mostly),202.4,derived from pm2.5,,,,,6.22,682278,1782,1427,1943,134,68,261
+Kashgar,China,39.47,75.99,2010,75.5,satellite only (mostly),25.7,satellite only (mostly),211.8,derived from pm2.5,,,,,6.91,685582,1938,1559,2107,114,58,223
+Kashgar,China,39.47,75.99,2011,64.9,satellite only (mostly),27.2,satellite only (mostly),172.7,derived from pm2.5,,,,,5.87,689338,1735,1385,1894,127,64,248
+Kashgar,China,39.47,75.99,2012,76.2,satellite only (mostly),25.2,satellite only (mostly),192.8,derived from pm2.5,,,,,6.98,694030,1968,1584,2140,112,57,220
+Kashgar,China,39.47,75.99,2013,78.4,satellite only (mostly),26.5,satellite only (mostly),185.7,derived from pm2.5,,,,,7.19,698668,2022,1630,2197,122,62,239
+Kashgar,China,39.47,75.99,2014,73.8,satellite-based,24.6,satellite-based,178.8,derived from pm2.5,,,,,6.74,703086,1915,1537,2085,104,52,203
+Kashgar,China,39.47,75.99,2015,114.5,satellite-based,29.5,satellite-based,288.1,derived from pm2.5,95.5,from monitors,16.0,from monitors,10.73,707186,2669,2207,2864,145,74,283
+Kashgar,China,39.47,75.99,2016,120.5,satellite-based,32.1,satellite-based,286.6,derived from pm2.5,102.6,from monitors,11.5,from monitors,11.32,711250,2790,2319,2987,168,85,328
+Kashgar,China,39.47,75.99,2017,93.3,satellite-based,30.7,satellite-based,234.9,derived from pm2.5,120.2,from monitors,8.8,from monitors,8.65,715568,2291,1863,2478,161,81,313
+Kashgar,China,39.47,75.99,2018,91.4,satellite-based,26.3,satellite-based,267.1,derived from pm2.5,121.1,from monitors,7.8,from monitors,8.47,718923,2263,1837,2450,124,63,242
+Kashgar,China,39.47,75.99,2019,87.4,satellite-based,36.3,satellite-based,231.6,derived from pm2.5,121.9,from monitors,8.7,from monitors,8.08,721478,2251,1826,2439,190,97,369
+Kashgar,China,39.47,75.99,2020,82.8,satellite-based,28.2,satellite-based,209.7,derived from pm2.5,108.7,from monitors,7.8,from monitors,7.62,723197,2193,1775,2378,141,72,276
+Kashgar,China,39.47,75.99,2021,79.2,satellite-based,32.5,satellite-based,219.6,derived from pm2.5,120.9,from monitors,6.6,from monitors,7.27,723843,2112,1702,2295,188,95,365
+Kashgar,China,39.47,75.99,2022,75.9,satellite-based,31.0,satellite-based,225.4,derived from pm2.5,118.3,from monitors,7.6,from monitors,6.95,723748,2106,1694,2291,177,90,345
+Kashgar,China,39.47,75.99,2023,75.5,satellite-based,32.0,satellite-based,234.0,derived from pm2.5,124.1,from monitors,5.8,from monitors,6.91,722997,2199,1766,2394,188,96,367
+Kashgar,China,39.47,75.99,2024,55.8,satellite-based,30.4,satellite-based,181.7,derived from pm2.5,120.6,from monitors,4.8,from monitors,4.98,722108,1695,1341,1858,169,86,329
+Kashgar,China,39.47,75.99,2025,89.7,satellite-based,33.2,satellite-based,258.4,derived from pm2.5,116.8,from monitors,6.6,from monitors,8.3,720883,2511,2040,2717,192,98,374

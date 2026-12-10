@@ -1,29 +1,29 @@
-city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years
-Nanjing,China,32.06,118.797,1998,30.0,satellite only (mostly),,,77.0,derived from pm2.5,,,,,2.45
-Nanjing,China,32.06,118.797,1999,33.5,satellite only (mostly),,,96.3,derived from pm2.5,,,,,2.79
-Nanjing,China,32.06,118.797,2000,38.0,satellite only (mostly),,,57.2,derived from pm2.5,,,,,3.23
-Nanjing,China,32.06,118.797,2001,40.4,satellite only (mostly),,,83.0,derived from pm2.5,,,,,3.47
-Nanjing,China,32.06,118.797,2002,45.3,satellite only (mostly),,,115.1,derived from pm2.5,,,,,3.95
-Nanjing,China,32.06,118.797,2003,50.3,satellite only (mostly),,,116.9,derived from pm2.5,,,23.9,from monitors,4.44
-Nanjing,China,32.06,118.797,2004,51.2,satellite only (mostly),,,120.1,derived from pm2.5,,,33.0,from monitors,4.53
-Nanjing,China,32.06,118.797,2005,51.4,satellite only (mostly),53.1,satellite only (mostly),109.4,derived from pm2.5,,,37.9,from monitors,4.55
-Nanjing,China,32.06,118.797,2006,49.4,satellite only (mostly),52.2,satellite only (mostly),107.8,derived from pm2.5,,,44.2,from monitors,4.35
-Nanjing,China,32.06,118.797,2007,54.5,satellite only (mostly),51.5,satellite only (mostly),108.1,derived from pm2.5,,,41.7,from monitors,4.85
-Nanjing,China,32.06,118.797,2008,57.3,satellite only (mostly),51.9,satellite only (mostly),101.0,derived from pm2.5,,,38.7,from monitors,5.13
-Nanjing,China,32.06,118.797,2009,54.8,satellite only (mostly),48.8,satellite only (mostly),101.5,derived from pm2.5,,,27.2,from monitors,4.88
-Nanjing,China,32.06,118.797,2010,53.2,satellite only (mostly),46.4,satellite only (mostly),112.8,derived from pm2.5,,,27.3,from monitors,4.72
-Nanjing,China,32.06,118.797,2011,54.0,satellite only (mostly),48.8,satellite only (mostly),97.9,derived from pm2.5,,,26.3,from monitors,4.8
-Nanjing,China,32.06,118.797,2012,59.1,satellite only (mostly),58.7,satellite only (mostly),102.1,derived from pm2.5,,,25.4,from monitors,5.3
-Nanjing,China,32.06,118.797,2013,76.6,satellite only (mostly),51.7,satellite only (mostly),132.0,derived from pm2.5,,,32.1,from monitors,7.02
-Nanjing,China,32.06,118.797,2014,73.8,satellite-based,51.3,satellite-based,121.7,derived from pm2.5,99.2,from monitors,23.7,from monitors,6.74
-Nanjing,China,32.06,118.797,2015,57.9,satellite-based,48.9,satellite-based,98.0,derived from pm2.5,115.5,from monitors,17.9,from monitors,5.18
-Nanjing,China,32.06,118.797,2016,49.3,satellite-based,42.6,satellite-based,87.0,derived from pm2.5,122.9,from monitors,16.9,from monitors,4.34
-Nanjing,China,32.06,118.797,2017,42.6,satellite-based,45.7,satellite-based,80.0,derived from pm2.5,125.5,from monitors,14.8,from monitors,3.68
-Nanjing,China,32.06,118.797,2018,44.6,satellite-based,42.0,satellite-based,79.2,derived from pm2.5,114.8,from monitors,10.1,from monitors,3.88
-Nanjing,China,32.06,118.797,2019,41.4,satellite-based,43.7,satellite-based,72.3,derived from pm2.5,139.5,from monitors,10.1,from monitors,3.57
-Nanjing,China,32.06,118.797,2020,32.3,satellite-based,36.9,satellite-based,55.7,derived from pm2.5,130.8,from monitors,7.1,from monitors,2.68
-Nanjing,China,32.06,118.797,2021,30.4,satellite-based,34.6,satellite-based,60.3,derived from pm2.5,127.0,from monitors,5.7,from monitors,2.49
-Nanjing,China,32.06,118.797,2022,29.7,satellite-based,28.9,satellite-based,54.6,derived from pm2.5,139.8,from monitors,5.1,from monitors,2.42
-Nanjing,China,32.06,118.797,2023,30.6,satellite-based,29.6,satellite-based,60.1,derived from pm2.5,131.5,from monitors,6.2,from monitors,2.51
-Nanjing,China,32.06,118.797,2024,29.5,satellite-based,26.5,satellite-based,50.7,derived from pm2.5,129.7,from monitors,6.0,from monitors,2.4
-Nanjing,China,32.06,118.797,2025,28.7,satellite-based,24.5,satellite-based,55.1,derived from pm2.5,124.6,from monitors,6.1,from monitors,2.32
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
+Nanjing,China,32.06,118.797,1998,30.0,satellite only (mostly),,,77.0,derived from pm2.5,,,,,2.45,5253446,5837,4524,6462,,,
+Nanjing,China,32.06,118.797,1999,33.5,satellite only (mostly),,,96.3,derived from pm2.5,,,,,2.79,5299130,6576,5113,7269,,,
+Nanjing,China,32.06,118.797,2000,38.0,satellite only (mostly),,,57.2,derived from pm2.5,,,,,3.23,5341050,7410,5781,8176,,,
+Nanjing,China,32.06,118.797,2001,40.4,satellite only (mostly),,,83.0,derived from pm2.5,,,,,3.47,5379987,7912,6185,8721,,,
+Nanjing,China,32.06,118.797,2002,45.3,satellite only (mostly),,,115.1,derived from pm2.5,,,,,3.95,5416154,8838,6938,9723,,,
+Nanjing,China,32.06,118.797,2003,50.3,satellite only (mostly),,,116.9,derived from pm2.5,,,23.9,from monitors,4.44,5449994,9767,7698,10724,,,
+Nanjing,China,32.06,118.797,2004,51.2,satellite only (mostly),,,120.1,derived from pm2.5,,,33.0,from monitors,4.53,5482460,10116,7983,11101,,,
+Nanjing,China,32.06,118.797,2005,51.4,satellite only (mostly),53.1,satellite only (mostly),109.4,derived from pm2.5,,,37.9,from monitors,4.55,5514799,10174,8023,11168,2442,1250,4666
+Nanjing,China,32.06,118.797,2006,49.4,satellite only (mostly),52.2,satellite only (mostly),107.8,derived from pm2.5,,,44.2,from monitors,4.35,5545678,10394,8186,11417,2410,1232,4614
+Nanjing,China,32.06,118.797,2007,54.5,satellite only (mostly),51.5,satellite only (mostly),108.1,derived from pm2.5,,,41.7,from monitors,4.85,5574718,11535,9120,12647,2542,1300,4862
+Nanjing,China,32.06,118.797,2008,57.3,satellite only (mostly),51.9,satellite only (mostly),101.0,derived from pm2.5,,,38.7,from monitors,5.13,5603355,12433,9856,13614,2586,1323,4948
+Nanjing,China,32.06,118.797,2009,54.8,satellite only (mostly),48.8,satellite only (mostly),101.5,derived from pm2.5,,,27.2,from monitors,4.88,5631294,12091,9567,13252,2536,1296,4857
+Nanjing,China,32.06,118.797,2010,53.2,satellite only (mostly),46.4,satellite only (mostly),112.8,derived from pm2.5,,,27.3,from monitors,4.72,5658557,11948,9443,13101,2351,1200,4515
+Nanjing,China,32.06,118.797,2011,54.0,satellite only (mostly),48.8,satellite only (mostly),97.9,derived from pm2.5,,,26.3,from monitors,4.8,5689564,12188,9638,13361,2536,1296,4861
+Nanjing,China,32.06,118.797,2012,59.1,satellite only (mostly),58.7,satellite only (mostly),102.1,derived from pm2.5,,,25.4,from monitors,5.3,5728290,13409,10654,14666,3283,1686,6232
+Nanjing,China,32.06,118.797,2013,76.6,satellite only (mostly),51.7,satellite only (mostly),132.0,derived from pm2.5,,,32.1,from monitors,7.02,5766571,16551,13327,17988,2900,1485,5534
+Nanjing,China,32.06,118.797,2014,73.8,satellite-based,51.3,satellite-based,121.7,derived from pm2.5,99.2,from monitors,23.7,from monitors,6.74,5803034,15919,12777,17328,2676,1368,5120
+Nanjing,China,32.06,118.797,2015,57.9,satellite-based,48.9,satellite-based,98.0,derived from pm2.5,115.5,from monitors,17.9,from monitors,5.18,5836875,13169,10448,14415,2537,1296,4863
+Nanjing,China,32.06,118.797,2016,49.3,satellite-based,42.6,satellite-based,87.0,derived from pm2.5,122.9,from monitors,16.9,from monitors,4.34,5870419,11331,8923,12447,2204,1124,4245
+Nanjing,China,32.06,118.797,2017,42.6,satellite-based,45.7,satellite-based,80.0,derived from pm2.5,125.5,from monitors,14.8,from monitors,3.68,5906057,10120,7930,11144,2461,1257,4725
+Nanjing,China,32.06,118.797,2018,44.6,satellite-based,42.0,satellite-based,79.2,derived from pm2.5,114.8,from monitors,10.1,from monitors,3.88,5933743,10586,8307,11649,2271,1158,4372
+Nanjing,China,32.06,118.797,2019,41.4,satellite-based,43.7,satellite-based,72.3,derived from pm2.5,139.5,from monitors,10.1,from monitors,3.57,5954830,9825,7686,10827,2513,1283,4824
+Nanjing,China,32.06,118.797,2020,32.3,satellite-based,36.9,satellite-based,55.7,derived from pm2.5,130.8,from monitors,7.1,from monitors,2.68,5969022,7590,5890,8397,2024,1030,3909
+Nanjing,China,32.06,118.797,2021,30.4,satellite-based,34.6,satellite-based,60.3,derived from pm2.5,127.0,from monitors,5.7,from monitors,2.49,5974351,7290,5649,8070,1904,968,3684
+Nanjing,China,32.06,118.797,2022,29.7,satellite-based,28.9,satellite-based,54.6,derived from pm2.5,139.8,from monitors,5.1,from monitors,2.42,5973569,7135,5523,7903,1570,797,3053
+Nanjing,China,32.06,118.797,2023,30.6,satellite-based,29.6,satellite-based,60.1,derived from pm2.5,131.5,from monitors,6.2,from monitors,2.51,5967372,7929,6144,8779,1655,839,3218
+Nanjing,China,32.06,118.797,2024,29.5,satellite-based,26.5,satellite-based,50.7,derived from pm2.5,129.7,from monitors,6.0,from monitors,2.4,5960033,7500,5805,8307,1363,690,2659
+Nanjing,China,32.06,118.797,2025,28.7,satellite-based,24.5,satellite-based,55.1,derived from pm2.5,124.6,from monitors,6.1,from monitors,2.32,5949922,7210,5576,7990,1198,606,2341

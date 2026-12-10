@@ -1,29 +1,29 @@
-city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years
-Hefei,China,31.821,117.227,1998,32.0,satellite only (mostly),,,78.0,derived from pm2.5,,,,,2.65
-Hefei,China,31.821,117.227,1999,34.9,satellite only (mostly),,,95.0,derived from pm2.5,,,,,2.93
-Hefei,China,31.821,117.227,2000,40.7,satellite only (mostly),,,58.1,derived from pm2.5,,,,,3.5
-Hefei,China,31.821,117.227,2001,41.0,satellite only (mostly),,,79.8,derived from pm2.5,,,,,3.53
-Hefei,China,31.821,117.227,2002,47.8,satellite only (mostly),,,115.3,derived from pm2.5,,,,,4.19
-Hefei,China,31.821,117.227,2003,52.0,satellite only (mostly),,,100.5,derived from pm2.5,,,12.5,from monitors,4.61
-Hefei,China,31.821,117.227,2004,52.8,satellite only (mostly),,,110.7,derived from pm2.5,,,13.6,from monitors,4.68
-Hefei,China,31.821,117.227,2005,52.8,satellite only (mostly),27.5,satellite only (mostly),96.6,derived from pm2.5,,,18.0,from monitors,4.68
-Hefei,China,31.821,117.227,2006,51.2,satellite only (mostly),33.6,satellite only (mostly),99.5,derived from pm2.5,,,22.6,from monitors,4.53
-Hefei,China,31.821,117.227,2007,58.5,satellite only (mostly),28.7,satellite only (mostly),115.8,derived from pm2.5,,,21.8,from monitors,5.24
-Hefei,China,31.821,117.227,2008,59.5,satellite only (mostly),28.1,satellite only (mostly),129.2,derived from pm2.5,,,20.7,from monitors,5.34
-Hefei,China,31.821,117.227,2009,57.2,satellite only (mostly),30.0,satellite only (mostly),110.2,derived from pm2.5,,,20.7,from monitors,5.12
-Hefei,China,31.821,117.227,2010,58.4,satellite only (mostly),32.5,satellite only (mostly),114.4,derived from pm2.5,,,18.4,from monitors,5.23
-Hefei,China,31.821,117.227,2011,57.1,satellite only (mostly),27.8,satellite only (mostly),110.7,derived from pm2.5,,,19.8,from monitors,5.11
-Hefei,China,31.821,117.227,2012,56.3,satellite only (mostly),51.1,satellite only (mostly),97.2,derived from pm2.5,,,17.3,from monitors,5.03
-Hefei,China,31.821,117.227,2013,84.9,satellite only (mostly),38.9,satellite only (mostly),118.0,derived from pm2.5,,,21.5,from monitors,7.83
-Hefei,China,31.821,117.227,2014,81.8,satellite-based,31.7,satellite-based,115.4,derived from pm2.5,37.6,from monitors,22.3,from monitors,7.53
-Hefei,China,31.821,117.227,2015,67.0,satellite-based,30.0,satellite-based,107.9,derived from pm2.5,74.7,from monitors,15.4,from monitors,6.08
-Hefei,China,31.821,117.227,2016,58.1,satellite-based,42.6,satellite-based,90.1,derived from pm2.5,109.9,from monitors,13.9,from monitors,5.2
-Hefei,China,31.821,117.227,2017,56.6,satellite-based,48.5,satellite-based,83.8,derived from pm2.5,119.5,from monitors,11.5,from monitors,5.06
-Hefei,China,31.821,117.227,2018,49.0,satellite-based,40.7,satellite-based,78.0,derived from pm2.5,113.0,from monitors,6.9,from monitors,4.31
-Hefei,China,31.821,117.227,2019,45.3,satellite-based,42.9,satellite-based,72.3,derived from pm2.5,136.7,from monitors,6.4,from monitors,3.95
-Hefei,China,31.821,117.227,2020,36.5,satellite-based,39.3,satellite-based,58.4,derived from pm2.5,116.8,from monitors,7.0,from monitors,3.09
-Hefei,China,31.821,117.227,2021,34.2,satellite-based,36.9,satellite-based,69.0,derived from pm2.5,112.0,from monitors,6.9,from monitors,2.86
-Hefei,China,31.821,117.227,2022,33.9,satellite-based,31.3,satellite-based,67.7,derived from pm2.5,128.0,from monitors,8.1,from monitors,2.83
-Hefei,China,31.821,117.227,2023,36.2,satellite-based,31.9,satellite-based,72.4,derived from pm2.5,118.3,from monitors,6.4,from monitors,3.06
-Hefei,China,31.821,117.227,2024,35.2,satellite-based,28.2,satellite-based,62.0,derived from pm2.5,124.6,from monitors,6.1,from monitors,2.96
-Hefei,China,31.821,117.227,2025,35.0,satellite-based,27.2,satellite-based,64.0,derived from pm2.5,118.3,from monitors,6.6,from monitors,2.94
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
+Hefei,China,31.821,117.227,1998,32.0,satellite only (mostly),,,78.0,derived from pm2.5,,,,,2.65,4309568,5043,3914,5579,,,
+Hefei,China,31.821,117.227,1999,34.9,satellite only (mostly),,,95.0,derived from pm2.5,,,,,2.93,4347044,5465,4250,6039,,,
+Hefei,China,31.821,117.227,2000,40.7,satellite only (mostly),,,58.1,derived from pm2.5,,,,,3.5,4381432,6427,5023,7085,,,
+Hefei,China,31.821,117.227,2001,41.0,satellite only (mostly),,,79.8,derived from pm2.5,,,,,3.53,4413374,6509,5090,7175,,,
+Hefei,China,31.821,117.227,2002,47.8,satellite only (mostly),,,115.3,derived from pm2.5,,,,,4.19,4443043,7531,5922,8280,,,
+Hefei,China,31.821,117.227,2003,52.0,satellite only (mostly),,,100.5,derived from pm2.5,,,12.5,from monitors,4.61,4470803,8176,6450,8973,,,
+Hefei,China,31.821,117.227,2004,52.8,satellite only (mostly),,,110.7,derived from pm2.5,,,13.6,from monitors,4.68,4497436,8381,6617,9194,,,
+Hefei,China,31.821,117.227,2005,52.8,satellite only (mostly),27.5,satellite only (mostly),96.6,derived from pm2.5,,,18.0,from monitors,4.68,4523964,8539,6742,9369,851,431,1659
+Hefei,China,31.821,117.227,2006,51.2,satellite only (mostly),33.6,satellite only (mostly),99.5,derived from pm2.5,,,22.6,from monitors,4.53,4549296,8807,6947,9667,1192,605,2311
+Hefei,China,31.821,117.227,2007,58.5,satellite only (mostly),28.7,satellite only (mostly),115.8,derived from pm2.5,,,21.8,from monitors,5.24,4573117,10046,7968,10998,982,498,1913
+Hefei,China,31.821,117.227,2008,59.5,satellite only (mostly),28.1,satellite only (mostly),129.2,derived from pm2.5,,,20.7,from monitors,5.34,4596610,10457,8301,11443,959,486,1869
+Hefei,China,31.821,117.227,2009,57.2,satellite only (mostly),30.0,satellite only (mostly),110.2,derived from pm2.5,,,20.7,from monitors,5.12,4619529,10193,8076,11163,1100,558,2141
+Hefei,China,31.821,117.227,2010,58.4,satellite only (mostly),32.5,satellite only (mostly),114.4,derived from pm2.5,,,18.4,from monitors,5.23,4641893,10463,8298,11455,1230,624,2387
+Hefei,China,31.821,117.227,2011,57.1,satellite only (mostly),27.8,satellite only (mostly),110.7,derived from pm2.5,,,19.8,from monitors,5.11,4667329,10361,8209,11349,991,502,1931
+Hefei,China,31.821,117.227,2012,56.3,satellite only (mostly),51.1,satellite only (mostly),97.2,derived from pm2.5,,,17.3,from monitors,5.03,4699097,10329,8180,11316,2342,1199,4470
+Hefei,China,31.821,117.227,2013,84.9,satellite only (mostly),38.9,satellite only (mostly),118.0,derived from pm2.5,,,21.5,from monitors,7.83,4730501,14494,11731,15714,1645,838,3175
+Hefei,China,31.821,117.227,2014,81.8,satellite-based,31.7,satellite-based,115.4,derived from pm2.5,37.6,from monitors,22.3,from monitors,7.53,4760413,13989,11287,15190,1261,640,2448
+Hefei,China,31.821,117.227,2015,67.0,satellite-based,30.0,satellite-based,107.9,derived from pm2.5,74.7,from monitors,15.4,from monitors,6.08,4788174,11957,9543,13051,1133,574,2204
+Hefei,China,31.821,117.227,2016,58.1,satellite-based,42.6,satellite-based,90.1,derived from pm2.5,109.9,from monitors,13.9,from monitors,5.2,4815690,10562,8370,11568,1864,951,3585
+Hefei,China,31.821,117.227,2017,56.6,satellite-based,48.5,satellite-based,83.8,derived from pm2.5,119.5,from monitors,11.5,from monitors,5.06,4844926,10467,8286,11469,2198,1124,4206
+Hefei,China,31.821,117.227,2018,49.0,satellite-based,40.7,satellite-based,78.0,derived from pm2.5,113.0,from monitors,6.9,from monitors,4.31,4867637,9255,7282,10171,1775,905,3420
+Hefei,China,31.821,117.227,2019,45.3,satellite-based,42.9,satellite-based,72.3,derived from pm2.5,136.7,from monitors,6.4,from monitors,3.95,4884936,8625,6765,9493,1923,981,3698
+Hefei,China,31.821,117.227,2020,36.5,satellite-based,39.3,satellite-based,58.4,derived from pm2.5,116.8,from monitors,7.0,from monitors,3.09,4896578,6983,5437,7713,1731,881,3338
+Hefei,China,31.821,117.227,2021,34.2,satellite-based,36.9,satellite-based,69.0,derived from pm2.5,112.0,from monitors,6.9,from monitors,2.86,4900949,6603,5130,7300,1641,835,3172
+Hefei,China,31.821,117.227,2022,33.9,satellite-based,31.3,satellite-based,67.7,derived from pm2.5,128.0,from monitors,8.1,from monitors,2.83,4900308,6644,5159,7347,1372,696,2664
+Hefei,China,31.821,117.227,2023,36.2,satellite-based,31.9,satellite-based,72.4,derived from pm2.5,118.3,from monitors,6.4,from monitors,3.06,4895224,7610,5921,8407,1447,735,2810
+Hefei,China,31.821,117.227,2024,35.2,satellite-based,28.2,satellite-based,62.0,derived from pm2.5,124.6,from monitors,6.1,from monitors,2.96,4889204,7300,5676,8068,1187,602,2313
+Hefei,China,31.821,117.227,2025,35.0,satellite-based,27.2,satellite-based,64.0,derived from pm2.5,118.3,from monitors,6.6,from monitors,2.94,4880910,7245,5633,8008,1116,565,2177

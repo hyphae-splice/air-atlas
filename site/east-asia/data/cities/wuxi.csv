@@ -1,29 +1,29 @@
-city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years
-Wuxi,China,31.491,120.312,1998,28.9,satellite only (mostly),,,70.9,derived from pm2.5,,,,,2.34
-Wuxi,China,31.491,120.312,1999,30.5,satellite only (mostly),,,83.7,derived from pm2.5,,,,,2.5
-Wuxi,China,31.491,120.312,2000,36.0,satellite only (mostly),,,51.8,derived from pm2.5,,,,,3.04
-Wuxi,China,31.491,120.312,2001,38.0,satellite only (mostly),,,74.5,derived from pm2.5,,,,,3.23
-Wuxi,China,31.491,120.312,2002,44.1,satellite only (mostly),,,107.2,derived from pm2.5,,,,,3.83
-Wuxi,China,31.491,120.312,2003,47.0,satellite only (mostly),,,105.0,derived from pm2.5,,,18.5,from monitors,4.12
-Wuxi,China,31.491,120.312,2004,46.1,satellite only (mostly),,,109.7,derived from pm2.5,,,20.3,from monitors,4.03
-Wuxi,China,31.491,120.312,2005,46.9,satellite only (mostly),53.8,satellite only (mostly),102.8,derived from pm2.5,,,22.3,from monitors,4.11
-Wuxi,China,31.491,120.312,2006,47.3,satellite only (mostly),53.1,satellite only (mostly),98.5,derived from pm2.5,,,22.2,from monitors,4.15
-Wuxi,China,31.491,120.312,2007,51.6,satellite only (mostly),59.2,satellite only (mostly),99.8,derived from pm2.5,,,23.0,from monitors,4.57
-Wuxi,China,31.491,120.312,2008,55.9,satellite only (mostly),53.2,satellite only (mostly),99.4,derived from pm2.5,,,21.0,from monitors,4.99
-Wuxi,China,31.491,120.312,2009,51.4,satellite only (mostly),57.4,satellite only (mostly),93.4,derived from pm2.5,,,17.6,from monitors,4.55
-Wuxi,China,31.491,120.312,2010,48.9,satellite only (mostly),51.3,satellite only (mostly),96.5,derived from pm2.5,,,16.2,from monitors,4.3
-Wuxi,China,31.491,120.312,2011,52.0,satellite only (mostly),51.6,satellite only (mostly),91.9,derived from pm2.5,,,16.5,from monitors,4.61
-Wuxi,China,31.491,120.312,2012,58.1,satellite only (mostly),52.3,satellite only (mostly),89.9,derived from pm2.5,,,15.4,from monitors,5.2
-Wuxi,China,31.491,120.312,2013,73.7,satellite only (mostly),44.3,satellite only (mostly),108.5,derived from pm2.5,,,32.8,from monitors,6.73
-Wuxi,China,31.491,120.312,2014,66.6,satellite-based,42.9,satellite-based,102.1,derived from pm2.5,124.5,from monitors,25.1,from monitors,6.04
-Wuxi,China,31.491,120.312,2015,59.0,satellite-based,35.6,satellite-based,90.6,derived from pm2.5,116.0,from monitors,22.6,from monitors,5.29
-Wuxi,China,31.491,120.312,2016,50.2,satellite-based,39.8,satellite-based,79.9,derived from pm2.5,122.5,from monitors,16.2,from monitors,4.43
-Wuxi,China,31.491,120.312,2017,43.9,satellite-based,38.0,satellite-based,75.5,derived from pm2.5,129.9,from monitors,12.4,from monitors,3.81
-Wuxi,China,31.491,120.312,2018,42.8,satellite-based,37.4,satellite-based,74.2,derived from pm2.5,116.5,from monitors,10.7,from monitors,3.7
-Wuxi,China,31.491,120.312,2019,40.1,satellite-based,38.2,satellite-based,68.9,derived from pm2.5,136.9,from monitors,8.1,from monitors,3.44
-Wuxi,China,31.491,120.312,2020,33.2,satellite-based,32.1,satellite-based,54.0,derived from pm2.5,135.5,from monitors,6.7,from monitors,2.76
-Wuxi,China,31.491,120.312,2021,29.6,satellite-based,32.6,satellite-based,55.4,derived from pm2.5,129.5,from monitors,6.7,from monitors,2.41
-Wuxi,China,31.491,120.312,2022,28.0,satellite-based,24.9,satellite-based,47.9,derived from pm2.5,142.9,from monitors,7.9,from monitors,2.25
-Wuxi,China,31.491,120.312,2023,29.9,satellite-based,29.0,satellite-based,55.2,derived from pm2.5,129.8,from monitors,7.9,from monitors,2.44
-Wuxi,China,31.491,120.312,2024,26.9,satellite-based,27.0,satellite-based,45.6,derived from pm2.5,129.1,from monitors,6.6,from monitors,2.15
-Wuxi,China,31.491,120.312,2025,26.7,satellite-based,26.7,satellite-based,50.6,derived from pm2.5,132.4,from monitors,6.9,from monitors,2.13
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
+Wuxi,China,31.491,120.312,1998,28.9,satellite only (mostly),,,70.9,derived from pm2.5,,,,,2.34,1951906,2020,1563,2238,,,
+Wuxi,China,31.491,120.312,1999,30.5,satellite only (mostly),,,83.7,derived from pm2.5,,,,,2.5,1968880,2175,1686,2408,,,
+Wuxi,China,31.491,120.312,2000,36.0,satellite only (mostly),,,51.8,derived from pm2.5,,,,,3.04,1984456,2578,2007,2848,,,
+Wuxi,China,31.491,120.312,2001,38.0,satellite only (mostly),,,74.5,derived from pm2.5,,,,,3.23,1998923,2739,2136,3023,,,
+Wuxi,China,31.491,120.312,2002,44.1,satellite only (mostly),,,107.2,derived from pm2.5,,,,,3.83,2012360,3197,2507,3519,,,
+Wuxi,China,31.491,120.312,2003,47.0,satellite only (mostly),,,105.0,derived from pm2.5,,,18.5,from monitors,4.12,2024934,3410,2680,3749,,,
+Wuxi,China,31.491,120.312,2004,46.1,satellite only (mostly),,,109.7,derived from pm2.5,,,20.3,from monitors,4.03,2036996,3391,2664,3729,,,
+Wuxi,China,31.491,120.312,2005,46.9,satellite only (mostly),53.8,satellite only (mostly),102.8,derived from pm2.5,,,22.3,from monitors,4.11,2049012,3507,2757,3856,1045,536,1984
+Wuxi,China,31.491,120.312,2006,47.3,satellite only (mostly),53.1,satellite only (mostly),98.5,derived from pm2.5,,,22.2,from monitors,4.15,2060485,3726,2930,4096,1099,564,2085
+Wuxi,China,31.491,120.312,2007,51.6,satellite only (mostly),59.2,satellite only (mostly),99.8,derived from pm2.5,,,23.0,from monitors,4.57,2071274,4134,3262,4536,1255,646,2372
+Wuxi,China,31.491,120.312,2008,55.9,satellite only (mostly),53.2,satellite only (mostly),99.4,derived from pm2.5,,,21.0,from monitors,4.99,2081915,4527,3584,4959,1141,586,2168
+Wuxi,China,31.491,120.312,2009,51.4,satellite only (mostly),57.4,satellite only (mostly),93.4,derived from pm2.5,,,17.6,from monitors,4.55,2092296,4258,3360,4672,1250,643,2367
+Wuxi,China,31.491,120.312,2010,48.9,satellite only (mostly),51.3,satellite only (mostly),96.5,derived from pm2.5,,,16.2,from monitors,4.3,2102425,4086,3217,4489,1121,575,2133
+Wuxi,China,31.491,120.312,2011,52.0,satellite only (mostly),51.6,satellite only (mostly),91.9,derived from pm2.5,,,16.5,from monitors,4.61,2113945,4344,3428,4766,1125,577,2142
+Wuxi,China,31.491,120.312,2012,58.1,satellite only (mostly),52.3,satellite only (mostly),89.9,derived from pm2.5,,,15.4,from monitors,5.2,2128334,4845,3844,5303,1146,588,2181
+Wuxi,China,31.491,120.312,2013,73.7,satellite only (mostly),44.3,satellite only (mostly),108.5,derived from pm2.5,,,32.8,from monitors,6.73,2142557,5937,4769,6461,937,479,1797
+Wuxi,China,31.491,120.312,2014,66.6,satellite-based,42.9,satellite-based,102.1,derived from pm2.5,124.5,from monitors,25.1,from monitors,6.04,2156105,5462,4361,5960,900,459,1727
+Wuxi,China,31.491,120.312,2015,59.0,satellite-based,35.6,satellite-based,90.6,derived from pm2.5,116.0,from monitors,22.6,from monitors,5.29,2168678,4921,3905,5385,704,358,1361
+Wuxi,China,31.491,120.312,2016,50.2,satellite-based,39.8,satellite-based,79.9,derived from pm2.5,122.5,from monitors,16.2,from monitors,4.43,2181142,4287,3378,4707,810,413,1559
+Wuxi,China,31.491,120.312,2017,43.9,satellite-based,38.0,satellite-based,75.5,derived from pm2.5,129.9,from monitors,12.4,from monitors,3.81,2194383,3814,2990,4199,775,395,1495
+Wuxi,China,31.491,120.312,2018,42.8,satellite-based,37.4,satellite-based,74.2,derived from pm2.5,116.5,from monitors,10.7,from monitors,3.7,2204670,3772,2955,4154,763,389,1473
+Wuxi,China,31.491,120.312,2019,40.1,satellite-based,38.2,satellite-based,68.9,derived from pm2.5,136.9,from monitors,8.1,from monitors,3.44,2212504,3514,2745,3874,789,402,1522
+Wuxi,China,31.491,120.312,2020,33.2,satellite-based,32.1,satellite-based,54.0,derived from pm2.5,135.5,from monitors,6.7,from monitors,2.76,2217777,2905,2256,3212,630,320,1221
+Wuxi,China,31.491,120.312,2021,29.6,satellite-based,32.6,satellite-based,55.4,derived from pm2.5,129.5,from monitors,6.7,from monitors,2.41,2219758,2621,2030,2903,654,333,1268
+Wuxi,China,31.491,120.312,2022,28.0,satellite-based,24.9,satellite-based,47.9,derived from pm2.5,142.9,from monitors,7.9,from monitors,2.25,2219467,2467,1906,2735,450,228,878
+Wuxi,China,31.491,120.312,2023,29.9,satellite-based,29.0,satellite-based,55.2,derived from pm2.5,129.8,from monitors,7.9,from monitors,2.44,2217164,2852,2208,3158,602,305,1170
+Wuxi,China,31.491,120.312,2024,26.9,satellite-based,27.0,satellite-based,45.6,derived from pm2.5,129.1,from monitors,6.6,from monitors,2.15,2214438,2517,1944,2791,524,266,1022
+Wuxi,China,31.491,120.312,2025,26.7,satellite-based,26.7,satellite-based,50.6,derived from pm2.5,132.4,from monitors,6.9,from monitors,2.13,2210681,2493,1925,2765,513,260,999

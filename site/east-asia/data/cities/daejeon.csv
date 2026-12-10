@@ -1,29 +1,29 @@
-city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years
-Daejeon,South Korea,36.351,127.385,1998,17.2,satellite only (mostly),,,47.4,derived from pm2.5,,,,,1.2
-Daejeon,South Korea,36.351,127.385,1999,17.2,satellite only (mostly),,,53.2,derived from pm2.5,,,,,1.2
-Daejeon,South Korea,36.351,127.385,2000,21.7,satellite only (mostly),,,35.0,derived from pm2.5,,,,,1.64
-Daejeon,South Korea,36.351,127.385,2001,21.4,satellite only (mostly),,,49.2,derived from pm2.5,84.2,from monitors,15.1,from monitors,1.61
-Daejeon,South Korea,36.351,127.385,2002,19.3,satellite only (mostly),,,53.0,derived from pm2.5,74.4,from monitors,11.8,from monitors,1.4
-Daejeon,South Korea,36.351,127.385,2003,26.3,satellite only (mostly),,,43.2,derived from pm2.5,78.0,from monitors,11.4,from monitors,2.09
-Daejeon,South Korea,36.351,127.385,2004,21.7,satellite only (mostly),,,49.6,derived from pm2.5,,,12.8,from monitors,1.64
-Daejeon,South Korea,36.351,127.385,2005,22.7,satellite only (mostly),40.7,satellite only (mostly),48.4,derived from pm2.5,91.6,from monitors,12.1,from monitors,1.73
-Daejeon,South Korea,36.351,127.385,2006,24.2,satellite only (mostly),40.3,satellite only (mostly),50.0,derived from pm2.5,74.3,from monitors,11.4,from monitors,1.88
-Daejeon,South Korea,36.351,127.385,2007,24.4,satellite only (mostly),39.5,satellite only (mostly),50.2,derived from pm2.5,67.9,from monitors,13.7,from monitors,1.9
-Daejeon,South Korea,36.351,127.385,2008,23.7,satellite only (mostly),41.8,satellite only (mostly),46.4,derived from pm2.5,95.2,from monitors,11.7,from monitors,1.83
-Daejeon,South Korea,36.351,127.385,2009,22.0,satellite only (mostly),45.4,satellite only (mostly),44.4,derived from pm2.5,96.2,from monitors,12.3,from monitors,1.67
-Daejeon,South Korea,36.351,127.385,2010,22.4,satellite only (mostly),47.0,satellite only (mostly),44.6,derived from pm2.5,86.5,from monitors,9.9,from monitors,1.71
-Daejeon,South Korea,36.351,127.385,2011,23.0,satellite only (mostly),43.5,satellite only (mostly),44.3,derived from pm2.5,85.1,from monitors,10.1,from monitors,1.76
-Daejeon,South Korea,36.351,127.385,2012,22.6,satellite only (mostly),43.4,satellite only (mostly),39.4,derived from pm2.5,95.8,from monitors,9.6,from monitors,1.72
-Daejeon,South Korea,36.351,127.385,2013,25.6,satellite only (mostly),43.5,satellite only (mostly),42.2,derived from pm2.5,97.9,from monitors,9.5,from monitors,2.02
-Daejeon,South Korea,36.351,127.385,2014,24.7,satellite-based,40.0,satellite-based,41.3,derived from pm2.5,105.7,from monitors,10.1,from monitors,1.93
-Daejeon,South Korea,36.351,127.385,2015,27.0,satellite-based,37.5,satellite-based,46.4,derived from pm2.5,101.7,from monitors,9.1,from monitors,2.16
-Daejeon,South Korea,36.351,127.385,2016,22.3,satellite-based,40.0,satellite-based,42.0,derived from pm2.5,114.9,from monitors,8.4,from monitors,1.7
-Daejeon,South Korea,36.351,127.385,2017,21.2,satellite-based,37.6,satellite-based,43.0,derived from pm2.5,114.1,from monitors,7.7,from monitors,1.59
-Daejeon,South Korea,36.351,127.385,2018,22.3,satellite-based,39.8,satellite-based,42.1,derived from pm2.5,108.2,from monitors,6.9,from monitors,1.7
-Daejeon,South Korea,36.351,127.385,2019,23.2,satellite-based,41.8,satellite-based,40.5,derived from pm2.5,103.3,from monitors,7.1,from monitors,1.78
-Daejeon,South Korea,36.351,127.385,2020,18.8,satellite-based,37.0,satellite-based,33.2,derived from pm2.5,97.6,from monitors,6.8,from monitors,1.35
-Daejeon,South Korea,36.351,127.385,2021,17.8,satellite-based,34.8,satellite-based,36.2,derived from pm2.5,103.7,from monitors,7.9,from monitors,1.25
-Daejeon,South Korea,36.351,127.385,2022,18.1,satellite-based,34.1,satellite-based,31.9,derived from pm2.5,110.0,from monitors,7.6,from monitors,1.28
-Daejeon,South Korea,36.351,127.385,2023,19.2,satellite-based,33.6,satellite-based,37.0,derived from pm2.5,110.1,from monitors,6.6,from monitors,1.39
-Daejeon,South Korea,36.351,127.385,2024,15.5,satellite-based,30.2,satellite-based,28.1,derived from pm2.5,106.0,from monitors,6.7,from monitors,1.03
-Daejeon,South Korea,36.351,127.385,2025,16.4,satellite-based,29.4,satellite-based,28.8,derived from pm2.5,106.6,from monitors,7.1,from monitors,1.12
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
+Daejeon,South Korea,36.351,127.385,1998,17.2,satellite only (mostly),,,47.4,derived from pm2.5,,,,,1.2,1445450,687,526,765,,,
+Daejeon,South Korea,36.351,127.385,1999,17.2,satellite only (mostly),,,53.2,derived from pm2.5,,,,,1.2,1455761,690,528,768,,,
+Daejeon,South Korea,36.351,127.385,2000,21.7,satellite only (mostly),,,35.0,derived from pm2.5,,,,,1.64,1467985,909,699,1010,,,
+Daejeon,South Korea,36.351,127.385,2001,21.4,satellite only (mostly),,,49.2,derived from pm2.5,84.2,from monitors,15.1,from monitors,1.61,1479292,873,671,970,,,
+Daejeon,South Korea,36.351,127.385,2002,19.3,satellite only (mostly),,,53.0,derived from pm2.5,74.4,from monitors,11.8,from monitors,1.4,1487866,789,606,878,,,
+Daejeon,South Korea,36.351,127.385,2003,26.3,satellite only (mostly),,,43.2,derived from pm2.5,78.0,from monitors,11.4,from monitors,2.09,1495598,1120,865,1242,,,
+Daejeon,South Korea,36.351,127.385,2004,21.7,satellite only (mostly),,,49.6,derived from pm2.5,,,12.8,from monitors,1.64,1501537,917,705,1019,,,
+Daejeon,South Korea,36.351,127.385,2005,22.7,satellite only (mostly),40.7,satellite only (mostly),48.4,derived from pm2.5,91.6,from monitors,12.1,from monitors,1.73,1504724,971,747,1078,314,160,609
+Daejeon,South Korea,36.351,127.385,2006,24.2,satellite only (mostly),40.3,satellite only (mostly),50.0,derived from pm2.5,74.3,from monitors,11.4,from monitors,1.88,1512647,1009,778,1120,307,156,595
+Daejeon,South Korea,36.351,127.385,2007,24.4,satellite only (mostly),39.5,satellite only (mostly),50.2,derived from pm2.5,67.9,from monitors,13.7,from monitors,1.9,1520309,1032,795,1145,296,150,575
+Daejeon,South Korea,36.351,127.385,2008,23.7,satellite only (mostly),41.8,satellite only (mostly),46.4,derived from pm2.5,95.2,from monitors,11.7,from monitors,1.83,1531897,1003,773,1113,327,166,632
+Daejeon,South Korea,36.351,127.385,2009,22.0,satellite only (mostly),45.4,satellite only (mostly),44.4,derived from pm2.5,96.2,from monitors,12.3,from monitors,1.67,1539802,941,724,1045,362,184,700
+Daejeon,South Korea,36.351,127.385,2010,22.4,satellite only (mostly),47.0,satellite only (mostly),44.6,derived from pm2.5,86.5,from monitors,9.9,from monitors,1.71,1547492,995,766,1105,392,200,756
+Daejeon,South Korea,36.351,127.385,2011,23.0,satellite only (mostly),43.5,satellite only (mostly),44.3,derived from pm2.5,85.1,from monitors,10.1,from monitors,1.76,1559438,1018,784,1130,348,177,674
+Daejeon,South Korea,36.351,127.385,2012,22.6,satellite only (mostly),43.4,satellite only (mostly),39.4,derived from pm2.5,95.8,from monitors,9.6,from monitors,1.72,1567658,1026,790,1140,380,193,734
+Daejeon,South Korea,36.351,127.385,2013,25.6,satellite only (mostly),43.5,satellite only (mostly),42.2,derived from pm2.5,97.9,from monitors,9.5,from monitors,2.02,1574810,1168,901,1295,368,187,711
+Daejeon,South Korea,36.351,127.385,2014,24.7,satellite-based,40.0,satellite-based,41.3,derived from pm2.5,105.7,from monitors,10.1,from monitors,1.93,1584734,1145,883,1271,339,172,657
+Daejeon,South Korea,36.351,127.385,2015,27.0,satellite-based,37.5,satellite-based,46.4,derived from pm2.5,101.7,from monitors,9.1,from monitors,2.16,1593112,1293,999,1434,320,162,621
+Daejeon,South Korea,36.351,127.385,2016,22.3,satellite-based,40.0,satellite-based,42.0,derived from pm2.5,114.9,from monitors,8.4,from monitors,1.7,1599447,1050,808,1166,346,176,671
+Daejeon,South Korea,36.351,127.385,2017,21.2,satellite-based,37.6,satellite-based,43.0,derived from pm2.5,114.1,from monitors,7.7,from monitors,1.59,1603947,1008,774,1120,335,170,651
+Daejeon,South Korea,36.351,127.385,2018,22.3,satellite-based,39.8,satellite-based,42.1,derived from pm2.5,108.2,from monitors,6.9,from monitors,1.7,1610916,1049,806,1166,384,195,744
+Daejeon,South Korea,36.351,127.385,2019,23.2,satellite-based,41.8,satellite-based,40.5,derived from pm2.5,103.3,from monitors,7.1,from monitors,1.78,1616529,1130,870,1256,380,193,736
+Daejeon,South Korea,36.351,127.385,2020,18.8,satellite-based,37.0,satellite-based,33.2,derived from pm2.5,97.6,from monitors,6.8,from monitors,1.35,1618760,895,686,996,343,174,666
+Daejeon,South Korea,36.351,127.385,2021,17.8,satellite-based,34.8,satellite-based,36.2,derived from pm2.5,103.7,from monitors,7.9,from monitors,1.25,1616677,867,664,965,348,176,676
+Daejeon,South Korea,36.351,127.385,2022,18.1,satellite-based,34.1,satellite-based,31.9,derived from pm2.5,110.0,from monitors,7.6,from monitors,1.28,1613648,1017,778,1132,389,197,756
+Daejeon,South Korea,36.351,127.385,2023,19.2,satellite-based,33.6,satellite-based,37.0,derived from pm2.5,110.1,from monitors,6.6,from monitors,1.39,1614899,1027,787,1143,334,169,652
+Daejeon,South Korea,36.351,127.385,2024,15.5,satellite-based,30.2,satellite-based,28.1,derived from pm2.5,106.0,from monitors,6.7,from monitors,1.03,1616100,787,602,878,278,141,544
+Daejeon,South Korea,36.351,127.385,2025,16.4,satellite-based,29.4,satellite-based,28.8,derived from pm2.5,106.6,from monitors,7.1,from monitors,1.12,1614023,837,640,933,265,134,519

@@ -1,29 +1,29 @@
-city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years
-Qingdao,China,36.067,120.383,1998,32.6,satellite only (mostly),,,95.3,derived from pm2.5,,,,,2.7
-Qingdao,China,36.067,120.383,1999,25.8,satellite only (mostly),,,84.3,derived from pm2.5,,,,,2.04
-Qingdao,China,36.067,120.383,2000,29.8,satellite only (mostly),,,51.1,derived from pm2.5,,,,,2.43
-Qingdao,China,36.067,120.383,2001,29.9,satellite only (mostly),,,70.0,derived from pm2.5,,,,,2.44
-Qingdao,China,36.067,120.383,2002,30.1,satellite only (mostly),,,87.2,derived from pm2.5,,,,,2.46
-Qingdao,China,36.067,120.383,2003,37.7,satellite only (mostly),,,82.9,derived from pm2.5,,,,,3.2
-Qingdao,China,36.067,120.383,2004,34.1,satellite only (mostly),,,87.0,derived from pm2.5,,,,,2.85
-Qingdao,China,36.067,120.383,2005,35.8,satellite only (mostly),21.2,satellite only (mostly),86.2,derived from pm2.5,,,,,3.02
-Qingdao,China,36.067,120.383,2006,41.2,satellite only (mostly),22.2,satellite only (mostly),95.3,derived from pm2.5,,,,,3.55
-Qingdao,China,36.067,120.383,2007,42.2,satellite only (mostly),22.0,satellite only (mostly),101.8,derived from pm2.5,,,,,3.65
-Qingdao,China,36.067,120.383,2008,43.1,satellite only (mostly),22.2,satellite only (mostly),96.1,derived from pm2.5,,,,,3.73
-Qingdao,China,36.067,120.383,2009,42.5,satellite only (mostly),22.4,satellite only (mostly),98.1,derived from pm2.5,,,,,3.68
-Qingdao,China,36.067,120.383,2010,38.3,satellite only (mostly),20.3,satellite only (mostly),83.9,derived from pm2.5,,,,,3.26
-Qingdao,China,36.067,120.383,2011,39.4,satellite only (mostly),22.5,satellite only (mostly),81.6,derived from pm2.5,,,,,3.37
-Qingdao,China,36.067,120.383,2012,40.6,satellite only (mostly),21.2,satellite only (mostly),80.4,derived from pm2.5,,,,,3.49
-Qingdao,China,36.067,120.383,2013,63.6,satellite only (mostly),35.1,satellite only (mostly),107.6,derived from pm2.5,,,41.4,from monitors,5.74
-Qingdao,China,36.067,120.383,2014,56.5,satellite-based,35.8,satellite-based,107.0,derived from pm2.5,132.6,from monitors,31.0,from monitors,5.05
-Qingdao,China,36.067,120.383,2015,49.1,satellite-based,31.6,satellite-based,92.8,derived from pm2.5,111.8,from monitors,26.3,from monitors,4.32
-Qingdao,China,36.067,120.383,2016,44.0,satellite-based,31.1,satellite-based,87.6,derived from pm2.5,106.9,from monitors,20.1,from monitors,3.82
-Qingdao,China,36.067,120.383,2017,36.5,satellite-based,32.8,satellite-based,78.6,derived from pm2.5,124.4,from monitors,14.5,from monitors,3.09
-Qingdao,China,36.067,120.383,2018,32.6,satellite-based,28.9,satellite-based,72.4,derived from pm2.5,108.3,from monitors,9.5,from monitors,2.7
-Qingdao,China,36.067,120.383,2019,37.5,satellite-based,31.4,satellite-based,76.4,derived from pm2.5,124.7,from monitors,8.6,from monitors,3.19
-Qingdao,China,36.067,120.383,2020,30.2,satellite-based,28.8,satellite-based,58.4,derived from pm2.5,122.2,from monitors,7.9,from monitors,2.47
-Qingdao,China,36.067,120.383,2021,30.3,satellite-based,26.9,satellite-based,63.9,derived from pm2.5,115.9,from monitors,7.6,from monitors,2.48
-Qingdao,China,36.067,120.383,2022,26.0,satellite-based,23.2,satellite-based,50.1,derived from pm2.5,123.7,from monitors,7.7,from monitors,2.06
-Qingdao,China,36.067,120.383,2023,29.7,satellite-based,25.6,satellite-based,63.8,derived from pm2.5,130.9,from monitors,8.1,from monitors,2.42
-Qingdao,China,36.067,120.383,2024,26.1,satellite-based,24.3,satellite-based,52.5,derived from pm2.5,125.0,from monitors,8.9,from monitors,2.07
-Qingdao,China,36.067,120.383,2025,23.9,satellite-based,20.0,satellite-based,49.3,derived from pm2.5,125.7,from monitors,8.2,from monitors,1.85
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
+Qingdao,China,36.067,120.383,1998,32.6,satellite only (mostly),,,95.3,derived from pm2.5,,,,,2.7,1837749,2166,1681,2396,,,
+Qingdao,China,36.067,120.383,1999,25.8,satellite only (mostly),,,84.3,derived from pm2.5,,,,,2.04,1853730,1682,1298,1866,,,
+Qingdao,China,36.067,120.383,2000,29.8,satellite only (mostly),,,51.1,derived from pm2.5,,,,,2.43,1868395,2001,1550,2216,,,
+Qingdao,China,36.067,120.383,2001,29.9,satellite only (mostly),,,70.0,derived from pm2.5,,,,,2.44,1882016,2018,1563,2235,,,
+Qingdao,China,36.067,120.383,2002,30.1,satellite only (mostly),,,87.2,derived from pm2.5,,,,,2.46,1894668,2051,1589,2271,,,
+Qingdao,China,36.067,120.383,2003,37.7,satellite only (mostly),,,82.9,derived from pm2.5,,,,,3.2,1906506,2580,2012,2848,,,
+Qingdao,China,36.067,120.383,2004,34.1,satellite only (mostly),,,87.0,derived from pm2.5,,,,,2.85,1917863,2354,1830,2602,,,
+Qingdao,China,36.067,120.383,2005,35.8,satellite only (mostly),21.2,satellite only (mostly),86.2,derived from pm2.5,,,,,3.02,1929175,2545,1982,2810,165,84,324
+Qingdao,China,36.067,120.383,2006,41.2,satellite only (mostly),22.2,satellite only (mostly),95.3,derived from pm2.5,,,,,3.55,1939977,3070,2401,3383,195,99,382
+Qingdao,China,36.067,120.383,2007,42.2,satellite only (mostly),22.0,satellite only (mostly),101.8,derived from pm2.5,,,,,3.65,1950136,3236,2534,3564,192,97,375
+Qingdao,China,36.067,120.383,2008,43.1,satellite only (mostly),22.2,satellite only (mostly),96.1,derived from pm2.5,,,,,3.73,1960154,3396,2662,3739,202,102,396
+Qingdao,China,36.067,120.383,2009,42.5,satellite only (mostly),22.4,satellite only (mostly),98.1,derived from pm2.5,,,,,3.68,1969927,3361,2633,3701,206,104,403
+Qingdao,China,36.067,120.383,2010,38.3,satellite only (mostly),20.3,satellite only (mostly),83.9,derived from pm2.5,,,,,3.26,1979464,3020,2356,3332,168,85,329
+Qingdao,China,36.067,120.383,2011,39.4,satellite only (mostly),22.5,satellite only (mostly),81.6,derived from pm2.5,,,,,3.37,1990311,3129,2443,3451,213,108,416
+Qingdao,China,36.067,120.383,2012,40.6,satellite only (mostly),21.2,satellite only (mostly),80.4,derived from pm2.5,,,,,3.49,2003858,3327,2603,3666,188,95,368
+Qingdao,China,36.067,120.383,2013,63.6,satellite only (mostly),35.1,satellite only (mostly),107.6,derived from pm2.5,,,41.4,from monitors,5.74,2017250,4945,3940,5402,473,240,916
+Qingdao,China,36.067,120.383,2014,56.5,satellite-based,35.8,satellite-based,107.0,derived from pm2.5,132.6,from monitors,31.0,from monitors,5.05,2030005,4539,3598,4970,491,249,950
+Qingdao,China,36.067,120.383,2015,49.1,satellite-based,31.6,satellite-based,92.8,derived from pm2.5,111.8,from monitors,26.3,from monitors,4.32,2041843,4008,3158,4402,400,203,778
+Qingdao,China,36.067,120.383,2016,44.0,satellite-based,31.1,satellite-based,87.6,derived from pm2.5,106.9,from monitors,20.1,from monitors,3.82,2053578,3620,2840,3984,396,201,769
+Qingdao,China,36.067,120.383,2017,36.5,satellite-based,32.8,satellite-based,78.6,derived from pm2.5,124.4,from monitors,14.5,from monitors,3.09,2066044,3048,2376,3365,438,222,851
+Qingdao,China,36.067,120.383,2018,32.6,satellite-based,28.9,satellite-based,72.4,derived from pm2.5,108.3,from monitors,9.5,from monitors,2.7,2075729,2700,2096,2986,359,182,698
+Qingdao,China,36.067,120.383,2019,37.5,satellite-based,31.4,satellite-based,76.4,derived from pm2.5,124.7,from monitors,8.6,from monitors,3.19,2083106,3117,2431,3441,411,209,799
+Qingdao,China,36.067,120.383,2020,30.2,satellite-based,28.8,satellite-based,58.4,derived from pm2.5,122.2,from monitors,7.9,from monitors,2.47,2088070,2469,1913,2734,356,180,693
+Qingdao,China,36.067,120.383,2021,30.3,satellite-based,26.9,satellite-based,63.9,derived from pm2.5,115.9,from monitors,7.6,from monitors,2.48,2089935,2538,1966,2810,320,162,624
+Qingdao,China,36.067,120.383,2022,26.0,satellite-based,23.2,satellite-based,50.1,derived from pm2.5,123.7,from monitors,7.7,from monitors,2.06,2089661,2158,1665,2395,243,123,475
+Qingdao,China,36.067,120.383,2023,29.7,satellite-based,25.6,satellite-based,63.8,derived from pm2.5,130.9,from monitors,8.1,from monitors,2.42,2087493,2687,2081,2976,321,162,627
+Qingdao,China,36.067,120.383,2024,26.1,satellite-based,24.3,satellite-based,52.5,derived from pm2.5,125.0,from monitors,8.9,from monitors,2.07,2084926,2303,1778,2555,290,147,567
+Qingdao,China,36.067,120.383,2025,23.9,satellite-based,20.0,satellite-based,49.3,derived from pm2.5,125.7,from monitors,8.2,from monitors,1.85,2081389,2087,1608,2317,192,97,377

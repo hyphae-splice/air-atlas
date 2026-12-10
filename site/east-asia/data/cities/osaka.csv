@@ -1,29 +1,29 @@
-city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years
-Osaka,Japan,34.694,135.502,1998,12.4,satellite only (mostly),,,33.0,derived from pm2.5,,,12.1,from monitors,0.73
-Osaka,Japan,34.694,135.502,1999,10.6,satellite only (mostly),,,31.6,derived from pm2.5,,,11.8,from monitors,0.55
-Osaka,Japan,34.694,135.502,2000,18.1,satellite only (mostly),,,28.3,derived from pm2.5,,,14.4,from monitors,1.28
-Osaka,Japan,34.694,135.502,2001,15.5,satellite only (mostly),,,33.0,derived from pm2.5,,,14.9,from monitors,1.03
-Osaka,Japan,34.694,135.502,2002,15.5,satellite only (mostly),,,40.9,derived from pm2.5,,,11.8,from monitors,1.03
-Osaka,Japan,34.694,135.502,2003,15.7,satellite only (mostly),,,31.2,derived from pm2.5,,,11.6,from monitors,1.05
-Osaka,Japan,34.694,135.502,2004,15.2,satellite only (mostly),,,35.2,derived from pm2.5,,,11.5,from monitors,1.0
-Osaka,Japan,34.694,135.502,2005,16.9,satellite only (mostly),52.5,satellite only (mostly),37.1,derived from pm2.5,,,11.6,from monitors,1.17
-Osaka,Japan,34.694,135.502,2006,18.1,satellite only (mostly),53.3,satellite only (mostly),38.3,derived from pm2.5,,,11.5,from monitors,1.28
-Osaka,Japan,34.694,135.502,2007,16.2,satellite only (mostly),46.8,satellite only (mostly),35.7,derived from pm2.5,,,10.0,from monitors,1.1
-Osaka,Japan,34.694,135.502,2008,19.0,satellite only (mostly),46.2,satellite only (mostly),38.6,derived from pm2.5,,,10.2,from monitors,1.37
-Osaka,Japan,34.694,135.502,2009,16.1,satellite only (mostly),43.3,satellite only (mostly),33.9,derived from pm2.5,,,9.3,from monitors,1.09
-Osaka,Japan,34.694,135.502,2010,18.0,satellite only (mostly),41.3,satellite only (mostly),36.0,derived from pm2.5,,,9.8,from monitors,1.27
-Osaka,Japan,34.694,135.502,2011,16.9,satellite only (mostly),40.9,satellite only (mostly),32.2,derived from pm2.5,,,9.3,from monitors,1.17
-Osaka,Japan,34.694,135.502,2012,15.9,satellite only (mostly),39.7,satellite only (mostly),28.8,derived from pm2.5,,,8.8,from monitors,1.07
-Osaka,Japan,34.694,135.502,2013,16.3,satellite only (mostly),39.0,satellite only (mostly),27.6,derived from pm2.5,,,8.8,from monitors,1.11
-Osaka,Japan,34.694,135.502,2014,15.2,satellite-based,36.9,satellite-based,26.2,derived from pm2.5,,,8.5,from monitors,1.0
-Osaka,Japan,34.694,135.502,2015,13.5,satellite-based,36.2,satellite-based,23.6,derived from pm2.5,,,7.8,from monitors,0.83
-Osaka,Japan,34.694,135.502,2016,12.3,satellite-based,33.6,satellite-based,21.3,derived from pm2.5,,,7.5,from monitors,0.72
-Osaka,Japan,34.694,135.502,2017,12.8,satellite-based,35.1,satellite-based,22.6,derived from pm2.5,,,7.4,from monitors,0.76
-Osaka,Japan,34.694,135.502,2018,11.9,satellite-based,32.5,satellite-based,21.4,derived from pm2.5,,,6.7,from monitors,0.68
-Osaka,Japan,34.694,135.502,2019,10.9,satellite-based,30.3,satellite-based,19.0,derived from pm2.5,,,5.8,from monitors,0.58
-Osaka,Japan,34.694,135.502,2020,10.7,satellite-based,28.5,satellite-based,18.3,derived from pm2.5,,,5.0,from monitors,0.56
-Osaka,Japan,34.694,135.502,2021,9.3,satellite-based,26.2,satellite-based,17.8,derived from pm2.5,,,4.3,from monitors,0.42
-Osaka,Japan,34.694,135.502,2022,9.6,satellite-based,25.1,satellite-based,16.9,derived from pm2.5,,,3.9,from monitors,0.45
-Osaka,Japan,34.694,135.502,2023,9.4,satellite-based,26.4,satellite-based,17.8,derived from pm2.5,,,3.6,from monitors,0.43
-Osaka,Japan,34.694,135.502,2024,9.3,satellite-based,24.6,satellite-based,16.5,derived from pm2.5,,,3.7,from monitors,0.42
-Osaka,Japan,34.694,135.502,2025,10.7,satellite-based,27.5,satellite-based,19.6,derived from pm2.5,,,,,0.56
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
+Osaka,Japan,34.694,135.502,1998,12.4,satellite only (mostly),,,33.0,derived from pm2.5,,,12.1,from monitors,0.73,5928361,2479,1890,2765,,,
+Osaka,Japan,34.694,135.502,1999,10.6,satellite only (mostly),,,31.6,derived from pm2.5,,,11.8,from monitors,0.55,5939195,1907,1452,2130,,,
+Osaka,Japan,34.694,135.502,2000,18.1,satellite only (mostly),,,28.3,derived from pm2.5,,,14.4,from monitors,1.28,5949138,4197,3217,4672,,,
+Osaka,Japan,34.694,135.502,2001,15.5,satellite only (mostly),,,33.0,derived from pm2.5,,,14.9,from monitors,1.03,5963490,3554,2718,3959,,,
+Osaka,Japan,34.694,135.502,2002,15.5,satellite only (mostly),,,40.9,derived from pm2.5,,,11.8,from monitors,1.03,5977373,3623,2772,4037,,,
+Osaka,Japan,34.694,135.502,2003,15.7,satellite only (mostly),,,31.2,derived from pm2.5,,,11.6,from monitors,1.05,5990177,3719,2845,4144,,,
+Osaka,Japan,34.694,135.502,2004,15.2,satellite only (mostly),,,35.2,derived from pm2.5,,,11.5,from monitors,1.0,5992194,3706,2834,4129,,,
+Osaka,Japan,34.694,135.502,2005,16.9,satellite only (mostly),52.5,satellite only (mostly),37.1,derived from pm2.5,,,11.6,from monitors,1.17,5992757,4446,3405,4950,2790,1427,5343
+Osaka,Japan,34.694,135.502,2006,18.1,satellite only (mostly),53.3,satellite only (mostly),38.3,derived from pm2.5,,,11.5,from monitors,1.28,5996556,4742,3634,5278,2850,1458,5454
+Osaka,Japan,34.694,135.502,2007,16.2,satellite only (mostly),46.8,satellite only (mostly),35.7,derived from pm2.5,,,10.0,from monitors,1.1,6003450,4398,3367,4898,2476,1263,4762
+Osaka,Japan,34.694,135.502,2008,19.0,satellite only (mostly),46.2,satellite only (mostly),38.6,derived from pm2.5,,,10.2,from monitors,1.37,6006358,5413,4152,6022,2556,1304,4916
+Osaka,Japan,34.694,135.502,2009,16.1,satellite only (mostly),43.3,satellite only (mostly),33.9,derived from pm2.5,,,9.3,from monitors,1.09,6005608,4510,3452,5023,2314,1179,4463
+Osaka,Japan,34.694,135.502,2010,18.0,satellite only (mostly),41.3,satellite only (mostly),36.0,derived from pm2.5,,,9.8,from monitors,1.27,6006686,5196,3982,5784,2260,1150,4365
+Osaka,Japan,34.694,135.502,2011,16.9,satellite only (mostly),40.9,satellite only (mostly),32.2,derived from pm2.5,,,9.3,from monitors,1.17,5995571,4954,3792,5517,2297,1169,4439
+Osaka,Japan,34.694,135.502,2012,15.9,satellite only (mostly),39.7,satellite only (mostly),28.8,derived from pm2.5,,,8.8,from monitors,1.07,5986003,4677,3578,5211,2245,1142,4341
+Osaka,Japan,34.694,135.502,2013,16.3,satellite only (mostly),39.0,satellite only (mostly),27.6,derived from pm2.5,,,8.8,from monitors,1.11,5977373,5031,3852,5603,2193,1115,4244
+Osaka,Japan,34.694,135.502,2014,15.2,satellite-based,36.9,satellite-based,26.2,derived from pm2.5,,,8.5,from monitors,1.0,5969447,4444,3397,4952,2022,1027,3919
+Osaka,Japan,34.694,135.502,2015,13.5,satellite-based,36.2,satellite-based,23.6,derived from pm2.5,,,7.8,from monitors,0.83,5963115,3879,2961,4326,2007,1019,3893
+Osaka,Japan,34.694,135.502,2016,12.3,satellite-based,33.6,satellite-based,21.3,derived from pm2.5,,,7.5,from monitors,0.72,5960066,3616,2759,4034,1853,940,3601
+Osaka,Japan,34.694,135.502,2017,12.8,satellite-based,35.1,satellite-based,22.6,derived from pm2.5,,,7.4,from monitors,0.76,5955189,3722,2839,4152,1990,1010,3862
+Osaka,Japan,34.694,135.502,2018,11.9,satellite-based,32.5,satellite-based,21.4,derived from pm2.5,,,6.7,from monitors,0.68,5947637,3390,2584,3784,1798,912,3497
+Osaka,Japan,34.694,135.502,2019,10.9,satellite-based,30.3,satellite-based,19.0,derived from pm2.5,,,5.8,from monitors,0.58,5939289,2794,2127,3120,1674,848,3261
+Osaka,Japan,34.694,135.502,2020,10.7,satellite-based,28.5,satellite-based,18.3,derived from pm2.5,,,5.0,from monitors,0.56,5921842,2682,2041,2995,1471,745,2871
+Osaka,Japan,34.694,135.502,2021,9.3,satellite-based,26.2,satellite-based,17.8,derived from pm2.5,,,4.3,from monitors,0.42,5894666,2127,1617,2377,1379,697,2694
+Osaka,Japan,34.694,135.502,2022,9.6,satellite-based,25.1,satellite-based,16.9,derived from pm2.5,,,3.9,from monitors,0.45,5868561,2471,1879,2761,1459,738,2852
+Osaka,Japan,34.694,135.502,2023,9.4,satellite-based,26.4,satellite-based,17.8,derived from pm2.5,,,3.6,from monitors,0.43,5840029,2429,1847,2714,1462,740,2858
+Osaka,Japan,34.694,135.502,2024,9.3,satellite-based,24.6,satellite-based,16.5,derived from pm2.5,,,3.7,from monitors,0.42,5814642,2422,1841,2707,1283,649,2512
+Osaka,Japan,34.694,135.502,2025,10.7,satellite-based,27.5,satellite-based,19.6,derived from pm2.5,,,,,0.56,5786096,3197,2434,3571,1549,784,3026
