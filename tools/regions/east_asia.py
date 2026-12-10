@@ -19,7 +19,7 @@ REGION = {
     "cmp0": 2014,          # the city card measures change from this year (when monitors start correcting the maps over China)
     "res": "10 km",
     "marks": {"so2": [{"v": 20, "l": "Yearly level 20"}]},
-    "feat": {"live": False, "fires": False, "health": True, "photos": False, "emis": True, "regions": False},
+    "feat": {"live": True, "fires": True, "health": True, "photos": False, "emis": True, "regions": False},
     "langs": ["en"],
     "hnote": " Baseline death rates: one national rate per country (World Bank; Taiwan: Ministry of the Interior), so cities with younger people than their country’s average, such as Tokyo or Shenzhen, are probably overestimated. At China’s high levels this method, whose risk keeps rising in a straight line, gives more deaths than the Global Burden of Disease study, whose risk curve flattens: about 2.1 million from PM2.5 in 2019, against GBD’s 1.42 million. NO₂ maps start in 2005.",
     "aqi": "us",

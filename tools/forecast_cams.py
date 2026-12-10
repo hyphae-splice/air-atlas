@@ -1,7 +1,7 @@
 """Daily forecast layer from the Copernicus Atmosphere Data Store (ADS), hourly, for one region (3 Dec 2026).
 
 Europe: CAMS European air quality forecast, ensemble of 11 models, 0.1 deg (~10 km), hourly, 4 days.
-North America: CAMS global atmospheric composition forecast, 0.4 deg (~40 km), hourly. Gases come as mass
+North America and East Asia: CAMS global atmospheric composition forecast, 0.4 deg (~40 km), hourly. Gases come as mass
 mixing ratios on the lowest model level and are converted to ug/m3 with the air density from surface pressure and
 2 m temperature.
 
@@ -16,7 +16,8 @@ PNG pixels: 0 = no data (sea), else 1 + round(value x scale), capped at 255. Row
 Index: Europe, the European Air Quality Index on the EEA breakpoints the page uses for stations (PM as 24-hour running
 means, gases hourly), 0-100 for Good..Very poor and above 100 for Extremely poor; North America, the US AQI (EPA, PM2.5
 breakpoints of 2024; PM as 24-hour running means, ozone as 8-hour running means, NO2 hourly).
-Needs ADS_KEY. Usage: python tools/forecast_cams.py <europe|north-america> <out_dir> [work_dir]"""
+Needs ADS_KEY. Usage: python tools/forecast_cams.py <europe|north-america|east-asia> <out_dir> [work_dir]
+East Asia (10 Dec 2026): as North America, area 17-55 N, 72-147 E, US AQI, no monitor correction yet."""
 import base64, datetime as dt, glob, json, math, os, shutil, sys, time, urllib.request, zipfile
 import numpy as np, warnings
 warnings.filterwarnings("ignore", category=RuntimeWarning)   # all-NaN cells (sea) in the daily means
@@ -65,7 +66,7 @@ def get_eu(c, run, leads, tag):
 
 def get_glob(c, run, rtime, leads, tag):
     import xarray as xr
-    area = [60, -130, 15, -60]; out = {}
+    area = {'east-asia': [55, 72, 17, 147]}.get(REG, [60, -130, 15, -60]); out = {}
     for kind, req in (('sl', {'variable': ['particulate_matter_2.5um', 'particulate_matter_10um', 'surface_pressure', '2m_temperature']}),
                       ('ml', {'variable': ['nitrogen_dioxide', 'ozone', 'sulphur_dioxide'], 'model_level': ['137']})):
         z = os.path.join(WORK, f'{tag}_{kind}.zip')
