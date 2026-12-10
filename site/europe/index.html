@@ -528,22 +528,22 @@ const sgn=n=>(n>0?'+':n<0?'−':'')+Math.abs(n);
 const pplMeet=(k,f)=>M.popshare&&M.popshare[k]&&M.popshare[k][f]!=null?M.popshare[k][f]:null,pctS=v=>v<0.005?'<1%':Math.round(v*100)+'%';
 function loadHealth(){if(HEALTH!==null)return;HEALTH=false;fetch('health.json').then(r=>r.json()).then(j=>{HEALTH=j;healthAll()}).catch(()=>{const l=$('hload');if(l)l.textContent='Could not load the health estimates. Reload the page to try again.';$('hbars').innerHTML=''})}
 function healthCity(){const el=$('cityhealth');if(!el)return;if(!HEALTH||!sel||ind==='live'){el.textContent='';return}const h=HEALTH.cities[sel.n],j=HEALTH.years.indexOf(frame);if(!h||j<0){el.textContent='';return}
- const d=h.pm[j],p=h.pop[j];el.textContent=d[0]>0?`Health: about ${fmtK(d[0])} early deaths a year (range ${fmtK(d[1])}–${fmtK(d[2])}) linked to PM2.5 above the WHO guideline, among the ${(p/1e6).toFixed(1)} million people within 15 km, ${frame}.`:`Health: PM2.5 within 15 km met the WHO guideline in ${frame}.`}
-function healthAll(){healthCity();if(!HEALTH)return;{const l=$('hload');if(l)l.remove()}const H=HEALTH,Y=H.years,sp=hSp,E=(H.total||H.europe)[sp],svg=d3.select('#hsvg'),w=$('hsvg').clientWidth,h=$('hsvg').clientHeight;if(!w)return;svg.selectAll('*').remove();
+ const d=h.pm[j],p=h.pop[j];if(!d){el.textContent='';return}el.textContent=d[0]>0?`Health: about ${fmtK(d[0])} early deaths a year (range ${fmtK(d[1])}–${fmtK(d[2])}) linked to PM2.5 above the WHO guideline, among the ${(p/1e6).toFixed(1)} million people within 15 km, ${frame}.`:`Health: PM2.5 within 15 km met the WHO guideline in ${frame}.`}
+function healthAll(){healthCity();if(!HEALTH)return;{const l=$('hload');if(l)l.remove()}const H=HEALTH,Y=H.years,sp=hSp,E=(H.total||H.europe)[sp],i0=Math.max(0,E.findIndex(d=>!!d)),svg=d3.select('#hsvg'),w=$('hsvg').clientWidth,h=$('hsvg').clientHeight;if(!w)return;svg.selectAll('*').remove();
  document.querySelectorAll('#hsp button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===sp));
- const x=d3.scaleLinear().domain([Y[0],Y[Y.length-1]]).range([44,w-8]),y=d3.scaleLinear().domain([0,d3.max(E,d=>d[2])*1.05]).range([h-20,6]).nice();
+ const x=d3.scaleLinear().domain([Y[0],Y[Y.length-1]]).range([44,w-8]),y=d3.scaleLinear().domain([0,d3.max(E,d=>d?d[2]:0)*1.05]).range([h-20,6]).nice();
  y.ticks(4).forEach(t=>{svg.append('line').attr('x1',44).attr('x2',w-8).attr('y1',y(t)).attr('y2',y(t)).attr('stroke',cssc('--rule'));svg.append('text').attr('x',38).attr('y',y(t)+4).attr('text-anchor','end').attr('font-size',11).attr('fill',cssc('--mute')).text(fmtAx(t))});
- [1990,2000,2010,2020,Y[Y.length-1]].forEach(t=>svg.append('text').attr('x',x(t)).attr('y',h-4).attr('text-anchor','middle').attr('font-size',11).attr('fill',cssc('--mute')).text(t));
- svg.append('path').attr('d',d3.area().x((_,i)=>x(Y[i])).y0(d=>y(d[1])).y1(d=>y(d[2]))(E)).attr('fill','#ff4f00').attr('opacity',.18);
- svg.append('path').attr('d',d3.line().x((_,i)=>x(Y[i])).y(d=>y(d[0]))(E)).attr('fill','none').attr('stroke','#ff4f00').attr('stroke-width',2);
+ [1990,2000,2010,2020,Y[Y.length-1]].filter(t=>t>=Y[0]).forEach(t=>svg.append('text').attr('x',x(t)).attr('y',h-4).attr('text-anchor','middle').attr('font-size',11).attr('fill',cssc('--mute')).text(t));
+ svg.append('path').attr('d',d3.area().defined(d=>!!d).x((_,i)=>x(Y[i])).y0(d=>y(d[1])).y1(d=>y(d[2]))(E)).attr('fill','#ff4f00').attr('opacity',.18);
+ svg.append('path').attr('d',d3.line().defined(d=>!!d).x((_,i)=>x(Y[i])).y(d=>y(d[0]))(E)).attr('fill','none').attr('stroke','#ff4f00').attr('stroke-width',2);
  const fy0=ind==='live'?Y[Y.length-1]:frame;if(HYR&&HYR.f!==fy0)HYR=null;   /* a year picked on this chart stays until the map's year changes */
- const j=Math.max(0,Y.indexOf(HYR?HYR.y:fy0)),fy=Y[j];const dot=svg.append('circle').attr('cx',x(fy)).attr('cy',y(E[j][0])).attr('r',4.5).attr('fill','#ff4f00');
+ const j=Math.max(i0,Y.indexOf(HYR?HYR.y:fy0)),fy=Y[j];const dot=svg.append('circle').attr('cx',x(fy)).attr('cy',y(E[j][0])).attr('r',4.5).attr('fill','#ff4f00');
  /* hover or drag sideways: the dot follows the line and shows that year's estimate */
  const hv=svg.append('g').style('display','none').attr('pointer-events','none'),hl=hv.append('line').attr('y1',6).attr('y2',h-20).attr('stroke',cssc('--mute')).attr('stroke-dasharray','2 3'),
   hd=hv.append('circle').attr('r',5.5).attr('fill','#ff4f00').attr('stroke',cssc('--panel')).attr('stroke-width',2),hb=hv.append('rect').attr('rx',4).attr('fill',cssc('--panel')).attr('stroke',cssc('--rule')),
   ht=hv.append('text').attr('font-size',12.5).attr('fill',cssc('--ink'));
  let shown=j;const yrAt=ev=>{const r=$('hsvg').getBoundingClientRect();return Math.max(Y[0],Math.min(Y[Y.length-1],Math.round(x.invert(ev.clientX-r.left))))};
- const show=ev=>{const yr=yrAt(ev),k=Y.indexOf(yr);if(k<0)return;if(k!==shown){shown=k;paint(k)}
+ const show=ev=>{const yr=yrAt(ev),k=Y.indexOf(yr);if(k<0||!E[k])return;if(k!==shown){shown=k;paint(k)}
   const cx=x(yr),cy=y(E[k][0]);hv.style('display',null);dot.style('display','none');hl.attr('x1',cx).attr('x2',cx);hd.attr('cx',cx).attr('cy',cy);
   ht.selectAll('*').remove();ht.append('tspan').attr('font-weight',600).text(`${yr}: ${fmtK(E[k][0])}`);ht.append('tspan').attr('fill',cssc('--mute')).text(` (${fmtK(E[k][1])}–${fmtK(E[k][2])})`);
   const bb=ht.node().getBBox(),bw=bb.width+16,left=cx+12+bw>w-4,tx=left?cx-12-bw:cx+12,ty=Math.max(8,Math.min(h-48,cy-34));
@@ -552,8 +552,8 @@ function healthAll(){healthCity();if(!HEALTH)return;{const l=$('hload');if(l)l.r
  const pick=yr=>{HYR={y:yr,f:fy0};healthAll()};
  svg.append('rect').attr('x',0).attr('y',0).attr('width',w).attr('height',h-20).attr('fill','transparent').style('cursor','pointer')
   .on('pointermove',show).on('pointerdown',show).on('pointerleave',hide).on('pointercancel',hide).on('click',ev=>pick(yrAt(ev)));
- $('hsvg').setAttribute('tabindex','0');$('hsvg').onkeydown=e=>{const d=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:e.key==='Home'?-1e3:e.key==='End'?1e3:0;if(!d)return;e.preventDefault();pick(Y[Math.max(0,Math.min(Y.length-1,j+d))])};
- const nm=sp==='pm'?'PM2.5':'NO₂';$('htitle').textContent=`${RG.name}: early deaths linked to ${nm}, ${Y[0]}–${Y[Y.length-1]}`;
+ $('hsvg').setAttribute('tabindex','0');$('hsvg').onkeydown=e=>{const d=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:e.key==='Home'?-1e3:e.key==='End'?1e3:0;if(!d)return;e.preventDefault();pick(Y[Math.max(i0,Math.min(Y.length-1,j+d))])};
+ const nm=sp==='pm'?'PM2.5':'NO₂';$('htitle').textContent=`${RG.name}: early deaths linked to ${nm}, ${Y[i0]}–${Y[Y.length-1]}`;
  /* by country, or (where the region has them) by state and province */
  let hlv=$('hlev');if(H.regions&&!hlv){hlv=document.createElement('div');hlv.className='seg';hlv.id='hlev';hlv.setAttribute('role','group');hlv.setAttribute('aria-label','Break down by');
   hlv.innerHTML='<button data-l="c">Countries</button><button data-l="r">States &amp; provinces</button>';$('hbtitle').after(hlv);
@@ -562,7 +562,7 @@ function healthAll(){healthCity();if(!HEALTH)return;{const l=$('hload');if(l)l.r
  const SRC=lev==='r'?H.regions:H.countries,cname=c=>esc(CN2[c]||(CN[c]||c).replace(/^the /,'').replace(/^./,m=>m.toUpperCase()));
  function paint(k){const ky=Y[k];
   {const hn=$('hnote'),t=(RG.hnote||'').trim();hn.textContent=t;hn.hidden=!t;if(t)$('hsvg').setAttribute('aria-describedby','hnote');else $('hsvg').removeAttribute('aria-describedby')}
-  const rows=Object.entries(SRC).map(([c,r])=>[c,r[sp][k][0]/Math.max(r.pop[k],1)*1e5,r[sp][k][0],r.c]).sort((a,b)=>b[1]-a[1]),mx=rows[0]&&rows[0][1]>0?rows[0][1]:1;
+  const rows=Object.entries(SRC).filter(([c,r])=>r[sp][k]).map(([c,r])=>[c,r[sp][k][0]/Math.max(r.pop[k],1)*1e5,r[sp][k][0],r.c]).sort((a,b)=>b[1]-a[1]),mx=rows[0]&&rows[0][1]>0?rows[0][1]:1;
  $('hbtitle').textContent=`Early deaths per 100,000 people, ${ky}`;
  $('hbars').classList.toggle('long',lev==='r');
  $('hbars').innerHTML=rows.map(([c,v,n,cc])=>`<div title="${fmtK(n)} deaths"><span>${lev==='r'?`${esc(c)} <small>${esc(cc)}</small>`:cname(c)}<span class="sr">:</span></span><i style="width:${(v/mx*100).toFixed(1)}%"></i><span>${Math.round(v)}<span class="sr"> early deaths per 100,000 people</span></span></div>`).join('');
