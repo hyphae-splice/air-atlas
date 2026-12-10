@@ -1,0 +1,186 @@
+[
+ {
+  "id": "tokyolez",
+  "y": 2003,
+  "m": 10,
+  "t": "Greater Tokyo bans dirty diesel trucks and buses",
+  "where": "Tokyo, Saitama, Kanagawa and Chiba",
+  "pol": [
+   "pm10",
+   "no2"
+  ],
+  "at": [
+   35.7,
+   139.6,
+   9
+  ],
+  "what": "Four prefectures around Tokyo, home to about 36 million people, barred diesel trucks and buses that broke their particle limits unless they were fitted with an approved particle filter. Tokyo and Saitama tightened the limits in 2006.",
+  "found": "A study of 2000–2008 found the low-emission zones cut hourly particle concentrations at roadside monitors by about 5% on average, relative to prefectures without them, and reduced the share of low-birthweight babies.",
+  "src": [
+   "Nishitateno S, Burke PJ, Effects of low emission zones on air quality, new vehicle registrations, and birthweights: evidence from Japan, Environmental and Resource Economics, 2024",
+   "https://link.springer.com/article/10.1007/s10640-024-00875-w"
+  ],
+  "note": null
+ },
+ {
+  "id": "seoulact",
+  "y": 2005,
+  "m": 1,
+  "t": "Special Act on Seoul Metropolitan Air Quality",
+  "where": "Seoul, Incheon and Gyeonggi",
+  "pol": [
+   "pm10",
+   "no2"
+  ],
+  "at": [
+   37.5,
+   127.0,
+   8
+  ],
+  "what": "Korea’s Special Act, passed in December 2003, took effect in January 2005 with a ten-year plan for the capital region: emission caps for large plants, low-emission vehicles and filters for older diesels. Its targets for 2014 were 40 µg/m³ of PM10 and 22 ppb of NO₂.",
+  "found": "In December 2013 Korea adopted a second ten-year plan for 2015–2024, which switched the goal from concentration targets to reducing the risk to people’s health.",
+  "src": [
+   "Seoul Metropolitan Government, Seoul Policies That Work: diesel vehicle emission control",
+   "https://seoulsolution.kr/sites/default/files/policy/%ED%99%98%EA%B2%BD_1_Diesel%20Vehicle%20Emission%20Control%20Devices.pdf"
+  ],
+  "x": {
+   "n": 81,
+   "b": 68.2,
+   "a": 49.2,
+   "pct": -28,
+   "pol": "pm10",
+   "b0": 2002,
+   "b1": 2004,
+   "a0": 2012,
+   "a1": 2014,
+   "where": "in the Seoul region"
+  }
+ },
+ {
+  "id": "fyp11",
+  "y": 2006,
+  "m": 3,
+  "t": "China’s 11th Five-Year Plan: a 10% cut in sulphur dioxide",
+  "where": "China",
+  "pol": [
+   "so2"
+  ],
+  "at": [
+   33.0,
+   112.0,
+   1.4
+  ],
+  "what": "For the first time, China set a binding national target for an air pollutant: total SO₂ emissions were to fall 10% from 2005 to 2010. Coal power plants had to fit flue-gas desulphurisation, and many small, inefficient plants were shut.",
+  "found": "Independent NASA satellite measurements show the target was met: China’s SO₂ emissions fell about 11% over the five years.",
+  "src": [
+   "Stoerk T, Compliance, efficiency and instrument choice: evidence from air pollution control in China (Grantham Research Institute, LSE)",
+   "https://www.lse.ac.uk/granthaminstitute/publication/compliance-efficiency-and-instrument-choice-evidence-from-air-pollution-control-in-china/"
+  ],
+  "x": {
+   "n": 30,
+   "b": 52.1,
+   "a": 38.7,
+   "pct": -26,
+   "pol": "so2",
+   "b0": 2003,
+   "b1": 2005,
+   "a0": 2009,
+   "a1": 2011,
+   "where": "in 31 provincial capitals"
+  }
+ },
+ {
+  "id": "apap",
+  "y": 2013,
+  "m": 9,
+  "t": "China’s Air Pollution Prevention and Control Action Plan",
+  "where": "China",
+  "pol": [
+   "pm",
+   "pm10",
+   "so2"
+  ],
+  "at": [
+   34.0,
+   113.0,
+   1.4
+  ],
+  "what": "After the severe smog of early 2013, China’s State Council issued its toughest clean-air plan yet: PM2.5 in the Beijing–Tianjin–Hebei region was to fall 25% by 2017 (Beijing to about 60 µg/m³), with targets for the Yangtze and Pearl River deltas, stricter industrial standards, coal-boiler closures and cleaner vehicles.",
+  "found": "National population-weighted PM2.5 fell from 67.4 µg/m³ in 2013 to 45.5 in 2017, a 32% drop. Emissions fell 59% for SO₂, 21% for NOx and 33% for primary PM2.5 over the same years.",
+  "src": [
+   "Zhang Q et al., Drivers of improved PM2.5 air quality in China from 2013 to 2017, PNAS 116, 24463, 2019; Xue T et al., Science China Earth Sciences 62, 1847, 2019",
+   "https://doi.org/10.1073/pnas.1907956116"
+  ],
+  "note": null
+ },
+ {
+  "id": "heating",
+  "y": 2017,
+  "m": 10,
+  "t": "Clean winter heating in Beijing and the “2+26” cities",
+  "where": "Beijing, Tianjin and 26 cities around them",
+  "pol": [
+   "pm",
+   "so2"
+  ],
+  "at": [
+   37.8,
+   115.8,
+   4
+  ],
+  "what": "Millions of homes in Beijing, Tianjin and 26 surrounding cities switched from coal stoves to gas or electric heating, and small coal burning was banned, under a winter action plan that started in late 2017.",
+  "found": "From 2015 to 2021, the PM2.5 that winter heating adds in the “2+26” cities fell 41%, against 13% in other northern cities, which the study estimates avoided over 23,000 early deaths in 2021.",
+  "src": [
+   "Song C et al., Environmental Science & Technology, 2023 (University of Birmingham and Nankai University)",
+   "https://birmingham.ac.uk/news/2023/chinas-stricter-clean-heating-policies-may-have-saved-thousands-of-lives"
+  ],
+  "x": {
+   "n": 149,
+   "b": 74.8,
+   "a": 56.3,
+   "pct": -25,
+   "pol": "pm",
+   "b0": 2015,
+   "b1": 2016,
+   "a0": 2018,
+   "a1": 2019,
+   "where": "in the “2+26” area"
+  }
+ },
+ {
+  "id": "bluesky",
+  "y": 2018,
+  "m": 7,
+  "t": "Three-Year Action Plan to win the “Blue Sky” war",
+  "where": "China",
+  "pol": [
+   "pm",
+   "so2",
+   "no2",
+   "o3"
+  ],
+  "at": [
+   33.0,
+   112.0,
+   1.4
+  ],
+  "what": "The second phase of China’s clean-air drive covered every city: by 2020, PM2.5 in cities above the national standard was to be at least 18% lower than in 2015, SO₂ and NOx emissions at least 15% lower, and 80% of days were to have good air. It also turned attention to ozone.",
+  "found": "The government reported that cities above the PM2.5 standard were 28.8% lower in 2020 than in 2015, and that national average PM2.5 fell to 33 µg/m³ in 2020.",
+  "src": [
+   "State Council, 打赢蓝天保卫战三年行动计划 (2018); results as reported by China Daily, 2021",
+   "https://www.gov.cn/xinwen/2018-07/03/content_5303212.htm"
+  ],
+  "x": {
+   "n": 1187,
+   "b": 46.2,
+   "a": 35.2,
+   "pct": -24,
+   "pol": "pm",
+   "b0": 2016,
+   "b1": 2017,
+   "a0": 2019,
+   "a1": 2021,
+   "where": "across China"
+  }
+ }
+]
