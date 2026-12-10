@@ -1,5 +1,6 @@
 """North America page: built from the Europe page by tools/make_region.py and in step with it; loads without
-errors; five pollutant tabs; 80 cities; forecast in US AQI, photos and health toll shown; no wildfire layer."""
+errors; five pollutant tabs; 80 cities; forecast in US AQI, photos and health toll shown; no wildfire layer; meta.json keeps its street-level and photo
+settings (test_meta.py)."""
 import asyncio, os, subprocess, sys, tempfile, shutil
 from playwright.async_api import async_playwright
 ROOT = os.path.join(os.path.dirname(__file__), '..'); URL = "http://localhost:8770/north-america/index.html"; R = []
@@ -10,6 +11,8 @@ subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'make_region.py'), '
 check("page is in step with the Europe page (run tools/make_region.py north_america)",
       open(os.path.join(tmp, 'north-america', 'index.html'), encoding='utf8').read() == open(os.path.join(ROOT, 'site', 'north-america', 'index.html'), encoding='utf8').read())
 shutil.rmtree(tmp)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import test_meta
+test_meta.checks(['north-america'], check)   # street-level and photo settings survive a rebuild
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()

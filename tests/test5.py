@@ -4,6 +4,8 @@ from PIL import Image
 from playwright.async_api import async_playwright
 URL = "http://localhost:8769/index.html"; R = []
 def check(n, ok, info=""): R.append(bool(ok)); print(("PASS " if ok else "FAIL ") + n + (f"  [{info}]" if info else ""), flush=True)
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import test_meta
+test_meta.checks(['europe'], check)   # street-level and photo settings survive a rebuild (test_meta.py)
 async def ready(pg): await pg.wait_for_function("document.getElementById('loading').style.display==='none' && document.querySelectorAll('#list li').length>0", timeout=40000)
 async def run():
     async with async_playwright() as p:
