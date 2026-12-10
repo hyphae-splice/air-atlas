@@ -16,14 +16,14 @@ Hiroshima,Japan,34.385,132.455,2011,19.2,satellite only (mostly),27.2,satellite 
 Hiroshima,Japan,34.385,132.455,2012,17.9,satellite only (mostly),26.1,satellite only (mostly),36.7,derived from pm2.5,,,5.4,from monitors,1.26,1231273,1084,830,1206,278,141,543
 Hiroshima,Japan,34.385,132.455,2013,17.4,satellite only (mostly),24.0,satellite only (mostly),34.1,derived from pm2.5,,,6.0,from monitors,1.22,1229498,1062,813,1182,247,125,483
 Hiroshima,Japan,34.385,132.455,2014,17.7,satellite-based,25.7,satellite-based,32.9,derived from pm2.5,,,6.2,from monitors,1.24,1227868,1043,799,1162,265,134,517
-Hiroshima,Japan,34.385,132.455,2015,13.8,satellite-based,23.9,satellite-based,24.5,derived from pm2.5,,,5.8,from monitors,0.86,1226565,800,611,893,248,125,484
-Hiroshima,Japan,34.385,132.455,2016,13.7,satellite-based,21.5,satellite-based,23.6,derived from pm2.5,,,4.9,from monitors,0.85,1225938,745,568,831,191,96,375
-Hiroshima,Japan,34.385,132.455,2017,13.3,satellite-based,22.1,satellite-based,23.4,derived from pm2.5,,,4.9,from monitors,0.81,1224935,757,578,845,210,106,411
-Hiroshima,Japan,34.385,132.455,2018,12.2,satellite-based,20.1,satellite-based,22.0,derived from pm2.5,,,3.6,from monitors,0.71,1223382,645,491,720,172,87,337
-Hiroshima,Japan,34.385,132.455,2019,11.3,satellite-based,18.9,satellite-based,20.0,derived from pm2.5,,,3.4,from monitors,0.62,1221664,553,421,618,141,71,278
-Hiroshima,Japan,34.385,132.455,2020,10.8,satellite-based,17.4,satellite-based,19.0,derived from pm2.5,,,2.8,from monitors,0.57,1218076,505,384,564,122,61,239
-Hiroshima,Japan,34.385,132.455,2021,9.7,satellite-based,16.0,satellite-based,18.9,derived from pm2.5,,,2.8,from monitors,0.46,1212486,406,309,454,110,55,216
-Hiroshima,Japan,34.385,132.455,2022,9.6,satellite-based,14.9,satellite-based,17.1,derived from pm2.5,,,2.8,from monitors,0.45,1207116,481,366,537,94,47,185
-Hiroshima,Japan,34.385,132.455,2023,9.0,satellite-based,14.6,satellite-based,17.4,derived from pm2.5,,,2.7,from monitors,0.39,1201247,393,299,440,75,38,148
-Hiroshima,Japan,34.385,132.455,2024,8.9,satellite-based,13.7,satellite-based,16.6,derived from pm2.5,,,2.7,from monitors,0.38,1196025,428,325,479,55,28,109
-Hiroshima,Japan,34.385,132.455,2025,10.9,satellite-based,13.9,satellite-based,20.0,derived from pm2.5,,,,,0.58,1190154,629,478,702,58,29,115
+Hiroshima,Japan,34.385,132.455,2015,13.8,satellite-based,23.9,satellite-based,24.5,derived from pm2.5,102.5,"from monitors, extended",5.8,from monitors,0.86,1226565,800,611,893,248,125,484
+Hiroshima,Japan,34.385,132.455,2016,13.7,satellite-based,21.5,satellite-based,23.6,derived from pm2.5,104.1,"from monitors, extended",4.9,from monitors,0.85,1225938,745,568,831,191,96,375
+Hiroshima,Japan,34.385,132.455,2017,13.3,satellite-based,22.1,satellite-based,23.4,derived from pm2.5,106.9,"from monitors, extended",4.9,from monitors,0.81,1224935,757,578,845,210,106,411
+Hiroshima,Japan,34.385,132.455,2018,12.2,satellite-based,20.1,satellite-based,22.0,derived from pm2.5,100.3,"from monitors, extended",3.6,from monitors,0.71,1223382,645,491,720,172,87,337
+Hiroshima,Japan,34.385,132.455,2019,11.3,satellite-based,18.9,satellite-based,20.0,derived from pm2.5,108.0,"from monitors, extended",3.4,from monitors,0.62,1221664,553,421,618,141,71,278
+Hiroshima,Japan,34.385,132.455,2020,10.8,satellite-based,17.4,satellite-based,19.0,derived from pm2.5,100.5,"from monitors, extended",2.8,from monitors,0.57,1218076,505,384,564,122,61,239
+Hiroshima,Japan,34.385,132.455,2021,9.7,satellite-based,16.0,satellite-based,18.9,derived from pm2.5,105.7,"from monitors, extended",2.8,from monitors,0.46,1212486,406,309,454,110,55,216
+Hiroshima,Japan,34.385,132.455,2022,9.6,satellite-based,14.9,satellite-based,17.1,derived from pm2.5,108.3,"from monitors, extended",2.8,from monitors,0.45,1207116,481,366,537,94,47,185
+Hiroshima,Japan,34.385,132.455,2023,9.0,satellite-based,14.6,satellite-based,17.4,derived from pm2.5,107.9,"from monitors, extended",2.7,from monitors,0.39,1201247,393,299,440,75,38,148
+Hiroshima,Japan,34.385,132.455,2024,8.9,satellite-based,13.7,satellite-based,16.6,derived from pm2.5,109.6,"from monitors, extended",2.7,from monitors,0.38,1196025,428,325,479,55,28,109
+Hiroshima,Japan,34.385,132.455,2025,10.9,satellite-based,13.9,satellite-based,20.0,derived from pm2.5,109.2,"from monitors, extended",,,0.58,1190154,629,478,702,58,29,115

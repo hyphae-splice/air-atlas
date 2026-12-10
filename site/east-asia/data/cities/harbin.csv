@@ -16,14 +16,14 @@ Harbin,China,45.803,126.535,2011,49.2,satellite only (mostly),41.7,satellite onl
 Harbin,China,45.803,126.535,2012,36.9,satellite only (mostly),37.2,satellite only (mostly),89.3,derived from pm2.5,,,27.8,from monitors,3.13,3374258,4897,3814,5408,1090,555,2107
 Harbin,China,45.803,126.535,2013,76.5,satellite only (mostly),48.4,satellite only (mostly),119.3,derived from pm2.5,,,33.6,from monitors,7.01,3396808,9547,7675,10383,1534,785,2936
 Harbin,China,45.803,126.535,2014,72.8,satellite-based,47.4,satellite-based,111.5,derived from pm2.5,75.1,from monitors,42.3,from monitors,6.64,3418287,9400,7547,10231,1554,795,2972
-Harbin,China,45.803,126.535,2015,65.4,satellite-based,41.6,satellite-based,100.9,derived from pm2.5,79.4,from monitors,35.4,from monitors,5.92,3438220,8625,6885,9412,1354,691,2602
-Harbin,China,45.803,126.535,2016,47.7,satellite-based,34.9,satellite-based,70.8,derived from pm2.5,72.6,from monitors,23.7,from monitors,4.18,3457980,6506,5118,7151,1079,549,2086
-Harbin,China,45.803,126.535,2017,55.5,satellite-based,36.9,satellite-based,82.7,derived from pm2.5,100.4,from monitors,22.0,from monitors,4.95,3478972,7560,5987,8283,1194,608,2304
-Harbin,China,45.803,126.535,2018,38.0,satellite-based,30.8,satellite-based,63.8,derived from pm2.5,102.4,from monitors,17.1,from monitors,3.23,3495281,5300,4135,5849,952,484,1847
-Harbin,China,45.803,126.535,2019,41.8,satellite-based,30.2,satellite-based,70.0,derived from pm2.5,94.8,from monitors,16.8,from monitors,3.61,3507702,5862,4588,6459,897,455,1741
-Harbin,China,45.803,126.535,2020,44.2,satellite-based,30.0,satellite-based,63.5,derived from pm2.5,103.1,from monitors,17.3,from monitors,3.84,3516062,6214,4874,6838,900,457,1748
-Harbin,China,45.803,126.535,2021,36.0,satellite-based,28.3,satellite-based,56.3,derived from pm2.5,111.4,from monitors,16.3,from monitors,3.04,3519202,5050,3931,5578,867,440,1686
-Harbin,China,45.803,126.535,2022,35.9,satellite-based,24.7,satellite-based,56.7,derived from pm2.5,95.5,from monitors,13.0,from monitors,3.03,3518740,5111,3977,5647,723,366,1412
-Harbin,China,45.803,126.535,2023,35.5,satellite-based,26.7,satellite-based,63.7,derived from pm2.5,102.2,from monitors,11.1,from monitors,2.99,3515090,5417,4214,5985,863,437,1681
-Harbin,China,45.803,126.535,2024,39.6,satellite-based,26.7,satellite-based,60.4,derived from pm2.5,101.8,from monitors,10.0,from monitors,3.39,3510767,6088,4756,6714,826,419,1610
-Harbin,China,45.803,126.535,2025,39.8,satellite-based,24.3,satellite-based,60.4,derived from pm2.5,101.5,from monitors,9.3,from monitors,3.41,3504812,6092,4760,6718,710,360,1387
+Harbin,China,45.803,126.535,2015,65.4,satellite-based,41.6,satellite-based,100.9,derived from pm2.5,79.4,"from monitors, extended",35.4,from monitors,5.92,3438220,8625,6885,9412,1354,691,2602
+Harbin,China,45.803,126.535,2016,47.7,satellite-based,34.9,satellite-based,70.8,derived from pm2.5,72.6,"from monitors, extended",23.7,from monitors,4.18,3457980,6506,5118,7151,1079,549,2086
+Harbin,China,45.803,126.535,2017,55.5,satellite-based,36.9,satellite-based,82.7,derived from pm2.5,100.4,"from monitors, extended",22.0,from monitors,4.95,3478972,7560,5987,8283,1194,608,2304
+Harbin,China,45.803,126.535,2018,38.0,satellite-based,30.8,satellite-based,63.8,derived from pm2.5,102.4,"from monitors, extended",17.1,from monitors,3.23,3495281,5300,4135,5849,952,484,1847
+Harbin,China,45.803,126.535,2019,41.8,satellite-based,30.2,satellite-based,70.0,derived from pm2.5,94.8,"from monitors, extended",16.8,from monitors,3.61,3507702,5862,4588,6459,897,455,1741
+Harbin,China,45.803,126.535,2020,44.2,satellite-based,30.0,satellite-based,63.5,derived from pm2.5,103.1,"from monitors, extended",17.3,from monitors,3.84,3516062,6214,4874,6838,900,457,1748
+Harbin,China,45.803,126.535,2021,36.0,satellite-based,28.3,satellite-based,56.3,derived from pm2.5,111.4,"from monitors, extended",16.3,from monitors,3.04,3519202,5050,3931,5578,867,440,1686
+Harbin,China,45.803,126.535,2022,35.9,satellite-based,24.7,satellite-based,56.7,derived from pm2.5,95.5,"from monitors, extended",13.0,from monitors,3.03,3518740,5111,3977,5647,723,366,1412
+Harbin,China,45.803,126.535,2023,35.5,satellite-based,26.7,satellite-based,63.7,derived from pm2.5,102.2,"from monitors, extended",11.1,from monitors,2.99,3515090,5417,4214,5985,863,437,1681
+Harbin,China,45.803,126.535,2024,39.6,satellite-based,26.7,satellite-based,60.4,derived from pm2.5,101.8,"from monitors, extended",10.0,from monitors,3.39,3510767,6088,4756,6714,826,419,1610
+Harbin,China,45.803,126.535,2025,39.8,satellite-based,24.3,satellite-based,60.4,derived from pm2.5,101.5,"from monitors, extended",9.3,from monitors,3.41,3504812,6092,4760,6718,710,360,1387

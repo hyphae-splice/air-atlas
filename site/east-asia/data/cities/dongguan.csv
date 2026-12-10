@@ -16,14 +16,14 @@ Dongguan,China,23.021,113.752,2011,45.0,satellite only (mostly),71.6,satellite o
 Dongguan,China,23.021,113.752,2012,44.7,satellite only (mostly),68.6,satellite only (mostly),65.3,derived from pm2.5,,,11.6,from monitors,3.89,3208987,5697,4468,6270,2082,1073,3926
 Dongguan,China,23.021,113.752,2013,47.6,satellite only (mostly),46.5,satellite only (mostly),66.9,derived from pm2.5,,,18.9,from monitors,4.17,3230432,6111,4806,6718,1349,689,2588
 Dongguan,China,23.021,113.752,2014,44.2,satellite-based,61.3,satellite-based,65.7,derived from pm2.5,120.9,from monitors,11.0,from monitors,3.84,3250860,5763,4520,6343,1834,942,3480
-Dongguan,China,23.021,113.752,2015,36.0,satellite-based,33.7,satellite-based,54.5,derived from pm2.5,104.9,from monitors,11.8,from monitors,3.04,3269816,4670,3636,5158,936,475,1814
-Dongguan,China,23.021,113.752,2016,35.6,satellite-based,33.5,satellite-based,55.3,derived from pm2.5,101.4,from monitors,10.1,from monitors,3.0,3288608,4614,3592,5098,912,463,1769
-Dongguan,China,23.021,113.752,2017,37.1,satellite-based,40.2,satellite-based,55.7,derived from pm2.5,102.5,from monitors,10.6,from monitors,3.15,3308572,4822,3757,5324,1161,592,2240
-Dongguan,China,23.021,113.752,2018,35.2,satellite-based,38.6,satellite-based,52.9,derived from pm2.5,102.5,from monitors,8.8,from monitors,2.96,3324082,4586,3567,5068,1130,575,2181
-Dongguan,China,23.021,113.752,2019,32.4,satellite-based,39.8,satellite-based,52.3,derived from pm2.5,135.6,from monitors,9.0,from monitors,2.69,3335895,4211,3267,4659,1190,606,2295
-Dongguan,China,23.021,113.752,2020,24.7,satellite-based,29.0,satellite-based,39.9,derived from pm2.5,108.8,from monitors,7.8,from monitors,1.93,3343845,3105,2393,3447,811,411,1576
-Dongguan,China,23.021,113.752,2021,22.4,satellite-based,31.9,satellite-based,42.1,derived from pm2.5,110.8,from monitors,8.3,from monitors,1.71,3346831,2917,2245,3240,948,482,1839
-Dongguan,China,23.021,113.752,2022,21.1,satellite-based,27.3,satellite-based,37.1,derived from pm2.5,121.2,from monitors,7.6,from monitors,1.58,3346393,2661,2044,2959,788,399,1534
-Dongguan,China,23.021,113.752,2023,22.1,satellite-based,26.8,satellite-based,39.5,derived from pm2.5,108.6,from monitors,7.5,from monitors,1.68,3342921,2987,2296,3320,804,407,1567
-Dongguan,China,23.021,113.752,2024,20.8,satellite-based,25.1,satellite-based,36.2,derived from pm2.5,105.4,from monitors,7.0,from monitors,1.55,3338810,2834,2177,3151,720,365,1405
-Dongguan,China,23.021,113.752,2025,21.5,satellite-based,25.7,satellite-based,39.4,derived from pm2.5,108.0,from monitors,6.0,from monitors,1.62,3333146,2939,2259,3267,743,376,1449
+Dongguan,China,23.021,113.752,2015,36.0,satellite-based,33.7,satellite-based,54.5,derived from pm2.5,104.9,"from monitors, extended",11.8,from monitors,3.04,3269816,4670,3636,5158,936,475,1814
+Dongguan,China,23.021,113.752,2016,35.6,satellite-based,33.5,satellite-based,55.3,derived from pm2.5,101.4,"from monitors, extended",10.1,from monitors,3.0,3288608,4614,3592,5098,912,463,1769
+Dongguan,China,23.021,113.752,2017,37.1,satellite-based,40.2,satellite-based,55.7,derived from pm2.5,102.5,"from monitors, extended",10.6,from monitors,3.15,3308572,4822,3757,5324,1161,592,2240
+Dongguan,China,23.021,113.752,2018,35.2,satellite-based,38.6,satellite-based,52.9,derived from pm2.5,102.5,"from monitors, extended",8.8,from monitors,2.96,3324082,4586,3567,5068,1130,575,2181
+Dongguan,China,23.021,113.752,2019,32.4,satellite-based,39.8,satellite-based,52.3,derived from pm2.5,135.6,"from monitors, extended",9.0,from monitors,2.69,3335895,4211,3267,4659,1190,606,2295
+Dongguan,China,23.021,113.752,2020,24.7,satellite-based,29.0,satellite-based,39.9,derived from pm2.5,108.8,"from monitors, extended",7.8,from monitors,1.93,3343845,3105,2393,3447,811,411,1576
+Dongguan,China,23.021,113.752,2021,22.4,satellite-based,31.9,satellite-based,42.1,derived from pm2.5,110.8,"from monitors, extended",8.3,from monitors,1.71,3346831,2917,2245,3240,948,482,1839
+Dongguan,China,23.021,113.752,2022,21.1,satellite-based,27.3,satellite-based,37.1,derived from pm2.5,121.2,"from monitors, extended",7.6,from monitors,1.58,3346393,2661,2044,2959,788,399,1534
+Dongguan,China,23.021,113.752,2023,22.1,satellite-based,26.8,satellite-based,39.5,derived from pm2.5,108.6,"from monitors, extended",7.5,from monitors,1.68,3342921,2987,2296,3320,804,407,1567
+Dongguan,China,23.021,113.752,2024,20.8,satellite-based,25.1,satellite-based,36.2,derived from pm2.5,105.4,"from monitors, extended",7.0,from monitors,1.55,3338810,2834,2177,3151,720,365,1405
+Dongguan,China,23.021,113.752,2025,21.5,satellite-based,25.7,satellite-based,39.4,derived from pm2.5,108.0,"from monitors, extended",6.0,from monitors,1.62,3333146,2939,2259,3267,743,376,1449

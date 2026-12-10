@@ -16,14 +16,14 @@ Busan,South Korea,35.18,129.075,2011,22.3,satellite only (mostly),46.2,satellite
 Busan,South Korea,35.18,129.075,2012,21.1,satellite only (mostly),47.1,satellite only (mostly),42.1,derived from pm2.5,91.3,from monitors,15.8,from monitors,1.58,2575079,1534,1179,1705,693,353,1332
 Busan,South Korea,35.18,129.075,2013,22.1,satellite only (mostly),48.5,satellite only (mostly),47.1,derived from pm2.5,93.1,from monitors,17.4,from monitors,1.68,2586828,1630,1254,1811,736,376,1413
 Busan,South Korea,35.18,129.075,2014,22.2,satellite-based,46.5,satellite-based,47.4,derived from pm2.5,95.1,from monitors,15.9,from monitors,1.69,2603128,1654,1272,1837,697,355,1341
-Busan,South Korea,35.18,129.075,2015,25.5,satellite-based,47.3,satellite-based,46.1,derived from pm2.5,96.7,from monitors,15.5,from monitors,2.01,2616890,1996,1541,2215,738,376,1418
-Busan,South Korea,35.18,129.075,2016,26.8,satellite-based,48.6,satellite-based,44.2,derived from pm2.5,98.6,from monitors,13.6,from monitors,2.14,2627296,2150,1661,2384,808,413,1550
-Busan,South Korea,35.18,129.075,2017,25.8,satellite-based,46.1,satellite-based,44.4,derived from pm2.5,103.7,from monitors,12.6,from monitors,2.04,2634688,2058,1588,2284,772,394,1484
-Busan,South Korea,35.18,129.075,2018,22.9,satellite-based,44.5,satellite-based,42.4,derived from pm2.5,93.5,from monitors,12.6,from monitors,1.75,2646135,1884,1450,2093,774,395,1490
-Busan,South Korea,35.18,129.075,2019,21.1,satellite-based,44.0,satellite-based,38.1,derived from pm2.5,97.5,from monitors,11.9,from monitors,1.58,2655356,1687,1296,1875,768,392,1478
-Busan,South Korea,35.18,129.075,2020,16.6,satellite-based,36.8,satellite-based,30.1,derived from pm2.5,95.9,from monitors,9.3,from monitors,1.14,2659020,1310,1003,1459,625,318,1210
-Busan,South Korea,35.18,129.075,2021,15.3,satellite-based,35.2,satellite-based,31.3,derived from pm2.5,98.6,from monitors,7.6,from monitors,1.01,2655598,1244,951,1386,635,323,1230
-Busan,South Korea,35.18,129.075,2022,15.1,satellite-based,33.7,satellite-based,26.7,derived from pm2.5,101.0,from monitors,7.8,from monitors,0.99,2650624,1456,1113,1622,716,364,1389
-Busan,South Korea,35.18,129.075,2023,16.3,satellite-based,35.4,satellite-based,31.7,derived from pm2.5,98.1,from monitors,7.3,from monitors,1.11,2652678,1487,1138,1656,705,358,1366
-Busan,South Korea,35.18,129.075,2024,13.8,satellite-based,32.0,satellite-based,26.3,derived from pm2.5,100.5,from monitors,7.7,from monitors,0.86,2654650,1169,892,1304,627,318,1217
-Busan,South Korea,35.18,129.075,2025,14.7,satellite-based,30.2,satellite-based,26.6,derived from pm2.5,102.2,from monitors,7.6,from monitors,0.95,2651240,1284,981,1431,574,291,1116
+Busan,South Korea,35.18,129.075,2015,25.5,satellite-based,47.3,satellite-based,46.1,derived from pm2.5,96.7,"from monitors, extended",15.5,from monitors,2.01,2616890,1996,1541,2215,738,376,1418
+Busan,South Korea,35.18,129.075,2016,26.8,satellite-based,48.6,satellite-based,44.2,derived from pm2.5,98.6,"from monitors, extended",13.6,from monitors,2.14,2627296,2150,1661,2384,808,413,1550
+Busan,South Korea,35.18,129.075,2017,25.8,satellite-based,46.1,satellite-based,44.4,derived from pm2.5,103.7,"from monitors, extended",12.6,from monitors,2.04,2634688,2058,1588,2284,772,394,1484
+Busan,South Korea,35.18,129.075,2018,22.9,satellite-based,44.5,satellite-based,42.4,derived from pm2.5,93.5,"from monitors, extended",12.6,from monitors,1.75,2646135,1884,1450,2093,774,395,1490
+Busan,South Korea,35.18,129.075,2019,21.1,satellite-based,44.0,satellite-based,38.1,derived from pm2.5,97.5,"from monitors, extended",11.9,from monitors,1.58,2655356,1687,1296,1875,768,392,1478
+Busan,South Korea,35.18,129.075,2020,16.6,satellite-based,36.8,satellite-based,30.1,derived from pm2.5,95.9,"from monitors, extended",9.3,from monitors,1.14,2659020,1310,1003,1459,625,318,1210
+Busan,South Korea,35.18,129.075,2021,15.3,satellite-based,35.2,satellite-based,31.3,derived from pm2.5,98.6,"from monitors, extended",7.6,from monitors,1.01,2655598,1244,951,1386,635,323,1230
+Busan,South Korea,35.18,129.075,2022,15.1,satellite-based,33.7,satellite-based,26.7,derived from pm2.5,101.0,"from monitors, extended",7.8,from monitors,0.99,2650624,1456,1113,1622,716,364,1389
+Busan,South Korea,35.18,129.075,2023,16.3,satellite-based,35.4,satellite-based,31.7,derived from pm2.5,98.1,"from monitors, extended",7.3,from monitors,1.11,2652678,1487,1138,1656,705,358,1366
+Busan,South Korea,35.18,129.075,2024,13.8,satellite-based,32.0,satellite-based,26.3,derived from pm2.5,100.5,"from monitors, extended",7.7,from monitors,0.86,2654650,1169,892,1304,627,318,1217
+Busan,South Korea,35.18,129.075,2025,14.7,satellite-based,30.2,satellite-based,26.6,derived from pm2.5,102.2,"from monitors, extended",7.6,from monitors,0.95,2651240,1284,981,1431,574,291,1116

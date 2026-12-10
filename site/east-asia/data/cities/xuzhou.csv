@@ -16,14 +16,14 @@ Xuzhou,China,34.262,117.185,2011,61.3,satellite only (mostly),54.0,satellite onl
 Xuzhou,China,34.262,117.185,2012,62.7,satellite only (mostly),54.6,satellite only (mostly),98.8,derived from pm2.5,,,16.5,from monitors,5.65,1671932,4084,3253,4462,848,434,1618
 Xuzhou,China,34.262,117.185,2013,79.3,satellite only (mostly),45.5,satellite only (mostly),125.5,derived from pm2.5,,,42.6,from monitors,7.28,1683105,5146,4164,5579,644,329,1241
 Xuzhou,China,34.262,117.185,2014,69.4,satellite-based,37.0,satellite-based,120.5,derived from pm2.5,109.6,from monitors,34.9,from monitors,6.31,1693748,4500,3604,4903,504,256,976
-Xuzhou,China,34.262,117.185,2015,65.1,satellite-based,37.4,satellite-based,121.6,derived from pm2.5,111.5,from monitors,33.1,from monitors,5.89,1703625,4304,3437,4696,504,256,976
-Xuzhou,China,34.262,117.185,2016,60.6,satellite-based,42.2,satellite-based,117.7,derived from pm2.5,110.7,from monitors,31.6,from monitors,5.45,1713416,3965,3151,4337,601,306,1160
-Xuzhou,China,34.262,117.185,2017,68.0,satellite-based,42.7,satellite-based,126.0,derived from pm2.5,138.7,from monitors,20.0,from monitors,6.17,1723817,4304,3435,4698,592,302,1143
-Xuzhou,China,34.262,117.185,2018,67.3,satellite-based,40.3,satellite-based,110.3,derived from pm2.5,124.6,from monitors,15.6,from monitors,6.11,1731898,4296,3426,4690,558,284,1078
-Xuzhou,China,34.262,117.185,2019,58.3,satellite-based,39.2,satellite-based,100.9,derived from pm2.5,141.8,from monitors,10.9,from monitors,5.22,1738053,3862,3061,4229,549,279,1061
-Xuzhou,China,34.262,117.185,2020,50.7,satellite-based,36.2,satellite-based,86.0,derived from pm2.5,133.2,from monitors,10.3,from monitors,4.48,1742195,3420,2694,3755,489,248,948
-Xuzhou,China,34.262,117.185,2021,43.9,satellite-based,33.4,satellite-based,87.1,derived from pm2.5,121.0,from monitors,8.9,from monitors,3.81,1743750,3013,2360,3319,465,236,904
-Xuzhou,China,34.262,117.185,2022,41.7,satellite-based,28.3,satellite-based,79.0,derived from pm2.5,144.9,from monitors,9.6,from monitors,3.6,1743522,2825,2205,3116,397,201,773
-Xuzhou,China,34.262,117.185,2023,45.1,satellite-based,29.2,satellite-based,88.7,derived from pm2.5,141.1,from monitors,9.3,from monitors,3.93,1741713,3297,2582,3631,412,209,804
-Xuzhou,China,34.262,117.185,2024,44.8,satellite-based,29.3,satellite-based,78.2,derived from pm2.5,141.8,from monitors,8.2,from monitors,3.9,1739571,3198,2503,3523,385,195,750
-Xuzhou,China,34.262,117.185,2025,42.0,satellite-based,28.5,satellite-based,78.2,derived from pm2.5,133.7,from monitors,8.2,from monitors,3.63,1736620,3001,2344,3309,371,188,724
+Xuzhou,China,34.262,117.185,2015,65.1,satellite-based,37.4,satellite-based,121.6,derived from pm2.5,111.5,"from monitors, extended",33.1,from monitors,5.89,1703625,4304,3437,4696,504,256,976
+Xuzhou,China,34.262,117.185,2016,60.6,satellite-based,42.2,satellite-based,117.7,derived from pm2.5,110.7,"from monitors, extended",31.6,from monitors,5.45,1713416,3965,3151,4337,601,306,1160
+Xuzhou,China,34.262,117.185,2017,68.0,satellite-based,42.7,satellite-based,126.0,derived from pm2.5,138.7,"from monitors, extended",20.0,from monitors,6.17,1723817,4304,3435,4698,592,302,1143
+Xuzhou,China,34.262,117.185,2018,67.3,satellite-based,40.3,satellite-based,110.3,derived from pm2.5,124.6,"from monitors, extended",15.6,from monitors,6.11,1731898,4296,3426,4690,558,284,1078
+Xuzhou,China,34.262,117.185,2019,58.3,satellite-based,39.2,satellite-based,100.9,derived from pm2.5,141.8,"from monitors, extended",10.9,from monitors,5.22,1738053,3862,3061,4229,549,279,1061
+Xuzhou,China,34.262,117.185,2020,50.7,satellite-based,36.2,satellite-based,86.0,derived from pm2.5,133.2,"from monitors, extended",10.3,from monitors,4.48,1742195,3420,2694,3755,489,248,948
+Xuzhou,China,34.262,117.185,2021,43.9,satellite-based,33.4,satellite-based,87.1,derived from pm2.5,121.0,"from monitors, extended",8.9,from monitors,3.81,1743750,3013,2360,3319,465,236,904
+Xuzhou,China,34.262,117.185,2022,41.7,satellite-based,28.3,satellite-based,79.0,derived from pm2.5,144.9,"from monitors, extended",9.6,from monitors,3.6,1743522,2825,2205,3116,397,201,773
+Xuzhou,China,34.262,117.185,2023,45.1,satellite-based,29.2,satellite-based,88.7,derived from pm2.5,141.1,"from monitors, extended",9.3,from monitors,3.93,1741713,3297,2582,3631,412,209,804
+Xuzhou,China,34.262,117.185,2024,44.8,satellite-based,29.3,satellite-based,78.2,derived from pm2.5,141.8,"from monitors, extended",8.2,from monitors,3.9,1739571,3198,2503,3523,385,195,750
+Xuzhou,China,34.262,117.185,2025,42.0,satellite-based,28.5,satellite-based,78.2,derived from pm2.5,133.7,"from monitors, extended",8.2,from monitors,3.63,1736620,3001,2344,3309,371,188,724

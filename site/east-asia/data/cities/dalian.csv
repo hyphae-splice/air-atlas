@@ -16,14 +16,14 @@ Dalian,China,38.914,121.615,2011,37.5,satellite only (mostly),42.2,satellite onl
 Dalian,China,38.914,121.615,2012,34.6,satellite only (mostly),40.0,satellite only (mostly),83.5,derived from pm2.5,,,23.6,from monitors,2.9,2679448,3610,2806,3991,628,319,1220
 Dalian,China,38.914,121.615,2013,50.2,satellite only (mostly),31.0,satellite only (mostly),85.4,derived from pm2.5,,,27.1,from monitors,4.43,2697354,5336,4205,5860,427,216,836
 Dalian,China,38.914,121.615,2014,53.1,satellite-based,37.0,satellite-based,85.8,derived from pm2.5,107.0,from monitors,25.0,from monitors,4.71,2714410,5757,4552,6313,567,287,1104
-Dalian,China,38.914,121.615,2015,47.8,satellite-based,38.8,satellite-based,81.1,derived from pm2.5,121.4,from monitors,28.9,from monitors,4.19,2730239,5049,3968,5551,627,318,1219
-Dalian,China,38.914,121.615,2016,38.6,satellite-based,34.6,satellite-based,69.9,derived from pm2.5,121.1,from monitors,25.1,from monitors,3.29,2745930,4127,3219,4554,525,266,1024
-Dalian,China,38.914,121.615,2017,33.6,satellite-based,31.4,satellite-based,60.4,derived from pm2.5,125.7,from monitors,16.2,from monitors,2.8,2762600,3640,2828,4025,423,214,828
-Dalian,China,38.914,121.615,2018,30.4,satellite-based,30.4,satellite-based,57.6,derived from pm2.5,108.1,from monitors,11.7,from monitors,2.49,2775550,3272,2535,3623,416,210,813
-Dalian,China,38.914,121.615,2019,35.8,satellite-based,32.6,satellite-based,61.7,derived from pm2.5,124.9,from monitors,11.4,from monitors,3.02,2785414,3850,2995,4254,432,219,845
-Dalian,China,38.914,121.615,2020,30.1,satellite-based,30.9,satellite-based,51.8,derived from pm2.5,118.5,from monitors,10.8,from monitors,2.46,2792052,3129,2421,3466,427,216,834
-Dalian,China,38.914,121.615,2021,28.7,satellite-based,31.7,satellite-based,54.8,derived from pm2.5,118.6,from monitors,9.5,from monitors,2.32,2794545,2985,2306,3309,491,248,959
-Dalian,China,38.914,121.615,2022,24.7,satellite-based,28.5,satellite-based,42.7,derived from pm2.5,116.1,from monitors,9.1,from monitors,1.93,2794179,2471,1902,2746,374,189,732
-Dalian,China,38.914,121.615,2023,29.9,satellite-based,27.6,satellite-based,56.8,derived from pm2.5,127.0,from monitors,8.8,from monitors,2.44,2791280,3466,2681,3840,353,178,693
-Dalian,China,38.914,121.615,2024,26.7,satellite-based,24.5,satellite-based,46.7,derived from pm2.5,121.4,from monitors,9.6,from monitors,2.13,2787847,2890,2228,3208,250,126,490
-Dalian,China,38.914,121.615,2025,26.3,satellite-based,23.1,satellite-based,45.5,derived from pm2.5,119.9,from monitors,8.5,from monitors,2.09,2783118,2860,2205,3175,204,103,401
+Dalian,China,38.914,121.615,2015,47.8,satellite-based,38.8,satellite-based,81.1,derived from pm2.5,121.4,"from monitors, extended",28.9,from monitors,4.19,2730239,5049,3968,5551,627,318,1219
+Dalian,China,38.914,121.615,2016,38.6,satellite-based,34.6,satellite-based,69.9,derived from pm2.5,121.1,"from monitors, extended",25.1,from monitors,3.29,2745930,4127,3219,4554,525,266,1024
+Dalian,China,38.914,121.615,2017,33.6,satellite-based,31.4,satellite-based,60.4,derived from pm2.5,125.7,"from monitors, extended",16.2,from monitors,2.8,2762600,3640,2828,4025,423,214,828
+Dalian,China,38.914,121.615,2018,30.4,satellite-based,30.4,satellite-based,57.6,derived from pm2.5,108.1,"from monitors, extended",11.7,from monitors,2.49,2775550,3272,2535,3623,416,210,813
+Dalian,China,38.914,121.615,2019,35.8,satellite-based,32.6,satellite-based,61.7,derived from pm2.5,124.9,"from monitors, extended",11.4,from monitors,3.02,2785414,3850,2995,4254,432,219,845
+Dalian,China,38.914,121.615,2020,30.1,satellite-based,30.9,satellite-based,51.8,derived from pm2.5,118.5,"from monitors, extended",10.8,from monitors,2.46,2792052,3129,2421,3466,427,216,834
+Dalian,China,38.914,121.615,2021,28.7,satellite-based,31.7,satellite-based,54.8,derived from pm2.5,118.6,"from monitors, extended",9.5,from monitors,2.32,2794545,2985,2306,3309,491,248,959
+Dalian,China,38.914,121.615,2022,24.7,satellite-based,28.5,satellite-based,42.7,derived from pm2.5,116.1,"from monitors, extended",9.1,from monitors,1.93,2794179,2471,1902,2746,374,189,732
+Dalian,China,38.914,121.615,2023,29.9,satellite-based,27.6,satellite-based,56.8,derived from pm2.5,127.0,"from monitors, extended",8.8,from monitors,2.44,2791280,3466,2681,3840,353,178,693
+Dalian,China,38.914,121.615,2024,26.7,satellite-based,24.5,satellite-based,46.7,derived from pm2.5,121.4,"from monitors, extended",9.6,from monitors,2.13,2787847,2890,2228,3208,250,126,490
+Dalian,China,38.914,121.615,2025,26.3,satellite-based,23.1,satellite-based,45.5,derived from pm2.5,119.9,"from monitors, extended",8.5,from monitors,2.09,2783118,2860,2205,3175,204,103,401

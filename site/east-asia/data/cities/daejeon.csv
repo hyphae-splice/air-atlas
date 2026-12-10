@@ -16,14 +16,14 @@ Daejeon,South Korea,36.351,127.385,2011,23.0,satellite only (mostly),43.5,satell
 Daejeon,South Korea,36.351,127.385,2012,22.6,satellite only (mostly),43.4,satellite only (mostly),39.4,derived from pm2.5,95.8,from monitors,9.6,from monitors,1.72,1567658,1026,790,1140,380,193,734
 Daejeon,South Korea,36.351,127.385,2013,25.6,satellite only (mostly),43.5,satellite only (mostly),42.2,derived from pm2.5,97.9,from monitors,9.5,from monitors,2.02,1574810,1168,901,1295,368,187,711
 Daejeon,South Korea,36.351,127.385,2014,24.7,satellite-based,40.0,satellite-based,41.3,derived from pm2.5,105.7,from monitors,10.1,from monitors,1.93,1584734,1145,883,1271,339,172,657
-Daejeon,South Korea,36.351,127.385,2015,27.0,satellite-based,37.5,satellite-based,46.4,derived from pm2.5,101.7,from monitors,9.1,from monitors,2.16,1593112,1293,999,1434,320,162,621
-Daejeon,South Korea,36.351,127.385,2016,22.3,satellite-based,40.0,satellite-based,42.0,derived from pm2.5,114.9,from monitors,8.4,from monitors,1.7,1599447,1050,808,1166,346,176,671
-Daejeon,South Korea,36.351,127.385,2017,21.2,satellite-based,37.6,satellite-based,43.0,derived from pm2.5,114.1,from monitors,7.7,from monitors,1.59,1603947,1008,774,1120,335,170,651
-Daejeon,South Korea,36.351,127.385,2018,22.3,satellite-based,39.8,satellite-based,42.1,derived from pm2.5,108.2,from monitors,6.9,from monitors,1.7,1610916,1049,806,1166,384,195,744
-Daejeon,South Korea,36.351,127.385,2019,23.2,satellite-based,41.8,satellite-based,40.5,derived from pm2.5,103.3,from monitors,7.1,from monitors,1.78,1616529,1130,870,1256,380,193,736
-Daejeon,South Korea,36.351,127.385,2020,18.8,satellite-based,37.0,satellite-based,33.2,derived from pm2.5,97.6,from monitors,6.8,from monitors,1.35,1618760,895,686,996,343,174,666
-Daejeon,South Korea,36.351,127.385,2021,17.8,satellite-based,34.8,satellite-based,36.2,derived from pm2.5,103.7,from monitors,7.9,from monitors,1.25,1616677,867,664,965,348,176,676
-Daejeon,South Korea,36.351,127.385,2022,18.1,satellite-based,34.1,satellite-based,31.9,derived from pm2.5,110.0,from monitors,7.6,from monitors,1.28,1613648,1017,778,1132,389,197,756
-Daejeon,South Korea,36.351,127.385,2023,19.2,satellite-based,33.6,satellite-based,37.0,derived from pm2.5,110.1,from monitors,6.6,from monitors,1.39,1614899,1027,787,1143,334,169,652
-Daejeon,South Korea,36.351,127.385,2024,15.5,satellite-based,30.2,satellite-based,28.1,derived from pm2.5,106.0,from monitors,6.7,from monitors,1.03,1616100,787,602,878,278,141,544
-Daejeon,South Korea,36.351,127.385,2025,16.4,satellite-based,29.4,satellite-based,28.8,derived from pm2.5,106.6,from monitors,7.1,from monitors,1.12,1614023,837,640,933,265,134,519
+Daejeon,South Korea,36.351,127.385,2015,27.0,satellite-based,37.5,satellite-based,46.4,derived from pm2.5,101.7,"from monitors, extended",9.1,from monitors,2.16,1593112,1293,999,1434,320,162,621
+Daejeon,South Korea,36.351,127.385,2016,22.3,satellite-based,40.0,satellite-based,42.0,derived from pm2.5,114.9,"from monitors, extended",8.4,from monitors,1.7,1599447,1050,808,1166,346,176,671
+Daejeon,South Korea,36.351,127.385,2017,21.2,satellite-based,37.6,satellite-based,43.0,derived from pm2.5,114.1,"from monitors, extended",7.7,from monitors,1.59,1603947,1008,774,1120,335,170,651
+Daejeon,South Korea,36.351,127.385,2018,22.3,satellite-based,39.8,satellite-based,42.1,derived from pm2.5,108.2,"from monitors, extended",6.9,from monitors,1.7,1610916,1049,806,1166,384,195,744
+Daejeon,South Korea,36.351,127.385,2019,23.2,satellite-based,41.8,satellite-based,40.5,derived from pm2.5,103.3,"from monitors, extended",7.1,from monitors,1.78,1616529,1130,870,1256,380,193,736
+Daejeon,South Korea,36.351,127.385,2020,18.8,satellite-based,37.0,satellite-based,33.2,derived from pm2.5,97.6,"from monitors, extended",6.8,from monitors,1.35,1618760,895,686,996,343,174,666
+Daejeon,South Korea,36.351,127.385,2021,17.8,satellite-based,34.8,satellite-based,36.2,derived from pm2.5,103.7,"from monitors, extended",7.9,from monitors,1.25,1616677,867,664,965,348,176,676
+Daejeon,South Korea,36.351,127.385,2022,18.1,satellite-based,34.1,satellite-based,31.9,derived from pm2.5,110.0,"from monitors, extended",7.6,from monitors,1.28,1613648,1017,778,1132,389,197,756
+Daejeon,South Korea,36.351,127.385,2023,19.2,satellite-based,33.6,satellite-based,37.0,derived from pm2.5,110.1,"from monitors, extended",6.6,from monitors,1.39,1614899,1027,787,1143,334,169,652
+Daejeon,South Korea,36.351,127.385,2024,15.5,satellite-based,30.2,satellite-based,28.1,derived from pm2.5,106.0,"from monitors, extended",6.7,from monitors,1.03,1616100,787,602,878,278,141,544
+Daejeon,South Korea,36.351,127.385,2025,16.4,satellite-based,29.4,satellite-based,28.8,derived from pm2.5,106.6,"from monitors, extended",7.1,from monitors,1.12,1614023,837,640,933,265,134,519

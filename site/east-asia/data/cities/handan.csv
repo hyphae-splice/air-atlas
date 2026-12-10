@@ -16,14 +16,14 @@ Handan,China,36.625,114.539,2011,94.8,satellite only (mostly),58.5,satellite onl
 Handan,China,36.625,114.539,2012,86.3,satellite only (mostly),56.4,satellite only (mostly),123.3,derived from pm2.5,,,30.8,from monitors,7.97,2190680,6833,5539,7403,1242,638,2360
 Handan,China,36.625,114.539,2013,137.5,satellite only (mostly),54.8,satellite only (mostly),241.4,derived from pm2.5,,,80.0,from monitors,12.99,2205320,9529,8016,10149,1232,632,2341
 Handan,China,36.625,114.539,2014,114.1,satellite-based,50.0,satellite-based,188.7,derived from pm2.5,106.3,from monitors,50.8,from monitors,10.69,2219265,8264,6819,8880,1134,581,2162
-Handan,China,36.625,114.539,2015,92.4,satellite-based,44.1,satellite-based,167.6,derived from pm2.5,98.3,from monitors,43.8,from monitors,8.57,2232207,7277,5926,7867,977,499,1873
-Handan,China,36.625,114.539,2016,82.0,satellite-based,51.3,satellite-based,150.1,derived from pm2.5,112.2,from monitors,40.4,from monitors,7.55,2245035,6678,5398,7245,1168,599,2225
-Handan,China,36.625,114.539,2017,86.1,satellite-based,48.4,satellite-based,158.4,derived from pm2.5,138.1,from monitors,34.2,from monitors,7.95,2258664,6951,5633,7532,1071,548,2047
-Handan,China,36.625,114.539,2018,68.7,satellite-based,39.6,satellite-based,133.6,derived from pm2.5,137.3,from monitors,20.9,from monitors,6.24,2269252,5924,4741,6458,850,433,1637
-Handan,China,36.625,114.539,2019,65.7,satellite-based,39.6,satellite-based,124.9,derived from pm2.5,161.7,from monitors,15.5,from monitors,5.95,2277316,5664,4518,6183,854,435,1645
-Handan,China,36.625,114.539,2020,56.8,satellite-based,35.7,satellite-based,102.3,derived from pm2.5,147.3,from monitors,14.1,from monitors,5.08,2282744,4912,3888,5383,764,389,1477
-Handan,China,36.625,114.539,2021,49.4,satellite-based,30.0,satellite-based,95.8,derived from pm2.5,141.8,from monitors,11.5,from monitors,4.35,2284782,4381,3446,4815,584,296,1136
-Handan,China,36.625,114.539,2022,54.7,satellite-based,28.5,satellite-based,89.6,derived from pm2.5,147.1,from monitors,9.6,from monitors,4.87,2284483,4858,3835,5331,556,282,1082
-Handan,China,36.625,114.539,2023,53.8,satellite-based,30.2,satellite-based,94.7,derived from pm2.5,143.7,from monitors,8.9,from monitors,4.78,2282113,4959,3907,5447,599,304,1166
-Handan,China,36.625,114.539,2024,49.6,satellite-based,25.5,satellite-based,85.9,derived from pm2.5,143.9,from monitors,6.0,from monitors,4.37,2279306,4651,3656,5114,433,219,846
-Handan,China,36.625,114.539,2025,42.3,satellite-based,25.6,satellite-based,79.1,derived from pm2.5,142.4,from monitors,6.9,from monitors,3.66,2275440,4040,3159,4453,427,216,834
+Handan,China,36.625,114.539,2015,92.4,satellite-based,44.1,satellite-based,167.6,derived from pm2.5,98.3,"from monitors, extended",43.8,from monitors,8.57,2232207,7277,5926,7867,977,499,1873
+Handan,China,36.625,114.539,2016,82.0,satellite-based,51.3,satellite-based,150.1,derived from pm2.5,112.2,"from monitors, extended",40.4,from monitors,7.55,2245035,6678,5398,7245,1168,599,2225
+Handan,China,36.625,114.539,2017,86.1,satellite-based,48.4,satellite-based,158.4,derived from pm2.5,138.1,"from monitors, extended",34.2,from monitors,7.95,2258664,6951,5633,7532,1071,548,2047
+Handan,China,36.625,114.539,2018,68.7,satellite-based,39.6,satellite-based,133.6,derived from pm2.5,137.3,"from monitors, extended",20.9,from monitors,6.24,2269252,5924,4741,6458,850,433,1637
+Handan,China,36.625,114.539,2019,65.7,satellite-based,39.6,satellite-based,124.9,derived from pm2.5,161.7,"from monitors, extended",15.5,from monitors,5.95,2277316,5664,4518,6183,854,435,1645
+Handan,China,36.625,114.539,2020,56.8,satellite-based,35.7,satellite-based,102.3,derived from pm2.5,147.3,"from monitors, extended",14.1,from monitors,5.08,2282744,4912,3888,5383,764,389,1477
+Handan,China,36.625,114.539,2021,49.4,satellite-based,30.0,satellite-based,95.8,derived from pm2.5,141.8,"from monitors, extended",11.5,from monitors,4.35,2284782,4381,3446,4815,584,296,1136
+Handan,China,36.625,114.539,2022,54.7,satellite-based,28.5,satellite-based,89.6,derived from pm2.5,147.1,"from monitors, extended",9.6,from monitors,4.87,2284483,4858,3835,5331,556,282,1082
+Handan,China,36.625,114.539,2023,53.8,satellite-based,30.2,satellite-based,94.7,derived from pm2.5,143.7,"from monitors, extended",8.9,from monitors,4.78,2282113,4959,3907,5447,599,304,1166
+Handan,China,36.625,114.539,2024,49.6,satellite-based,25.5,satellite-based,85.9,derived from pm2.5,143.9,"from monitors, extended",6.0,from monitors,4.37,2279306,4651,3656,5114,433,219,846
+Handan,China,36.625,114.539,2025,42.3,satellite-based,25.6,satellite-based,79.1,derived from pm2.5,142.4,"from monitors, extended",6.9,from monitors,3.66,2275440,4040,3159,4453,427,216,834

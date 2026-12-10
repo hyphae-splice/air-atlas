@@ -16,14 +16,14 @@ Changsha,China,28.228,112.939,2011,64.1,satellite only (mostly),43.9,satellite o
 Changsha,China,28.228,112.939,2012,63.0,satellite only (mostly),42.9,satellite only (mostly),89.5,derived from pm2.5,,,22.8,from monitors,5.68,3296219,7932,6312,8669,1317,672,2532
 Changsha,China,28.228,112.939,2013,80.8,satellite only (mostly),42.9,satellite only (mostly),97.6,derived from pm2.5,,,27.1,from monitors,7.43,3318248,9763,7876,10602,1335,681,2566
 Changsha,China,28.228,112.939,2014,75.3,satellite-based,40.3,satellite-based,92.6,derived from pm2.5,76.0,from monitors,23.7,from monitors,6.89,3339230,9356,7521,10177,1268,647,2442
-Changsha,China,28.228,112.939,2015,62.2,satellite-based,36.3,satellite-based,100.2,derived from pm2.5,99.5,from monitors,17.3,from monitors,5.61,3358702,7945,6320,8685,1076,547,2080
-Changsha,China,28.228,112.939,2016,54.3,satellite-based,35.9,satellite-based,86.4,derived from pm2.5,103.1,from monitors,14.6,from monitors,4.83,3378004,7065,5584,7747,1065,541,2059
-Changsha,China,28.228,112.939,2017,54.6,satellite-based,37.0,satellite-based,83.0,derived from pm2.5,105.3,from monitors,12.2,from monitors,4.86,3398512,7064,5581,7747,1106,563,2137
-Changsha,China,28.228,112.939,2018,47.3,satellite-based,32.3,satellite-based,82.1,derived from pm2.5,103.0,from monitors,9.9,from monitors,4.15,3414443,6293,4944,6920,939,477,1822
-Changsha,China,28.228,112.939,2019,49.3,satellite-based,34.6,satellite-based,64.0,derived from pm2.5,124.9,from monitors,7.5,from monitors,4.34,3426577,6624,5215,7277,1034,525,2002
-Changsha,China,28.228,112.939,2020,43.1,satellite-based,28.1,satellite-based,50.0,derived from pm2.5,109.3,from monitors,6.8,from monitors,3.73,3434743,5698,4459,6278,761,386,1483
-Changsha,China,28.228,112.939,2021,44.4,satellite-based,28.9,satellite-based,55.5,derived from pm2.5,111.7,from monitors,7.2,from monitors,3.86,3437810,6001,4702,6607,817,414,1591
-Changsha,China,28.228,112.939,2022,39.3,satellite-based,24.0,satellite-based,52.1,derived from pm2.5,118.0,from monitors,6.3,from monitors,3.36,3437360,5538,4324,6110,629,318,1231
-Changsha,China,28.228,112.939,2023,39.2,satellite-based,22.7,satellite-based,60.5,derived from pm2.5,109.8,from monitors,5.7,from monitors,3.35,3433794,5892,4599,6500,602,305,1179
-Changsha,China,28.228,112.939,2024,40.6,satellite-based,21.2,satellite-based,60.9,derived from pm2.5,114.7,from monitors,5.5,from monitors,3.49,3429570,6075,4749,6697,533,269,1044
-Changsha,China,28.228,112.939,2025,38.5,satellite-based,21.8,satellite-based,62.7,derived from pm2.5,109.0,from monitors,5.4,from monitors,3.28,3423753,5728,4469,6320,540,273,1058
+Changsha,China,28.228,112.939,2015,62.2,satellite-based,36.3,satellite-based,100.2,derived from pm2.5,99.5,"from monitors, extended",17.3,from monitors,5.61,3358702,7945,6320,8685,1076,547,2080
+Changsha,China,28.228,112.939,2016,54.3,satellite-based,35.9,satellite-based,86.4,derived from pm2.5,103.1,"from monitors, extended",14.6,from monitors,4.83,3378004,7065,5584,7747,1065,541,2059
+Changsha,China,28.228,112.939,2017,54.6,satellite-based,37.0,satellite-based,83.0,derived from pm2.5,105.3,"from monitors, extended",12.2,from monitors,4.86,3398512,7064,5581,7747,1106,563,2137
+Changsha,China,28.228,112.939,2018,47.3,satellite-based,32.3,satellite-based,82.1,derived from pm2.5,103.0,"from monitors, extended",9.9,from monitors,4.15,3414443,6293,4944,6920,939,477,1822
+Changsha,China,28.228,112.939,2019,49.3,satellite-based,34.6,satellite-based,64.0,derived from pm2.5,124.9,"from monitors, extended",7.5,from monitors,4.34,3426577,6624,5215,7277,1034,525,2002
+Changsha,China,28.228,112.939,2020,43.1,satellite-based,28.1,satellite-based,50.0,derived from pm2.5,109.3,"from monitors, extended",6.8,from monitors,3.73,3434743,5698,4459,6278,761,386,1483
+Changsha,China,28.228,112.939,2021,44.4,satellite-based,28.9,satellite-based,55.5,derived from pm2.5,111.7,"from monitors, extended",7.2,from monitors,3.86,3437810,6001,4702,6607,817,414,1591
+Changsha,China,28.228,112.939,2022,39.3,satellite-based,24.0,satellite-based,52.1,derived from pm2.5,118.0,"from monitors, extended",6.3,from monitors,3.36,3437360,5538,4324,6110,629,318,1231
+Changsha,China,28.228,112.939,2023,39.2,satellite-based,22.7,satellite-based,60.5,derived from pm2.5,109.8,"from monitors, extended",5.7,from monitors,3.35,3433794,5892,4599,6500,602,305,1179
+Changsha,China,28.228,112.939,2024,40.6,satellite-based,21.2,satellite-based,60.9,derived from pm2.5,114.7,"from monitors, extended",5.5,from monitors,3.49,3429570,6075,4749,6697,533,269,1044
+Changsha,China,28.228,112.939,2025,38.5,satellite-based,21.8,satellite-based,62.7,derived from pm2.5,109.0,"from monitors, extended",5.4,from monitors,3.28,3423753,5728,4469,6320,540,273,1058

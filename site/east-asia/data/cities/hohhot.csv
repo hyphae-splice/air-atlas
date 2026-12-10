@@ -16,14 +16,14 @@ Hohhot,China,40.842,111.749,2011,36.5,satellite only (mostly),38.9,satellite onl
 Hohhot,China,40.842,111.749,2012,38.3,satellite only (mostly),52.4,satellite only (mostly),90.4,derived from pm2.5,,,46.1,from monitors,3.26,1978967,3008,2346,3320,975,499,1861
 Hohhot,China,40.842,111.749,2013,53.1,satellite only (mostly),40.2,satellite only (mostly),142.8,derived from pm2.5,,,52.8,from monitors,4.71,1992192,3994,3149,4385,718,366,1385
 Hohhot,China,40.842,111.749,2014,45.1,satellite-based,42.9,satellite-based,119.5,derived from pm2.5,89.9,from monitors,46.7,from monitors,3.93,2004790,3555,2788,3913,833,425,1600
-Hohhot,China,40.842,111.749,2015,42.5,satellite-based,35.3,satellite-based,100.4,derived from pm2.5,107.7,from monitors,27.9,from monitors,3.68,2016481,3325,2602,3664,625,318,1210
-Hohhot,China,40.842,111.749,2016,37.7,satellite-based,39.0,satellite-based,86.3,derived from pm2.5,111.7,from monitors,24.3,from monitors,3.2,2028069,3104,2423,3425,687,350,1327
-Hohhot,China,40.842,111.749,2017,41.2,satellite-based,40.6,satellite-based,88.3,derived from pm2.5,124.8,from monitors,25.0,from monitors,3.55,2040381,3356,2626,3698,761,388,1465
-Hohhot,China,40.842,111.749,2018,35.8,satellite-based,37.7,satellite-based,94.2,derived from pm2.5,111.0,from monitors,17.9,from monitors,3.02,2049946,2956,2302,3264,690,351,1332
-Hohhot,China,40.842,111.749,2019,37.1,satellite-based,39.9,satellite-based,72.2,derived from pm2.5,124.4,from monitors,14.9,from monitors,3.15,2057231,3055,2382,3373,713,363,1376
-Hohhot,China,40.842,111.749,2020,39.8,satellite-based,32.3,satellite-based,72.7,derived from pm2.5,120.7,from monitors,12.9,from monitors,3.41,2062134,3365,2632,3709,558,283,1084
-Hohhot,China,40.842,111.749,2021,33.0,satellite-based,29.6,satellite-based,78.7,derived from pm2.5,121.3,from monitors,11.4,from monitors,2.74,2063975,2761,2145,3053,481,244,937
-Hohhot,China,40.842,111.749,2022,24.6,satellite-based,29.2,satellite-based,55.3,derived from pm2.5,123.0,from monitors,10.7,from monitors,1.92,2063705,2055,1585,2281,506,256,985
-Hohhot,China,40.842,111.749,2023,32.8,satellite-based,33.4,satellite-based,80.7,derived from pm2.5,125.5,from monitors,11.0,from monitors,2.72,2061564,2964,2301,3279,655,332,1269
-Hohhot,China,40.842,111.749,2024,28.8,satellite-based,31.7,satellite-based,64.6,derived from pm2.5,126.7,from monitors,8.6,from monitors,2.33,2059028,2571,1990,2849,559,284,1087
-Hohhot,China,40.842,111.749,2025,24.3,satellite-based,27.4,satellite-based,55.1,derived from pm2.5,119.1,from monitors,7.8,from monitors,1.89,2055536,2086,1607,2315,445,225,869
+Hohhot,China,40.842,111.749,2015,42.5,satellite-based,35.3,satellite-based,100.4,derived from pm2.5,107.7,"from monitors, extended",27.9,from monitors,3.68,2016481,3325,2602,3664,625,318,1210
+Hohhot,China,40.842,111.749,2016,37.7,satellite-based,39.0,satellite-based,86.3,derived from pm2.5,111.7,"from monitors, extended",24.3,from monitors,3.2,2028069,3104,2423,3425,687,350,1327
+Hohhot,China,40.842,111.749,2017,41.2,satellite-based,40.6,satellite-based,88.3,derived from pm2.5,124.8,"from monitors, extended",25.0,from monitors,3.55,2040381,3356,2626,3698,761,388,1465
+Hohhot,China,40.842,111.749,2018,35.8,satellite-based,37.7,satellite-based,94.2,derived from pm2.5,111.0,"from monitors, extended",17.9,from monitors,3.02,2049946,2956,2302,3264,690,351,1332
+Hohhot,China,40.842,111.749,2019,37.1,satellite-based,39.9,satellite-based,72.2,derived from pm2.5,124.4,"from monitors, extended",14.9,from monitors,3.15,2057231,3055,2382,3373,713,363,1376
+Hohhot,China,40.842,111.749,2020,39.8,satellite-based,32.3,satellite-based,72.7,derived from pm2.5,120.7,"from monitors, extended",12.9,from monitors,3.41,2062134,3365,2632,3709,558,283,1084
+Hohhot,China,40.842,111.749,2021,33.0,satellite-based,29.6,satellite-based,78.7,derived from pm2.5,121.3,"from monitors, extended",11.4,from monitors,2.74,2063975,2761,2145,3053,481,244,937
+Hohhot,China,40.842,111.749,2022,24.6,satellite-based,29.2,satellite-based,55.3,derived from pm2.5,123.0,"from monitors, extended",10.7,from monitors,1.92,2063705,2055,1585,2281,506,256,985
+Hohhot,China,40.842,111.749,2023,32.8,satellite-based,33.4,satellite-based,80.7,derived from pm2.5,125.5,"from monitors, extended",11.0,from monitors,2.72,2061564,2964,2301,3279,655,332,1269
+Hohhot,China,40.842,111.749,2024,28.8,satellite-based,31.7,satellite-based,64.6,derived from pm2.5,126.7,"from monitors, extended",8.6,from monitors,2.33,2059028,2571,1990,2849,559,284,1087
+Hohhot,China,40.842,111.749,2025,24.3,satellite-based,27.4,satellite-based,55.1,derived from pm2.5,119.1,"from monitors, extended",7.8,from monitors,1.89,2055536,2086,1607,2315,445,225,869

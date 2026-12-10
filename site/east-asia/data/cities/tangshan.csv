@@ -16,14 +16,14 @@ Tangshan,China,39.631,118.18,2011,82.4,satellite only (mostly),60.7,satellite on
 Tangshan,China,39.631,118.18,2012,72.1,satellite only (mostly),60.4,satellite only (mostly),107.8,derived from pm2.5,,,20.1,from monitors,6.58,2259782,5825,4656,6354,1327,682,2516
 Tangshan,China,39.631,118.18,2013,109.2,satellite only (mostly),63.6,satellite only (mostly),182.9,derived from pm2.5,,,71.2,from monitors,10.21,2274884,8229,6766,8856,1371,705,2596
 Tangshan,China,39.631,118.18,2014,100.2,satellite-based,57.2,satellite-based,162.9,derived from pm2.5,106.2,from monitors,55.2,from monitors,9.33,2289269,7858,6427,8478,1255,644,2387
-Tangshan,China,39.631,118.18,2015,84.6,satellite-based,54.6,satellite-based,142.2,derived from pm2.5,122.3,from monitors,42.8,from monitors,7.8,2302619,6875,5557,7459,1136,582,2168
-Tangshan,China,39.631,118.18,2016,74.6,satellite-based,53.8,satellite-based,130.1,derived from pm2.5,122.7,from monitors,40.0,from monitors,6.82,2315852,6285,5044,6841,1148,588,2191
-Tangshan,China,39.631,118.18,2017,66.5,satellite-based,55.0,satellite-based,121.5,derived from pm2.5,140.3,from monitors,34.7,from monitors,6.03,2329911,5680,4527,6204,1167,598,2226
-Tangshan,China,39.631,118.18,2018,59.9,satellite-based,52.4,satellite-based,112.8,derived from pm2.5,124.1,from monitors,29.4,from monitors,5.38,2340833,5147,4077,5637,1101,563,2105
-Tangshan,China,39.631,118.18,2019,54.1,satellite-based,50.7,satellite-based,99.9,derived from pm2.5,145.3,from monitors,21.8,from monitors,4.81,2349152,4821,3806,5289,1083,554,2074
-Tangshan,China,39.631,118.18,2020,49.2,satellite-based,47.2,satellite-based,86.8,derived from pm2.5,139.9,from monitors,16.9,from monitors,4.33,2354750,4280,3361,4707,1010,516,1937
-Tangshan,China,39.631,118.18,2021,44.8,satellite-based,40.7,satellite-based,88.4,derived from pm2.5,126.3,from monitors,9.7,from monitors,3.9,2356853,4029,3155,4438,888,453,1711
-Tangshan,China,39.631,118.18,2022,39.2,satellite-based,33.0,satellite-based,72.3,derived from pm2.5,140.0,from monitors,7.4,from monitors,3.35,2356544,3616,2819,3992,723,367,1401
-Tangshan,China,39.631,118.18,2023,44.4,satellite-based,34.6,satellite-based,90.3,derived from pm2.5,141.7,from monitors,7.3,from monitors,3.86,2354100,4236,3313,4670,789,401,1529
-Tangshan,China,39.631,118.18,2024,38.9,satellite-based,28.8,satellite-based,76.4,derived from pm2.5,137.4,from monitors,6.4,from monitors,3.32,2351204,3589,2793,3965,569,288,1108
-Tangshan,China,39.631,118.18,2025,36.1,satellite-based,27.8,satellite-based,69.1,derived from pm2.5,143.0,from monitors,7.5,from monitors,3.05,2347216,3314,2573,3665,541,274,1054
+Tangshan,China,39.631,118.18,2015,84.6,satellite-based,54.6,satellite-based,142.2,derived from pm2.5,122.3,"from monitors, extended",42.8,from monitors,7.8,2302619,6875,5557,7459,1136,582,2168
+Tangshan,China,39.631,118.18,2016,74.6,satellite-based,53.8,satellite-based,130.1,derived from pm2.5,122.7,"from monitors, extended",40.0,from monitors,6.82,2315852,6285,5044,6841,1148,588,2191
+Tangshan,China,39.631,118.18,2017,66.5,satellite-based,55.0,satellite-based,121.5,derived from pm2.5,140.3,"from monitors, extended",34.7,from monitors,6.03,2329911,5680,4527,6204,1167,598,2226
+Tangshan,China,39.631,118.18,2018,59.9,satellite-based,52.4,satellite-based,112.8,derived from pm2.5,124.1,"from monitors, extended",29.4,from monitors,5.38,2340833,5147,4077,5637,1101,563,2105
+Tangshan,China,39.631,118.18,2019,54.1,satellite-based,50.7,satellite-based,99.9,derived from pm2.5,145.3,"from monitors, extended",21.8,from monitors,4.81,2349152,4821,3806,5289,1083,554,2074
+Tangshan,China,39.631,118.18,2020,49.2,satellite-based,47.2,satellite-based,86.8,derived from pm2.5,139.9,"from monitors, extended",16.9,from monitors,4.33,2354750,4280,3361,4707,1010,516,1937
+Tangshan,China,39.631,118.18,2021,44.8,satellite-based,40.7,satellite-based,88.4,derived from pm2.5,126.3,"from monitors, extended",9.7,from monitors,3.9,2356853,4029,3155,4438,888,453,1711
+Tangshan,China,39.631,118.18,2022,39.2,satellite-based,33.0,satellite-based,72.3,derived from pm2.5,140.0,"from monitors, extended",7.4,from monitors,3.35,2356544,3616,2819,3992,723,367,1401
+Tangshan,China,39.631,118.18,2023,44.4,satellite-based,34.6,satellite-based,90.3,derived from pm2.5,141.7,"from monitors, extended",7.3,from monitors,3.86,2354100,4236,3313,4670,789,401,1529
+Tangshan,China,39.631,118.18,2024,38.9,satellite-based,28.8,satellite-based,76.4,derived from pm2.5,137.4,"from monitors, extended",6.4,from monitors,3.32,2351204,3589,2793,3965,569,288,1108
+Tangshan,China,39.631,118.18,2025,36.1,satellite-based,27.8,satellite-based,69.1,derived from pm2.5,143.0,"from monitors, extended",7.5,from monitors,3.05,2347216,3314,2573,3665,541,274,1054

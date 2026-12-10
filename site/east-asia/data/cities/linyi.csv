@@ -16,14 +16,14 @@ Linyi,China,35.105,118.356,2011,59.4,satellite only (mostly),56.9,satellite only
 Linyi,China,35.105,118.356,2012,62.1,satellite only (mostly),55.3,satellite only (mostly),106.5,derived from pm2.5,,,15.1,from monitors,5.6,1351161,3239,2577,3541,728,373,1386
 Linyi,China,35.105,118.356,2013,85.1,satellite only (mostly),54.0,satellite only (mostly),150.5,derived from pm2.5,,,27.5,from monitors,7.85,1360190,4160,3367,4511,717,367,1365
 Linyi,China,35.105,118.356,2014,79.1,satellite-based,56.8,satellite-based,147.9,derived from pm2.5,100.4,from monitors,31.7,from monitors,7.26,1368791,4008,3233,4353,777,399,1475
-Linyi,China,35.105,118.356,2015,76.0,satellite-based,45.3,satellite-based,143.3,derived from pm2.5,133.8,from monitors,32.8,from monitors,6.96,1376773,3985,3213,4329,588,300,1129
-Linyi,China,35.105,118.356,2016,66.4,satellite-based,39.9,satellite-based,127.5,derived from pm2.5,119.4,from monitors,26.4,from monitors,6.02,1384686,3533,2824,3854,509,259,980
-Linyi,China,35.105,118.356,2017,57.4,satellite-based,41.6,satellite-based,114.4,derived from pm2.5,141.7,from monitors,21.7,from monitors,5.14,1393092,3126,2479,3422,527,269,1014
-Linyi,China,35.105,118.356,2018,51.0,satellite-based,38.4,satellite-based,105.4,derived from pm2.5,123.1,from monitors,17.5,from monitors,4.51,1399622,2876,2270,3155,497,253,959
-Linyi,China,35.105,118.356,2019,58.0,satellite-based,40.0,satellite-based,111.7,derived from pm2.5,148.0,from monitors,15.6,from monitors,5.19,1404596,3178,2521,3478,526,268,1013
-Linyi,China,35.105,118.356,2020,47.5,satellite-based,36.1,satellite-based,89.2,derived from pm2.5,143.5,from monitors,11.5,from monitors,4.17,1407944,2684,2112,2949,469,239,907
-Linyi,China,35.105,118.356,2021,44.2,satellite-based,33.3,satellite-based,89.9,derived from pm2.5,133.3,from monitors,11.4,from monitors,3.84,1409200,2547,1999,2803,423,215,819
-Linyi,China,35.105,118.356,2022,38.9,satellite-based,30.5,satellite-based,68.6,derived from pm2.5,146.5,from monitors,11.3,from monitors,3.32,1409016,2308,1803,2546,403,204,781
-Linyi,China,35.105,118.356,2023,41.7,satellite-based,31.0,satellite-based,80.7,derived from pm2.5,144.0,from monitors,11.4,from monitors,3.6,1407554,2606,2040,2871,414,210,805
-Linyi,China,35.105,118.356,2024,37.9,satellite-based,28.5,satellite-based,69.1,derived from pm2.5,147.3,from monitors,9.5,from monitors,3.22,1405823,2394,1869,2640,364,184,708
-Linyi,China,35.105,118.356,2025,37.6,satellite-based,29.3,satellite-based,69.3,derived from pm2.5,137.3,from monitors,11.4,from monitors,3.19,1403438,2382,1859,2627,375,190,729
+Linyi,China,35.105,118.356,2015,76.0,satellite-based,45.3,satellite-based,143.3,derived from pm2.5,133.8,"from monitors, extended",32.8,from monitors,6.96,1376773,3985,3213,4329,588,300,1129
+Linyi,China,35.105,118.356,2016,66.4,satellite-based,39.9,satellite-based,127.5,derived from pm2.5,119.4,"from monitors, extended",26.4,from monitors,6.02,1384686,3533,2824,3854,509,259,980
+Linyi,China,35.105,118.356,2017,57.4,satellite-based,41.6,satellite-based,114.4,derived from pm2.5,141.7,"from monitors, extended",21.7,from monitors,5.14,1393092,3126,2479,3422,527,269,1014
+Linyi,China,35.105,118.356,2018,51.0,satellite-based,38.4,satellite-based,105.4,derived from pm2.5,123.1,"from monitors, extended",17.5,from monitors,4.51,1399622,2876,2270,3155,497,253,959
+Linyi,China,35.105,118.356,2019,58.0,satellite-based,40.0,satellite-based,111.7,derived from pm2.5,148.0,"from monitors, extended",15.6,from monitors,5.19,1404596,3178,2521,3478,526,268,1013
+Linyi,China,35.105,118.356,2020,47.5,satellite-based,36.1,satellite-based,89.2,derived from pm2.5,143.5,"from monitors, extended",11.5,from monitors,4.17,1407944,2684,2112,2949,469,239,907
+Linyi,China,35.105,118.356,2021,44.2,satellite-based,33.3,satellite-based,89.9,derived from pm2.5,133.3,"from monitors, extended",11.4,from monitors,3.84,1409200,2547,1999,2803,423,215,819
+Linyi,China,35.105,118.356,2022,38.9,satellite-based,30.5,satellite-based,68.6,derived from pm2.5,146.5,"from monitors, extended",11.3,from monitors,3.32,1409016,2308,1803,2546,403,204,781
+Linyi,China,35.105,118.356,2023,41.7,satellite-based,31.0,satellite-based,80.7,derived from pm2.5,144.0,"from monitors, extended",11.4,from monitors,3.6,1407554,2606,2040,2871,414,210,805
+Linyi,China,35.105,118.356,2024,37.9,satellite-based,28.5,satellite-based,69.1,derived from pm2.5,147.3,"from monitors, extended",9.5,from monitors,3.22,1405823,2394,1869,2640,364,184,708
+Linyi,China,35.105,118.356,2025,37.6,satellite-based,29.3,satellite-based,69.3,derived from pm2.5,137.3,"from monitors, extended",11.4,from monitors,3.19,1403438,2382,1859,2627,375,190,729

@@ -16,14 +16,14 @@ Hangzhou,China,30.274,120.155,2011,64.5,satellite only (mostly),54.3,satellite o
 Hangzhou,China,30.274,120.155,2012,68.3,satellite only (mostly),52.1,satellite only (mostly),89.8,derived from pm2.5,,,25.8,from monitors,6.2,3307194,8409,6715,9175,1671,856,3187
 Hangzhou,China,30.274,120.155,2013,69.4,satellite only (mostly),50.3,satellite only (mostly),105.0,derived from pm2.5,,,25.6,from monitors,6.31,3329296,8532,6817,9307,1660,850,3168
 Hangzhou,China,30.274,120.155,2014,65.3,satellite-based,49.3,satellite-based,97.5,derived from pm2.5,108.8,from monitors,19.8,from monitors,5.91,3350348,8166,6505,8921,1581,809,3023
-Hangzhou,China,30.274,120.155,2015,55.8,satellite-based,47.3,satellite-based,85.0,derived from pm2.5,110.3,from monitors,14.5,from monitors,4.98,3369885,7092,5607,7776,1415,723,2716
-Hangzhou,China,30.274,120.155,2016,47.7,satellite-based,43.2,satellite-based,78.2,derived from pm2.5,111.7,from monitors,10.8,from monitors,4.18,3389252,6061,4758,6668,1294,660,2491
-Hangzhou,China,30.274,120.155,2017,43.3,satellite-based,44.1,satellite-based,70.2,derived from pm2.5,123.2,from monitors,9.9,from monitors,3.75,3409827,5676,4443,6253,1325,676,2549
-Hangzhou,China,30.274,120.155,2018,38.6,satellite-based,41.9,satellite-based,65.7,derived from pm2.5,111.5,from monitors,8.8,from monitors,3.29,3425812,5036,3924,5559,1236,630,2383
-Hangzhou,China,30.274,120.155,2019,37.5,satellite-based,43.3,satellite-based,65.3,derived from pm2.5,134.6,from monitors,6.8,from monitors,3.19,3437986,4974,3874,5493,1328,677,2555
-Hangzhou,China,30.274,120.155,2020,29.0,satellite-based,38.7,satellite-based,52.6,derived from pm2.5,113.1,from monitors,5.9,from monitors,2.35,3446179,3786,2928,4195,1158,589,2236
-Hangzhou,China,30.274,120.155,2021,28.2,satellite-based,36.4,satellite-based,54.9,derived from pm2.5,120.6,from monitors,5.9,from monitors,2.27,3449256,3709,2866,4112,1124,572,2173
-Hangzhou,China,30.274,120.155,2022,29.9,satellite-based,32.8,satellite-based,51.7,derived from pm2.5,133.8,from monitors,6.2,from monitors,2.44,3448804,4043,3129,4480,1036,526,2009
-Hangzhou,China,30.274,120.155,2023,31.0,satellite-based,31.6,satellite-based,54.0,derived from pm2.5,124.8,from monitors,6.6,from monitors,2.55,3445227,4529,3508,5014,1002,508,1946
-Hangzhou,China,30.274,120.155,2024,30.5,satellite-based,29.9,satellite-based,48.8,derived from pm2.5,123.8,from monitors,6.5,from monitors,2.5,3440990,4311,3337,4776,890,451,1732
-Hangzhou,China,30.274,120.155,2025,30.2,satellite-based,29.2,satellite-based,52.3,derived from pm2.5,121.0,from monitors,6.9,from monitors,2.47,3435152,4276,3309,4737,852,432,1659
+Hangzhou,China,30.274,120.155,2015,55.8,satellite-based,47.3,satellite-based,85.0,derived from pm2.5,110.3,"from monitors, extended",14.5,from monitors,4.98,3369885,7092,5607,7776,1415,723,2716
+Hangzhou,China,30.274,120.155,2016,47.7,satellite-based,43.2,satellite-based,78.2,derived from pm2.5,111.7,"from monitors, extended",10.8,from monitors,4.18,3389252,6061,4758,6668,1294,660,2491
+Hangzhou,China,30.274,120.155,2017,43.3,satellite-based,44.1,satellite-based,70.2,derived from pm2.5,123.2,"from monitors, extended",9.9,from monitors,3.75,3409827,5676,4443,6253,1325,676,2549
+Hangzhou,China,30.274,120.155,2018,38.6,satellite-based,41.9,satellite-based,65.7,derived from pm2.5,111.5,"from monitors, extended",8.8,from monitors,3.29,3425812,5036,3924,5559,1236,630,2383
+Hangzhou,China,30.274,120.155,2019,37.5,satellite-based,43.3,satellite-based,65.3,derived from pm2.5,134.6,"from monitors, extended",6.8,from monitors,3.19,3437986,4974,3874,5493,1328,677,2555
+Hangzhou,China,30.274,120.155,2020,29.0,satellite-based,38.7,satellite-based,52.6,derived from pm2.5,113.1,"from monitors, extended",5.9,from monitors,2.35,3446179,3786,2928,4195,1158,589,2236
+Hangzhou,China,30.274,120.155,2021,28.2,satellite-based,36.4,satellite-based,54.9,derived from pm2.5,120.6,"from monitors, extended",5.9,from monitors,2.27,3449256,3709,2866,4112,1124,572,2173
+Hangzhou,China,30.274,120.155,2022,29.9,satellite-based,32.8,satellite-based,51.7,derived from pm2.5,133.8,"from monitors, extended",6.2,from monitors,2.44,3448804,4043,3129,4480,1036,526,2009
+Hangzhou,China,30.274,120.155,2023,31.0,satellite-based,31.6,satellite-based,54.0,derived from pm2.5,124.8,"from monitors, extended",6.6,from monitors,2.55,3445227,4529,3508,5014,1002,508,1946
+Hangzhou,China,30.274,120.155,2024,30.5,satellite-based,29.9,satellite-based,48.8,derived from pm2.5,123.8,"from monitors, extended",6.5,from monitors,2.5,3440990,4311,3337,4776,890,451,1732
+Hangzhou,China,30.274,120.155,2025,30.2,satellite-based,29.2,satellite-based,52.3,derived from pm2.5,121.0,"from monitors, extended",6.9,from monitors,2.47,3435152,4276,3309,4737,852,432,1659

@@ -16,14 +16,14 @@ Baoding,China,38.874,115.465,2011,96.5,satellite only (mostly),47.7,satellite on
 Baoding,China,38.874,115.465,2012,82.8,satellite only (mostly),49.6,satellite only (mostly),108.1,derived from pm2.5,,,30.2,from monitors,7.62,1270663,3793,3064,4117,604,309,1155
 Baoding,China,38.874,115.465,2013,128.2,satellite only (mostly),51.4,satellite only (mostly),215.8,derived from pm2.5,,,60.3,from monitors,12.07,1279155,5322,4452,5682,612,313,1170
 Baoding,China,38.874,115.465,2014,128.6,satellite-based,52.6,satellite-based,219.0,derived from pm2.5,120.3,from monitors,55.8,from monitors,12.11,1287243,5167,4303,5528,654,335,1247
-Baoding,China,38.874,115.465,2015,107.5,satellite-based,50.4,satellite-based,176.2,derived from pm2.5,134.6,from monitors,50.7,from monitors,10.04,1294750,4577,3758,4929,609,311,1164
-Baoding,China,38.874,115.465,2016,93.7,satellite-based,54.4,satellite-based,149.7,derived from pm2.5,121.6,from monitors,36.4,from monitors,8.69,1302191,4169,3391,4510,675,346,1286
-Baoding,China,38.874,115.465,2017,85.3,satellite-based,47.8,satellite-based,142.6,derived from pm2.5,151.1,from monitors,26.6,from monitors,7.87,1310096,3904,3155,4235,574,293,1100
-Baoding,China,38.874,115.465,2018,68.6,satellite-based,43.9,satellite-based,119.4,derived from pm2.5,143.2,from monitors,19.3,from monitors,6.23,1316238,3314,2646,3616,517,264,994
-Baoding,China,38.874,115.465,2019,59.2,satellite-based,42.1,satellite-based,103.5,derived from pm2.5,158.4,from monitors,14.3,from monitors,5.31,1320915,2999,2380,3282,500,255,963
-Baoding,China,38.874,115.465,2020,51.7,satellite-based,37.5,satellite-based,87.8,derived from pm2.5,140.2,from monitors,11.2,from monitors,4.58,1324063,2593,2043,2848,427,217,826
-Baoding,China,38.874,115.465,2021,46.9,satellite-based,36.9,satellite-based,95.6,derived from pm2.5,138.9,from monitors,8.1,from monitors,4.11,1325245,2355,1846,2592,436,222,844
-Baoding,China,38.874,115.465,2022,46.6,satellite-based,37.2,satellite-based,88.9,derived from pm2.5,146.0,from monitors,8.2,from monitors,4.08,1325072,2381,1866,2622,448,228,866
-Baoding,China,38.874,115.465,2023,49.8,satellite-based,34.2,satellite-based,98.3,derived from pm2.5,144.1,from monitors,8.1,from monitors,4.39,1323697,2721,2138,2991,428,217,829
-Baoding,China,38.874,115.465,2024,48.2,satellite-based,28.8,satellite-based,88.3,derived from pm2.5,144.0,from monitors,4.5,from monitors,4.23,1322069,2535,1988,2790,318,161,620
-Baoding,China,38.874,115.465,2025,43.2,satellite-based,28.6,satellite-based,78.9,derived from pm2.5,143.4,from monitors,5.1,from monitors,3.74,1319826,2264,1768,2497,313,159,610
+Baoding,China,38.874,115.465,2015,107.5,satellite-based,50.4,satellite-based,176.2,derived from pm2.5,134.6,"from monitors, extended",50.7,from monitors,10.04,1294750,4577,3758,4929,609,311,1164
+Baoding,China,38.874,115.465,2016,93.7,satellite-based,54.4,satellite-based,149.7,derived from pm2.5,121.6,"from monitors, extended",36.4,from monitors,8.69,1302191,4169,3391,4510,675,346,1286
+Baoding,China,38.874,115.465,2017,85.3,satellite-based,47.8,satellite-based,142.6,derived from pm2.5,151.1,"from monitors, extended",26.6,from monitors,7.87,1310096,3904,3155,4235,574,293,1100
+Baoding,China,38.874,115.465,2018,68.6,satellite-based,43.9,satellite-based,119.4,derived from pm2.5,143.2,"from monitors, extended",19.3,from monitors,6.23,1316238,3314,2646,3616,517,264,994
+Baoding,China,38.874,115.465,2019,59.2,satellite-based,42.1,satellite-based,103.5,derived from pm2.5,158.4,"from monitors, extended",14.3,from monitors,5.31,1320915,2999,2380,3282,500,255,963
+Baoding,China,38.874,115.465,2020,51.7,satellite-based,37.5,satellite-based,87.8,derived from pm2.5,140.2,"from monitors, extended",11.2,from monitors,4.58,1324063,2593,2043,2848,427,217,826
+Baoding,China,38.874,115.465,2021,46.9,satellite-based,36.9,satellite-based,95.6,derived from pm2.5,138.9,"from monitors, extended",8.1,from monitors,4.11,1325245,2355,1846,2592,436,222,844
+Baoding,China,38.874,115.465,2022,46.6,satellite-based,37.2,satellite-based,88.9,derived from pm2.5,146.0,"from monitors, extended",8.2,from monitors,4.08,1325072,2381,1866,2622,448,228,866
+Baoding,China,38.874,115.465,2023,49.8,satellite-based,34.2,satellite-based,98.3,derived from pm2.5,144.1,"from monitors, extended",8.1,from monitors,4.39,1323697,2721,2138,2991,428,217,829
+Baoding,China,38.874,115.465,2024,48.2,satellite-based,28.8,satellite-based,88.3,derived from pm2.5,144.0,"from monitors, extended",4.5,from monitors,4.23,1322069,2535,1988,2790,318,161,620
+Baoding,China,38.874,115.465,2025,43.2,satellite-based,28.6,satellite-based,78.9,derived from pm2.5,143.4,"from monitors, extended",5.1,from monitors,3.74,1319826,2264,1768,2497,313,159,610

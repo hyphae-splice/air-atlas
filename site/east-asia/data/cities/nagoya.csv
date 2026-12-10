@@ -16,14 +16,14 @@ Nagoya,Japan,35.181,136.906,2011,16.5,satellite only (mostly),35.1,satellite onl
 Nagoya,Japan,35.181,136.906,2012,15.1,satellite only (mostly),33.6,satellite only (mostly),26.5,derived from pm2.5,,,4.6,from monitors,0.99,3645322,2703,2066,3012,1274,647,2476
 Nagoya,Japan,35.181,136.906,2013,15.0,satellite only (mostly),32.0,satellite only (mostly),26.3,derived from pm2.5,,,4.5,from monitors,0.98,3640067,2834,2167,3157,1240,629,2411
 Nagoya,Japan,35.181,136.906,2014,14.8,satellite-based,31.1,satellite-based,25.8,derived from pm2.5,,,4.4,from monitors,0.96,3635240,2696,2061,3005,1157,587,2253
-Nagoya,Japan,35.181,136.906,2015,12.9,satellite-based,30.7,satellite-based,22.5,derived from pm2.5,,,4.5,from monitors,0.77,3631384,2275,1737,2538,1178,597,2293
-Nagoya,Japan,35.181,136.906,2016,11.7,satellite-based,27.6,satellite-based,20.3,derived from pm2.5,,,4.3,from monitors,0.66,3629528,1982,1511,2212,1039,526,2028
-Nagoya,Japan,35.181,136.906,2017,11.4,satellite-based,28.5,satellite-based,20.2,derived from pm2.5,,,4.3,from monitors,0.63,3626557,1947,1484,2173,1102,558,2149
-Nagoya,Japan,35.181,136.906,2018,11.0,satellite-based,26.5,satellite-based,19.9,derived from pm2.5,,,4.3,from monitors,0.59,3621958,1881,1433,2100,1002,507,1957
-Nagoya,Japan,35.181,136.906,2019,9.9,satellite-based,24.3,satellite-based,17.4,derived from pm2.5,,,3.9,from monitors,0.48,3616875,1535,1168,1714,868,439,1700
-Nagoya,Japan,35.181,136.906,2020,9.1,satellite-based,22.0,satellite-based,15.6,derived from pm2.5,,,3.4,from monitors,0.4,3606250,1210,920,1353,728,367,1427
-Nagoya,Japan,35.181,136.906,2021,8.0,satellite-based,20.6,satellite-based,15.2,derived from pm2.5,,,3.3,from monitors,0.29,3589701,977,742,1093,688,347,1351
-Nagoya,Japan,35.181,136.906,2022,8.7,satellite-based,20.4,satellite-based,15.3,derived from pm2.5,,,3.0,from monitors,0.36,3573803,1228,933,1372,767,387,1506
-Nagoya,Japan,35.181,136.906,2023,8.3,satellite-based,20.4,satellite-based,15.6,derived from pm2.5,,,2.8,from monitors,0.32,3556428,1116,848,1248,728,367,1429
-Nagoya,Japan,35.181,136.906,2024,8.4,satellite-based,18.8,satellite-based,15.0,derived from pm2.5,,,2.8,from monitors,0.33,3540968,1245,946,1392,622,313,1222
-Nagoya,Japan,35.181,136.906,2025,9.9,satellite-based,19.7,satellite-based,18.1,derived from pm2.5,,,,,0.48,3523584,1740,1324,1944,703,355,1381
+Nagoya,Japan,35.181,136.906,2015,12.9,satellite-based,30.7,satellite-based,22.5,derived from pm2.5,102.3,"from monitors, extended",4.5,from monitors,0.77,3631384,2275,1737,2538,1178,597,2293
+Nagoya,Japan,35.181,136.906,2016,11.7,satellite-based,27.6,satellite-based,20.3,derived from pm2.5,103.4,"from monitors, extended",4.3,from monitors,0.66,3629528,1982,1511,2212,1039,526,2028
+Nagoya,Japan,35.181,136.906,2017,11.4,satellite-based,28.5,satellite-based,20.2,derived from pm2.5,106.9,"from monitors, extended",4.3,from monitors,0.63,3626557,1947,1484,2173,1102,558,2149
+Nagoya,Japan,35.181,136.906,2018,11.0,satellite-based,26.5,satellite-based,19.9,derived from pm2.5,100.1,"from monitors, extended",4.3,from monitors,0.59,3621958,1881,1433,2100,1002,507,1957
+Nagoya,Japan,35.181,136.906,2019,9.9,satellite-based,24.3,satellite-based,17.4,derived from pm2.5,107.3,"from monitors, extended",3.9,from monitors,0.48,3616875,1535,1168,1714,868,439,1700
+Nagoya,Japan,35.181,136.906,2020,9.1,satellite-based,22.0,satellite-based,15.6,derived from pm2.5,100.1,"from monitors, extended",3.4,from monitors,0.4,3606250,1210,920,1353,728,367,1427
+Nagoya,Japan,35.181,136.906,2021,8.0,satellite-based,20.6,satellite-based,15.2,derived from pm2.5,104.7,"from monitors, extended",3.3,from monitors,0.29,3589701,977,742,1093,688,347,1351
+Nagoya,Japan,35.181,136.906,2022,8.7,satellite-based,20.4,satellite-based,15.3,derived from pm2.5,107.7,"from monitors, extended",3.0,from monitors,0.36,3573803,1228,933,1372,767,387,1506
+Nagoya,Japan,35.181,136.906,2023,8.3,satellite-based,20.4,satellite-based,15.6,derived from pm2.5,107.0,"from monitors, extended",2.8,from monitors,0.32,3556428,1116,848,1248,728,367,1429
+Nagoya,Japan,35.181,136.906,2024,8.4,satellite-based,18.8,satellite-based,15.0,derived from pm2.5,109.0,"from monitors, extended",2.8,from monitors,0.33,3540968,1245,946,1392,622,313,1222
+Nagoya,Japan,35.181,136.906,2025,9.9,satellite-based,19.7,satellite-based,18.1,derived from pm2.5,108.9,"from monitors, extended",,,0.48,3523584,1740,1324,1944,703,355,1381

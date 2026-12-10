@@ -16,14 +16,14 @@ Kitakyushu,Japan,33.883,130.875,2011,18.3,satellite only (mostly),32.0,satellite
 Kitakyushu,Japan,33.883,130.875,2012,18.2,satellite only (mostly),31.2,satellite only (mostly),45.3,derived from pm2.5,94.4,from monitors,6.6,from monitors,1.29,818679,764,585,850,282,143,547
 Kitakyushu,Japan,33.883,130.875,2013,17.9,satellite only (mostly),29.2,satellite only (mostly),41.4,derived from pm2.5,98.3,from monitors,5.6,from monitors,1.26,817499,750,575,835,273,139,531
 Kitakyushu,Japan,33.883,130.875,2014,17.9,satellite-based,29.5,satellite-based,36.4,derived from pm2.5,102.7,from monitors,5.1,from monitors,1.26,816415,729,559,812,280,142,543
-Kitakyushu,Japan,33.883,130.875,2015,16.5,satellite-based,28.9,satellite-based,29.9,derived from pm2.5,102.5,from monitors,4.7,from monitors,1.13,815549,664,508,740,272,138,529
-Kitakyushu,Japan,33.883,130.875,2016,15.7,satellite-based,26.6,satellite-based,26.7,derived from pm2.5,104.3,from monitors,4.6,from monitors,1.05,815132,640,490,714,253,128,493
-Kitakyushu,Japan,33.883,130.875,2017,15.0,satellite-based,26.1,satellite-based,26.1,derived from pm2.5,107.2,from monitors,4.8,from monitors,0.98,814465,618,472,688,244,124,476
-Kitakyushu,Japan,33.883,130.875,2018,13.7,satellite-based,25.5,satellite-based,25.2,derived from pm2.5,100.4,from monitors,4.6,from monitors,0.85,813432,543,415,606,234,118,456
-Kitakyushu,Japan,33.883,130.875,2019,12.0,satellite-based,25.0,satellite-based,22.0,derived from pm2.5,108.3,from monitors,4.6,from monitors,0.69,812290,455,346,507,218,110,425
-Kitakyushu,Japan,33.883,130.875,2020,11.9,satellite-based,22.1,satellite-based,21.5,derived from pm2.5,100.7,from monitors,3.4,from monitors,0.68,809904,441,336,492,178,90,349
-Kitakyushu,Japan,33.883,130.875,2021,10.5,satellite-based,22.2,satellite-based,21.2,derived from pm2.5,106.1,from monitors,3.2,from monitors,0.54,806188,383,291,428,195,99,382
-Kitakyushu,Japan,33.883,130.875,2022,10.8,satellite-based,21.2,satellite-based,19.3,derived from pm2.5,108.7,from monitors,3.2,from monitors,0.57,802617,449,342,501,198,100,388
-Kitakyushu,Japan,33.883,130.875,2023,10.3,satellite-based,20.1,satellite-based,20.0,derived from pm2.5,108.2,from monitors,2.9,from monitors,0.52,798715,387,294,432,165,84,324
-Kitakyushu,Japan,33.883,130.875,2024,9.7,satellite-based,18.3,satellite-based,18.4,derived from pm2.5,109.8,from monitors,2.8,from monitors,0.46,795243,349,266,390,156,79,306
-Kitakyushu,Japan,33.883,130.875,2025,10.3,satellite-based,17.7,satellite-based,18.7,derived from pm2.5,109.3,from monitors,7.4,from monitors,0.52,791339,390,297,436,135,68,265
+Kitakyushu,Japan,33.883,130.875,2015,16.5,satellite-based,28.9,satellite-based,29.9,derived from pm2.5,102.5,"from monitors, extended",4.7,from monitors,1.13,815549,664,508,740,272,138,529
+Kitakyushu,Japan,33.883,130.875,2016,15.7,satellite-based,26.6,satellite-based,26.7,derived from pm2.5,104.3,"from monitors, extended",4.6,from monitors,1.05,815132,640,490,714,253,128,493
+Kitakyushu,Japan,33.883,130.875,2017,15.0,satellite-based,26.1,satellite-based,26.1,derived from pm2.5,107.2,"from monitors, extended",4.8,from monitors,0.98,814465,618,472,688,244,124,476
+Kitakyushu,Japan,33.883,130.875,2018,13.7,satellite-based,25.5,satellite-based,25.2,derived from pm2.5,100.4,"from monitors, extended",4.6,from monitors,0.85,813432,543,415,606,234,118,456
+Kitakyushu,Japan,33.883,130.875,2019,12.0,satellite-based,25.0,satellite-based,22.0,derived from pm2.5,108.3,"from monitors, extended",4.6,from monitors,0.69,812290,455,346,507,218,110,425
+Kitakyushu,Japan,33.883,130.875,2020,11.9,satellite-based,22.1,satellite-based,21.5,derived from pm2.5,100.7,"from monitors, extended",3.4,from monitors,0.68,809904,441,336,492,178,90,349
+Kitakyushu,Japan,33.883,130.875,2021,10.5,satellite-based,22.2,satellite-based,21.2,derived from pm2.5,106.1,"from monitors, extended",3.2,from monitors,0.54,806188,383,291,428,195,99,382
+Kitakyushu,Japan,33.883,130.875,2022,10.8,satellite-based,21.2,satellite-based,19.3,derived from pm2.5,108.7,"from monitors, extended",3.2,from monitors,0.57,802617,449,342,501,198,100,388
+Kitakyushu,Japan,33.883,130.875,2023,10.3,satellite-based,20.1,satellite-based,20.0,derived from pm2.5,108.2,"from monitors, extended",2.9,from monitors,0.52,798715,387,294,432,165,84,324
+Kitakyushu,Japan,33.883,130.875,2024,9.7,satellite-based,18.3,satellite-based,18.4,derived from pm2.5,109.8,"from monitors, extended",2.8,from monitors,0.46,795243,349,266,390,156,79,306
+Kitakyushu,Japan,33.883,130.875,2025,10.3,satellite-based,17.7,satellite-based,18.7,derived from pm2.5,109.3,"from monitors, extended",7.4,from monitors,0.52,791339,390,297,436,135,68,265

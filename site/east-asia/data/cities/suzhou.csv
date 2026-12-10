@@ -16,14 +16,14 @@ Suzhou,China,31.299,120.585,2011,51.6,satellite only (mostly),58.6,satellite onl
 Suzhou,China,31.299,120.585,2012,56.9,satellite only (mostly),56.7,satellite only (mostly),81.6,derived from pm2.5,,,15.4,from monitors,5.09,4732343,10670,8461,11682,2598,1333,4940
 Suzhou,China,31.299,120.585,2013,71.9,satellite only (mostly),49.7,satellite only (mostly),100.0,derived from pm2.5,,,28.1,from monitors,6.56,4763968,12705,10177,13842,2211,1131,4231
 Suzhou,China,31.299,120.585,2014,65.9,satellite-based,49.9,satellite-based,90.7,derived from pm2.5,120.9,from monitors,22.6,from monitors,5.97,4794092,11836,9435,12926,2216,1133,4240
-Suzhou,China,31.299,120.585,2015,57.8,satellite-based,47.4,satellite-based,85.7,derived from pm2.5,113.7,from monitors,19.0,from monitors,5.17,4822049,10599,8397,11609,1993,1018,3826
-Suzhou,China,31.299,120.585,2016,46.8,satellite-based,45.6,satellite-based,73.9,derived from pm2.5,116.1,from monitors,15.8,from monitors,4.1,4849761,8782,6897,9659,1920,979,3690
-Suzhou,China,31.299,120.585,2017,43.2,satellite-based,42.5,satellite-based,69.5,derived from pm2.5,126.6,from monitors,12.9,from monitors,3.74,4879203,8206,6425,9039,1759,896,3391
-Suzhou,China,31.299,120.585,2018,41.9,satellite-based,43.2,satellite-based,70.1,derived from pm2.5,111.1,from monitors,8.3,from monitors,3.62,4902075,8052,6298,8874,1822,929,3509
-Suzhou,China,31.299,120.585,2019,40.0,satellite-based,42.9,satellite-based,61.9,derived from pm2.5,129.0,from monitors,6.2,from monitors,3.43,4919496,7683,5999,8475,1866,951,3593
-Suzhou,China,31.299,120.585,2020,33.4,satellite-based,33.7,satellite-based,49.3,derived from pm2.5,131.7,from monitors,5.8,from monitors,2.78,4931220,6304,4893,6974,1373,697,2664
-Suzhou,China,31.299,120.585,2021,29.4,satellite-based,34.3,satellite-based,51.3,derived from pm2.5,126.7,from monitors,6.0,from monitors,2.39,4935623,5603,4334,6208,1419,721,2752
-Suzhou,China,31.299,120.585,2022,29.0,satellite-based,25.9,satellite-based,46.4,derived from pm2.5,138.5,from monitors,6.5,from monitors,2.35,4934977,5543,4285,6144,992,502,1937
-Suzhou,China,31.299,120.585,2023,31.5,satellite-based,29.2,satellite-based,56.5,derived from pm2.5,128.8,from monitors,7.9,from monitors,2.6,4929857,6635,5143,7345,1225,621,2385
-Suzhou,China,31.299,120.585,2024,30.4,satellite-based,27.3,satellite-based,50.3,derived from pm2.5,126.6,from monitors,7.7,from monitors,2.49,4923794,6080,4704,6736,1047,530,2043
-Suzhou,China,31.299,120.585,2025,30.2,satellite-based,28.3,satellite-based,54.7,derived from pm2.5,130.7,from monitors,6.5,from monitors,2.47,4915442,6020,4657,6670,1098,556,2142
+Suzhou,China,31.299,120.585,2015,57.8,satellite-based,47.4,satellite-based,85.7,derived from pm2.5,113.7,"from monitors, extended",19.0,from monitors,5.17,4822049,10599,8397,11609,1993,1018,3826
+Suzhou,China,31.299,120.585,2016,46.8,satellite-based,45.6,satellite-based,73.9,derived from pm2.5,116.1,"from monitors, extended",15.8,from monitors,4.1,4849761,8782,6897,9659,1920,979,3690
+Suzhou,China,31.299,120.585,2017,43.2,satellite-based,42.5,satellite-based,69.5,derived from pm2.5,126.6,"from monitors, extended",12.9,from monitors,3.74,4879203,8206,6425,9039,1759,896,3391
+Suzhou,China,31.299,120.585,2018,41.9,satellite-based,43.2,satellite-based,70.1,derived from pm2.5,111.1,"from monitors, extended",8.3,from monitors,3.62,4902075,8052,6298,8874,1822,929,3509
+Suzhou,China,31.299,120.585,2019,40.0,satellite-based,42.9,satellite-based,61.9,derived from pm2.5,129.0,"from monitors, extended",6.2,from monitors,3.43,4919496,7683,5999,8475,1866,951,3593
+Suzhou,China,31.299,120.585,2020,33.4,satellite-based,33.7,satellite-based,49.3,derived from pm2.5,131.7,"from monitors, extended",5.8,from monitors,2.78,4931220,6304,4893,6974,1373,697,2664
+Suzhou,China,31.299,120.585,2021,29.4,satellite-based,34.3,satellite-based,51.3,derived from pm2.5,126.7,"from monitors, extended",6.0,from monitors,2.39,4935623,5603,4334,6208,1419,721,2752
+Suzhou,China,31.299,120.585,2022,29.0,satellite-based,25.9,satellite-based,46.4,derived from pm2.5,138.5,"from monitors, extended",6.5,from monitors,2.35,4934977,5543,4285,6144,992,502,1937
+Suzhou,China,31.299,120.585,2023,31.5,satellite-based,29.2,satellite-based,56.5,derived from pm2.5,128.8,"from monitors, extended",7.9,from monitors,2.6,4929857,6635,5143,7345,1225,621,2385
+Suzhou,China,31.299,120.585,2024,30.4,satellite-based,27.3,satellite-based,50.3,derived from pm2.5,126.6,"from monitors, extended",7.7,from monitors,2.49,4923794,6080,4704,6736,1047,530,2043
+Suzhou,China,31.299,120.585,2025,30.2,satellite-based,28.3,satellite-based,54.7,derived from pm2.5,130.7,"from monitors, extended",6.5,from monitors,2.47,4915442,6020,4657,6670,1098,556,2142

@@ -16,14 +16,14 @@ Luoyang,China,34.62,112.454,2011,84.5,satellite only (mostly),56.0,satellite onl
 Luoyang,China,34.62,112.454,2012,78.3,satellite only (mostly),55.4,satellite only (mostly),116.3,derived from pm2.5,,,36.8,from monitors,7.18,1810647,5257,4237,5711,945,485,1801
 Luoyang,China,34.62,112.454,2013,101.1,satellite only (mostly),54.0,satellite only (mostly),165.7,derived from pm2.5,,,46.7,from monitors,9.42,1822747,6461,5300,6960,892,457,1704
 Luoyang,China,34.62,112.454,2014,75.4,satellite-based,41.7,satellite-based,128.3,derived from pm2.5,93.0,from monitors,45.0,from monitors,6.9,1834273,5200,4184,5654,674,344,1300
-Luoyang,China,34.62,112.454,2015,73.1,satellite-based,41.1,satellite-based,127.4,derived from pm2.5,104.6,from monitors,40.0,from monitors,6.67,1844970,4974,3990,5416,609,310,1177
-Luoyang,China,34.62,112.454,2016,76.8,satellite-based,41.4,satellite-based,131.8,derived from pm2.5,136.1,from monitors,33.4,from monitors,7.04,1855572,5097,4095,5545,620,315,1197
-Luoyang,China,34.62,112.454,2017,75.0,satellite-based,39.1,satellite-based,131.3,derived from pm2.5,141.3,from monitors,22.6,from monitors,6.86,1866837,5007,4015,5453,587,298,1135
-Luoyang,China,34.62,112.454,2018,60.9,satellite-based,39.0,satellite-based,113.0,derived from pm2.5,122.9,from monitors,16.9,from monitors,5.48,1875588,4251,3373,4652,595,303,1152
-Luoyang,China,34.62,112.454,2019,62.7,satellite-based,40.0,satellite-based,112.4,derived from pm2.5,147.2,from monitors,10.4,from monitors,5.65,1882254,4343,3449,4751,607,309,1174
-Luoyang,China,34.62,112.454,2020,51.1,satellite-based,33.5,satellite-based,89.3,derived from pm2.5,133.0,from monitors,8.3,from monitors,4.52,1886740,3597,2831,3953,472,239,917
-Luoyang,China,34.62,112.454,2021,45.9,satellite-based,29.3,satellite-based,95.5,derived from pm2.5,133.6,from monitors,6.4,from monitors,4.01,1888424,3331,2611,3667,426,216,829
-Luoyang,China,34.62,112.454,2022,49.3,satellite-based,27.2,satellite-based,88.6,derived from pm2.5,144.2,from monitors,7.3,from monitors,4.34,1888177,3600,2828,3959,393,199,767
-Luoyang,China,34.62,112.454,2023,49.5,satellite-based,26.8,satellite-based,91.0,derived from pm2.5,137.5,from monitors,6.2,from monitors,4.36,1886218,3771,2960,4149,380,192,742
-Luoyang,China,34.62,112.454,2024,50.7,satellite-based,24.9,satellite-based,86.0,derived from pm2.5,146.3,from monitors,6.4,from monitors,4.48,1883898,3890,3059,4276,325,164,636
-Luoyang,China,34.62,112.454,2025,44.0,satellite-based,24.7,satellite-based,85.1,derived from pm2.5,136.5,from monitors,8.0,from monitors,3.82,1880703,3368,2634,3712,319,161,625
+Luoyang,China,34.62,112.454,2015,73.1,satellite-based,41.1,satellite-based,127.4,derived from pm2.5,104.6,"from monitors, extended",40.0,from monitors,6.67,1844970,4974,3990,5416,609,310,1177
+Luoyang,China,34.62,112.454,2016,76.8,satellite-based,41.4,satellite-based,131.8,derived from pm2.5,136.1,"from monitors, extended",33.4,from monitors,7.04,1855572,5097,4095,5545,620,315,1197
+Luoyang,China,34.62,112.454,2017,75.0,satellite-based,39.1,satellite-based,131.3,derived from pm2.5,141.3,"from monitors, extended",22.6,from monitors,6.86,1866837,5007,4015,5453,587,298,1135
+Luoyang,China,34.62,112.454,2018,60.9,satellite-based,39.0,satellite-based,113.0,derived from pm2.5,122.9,"from monitors, extended",16.9,from monitors,5.48,1875588,4251,3373,4652,595,303,1152
+Luoyang,China,34.62,112.454,2019,62.7,satellite-based,40.0,satellite-based,112.4,derived from pm2.5,147.2,"from monitors, extended",10.4,from monitors,5.65,1882254,4343,3449,4751,607,309,1174
+Luoyang,China,34.62,112.454,2020,51.1,satellite-based,33.5,satellite-based,89.3,derived from pm2.5,133.0,"from monitors, extended",8.3,from monitors,4.52,1886740,3597,2831,3953,472,239,917
+Luoyang,China,34.62,112.454,2021,45.9,satellite-based,29.3,satellite-based,95.5,derived from pm2.5,133.6,"from monitors, extended",6.4,from monitors,4.01,1888424,3331,2611,3667,426,216,829
+Luoyang,China,34.62,112.454,2022,49.3,satellite-based,27.2,satellite-based,88.6,derived from pm2.5,144.2,"from monitors, extended",7.3,from monitors,4.34,1888177,3600,2828,3959,393,199,767
+Luoyang,China,34.62,112.454,2023,49.5,satellite-based,26.8,satellite-based,91.0,derived from pm2.5,137.5,"from monitors, extended",6.2,from monitors,4.36,1886218,3771,2960,4149,380,192,742
+Luoyang,China,34.62,112.454,2024,50.7,satellite-based,24.9,satellite-based,86.0,derived from pm2.5,146.3,"from monitors, extended",6.4,from monitors,4.48,1883898,3890,3059,4276,325,164,636
+Luoyang,China,34.62,112.454,2025,44.0,satellite-based,24.7,satellite-based,85.1,derived from pm2.5,136.5,"from monitors, extended",8.0,from monitors,3.82,1880703,3368,2634,3712,319,161,625

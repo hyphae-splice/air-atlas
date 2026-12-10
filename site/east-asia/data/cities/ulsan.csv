@@ -16,14 +16,14 @@ Ulsan,South Korea,35.539,129.311,2011,24.4,satellite only (mostly),47.5,satellit
 Ulsan,South Korea,35.539,129.311,2012,22.1,satellite only (mostly),48.3,satellite only (mostly),45.5,derived from pm2.5,89.5,from monitors,17.5,from monitors,1.68,909153,543,417,603,273,140,526
 Ulsan,South Korea,35.539,129.311,2013,23.8,satellite only (mostly),50.9,satellite only (mostly),48.4,derived from pm2.5,97.6,from monitors,19.7,from monitors,1.84,913301,591,455,656,296,151,567
 Ulsan,South Korea,35.539,129.311,2014,23.8,satellite-based,49.2,satellite-based,47.9,derived from pm2.5,96.9,from monitors,17.8,from monitors,1.84,919056,597,459,663,289,148,556
-Ulsan,South Korea,35.539,129.311,2015,25.3,satellite-based,47.9,satellite-based,47.0,derived from pm2.5,98.2,from monitors,17.7,from monitors,1.99,923915,659,508,731,281,144,541
-Ulsan,South Korea,35.539,129.311,2016,24.3,satellite-based,48.0,satellite-based,42.6,derived from pm2.5,96.7,from monitors,15.6,from monitors,1.89,927589,658,507,731,297,152,571
-Ulsan,South Korea,35.539,129.311,2017,26.2,satellite-based,46.0,satellite-based,44.3,derived from pm2.5,104.3,from monitors,13.9,from monitors,2.08,930198,702,541,779,290,148,558
-Ulsan,South Korea,35.539,129.311,2018,23.8,satellite-based,43.0,satellite-based,41.8,derived from pm2.5,92.7,from monitors,13.6,from monitors,1.84,934240,640,493,712,274,139,528
-Ulsan,South Korea,35.539,129.311,2019,20.7,satellite-based,44.3,satellite-based,37.5,derived from pm2.5,101.0,from monitors,12.4,from monitors,1.54,937495,550,422,611,270,137,520
-Ulsan,South Korea,35.539,129.311,2020,17.5,satellite-based,38.4,satellite-based,31.6,derived from pm2.5,95.8,from monitors,9.7,from monitors,1.23,938789,453,347,504,236,120,456
-Ulsan,South Korea,35.539,129.311,2021,16.3,satellite-based,37.2,satellite-based,31.8,derived from pm2.5,99.0,from monitors,8.4,from monitors,1.11,937581,434,332,484,246,125,477
-Ulsan,South Korea,35.539,129.311,2022,16.7,satellite-based,35.8,satellite-based,30.0,derived from pm2.5,103.8,from monitors,8.7,from monitors,1.15,935825,529,404,589,269,137,522
-Ulsan,South Korea,35.539,129.311,2023,18.6,satellite-based,36.1,satellite-based,36.1,derived from pm2.5,100.2,from monitors,8.6,from monitors,1.33,936550,554,424,617,232,118,451
-Ulsan,South Korea,35.539,129.311,2024,15.1,satellite-based,33.0,satellite-based,30.0,derived from pm2.5,103.2,from monitors,8.2,from monitors,0.99,937246,440,336,490,212,107,412
-Ulsan,South Korea,35.539,129.311,2025,16.6,satellite-based,33.1,satellite-based,30.7,derived from pm2.5,108.3,from monitors,8.2,from monitors,1.14,936042,497,380,554,209,106,408
+Ulsan,South Korea,35.539,129.311,2015,25.3,satellite-based,47.9,satellite-based,47.0,derived from pm2.5,98.2,"from monitors, extended",17.7,from monitors,1.99,923915,659,508,731,281,144,541
+Ulsan,South Korea,35.539,129.311,2016,24.3,satellite-based,48.0,satellite-based,42.6,derived from pm2.5,96.7,"from monitors, extended",15.6,from monitors,1.89,927589,658,507,731,297,152,571
+Ulsan,South Korea,35.539,129.311,2017,26.2,satellite-based,46.0,satellite-based,44.3,derived from pm2.5,104.3,"from monitors, extended",13.9,from monitors,2.08,930198,702,541,779,290,148,558
+Ulsan,South Korea,35.539,129.311,2018,23.8,satellite-based,43.0,satellite-based,41.8,derived from pm2.5,92.7,"from monitors, extended",13.6,from monitors,1.84,934240,640,493,712,274,139,528
+Ulsan,South Korea,35.539,129.311,2019,20.7,satellite-based,44.3,satellite-based,37.5,derived from pm2.5,101.0,"from monitors, extended",12.4,from monitors,1.54,937495,550,422,611,270,137,520
+Ulsan,South Korea,35.539,129.311,2020,17.5,satellite-based,38.4,satellite-based,31.6,derived from pm2.5,95.8,"from monitors, extended",9.7,from monitors,1.23,938789,453,347,504,236,120,456
+Ulsan,South Korea,35.539,129.311,2021,16.3,satellite-based,37.2,satellite-based,31.8,derived from pm2.5,99.0,"from monitors, extended",8.4,from monitors,1.11,937581,434,332,484,246,125,477
+Ulsan,South Korea,35.539,129.311,2022,16.7,satellite-based,35.8,satellite-based,30.0,derived from pm2.5,103.8,"from monitors, extended",8.7,from monitors,1.15,935825,529,404,589,269,137,522
+Ulsan,South Korea,35.539,129.311,2023,18.6,satellite-based,36.1,satellite-based,36.1,derived from pm2.5,100.2,"from monitors, extended",8.6,from monitors,1.33,936550,554,424,617,232,118,451
+Ulsan,South Korea,35.539,129.311,2024,15.1,satellite-based,33.0,satellite-based,30.0,derived from pm2.5,103.2,"from monitors, extended",8.2,from monitors,0.99,937246,440,336,490,212,107,412
+Ulsan,South Korea,35.539,129.311,2025,16.6,satellite-based,33.1,satellite-based,30.7,derived from pm2.5,108.3,"from monitors, extended",8.2,from monitors,1.14,936042,497,380,554,209,106,408

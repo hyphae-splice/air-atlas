@@ -16,14 +16,14 @@ Guiyang,China,26.647,106.63,2011,35.6,satellite only (mostly),27.9,satellite onl
 Guiyang,China,26.647,106.63,2012,37.7,satellite only (mostly),29.8,satellite only (mostly),71.8,derived from pm2.5,,,27.0,from monitors,3.2,2327154,3473,2707,3834,477,242,931
 Guiyang,China,26.647,106.63,2013,50.4,satellite only (mostly),30.7,satellite only (mostly),84.9,derived from pm2.5,,,27.0,from monitors,4.45,2342707,4613,3634,5067,519,263,1011
 Guiyang,China,26.647,106.63,2014,45.0,satellite-based,28.8,satellite-based,71.1,derived from pm2.5,70.6,from monitors,18.6,from monitors,3.92,2357520,4227,3317,4652,490,248,955
-Guiyang,China,26.647,106.63,2015,40.0,satellite-based,26.9,satellite-based,63.5,derived from pm2.5,80.3,from monitors,14.6,from monitors,3.43,2371268,3781,2955,4169,466,236,909
-Guiyang,China,26.647,106.63,2016,37.3,satellite-based,26.9,satellite-based,65.2,derived from pm2.5,87.1,from monitors,12.0,from monitors,3.17,2384896,3473,2706,3835,476,241,928
-Guiyang,China,26.647,106.63,2017,33.4,satellite-based,26.1,satellite-based,55.5,derived from pm2.5,81.8,from monitors,11.6,from monitors,2.78,2399374,3107,2412,3436,421,213,823
-Guiyang,China,26.647,106.63,2018,31.8,satellite-based,24.0,satellite-based,55.5,derived from pm2.5,86.3,from monitors,9.6,from monitors,2.63,2410621,2990,2319,3309,383,194,750
-Guiyang,China,26.647,106.63,2019,26.9,satellite-based,22.5,satellite-based,46.7,derived from pm2.5,91.0,from monitors,9.6,from monitors,2.15,2419188,2536,1959,2811,335,169,657
-Guiyang,China,26.647,106.63,2020,23.9,satellite-based,18.6,satellite-based,41.2,derived from pm2.5,83.1,from monitors,9.7,from monitors,1.85,2424953,2197,1693,2440,246,124,484
-Guiyang,China,26.647,106.63,2021,24.4,satellite-based,21.1,satellite-based,42.2,derived from pm2.5,81.0,from monitors,9.8,from monitors,1.9,2427118,2292,1767,2545,314,158,616
-Guiyang,China,26.647,106.63,2022,22.0,satellite-based,17.0,satellite-based,34.2,derived from pm2.5,81.4,from monitors,6.6,from monitors,1.67,2426801,2047,1574,2275,199,101,393
-Guiyang,China,26.647,106.63,2023,23.6,satellite-based,18.4,satellite-based,36.6,derived from pm2.5,94.0,from monitors,6.7,from monitors,1.82,2424283,2452,1889,2722,236,119,464
-Guiyang,China,26.647,106.63,2024,19.6,satellite-based,15.1,satellite-based,30.6,derived from pm2.5,86.4,from monitors,6.8,from monitors,1.43,2421302,1903,1460,2116,133,67,263
-Guiyang,China,26.647,106.63,2025,20.0,satellite-based,15.5,satellite-based,35.4,derived from pm2.5,87.8,from monitors,7.3,from monitors,1.47,2417194,1961,1505,2180,136,69,269
+Guiyang,China,26.647,106.63,2015,40.0,satellite-based,26.9,satellite-based,63.5,derived from pm2.5,80.3,"from monitors, extended",14.6,from monitors,3.43,2371268,3781,2955,4169,466,236,909
+Guiyang,China,26.647,106.63,2016,37.3,satellite-based,26.9,satellite-based,65.2,derived from pm2.5,87.1,"from monitors, extended",12.0,from monitors,3.17,2384896,3473,2706,3835,476,241,928
+Guiyang,China,26.647,106.63,2017,33.4,satellite-based,26.1,satellite-based,55.5,derived from pm2.5,81.8,"from monitors, extended",11.6,from monitors,2.78,2399374,3107,2412,3436,421,213,823
+Guiyang,China,26.647,106.63,2018,31.8,satellite-based,24.0,satellite-based,55.5,derived from pm2.5,86.3,"from monitors, extended",9.6,from monitors,2.63,2410621,2990,2319,3309,383,194,750
+Guiyang,China,26.647,106.63,2019,26.9,satellite-based,22.5,satellite-based,46.7,derived from pm2.5,91.0,"from monitors, extended",9.6,from monitors,2.15,2419188,2536,1959,2811,335,169,657
+Guiyang,China,26.647,106.63,2020,23.9,satellite-based,18.6,satellite-based,41.2,derived from pm2.5,83.1,"from monitors, extended",9.7,from monitors,1.85,2424953,2197,1693,2440,246,124,484
+Guiyang,China,26.647,106.63,2021,24.4,satellite-based,21.1,satellite-based,42.2,derived from pm2.5,81.0,"from monitors, extended",9.8,from monitors,1.9,2427118,2292,1767,2545,314,158,616
+Guiyang,China,26.647,106.63,2022,22.0,satellite-based,17.0,satellite-based,34.2,derived from pm2.5,81.4,"from monitors, extended",6.6,from monitors,1.67,2426801,2047,1574,2275,199,101,393
+Guiyang,China,26.647,106.63,2023,23.6,satellite-based,18.4,satellite-based,36.6,derived from pm2.5,94.0,"from monitors, extended",6.7,from monitors,1.82,2424283,2452,1889,2722,236,119,464
+Guiyang,China,26.647,106.63,2024,19.6,satellite-based,15.1,satellite-based,30.6,derived from pm2.5,86.4,"from monitors, extended",6.8,from monitors,1.43,2421302,1903,1460,2116,133,67,263
+Guiyang,China,26.647,106.63,2025,20.0,satellite-based,15.5,satellite-based,35.4,derived from pm2.5,87.8,"from monitors, extended",7.3,from monitors,1.47,2417194,1961,1505,2180,136,69,269

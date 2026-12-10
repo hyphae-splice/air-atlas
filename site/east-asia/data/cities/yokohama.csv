@@ -16,14 +16,14 @@ Yokohama,Japan,35.444,139.638,2011,15.6,satellite only (mostly),35.7,satellite o
 Yokohama,Japan,35.444,139.638,2012,14.0,satellite only (mostly),33.2,satellite only (mostly),24.5,derived from pm2.5,,,5.2,from monitors,0.88,4595404,2761,2107,3080,1880,955,3640
 Yokohama,Japan,35.444,139.638,2013,15.5,satellite only (mostly),31.3,satellite only (mostly),27.1,derived from pm2.5,,,4.7,from monitors,1.03,4588779,3181,2430,3546,1719,873,3335
 Yokohama,Japan,35.444,139.638,2014,15.0,satellite-based,31.9,satellite-based,26.3,derived from pm2.5,,,4.8,from monitors,0.98,4582694,3066,2342,3419,1769,899,3431
-Yokohama,Japan,35.444,139.638,2015,13.8,satellite-based,31.0,satellite-based,24.0,derived from pm2.5,,,4.9,from monitors,0.86,4577834,2599,1982,2900,1743,885,3382
-Yokohama,Japan,35.444,139.638,2016,12.2,satellite-based,29.6,satellite-based,21.1,derived from pm2.5,,,4.9,from monitors,0.71,4575493,2124,1617,2371,1653,839,3211
-Yokohama,Japan,35.444,139.638,2017,11.3,satellite-based,29.4,satellite-based,20.0,derived from pm2.5,,,4.8,from monitors,0.62,4571748,1981,1508,2213,1654,839,3215
-Yokohama,Japan,35.444,139.638,2018,11.6,satellite-based,28.0,satellite-based,20.9,derived from pm2.5,,,4.4,from monitors,0.65,4565951,2040,1553,2278,1536,779,2990
-Yokohama,Japan,35.444,139.638,2019,9.6,satellite-based,27.3,satellite-based,16.8,derived from pm2.5,,,4.3,from monitors,0.45,4559542,1542,1172,1723,1457,738,2840
-Yokohama,Japan,35.444,139.638,2020,8.9,satellite-based,25.6,satellite-based,15.4,derived from pm2.5,,,3.8,from monitors,0.38,4546148,1418,1077,1585,1293,654,2524
-Yokohama,Japan,35.444,139.638,2021,7.7,satellite-based,24.5,satellite-based,14.7,derived from pm2.5,,,3.8,from monitors,0.26,4525286,1116,847,1248,1310,663,2560
-Yokohama,Japan,35.444,139.638,2022,8.3,satellite-based,24.9,satellite-based,14.6,derived from pm2.5,,,3.7,from monitors,0.32,4505245,1384,1051,1547,1394,706,2724
-Yokohama,Japan,35.444,139.638,2023,8.0,satellite-based,22.0,satellite-based,15.2,derived from pm2.5,,,3.6,from monitors,0.29,4483342,1289,979,1442,1134,573,2222
-Yokohama,Japan,35.444,139.638,2024,8.4,satellite-based,22.4,satellite-based,15.0,derived from pm2.5,,,3.8,from monitors,0.33,4463852,1387,1053,1551,1093,552,2142
-Yokohama,Japan,35.444,139.638,2025,9.3,satellite-based,22.4,satellite-based,16.9,derived from pm2.5,,,,,0.42,4441938,1749,1330,1955,1095,553,2146
+Yokohama,Japan,35.444,139.638,2015,13.8,satellite-based,31.0,satellite-based,24.0,derived from pm2.5,102.3,"from monitors, extended",4.9,from monitors,0.86,4577834,2599,1982,2900,1743,885,3382
+Yokohama,Japan,35.444,139.638,2016,12.2,satellite-based,29.6,satellite-based,21.1,derived from pm2.5,103.0,"from monitors, extended",4.9,from monitors,0.71,4575493,2124,1617,2371,1653,839,3211
+Yokohama,Japan,35.444,139.638,2017,11.3,satellite-based,29.4,satellite-based,20.0,derived from pm2.5,107.0,"from monitors, extended",4.8,from monitors,0.62,4571748,1981,1508,2213,1654,839,3215
+Yokohama,Japan,35.444,139.638,2018,11.6,satellite-based,28.0,satellite-based,20.9,derived from pm2.5,100.0,"from monitors, extended",4.4,from monitors,0.65,4565951,2040,1553,2278,1536,779,2990
+Yokohama,Japan,35.444,139.638,2019,9.6,satellite-based,27.3,satellite-based,16.8,derived from pm2.5,106.9,"from monitors, extended",4.3,from monitors,0.45,4559542,1542,1172,1723,1457,738,2840
+Yokohama,Japan,35.444,139.638,2020,8.9,satellite-based,25.6,satellite-based,15.4,derived from pm2.5,99.9,"from monitors, extended",3.8,from monitors,0.38,4546148,1418,1077,1585,1293,654,2524
+Yokohama,Japan,35.444,139.638,2021,7.7,satellite-based,24.5,satellite-based,14.7,derived from pm2.5,104.1,"from monitors, extended",3.8,from monitors,0.26,4525286,1116,847,1248,1310,663,2560
+Yokohama,Japan,35.444,139.638,2022,8.3,satellite-based,24.9,satellite-based,14.6,derived from pm2.5,107.3,"from monitors, extended",3.7,from monitors,0.32,4505245,1384,1051,1547,1394,706,2724
+Yokohama,Japan,35.444,139.638,2023,8.0,satellite-based,22.0,satellite-based,15.2,derived from pm2.5,106.5,"from monitors, extended",3.6,from monitors,0.29,4483342,1289,979,1442,1134,573,2222
+Yokohama,Japan,35.444,139.638,2024,8.4,satellite-based,22.4,satellite-based,15.0,derived from pm2.5,108.6,"from monitors, extended",3.8,from monitors,0.33,4463852,1387,1053,1551,1093,552,2142
+Yokohama,Japan,35.444,139.638,2025,9.3,satellite-based,22.4,satellite-based,16.9,derived from pm2.5,108.7,"from monitors, extended",,,0.42,4441938,1749,1330,1955,1095,553,2146

@@ -16,14 +16,14 @@ Shantou,China,23.354,116.682,2011,46.2,satellite only (mostly),24.4,satellite on
 Shantou,China,23.354,116.682,2012,37.9,satellite only (mostly),23.0,satellite only (mostly),59.5,derived from pm2.5,99.6,from monitors,9.4,from monitors,3.22,2082102,3200,2497,3531,375,190,732
 Shantou,China,23.354,116.682,2013,38.2,satellite only (mostly),23.0,satellite only (mostly),60.3,derived from pm2.5,98.9,from monitors,11.5,from monitors,3.25,2096016,3309,2585,3649,377,191,736
 Shantou,China,23.354,116.682,2014,38.9,satellite-based,19.8,satellite-based,63.2,derived from pm2.5,89.5,from monitors,12.3,from monitors,3.32,2109270,3348,2616,3693,306,155,599
-Shantou,China,23.354,116.682,2015,31.0,satellite-based,16.8,satellite-based,51.6,derived from pm2.5,95.2,from monitors,11.1,from monitors,2.55,2121570,2706,2100,2993,212,107,416
-Shantou,China,23.354,116.682,2016,30.2,satellite-based,17.5,satellite-based,50.3,derived from pm2.5,88.9,from monitors,11.1,from monitors,2.47,2133763,2554,1980,2828,233,118,458
-Shantou,China,23.354,116.682,2017,27.6,satellite-based,17.8,satellite-based,48.9,derived from pm2.5,91.4,from monitors,10.0,from monitors,2.21,2146716,2355,1821,2610,245,124,480
-Shantou,China,23.354,116.682,2018,25.2,satellite-based,16.2,satellite-based,43.9,derived from pm2.5,104.8,from monitors,10.0,from monitors,1.98,2156780,2172,1677,2409,197,99,388
-Shantou,China,23.354,116.682,2019,23.0,satellite-based,17.0,satellite-based,38.8,derived from pm2.5,110.9,from monitors,9.4,from monitors,1.76,2164444,1952,1504,2168,217,109,426
-Shantou,China,23.354,116.682,2020,19.7,satellite-based,14.8,satellite-based,34.1,derived from pm2.5,97.3,from monitors,8.4,from monitors,1.44,2169603,1614,1239,1794,158,79,310
-Shantou,China,23.354,116.682,2021,19.6,satellite-based,14.4,satellite-based,34.6,derived from pm2.5,102.3,from monitors,8.7,from monitors,1.43,2171540,1641,1260,1825,159,80,313
-Shantou,China,23.354,116.682,2022,17.5,satellite-based,13.0,satellite-based,33.0,derived from pm2.5,99.9,from monitors,9.0,from monitors,1.23,2171256,1399,1072,1558,116,58,228
-Shantou,China,23.354,116.682,2023,19.6,satellite-based,13.5,satellite-based,34.0,derived from pm2.5,101.2,from monitors,8.1,from monitors,1.43,2169003,1776,1364,1976,129,65,255
-Shantou,China,23.354,116.682,2024,19.6,satellite-based,12.0,satellite-based,33.4,derived from pm2.5,97.1,from monitors,6.7,from monitors,1.43,2166335,1727,1326,1921,89,45,175
-Shantou,China,23.354,116.682,2025,19.2,satellite-based,11.7,satellite-based,35.2,derived from pm2.5,101.1,from monitors,6.0,from monitors,1.39,2162660,1673,1284,1862,78,39,154
+Shantou,China,23.354,116.682,2015,31.0,satellite-based,16.8,satellite-based,51.6,derived from pm2.5,95.2,"from monitors, extended",11.1,from monitors,2.55,2121570,2706,2100,2993,212,107,416
+Shantou,China,23.354,116.682,2016,30.2,satellite-based,17.5,satellite-based,50.3,derived from pm2.5,88.9,"from monitors, extended",11.1,from monitors,2.47,2133763,2554,1980,2828,233,118,458
+Shantou,China,23.354,116.682,2017,27.6,satellite-based,17.8,satellite-based,48.9,derived from pm2.5,91.4,"from monitors, extended",10.0,from monitors,2.21,2146716,2355,1821,2610,245,124,480
+Shantou,China,23.354,116.682,2018,25.2,satellite-based,16.2,satellite-based,43.9,derived from pm2.5,104.8,"from monitors, extended",10.0,from monitors,1.98,2156780,2172,1677,2409,197,99,388
+Shantou,China,23.354,116.682,2019,23.0,satellite-based,17.0,satellite-based,38.8,derived from pm2.5,110.9,"from monitors, extended",9.4,from monitors,1.76,2164444,1952,1504,2168,217,109,426
+Shantou,China,23.354,116.682,2020,19.7,satellite-based,14.8,satellite-based,34.1,derived from pm2.5,97.3,"from monitors, extended",8.4,from monitors,1.44,2169603,1614,1239,1794,158,79,310
+Shantou,China,23.354,116.682,2021,19.6,satellite-based,14.4,satellite-based,34.6,derived from pm2.5,102.3,"from monitors, extended",8.7,from monitors,1.43,2171540,1641,1260,1825,159,80,313
+Shantou,China,23.354,116.682,2022,17.5,satellite-based,13.0,satellite-based,33.0,derived from pm2.5,99.9,"from monitors, extended",9.0,from monitors,1.23,2171256,1399,1072,1558,116,58,228
+Shantou,China,23.354,116.682,2023,19.6,satellite-based,13.5,satellite-based,34.0,derived from pm2.5,101.2,"from monitors, extended",8.1,from monitors,1.43,2169003,1776,1364,1976,129,65,255
+Shantou,China,23.354,116.682,2024,19.6,satellite-based,12.0,satellite-based,33.4,derived from pm2.5,97.1,"from monitors, extended",6.7,from monitors,1.43,2166335,1727,1326,1921,89,45,175
+Shantou,China,23.354,116.682,2025,19.2,satellite-based,11.7,satellite-based,35.2,derived from pm2.5,101.1,"from monitors, extended",6.0,from monitors,1.39,2162660,1673,1284,1862,78,39,154

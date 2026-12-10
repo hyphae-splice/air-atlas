@@ -16,14 +16,14 @@ Gwangju,South Korea,35.16,126.852,2011,23.4,satellite only (mostly),38.6,satelli
 Gwangju,South Korea,35.16,126.852,2012,22.9,satellite only (mostly),37.2,satellite only (mostly),38.8,derived from pm2.5,93.8,from monitors,9.6,from monitors,1.75,1523127,985,758,1094,305,155,592
 Gwangju,South Korea,35.16,126.852,2013,24.6,satellite only (mostly),38.9,satellite only (mostly),42.9,derived from pm2.5,99.2,from monitors,11.7,from monitors,1.92,1530076,1059,816,1175,320,163,622
 Gwangju,South Korea,35.16,126.852,2014,25.7,satellite-based,35.8,satellite-based,42.7,derived from pm2.5,101.6,from monitors,9.7,from monitors,2.03,1539718,1136,876,1260,290,147,564
-Gwangju,South Korea,35.16,126.852,2015,26.6,satellite-based,35.3,satellite-based,43.3,derived from pm2.5,102.4,from monitors,8.1,from monitors,2.12,1547858,1229,949,1363,307,156,597
-Gwangju,South Korea,35.16,126.852,2016,23.9,satellite-based,33.9,satellite-based,40.7,derived from pm2.5,106.0,from monitors,7.5,from monitors,1.85,1554013,1106,852,1228,292,148,568
-Gwangju,South Korea,35.16,126.852,2017,25.0,satellite-based,39.4,satellite-based,41.9,derived from pm2.5,107.3,from monitors,7.1,from monitors,1.96,1558386,1169,901,1298,368,187,714
-Gwangju,South Korea,35.16,126.852,2018,24.7,satellite-based,32.2,satellite-based,41.3,derived from pm2.5,95.2,from monitors,7.0,from monitors,1.93,1565156,1153,888,1280,286,145,558
-Gwangju,South Korea,35.16,126.852,2019,23.7,satellite-based,36.5,satellite-based,41.7,derived from pm2.5,102.6,from monitors,7.5,from monitors,1.83,1570610,1086,836,1206,324,165,630
-Gwangju,South Korea,35.16,126.852,2020,18.3,satellite-based,29.8,satellite-based,31.5,derived from pm2.5,95.2,from monitors,7.3,from monitors,1.3,1572777,841,645,937,249,126,486
-Gwangju,South Korea,35.16,126.852,2021,18.4,satellite-based,27.5,satellite-based,35.5,derived from pm2.5,107.3,from monitors,7.4,from monitors,1.31,1570753,887,680,987,254,129,497
-Gwangju,South Korea,35.16,126.852,2022,17.5,satellite-based,27.3,satellite-based,29.4,derived from pm2.5,107.8,from monitors,7.1,from monitors,1.23,1567811,950,727,1058,284,144,555
-Gwangju,South Korea,35.16,126.852,2023,17.6,satellite-based,28.2,satellite-based,35.0,derived from pm2.5,106.2,from monitors,6.7,from monitors,1.23,1569026,917,702,1021,256,129,500
-Gwangju,South Korea,35.16,126.852,2024,14.7,satellite-based,25.2,satellite-based,26.9,derived from pm2.5,105.1,from monitors,6.9,from monitors,0.95,1570193,723,553,807,224,113,439
-Gwangju,South Korea,35.16,126.852,2025,15.1,satellite-based,23.5,satellite-based,27.1,derived from pm2.5,107.5,from monitors,7.4,from monitors,0.99,1568175,755,577,842,197,100,387
+Gwangju,South Korea,35.16,126.852,2015,26.6,satellite-based,35.3,satellite-based,43.3,derived from pm2.5,102.4,"from monitors, extended",8.1,from monitors,2.12,1547858,1229,949,1363,307,156,597
+Gwangju,South Korea,35.16,126.852,2016,23.9,satellite-based,33.9,satellite-based,40.7,derived from pm2.5,106.0,"from monitors, extended",7.5,from monitors,1.85,1554013,1106,852,1228,292,148,568
+Gwangju,South Korea,35.16,126.852,2017,25.0,satellite-based,39.4,satellite-based,41.9,derived from pm2.5,107.3,"from monitors, extended",7.1,from monitors,1.96,1558386,1169,901,1298,368,187,714
+Gwangju,South Korea,35.16,126.852,2018,24.7,satellite-based,32.2,satellite-based,41.3,derived from pm2.5,95.2,"from monitors, extended",7.0,from monitors,1.93,1565156,1153,888,1280,286,145,558
+Gwangju,South Korea,35.16,126.852,2019,23.7,satellite-based,36.5,satellite-based,41.7,derived from pm2.5,102.6,"from monitors, extended",7.5,from monitors,1.83,1570610,1086,836,1206,324,165,630
+Gwangju,South Korea,35.16,126.852,2020,18.3,satellite-based,29.8,satellite-based,31.5,derived from pm2.5,95.2,"from monitors, extended",7.3,from monitors,1.3,1572777,841,645,937,249,126,486
+Gwangju,South Korea,35.16,126.852,2021,18.4,satellite-based,27.5,satellite-based,35.5,derived from pm2.5,107.3,"from monitors, extended",7.4,from monitors,1.31,1570753,887,680,987,254,129,497
+Gwangju,South Korea,35.16,126.852,2022,17.5,satellite-based,27.3,satellite-based,29.4,derived from pm2.5,107.8,"from monitors, extended",7.1,from monitors,1.23,1567811,950,727,1058,284,144,555
+Gwangju,South Korea,35.16,126.852,2023,17.6,satellite-based,28.2,satellite-based,35.0,derived from pm2.5,106.2,"from monitors, extended",6.7,from monitors,1.23,1569026,917,702,1021,256,129,500
+Gwangju,South Korea,35.16,126.852,2024,14.7,satellite-based,25.2,satellite-based,26.9,derived from pm2.5,105.1,"from monitors, extended",6.9,from monitors,0.95,1570193,723,553,807,224,113,439
+Gwangju,South Korea,35.16,126.852,2025,15.1,satellite-based,23.5,satellite-based,27.1,derived from pm2.5,107.5,"from monitors, extended",7.4,from monitors,0.99,1568175,755,577,842,197,100,387

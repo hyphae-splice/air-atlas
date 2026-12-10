@@ -16,14 +16,14 @@ Wenzhou,China,27.994,120.699,2011,49.4,satellite only (mostly),29.2,satellite on
 Wenzhou,China,27.994,120.699,2012,41.4,satellite only (mostly),28.4,satellite only (mostly),66.4,derived from pm2.5,96.6,from monitors,9.1,from monitors,3.57,2507582,4009,3132,4421,598,303,1163
 Wenzhou,China,27.994,120.699,2013,54.4,satellite only (mostly),41.7,satellite only (mostly),92.2,derived from pm2.5,96.8,from monitors,19.2,from monitors,4.84,2524340,5139,4055,5640,992,506,1907
 Wenzhou,China,27.994,120.699,2014,45.1,satellite-based,41.3,satellite-based,75.1,derived from pm2.5,95.3,from monitors,14.6,from monitors,3.93,2540302,4415,3460,4861,965,492,1858
-Wenzhou,China,27.994,120.699,2015,42.9,satellite-based,39.8,satellite-based,70.7,derived from pm2.5,100.2,from monitors,13.5,from monitors,3.71,2555115,4134,3232,4557,950,485,1830
-Wenzhou,China,27.994,120.699,2016,38.0,satellite-based,36.7,satellite-based,68.7,derived from pm2.5,93.1,from monitors,11.9,from monitors,3.23,2569799,3686,2871,4071,882,449,1702
-Wenzhou,China,27.994,120.699,2017,37.1,satellite-based,36.2,satellite-based,64.8,derived from pm2.5,104.1,from monitors,10.9,from monitors,3.15,2585400,3564,2772,3938,867,442,1675
-Wenzhou,China,27.994,120.699,2018,30.3,satellite-based,32.6,satellite-based,57.1,derived from pm2.5,97.6,from monitors,8.0,from monitors,2.48,2597520,2960,2291,3279,778,395,1506
-Wenzhou,China,27.994,120.699,2019,28.1,satellite-based,33.4,satellite-based,53.4,derived from pm2.5,102.0,from monitors,7.6,from monitors,2.26,2606750,2706,2090,3001,794,403,1536
-Wenzhou,China,27.994,120.699,2020,24.8,satellite-based,29.2,satellite-based,50.4,derived from pm2.5,104.9,from monitors,6.5,from monitors,1.94,2612963,2298,1769,2552,673,341,1307
-Wenzhou,China,27.994,120.699,2021,25.1,satellite-based,31.6,satellite-based,51.1,derived from pm2.5,95.0,from monitors,5.5,from monitors,1.97,2615296,2423,1867,2690,761,387,1475
-Wenzhou,China,27.994,120.699,2022,23.4,satellite-based,26.8,satellite-based,44.9,derived from pm2.5,111.5,from monitors,5.9,from monitors,1.8,2614954,2279,1753,2532,611,310,1191
-Wenzhou,China,27.994,120.699,2023,25.2,satellite-based,27.6,satellite-based,46.8,derived from pm2.5,101.9,from monitors,6.1,from monitors,1.98,2612240,2591,1995,2877,659,334,1283
-Wenzhou,China,27.994,120.699,2024,24.6,satellite-based,24.8,satellite-based,41.6,derived from pm2.5,103.9,from monitors,5.8,from monitors,1.92,2609028,2516,1938,2795,576,292,1124
-Wenzhou,China,27.994,120.699,2025,23.6,satellite-based,23.2,satellite-based,42.3,derived from pm2.5,106.6,from monitors,5.0,from monitors,1.82,2604602,2400,1846,2666,519,263,1014
+Wenzhou,China,27.994,120.699,2015,42.9,satellite-based,39.8,satellite-based,70.7,derived from pm2.5,100.2,"from monitors, extended",13.5,from monitors,3.71,2555115,4134,3232,4557,950,485,1830
+Wenzhou,China,27.994,120.699,2016,38.0,satellite-based,36.7,satellite-based,68.7,derived from pm2.5,93.1,"from monitors, extended",11.9,from monitors,3.23,2569799,3686,2871,4071,882,449,1702
+Wenzhou,China,27.994,120.699,2017,37.1,satellite-based,36.2,satellite-based,64.8,derived from pm2.5,104.1,"from monitors, extended",10.9,from monitors,3.15,2585400,3564,2772,3938,867,442,1675
+Wenzhou,China,27.994,120.699,2018,30.3,satellite-based,32.6,satellite-based,57.1,derived from pm2.5,97.6,"from monitors, extended",8.0,from monitors,2.48,2597520,2960,2291,3279,778,395,1506
+Wenzhou,China,27.994,120.699,2019,28.1,satellite-based,33.4,satellite-based,53.4,derived from pm2.5,102.0,"from monitors, extended",7.6,from monitors,2.26,2606750,2706,2090,3001,794,403,1536
+Wenzhou,China,27.994,120.699,2020,24.8,satellite-based,29.2,satellite-based,50.4,derived from pm2.5,104.9,"from monitors, extended",6.5,from monitors,1.94,2612963,2298,1769,2552,673,341,1307
+Wenzhou,China,27.994,120.699,2021,25.1,satellite-based,31.6,satellite-based,51.1,derived from pm2.5,95.0,"from monitors, extended",5.5,from monitors,1.97,2615296,2423,1867,2690,761,387,1475
+Wenzhou,China,27.994,120.699,2022,23.4,satellite-based,26.8,satellite-based,44.9,derived from pm2.5,111.5,"from monitors, extended",5.9,from monitors,1.8,2614954,2279,1753,2532,611,310,1191
+Wenzhou,China,27.994,120.699,2023,25.2,satellite-based,27.6,satellite-based,46.8,derived from pm2.5,101.9,"from monitors, extended",6.1,from monitors,1.98,2612240,2591,1995,2877,659,334,1283
+Wenzhou,China,27.994,120.699,2024,24.6,satellite-based,24.8,satellite-based,41.6,derived from pm2.5,103.9,"from monitors, extended",5.8,from monitors,1.92,2609028,2516,1938,2795,576,292,1124
+Wenzhou,China,27.994,120.699,2025,23.6,satellite-based,23.2,satellite-based,42.3,derived from pm2.5,106.6,"from monitors, extended",5.0,from monitors,1.82,2604602,2400,1846,2666,519,263,1014

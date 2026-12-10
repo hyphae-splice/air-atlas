@@ -16,14 +16,14 @@ Chongqing,China,29.563,106.551,2011,62.1,satellite only (mostly),33.5,satellite 
 Chongqing,China,29.563,106.551,2012,58.4,satellite only (mostly),60.1,satellite only (mostly),90.5,derived from pm2.5,,,33.1,from monitors,5.23,6431718,14714,11677,16103,3555,1824,6758
 Chongqing,China,29.563,106.551,2013,71.9,satellite only (mostly),39.3,satellite only (mostly),106.8,derived from pm2.5,,,29.4,from monitors,6.56,6474701,17760,14253,19333,2277,1159,4395
 Chongqing,China,29.563,106.551,2014,67.6,satellite-based,40.9,satellite-based,98.9,derived from pm2.5,82.3,from monitors,22.7,from monitors,6.13,6515642,16693,13337,18210,2249,1145,4342
-Chongqing,China,29.563,106.551,2015,58.9,satellite-based,54.8,satellite-based,92.1,derived from pm2.5,85.6,from monitors,14.9,from monitors,5.28,6553638,14785,11730,16183,2995,1532,5731
-Chongqing,China,29.563,106.551,2016,55.3,satellite-based,56.4,satellite-based,83.0,derived from pm2.5,91.3,from monitors,12.0,from monitors,4.93,6591302,14250,11282,15612,3061,1566,5854
-Chongqing,China,29.563,106.551,2017,46.4,satellite-based,54.4,satellite-based,75.9,derived from pm2.5,103.1,from monitors,10.8,from monitors,4.06,6631315,12009,9430,13210,3036,1553,5810
-Chongqing,China,29.563,106.551,2018,40.1,satellite-based,51.8,satellite-based,66.4,derived from pm2.5,89.7,from monitors,8.7,from monitors,3.44,6662401,10522,8220,11604,2990,1529,5727
-Chongqing,China,29.563,106.551,2019,40.9,satellite-based,50.7,satellite-based,64.3,derived from pm2.5,110.1,from monitors,7.5,from monitors,3.52,6686077,10478,8182,11557,2924,1494,5605
-Chongqing,China,29.563,106.551,2020,35.3,satellite-based,47.2,satellite-based,57.0,derived from pm2.5,102.6,from monitors,7.7,from monitors,2.97,6702012,9057,7041,10011,2687,1371,5165
-Chongqing,China,29.563,106.551,2021,37.0,satellite-based,49.9,satellite-based,59.8,derived from pm2.5,101.3,from monitors,8.2,from monitors,3.14,6707996,9860,7681,10888,2920,1491,5601
-Chongqing,China,29.563,106.551,2022,34.0,satellite-based,42.4,satellite-based,54.7,derived from pm2.5,119.9,from monitors,8.2,from monitors,2.84,6707118,9105,7071,10069,2566,1307,4945
-Chongqing,China,29.563,106.551,2023,39.9,satellite-based,44.5,satellite-based,62.2,derived from pm2.5,115.8,from monitors,8.2,from monitors,3.42,6700159,11384,8883,12561,2825,1440,5440
-Chongqing,China,29.563,106.551,2024,36.2,satellite-based,38.8,satellite-based,55.8,derived from pm2.5,116.6,from monitors,7.6,from monitors,3.06,6691919,10142,7889,11208,2271,1155,4395
-Chongqing,China,29.563,106.551,2025,35.4,satellite-based,34.4,satellite-based,59.0,derived from pm2.5,121.0,from monitors,7.5,from monitors,2.98,6680568,9774,7596,10806,1880,954,3652
+Chongqing,China,29.563,106.551,2015,58.9,satellite-based,54.8,satellite-based,92.1,derived from pm2.5,85.6,"from monitors, extended",14.9,from monitors,5.28,6553638,14785,11730,16183,2995,1532,5731
+Chongqing,China,29.563,106.551,2016,55.3,satellite-based,56.4,satellite-based,83.0,derived from pm2.5,91.3,"from monitors, extended",12.0,from monitors,4.93,6591302,14250,11282,15612,3061,1566,5854
+Chongqing,China,29.563,106.551,2017,46.4,satellite-based,54.4,satellite-based,75.9,derived from pm2.5,103.1,"from monitors, extended",10.8,from monitors,4.06,6631315,12009,9430,13210,3036,1553,5810
+Chongqing,China,29.563,106.551,2018,40.1,satellite-based,51.8,satellite-based,66.4,derived from pm2.5,89.7,"from monitors, extended",8.7,from monitors,3.44,6662401,10522,8220,11604,2990,1529,5727
+Chongqing,China,29.563,106.551,2019,40.9,satellite-based,50.7,satellite-based,64.3,derived from pm2.5,110.1,"from monitors, extended",7.5,from monitors,3.52,6686077,10478,8182,11557,2924,1494,5605
+Chongqing,China,29.563,106.551,2020,35.3,satellite-based,47.2,satellite-based,57.0,derived from pm2.5,102.6,"from monitors, extended",7.7,from monitors,2.97,6702012,9057,7041,10011,2687,1371,5165
+Chongqing,China,29.563,106.551,2021,37.0,satellite-based,49.9,satellite-based,59.8,derived from pm2.5,101.3,"from monitors, extended",8.2,from monitors,3.14,6707996,9860,7681,10888,2920,1491,5601
+Chongqing,China,29.563,106.551,2022,34.0,satellite-based,42.4,satellite-based,54.7,derived from pm2.5,119.9,"from monitors, extended",8.2,from monitors,2.84,6707118,9105,7071,10069,2566,1307,4945
+Chongqing,China,29.563,106.551,2023,39.9,satellite-based,44.5,satellite-based,62.2,derived from pm2.5,115.8,"from monitors, extended",8.2,from monitors,3.42,6700159,11384,8883,12561,2825,1440,5440
+Chongqing,China,29.563,106.551,2024,36.2,satellite-based,38.8,satellite-based,55.8,derived from pm2.5,116.6,"from monitors, extended",7.6,from monitors,3.06,6691919,10142,7889,11208,2271,1155,4395
+Chongqing,China,29.563,106.551,2025,35.4,satellite-based,34.4,satellite-based,59.0,derived from pm2.5,121.0,"from monitors, extended",7.5,from monitors,2.98,6680568,9774,7596,10806,1880,954,3652
