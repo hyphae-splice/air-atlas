@@ -34,9 +34,10 @@ REGION = {
         "none": "No map: satellite NO₂ starts in 2005",
         "ratio": "PM2.5 map × PM10/PM2.5 ratio at monitors, station-corrected",
         "mon": "Interpolated between monitors (blank far from any monitor)",
+        "mono3": "From monitors in China, Korea and Taiwan; far from them (Japan, Mongolia, western China) the smooth regional level from the nearest monitors, typically within about 10 µg/m³ when tested",
     },
     "srcs": {"satu": "Satellite only (mostly)", "sat": "Satellite-based", "sat25": "Satellite-based", "none": "No map yet", "ratio": "Derived from PM2.5",
-             "mon": "From monitors"},
+             "mon": "From monitors", "mono3": "From monitors, extended"},
     "noteSome": ". Dashed line: years before China's monitoring network (2014), mostly uncorrected satellite estimates.",
 }
 
@@ -88,7 +89,7 @@ POLLUTANTS = """<h2>What's in the air</h2>
    <h3>PM10 and SO₂</h3>
    <p><b>PM10</b> is PM2.5 plus coarser dust, pollen, sea salt and wear from brakes, tyres and roads, up to 10 thousandths of a millimetre. Desert dust makes it especially high in north-western China.</p>
    <p><b>SO₂</b> comes from burning coal and oil that contain sulphur. Coal made it a major problem across China until the 2000s and 2010s, when power plants fitted scrubbers. The WHO sets only a daily level for it (40 µg/m³), so the map uses 20 µg/m³ as its yearly level, as on the Europe page.</p>
-   <p><b>Ozone</b> forms in sunlight from NO₂ and other gases, so it peaks in summer and downwind of cities. The map shows the WHO's peak-season measure (the highest six-month average of daily 8-hour maxima), from the hourly data of China's, Korea's and Taiwan's monitors; Japan publishes only yearly summaries, so it is blank there.</p>
+   <p><b>Ozone</b> forms in sunlight from NO₂ and other gases, so it peaks in summer and downwind of cities. The map shows the WHO's peak-season measure (the highest six-month average of daily 8-hour maxima), from the hourly data of China's, Korea's and Taiwan's monitors. Japan publishes only yearly summaries of a related measure (photochemical oxidants), and Mongolia and western China have few or no monitors, so there the map shows the smooth regional level of the nearest monitors: a broad estimate, not a measurement. Tested by leaving out whole areas (Korea, Taiwan, China west of 95–105°E), it was typically within about 10–12 µg/m³. Before China's network (2015), ozone over China comes from Korea's and Taiwan's monitors and is very uncertain.</p>
   </div>
   <div>
    <h3>How much is too much</h3>

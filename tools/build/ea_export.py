@@ -23,7 +23,7 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file_
 Y = list(range(1998, 2026))
 KS = ['pm', 'no2', 'pm10', 'so2'] + (['o3'] if os.path.exists('/home/claude/dl/ea/st/o3.json') else [])   # o3 once the archives carry it
 Q = {'pm': [0.5, 150], 'no2': [0.5, 150], 'pm10': [0.5, 200], 'o3': [20, 200], 'so2': [0.05, 100]}   # same as Europe
-NEAR_KM = {'so2': 250, 'o3': 250}
+NEAR_KM = {'so2': 250}   # ozone is not blanked: its smooth monitor level held up 500-1,500 km out (docs/EAST_ASIA.md)
 LA0, LO0, DD, NY, NX = 18.05, 73.05, 0.1, 360, 730
 COUNTRIES = {'China', 'Hong Kong', 'Macao', 'Taiwan', 'Japan', 'South Korea', 'North Korea', 'Mongolia'}
 
@@ -59,6 +59,7 @@ def src(k, y):
     if k == 'pm': return 'satu' if y < 2014 else ('sat25' if y > 2024 else 'sat')
     if k == 'no2': return 'none' if y < 2005 else ('satu' if y < 2014 else ('sat25' if y > 2024 else 'sat'))
     if k == 'pm10': return 'ratio'
+    if k == 'o3': return 'mono3'
     return 'mon'   # SO2: from 2003-2011 China's 30 provincial capitals come in through the Statistical Yearbook
 
 
