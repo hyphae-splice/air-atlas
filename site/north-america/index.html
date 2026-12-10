@@ -967,8 +967,8 @@ function scaleNote(){const e=$('scalenote');if(!e)return;e.textContent=ind==='li
 
 /* ---------- policy markers ---------- */
 let POLS=[],PSEL=null;
-const PIND={pm:['pm'],pm10:['pm10'],no2:['no2'],so2:['so2'],o3:['no2'],aqi:['pm','pm10','no2']};
-const POLNAME={pm:'PM2.5',pm10:'PM10',no2:'NO₂',so2:'SO₂'};
+const PIND={pm:['pm'],pm10:['pm10'],no2:['no2'],so2:['so2'],o3:['no2','o3'],aqi:['pm','pm10','no2']};
+const POLNAME={pm:'PM2.5',pm10:'PM10',no2:'NO₂',so2:'SO₂',o3:'ozone'};
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function polsFor(k){if(k==='live'||!POLS.length)return[];const ks=PIND[k]||[];return POLS.filter(p=>p.pol.some(q=>ks.includes(q)))}
 function loadPols(){try{POLS=JSON.parse($('poldata').textContent)}catch(e){POLS=[]}scale()}
