@@ -1,6 +1,7 @@
 """East Asia corrected maps: satellite base x exp(station correction), settings from ea_resid_cv.py (work/ea_cv_<k>.json).
 
-Correction from every background monitor that year (needs >= 5); computed on a 0.2° grid and interpolated (the kernel is
+Correction from every background monitor that year (needs >= 5, or >= 3 where the correction is local only: no overall offset;
+PM10 before 2015 has none, since its base is already scaled to the 2015-17 corrected maps); computed on a 0.2° grid and interpolated (the kernel is
 25 km or longer). Years without monitors keep the satellite map. Monitor years after the last satellite year (2025) start from the
 latest satellite map and take that year's correction (as Europe's latest year). Also writes the distance to the nearest monitor used.
     python3 tools/build/ea_build.py  ->  dl/ea/fin.npz ({k}_{y}, float32, 360 x 730), dl/ea/near.npz ({k}_{y} km, uint16)"""
@@ -40,18 +41,29 @@ for k, f in [(k, {'pm': 'pm25_sat', 'no2': 'no2_sat', 'pm10': 'base_pm10', 'so2'
     s = json.load(open(f'{W}/ea_cv_{k}.json'))['settings']; st = json.load(open(f'{D}/st/{k}.json'))
     last = max(int(y) for y in st['v'])            # monitor years after the last satellite year (2025): the latest satellite map as base
     todo = [(y, A[yi]) for yi, y in enumerate(YS)] + [(y, A[-1]) for y in range(YS[-1] + 1, last + 1)]
+    # PM10 before 2015: years are done newest first, and where a year has no monitor nearby the correction of the next
+    # monitored year is carried back (China's yearbook cities start in 2003, Korea in 2001), fading in over ~100 km
+    back = k == 'pm10'; Rc = None
+    if back: todo = sorted(todo, key=lambda t: -t[0])
     for y, a in todo:
         b = a.astype(np.float32)
+        carry = back and y < 2015 and Rc is not None
         o = [(st['s'][i][0], st['s'][i][1], v) for i, v in st['v'].get(str(y), []) if st['s'][i][3].endswith('background') and v > 0]
-        if len(o) < 5: fin[f'{k}_{y}'] = b; continue
+        g = s['g'] and not (k == 'pm10' and y < 2015)   # before 2015 the PM10 base is PM2.5 x the 2015-17 corrected ratio: no overall offset
+        if len(o) < (5 if g else 3):
+            fin[f'{k}_{y}'] = (b.reshape(-1) * np.exp(Rc)).reshape(NY, NX).astype(np.float32) if carry else b; continue
+            # (a local-only correction fades away from the monitors, so 3 are enough)
         la, lo, v = (np.array(t) for t in zip(*o)); fo = at(b, la, lo); ok = np.isfinite(fo)
         Xs = xyz(la[ok], lo[ok]); r = np.log(np.clip(v[ok] / fo[ok], .25, 4))
-        R = field(Xs, r, s['L'], s['lam'], s['g'])
+        R = field(Xs, r, s['L'], s['lam'], g)
         if P2:   # second, short-range pass on what the first leaves at the monitors (9 Dec 2026): monitored places keep their values
-            b0 = np.median(r) * len(r) / (len(r) + 20) if s['g'] else 0.0
+            b0 = np.median(r) * len(r) / (len(r) + 20) if g else 0.0
             d2 = np.maximum((Xs ** 2).sum(1)[:, None] + (Xs ** 2).sum(1)[None] - 2.0 * (Xs @ Xs.T), 0); w = np.exp(-d2 / (2 * s['L'] ** 2))
             r1 = b0 + (w @ (r - b0)) / (w.sum(1) + s['lam']); R = R + field(Xs, r - r1, P2[0], P2[1], 0)
+        dist, _ = cKDTree(Xs).query(G)
+        if carry: R = R + (1 - np.exp(-dist ** 2 / (2 * 100.0 ** 2))).astype(np.float32) * Rc   # far from this year's monitors: the later correction
+        if back and y < 2015: Rc = R.astype(np.float32)   # from 2015 the base is not ratio-scaled, so nothing is carried across 2015
         fin[f'{k}_{y}'] = (b.reshape(-1) * np.exp(R)).reshape(NY, NX).astype(np.float32)   # NaN (sea, no data) stays NaN
-        dist, _ = cKDTree(Xs).query(G); near[f'{k}_{y}'] = np.minimum(dist, 65000).reshape(NY, NX).astype(np.uint16)
+        near[f'{k}_{y}'] = np.minimum(dist, 65000).reshape(NY, NX).astype(np.uint16)
     print(k, s, {y: round(float(np.nanmean(fin[f'{k}_{y}'])), 1) for y in (YS[0], 2013, 2019, YS[-1], last) if f'{k}_{y}' in fin}, flush=True)
 np.savez_compressed(f'{D}/fin.npz', **fin); np.savez_compressed(f'{D}/near.npz', **near)
