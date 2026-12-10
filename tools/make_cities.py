@@ -256,7 +256,7 @@ def build(region):
             pm = c['v']['pm'][j]; r.append(round(max(0, pm - 5) * LE_PER_UG, 2) if pm is not None else '')
             if health:
                 hj = hy.index(y) if (h and y in hy) else None
-                r += ([h['pop'][hj]] + h['pm'][hj] + h['no2'][hj]) if hj is not None else [''] * 7
+                r += ([h['pop'][hj]] + (h['pm'][hj] or [''] * 3) + (h['no2'][hj] or [''] * 3)) if hj is not None else [''] * 7   # NO2 can be null (East Asia before 2005)
             yield r
     allbuf = io.StringIO(); wa = csv.writer(allbuf, lineterminator='\n'); wa.writerow(cols)
     for c, s in zip(cities, slugs):
