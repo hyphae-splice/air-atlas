@@ -1,21 +1,21 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Kyoto,Japan,35.012,135.768,1998,11.6,satellite only (mostly),,,30.9,derived from pm2.5,,,10.1,from monitors,0.65,1897917,708,539,790,,,
-Kyoto,Japan,35.012,135.768,1999,10.5,satellite only (mostly),,,31.2,derived from pm2.5,,,10.3,from monitors,0.54,1901385,596,454,666,,,
-Kyoto,Japan,35.012,135.768,2000,16.4,satellite only (mostly),,,25.5,derived from pm2.5,,,12.6,from monitors,1.12,1904568,1196,915,1332,,,
-Kyoto,Japan,35.012,135.768,2001,14.5,satellite only (mostly),,,30.8,derived from pm2.5,,,13.3,from monitors,0.93,1909163,1005,768,1120,,,
-Kyoto,Japan,35.012,135.768,2002,14.5,satellite only (mostly),,,38.2,derived from pm2.5,,,10.5,from monitors,0.93,1913608,1047,800,1167,,,
-Kyoto,Japan,35.012,135.768,2003,15.1,satellite only (mostly),,,29.9,derived from pm2.5,,,10.0,from monitors,0.99,1917707,1099,840,1225,,,
-Kyoto,Japan,35.012,135.768,2004,13.6,satellite only (mostly),,,31.6,derived from pm2.5,,,9.8,from monitors,0.84,1918352,994,759,1109,,,
-Kyoto,Japan,35.012,135.768,2005,15.2,satellite only (mostly),33.4,satellite only (mostly),33.4,derived from pm2.5,,,10.3,from monitors,1.0,1918532,1227,938,1368,663,337,1285
-Kyoto,Japan,35.012,135.768,2006,15.5,satellite only (mostly),32.1,satellite only (mostly),32.9,derived from pm2.5,,,10.4,from monitors,1.03,1919749,1265,967,1409,641,326,1243
-Kyoto,Japan,35.012,135.768,2007,14.2,satellite only (mostly),28.8,satellite only (mostly),31.4,derived from pm2.5,,,9.7,from monitors,0.9,1921956,1146,876,1278,562,285,1094
-Kyoto,Japan,35.012,135.768,2008,16.5,satellite only (mostly),27.0,satellite only (mostly),33.5,derived from pm2.5,,,9.5,from monitors,1.13,1922887,1441,1103,1605,529,268,1030
-Kyoto,Japan,35.012,135.768,2009,13.8,satellite only (mostly),25.7,satellite only (mostly),29.1,derived from pm2.5,,,8.5,from monitors,0.86,1922646,1133,865,1263,488,247,951
-Kyoto,Japan,35.012,135.768,2010,14.3,satellite only (mostly),25.4,satellite only (mostly),28.6,derived from pm2.5,,,8.5,from monitors,0.91,1922992,1289,985,1436,483,244,942
-Kyoto,Japan,35.012,135.768,2011,14.6,satellite only (mostly),24.5,satellite only (mostly),27.7,derived from pm2.5,,,8.3,from monitors,0.94,1919434,1370,1047,1527,481,243,939
-Kyoto,Japan,35.012,135.768,2012,13.6,satellite only (mostly),23.0,satellite only (mostly),24.5,derived from pm2.5,,,7.0,from monitors,0.84,1916370,1191,909,1328,430,218,842
-Kyoto,Japan,35.012,135.768,2013,14.5,satellite only (mostly),22.5,satellite only (mostly),24.6,derived from pm2.5,,,7.2,from monitors,0.93,1913608,1347,1029,1501,430,217,841
-Kyoto,Japan,35.012,135.768,2014,13.1,satellite-based,20.7,satellite-based,22.6,derived from pm2.5,,,6.8,from monitors,0.79,1911070,1166,889,1300,372,188,728
+Kyoto,Japan,35.012,135.768,1998,11.6,satellite only (mostly),,,20.3,derived from pm2.5,,,10.1,from monitors,0.65,1897917,708,539,790,,,
+Kyoto,Japan,35.012,135.768,1999,10.5,satellite only (mostly),,,18.3,derived from pm2.5,,,10.3,from monitors,0.54,1901385,596,454,666,,,
+Kyoto,Japan,35.012,135.768,2000,16.4,satellite only (mostly),,,28.6,derived from pm2.5,,,12.6,from monitors,1.12,1904568,1196,915,1332,,,
+Kyoto,Japan,35.012,135.768,2001,14.5,satellite only (mostly),,,25.4,derived from pm2.5,,,13.3,from monitors,0.93,1909163,1005,768,1120,,,
+Kyoto,Japan,35.012,135.768,2002,14.5,satellite only (mostly),,,25.4,derived from pm2.5,,,10.5,from monitors,0.93,1913608,1047,800,1167,,,
+Kyoto,Japan,35.012,135.768,2003,15.1,satellite only (mostly),,,26.4,derived from pm2.5,,,10.0,from monitors,0.99,1917707,1099,840,1225,,,
+Kyoto,Japan,35.012,135.768,2004,13.6,satellite only (mostly),,,23.8,derived from pm2.5,,,9.8,from monitors,0.84,1918352,994,759,1109,,,
+Kyoto,Japan,35.012,135.768,2005,15.2,satellite only (mostly),33.4,satellite only (mostly),26.6,derived from pm2.5,,,10.3,from monitors,1.0,1918532,1227,938,1368,663,337,1285
+Kyoto,Japan,35.012,135.768,2006,15.5,satellite only (mostly),32.1,satellite only (mostly),27.2,derived from pm2.5,,,10.4,from monitors,1.03,1919749,1265,967,1409,641,326,1243
+Kyoto,Japan,35.012,135.768,2007,14.2,satellite only (mostly),28.8,satellite only (mostly),24.9,derived from pm2.5,,,9.7,from monitors,0.9,1921956,1146,876,1278,562,285,1094
+Kyoto,Japan,35.012,135.768,2008,16.5,satellite only (mostly),27.0,satellite only (mostly),28.8,derived from pm2.5,,,9.5,from monitors,1.13,1922887,1441,1103,1605,529,268,1030
+Kyoto,Japan,35.012,135.768,2009,13.8,satellite only (mostly),25.7,satellite only (mostly),24.2,derived from pm2.5,,,8.5,from monitors,0.86,1922646,1133,865,1263,488,247,951
+Kyoto,Japan,35.012,135.768,2010,14.3,satellite only (mostly),25.4,satellite only (mostly),25.0,derived from pm2.5,,,8.5,from monitors,0.91,1922992,1289,985,1436,483,244,942
+Kyoto,Japan,35.012,135.768,2011,14.6,satellite only (mostly),24.5,satellite only (mostly),25.5,derived from pm2.5,,,8.3,from monitors,0.94,1919434,1370,1047,1527,481,243,939
+Kyoto,Japan,35.012,135.768,2012,13.6,satellite only (mostly),23.0,satellite only (mostly),23.8,derived from pm2.5,,,7.0,from monitors,0.84,1916370,1191,909,1328,430,218,842
+Kyoto,Japan,35.012,135.768,2013,14.5,satellite only (mostly),22.5,satellite only (mostly),25.4,derived from pm2.5,,,7.2,from monitors,0.93,1913608,1347,1029,1501,430,217,841
+Kyoto,Japan,35.012,135.768,2014,13.1,satellite-based,20.7,satellite-based,22.9,derived from pm2.5,,,6.8,from monitors,0.79,1911070,1166,889,1300,372,188,728
 Kyoto,Japan,35.012,135.768,2015,12.5,satellite-based,19.8,satellite-based,21.8,derived from pm2.5,,,6.8,from monitors,0.73,1909043,1068,814,1192,359,181,703
 Kyoto,Japan,35.012,135.768,2016,11.2,satellite-based,18.7,satellite-based,19.4,derived from pm2.5,,,6.2,from monitors,0.61,1908067,926,705,1034,316,160,621
 Kyoto,Japan,35.012,135.768,2017,11.6,satellite-based,19.5,satellite-based,20.6,derived from pm2.5,,,4.9,from monitors,0.65,1906505,1026,782,1145,369,186,723

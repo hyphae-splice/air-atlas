@@ -1,14 +1,14 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Seoul,South Korea,37.567,126.978,1998,17.9,satellite only (mostly),,,52.4,derived from pm2.5,,,,,1.26,9021424,4428,3395,4928,,,
-Seoul,South Korea,37.567,126.978,1999,18.4,satellite only (mostly),,,60.3,derived from pm2.5,,,,,1.31,9085776,4574,3507,5090,,,
-Seoul,South Korea,37.567,126.978,2000,22.1,satellite only (mostly),,,37.8,derived from pm2.5,,,,,1.68,9162068,5699,4384,6331,,,
+Seoul,South Korea,37.567,126.978,1998,17.9,satellite only (mostly),,,52.8,derived from pm2.5,,,,,1.26,9021424,4428,3395,4928,,,
+Seoul,South Korea,37.567,126.978,1999,18.4,satellite only (mostly),,,54.2,derived from pm2.5,,,,,1.31,9085776,4574,3507,5090,,,
+Seoul,South Korea,37.567,126.978,2000,22.1,satellite only (mostly),,,65.0,derived from pm2.5,,,,,1.68,9162068,5699,4384,6331,,,
 Seoul,South Korea,37.567,126.978,2001,23.2,satellite only (mostly),,,68.2,derived from pm2.5,69.4,from monitors,15.1,from monitors,1.78,9232634,5876,4524,6526,,,
 Seoul,South Korea,37.567,126.978,2002,19.0,satellite only (mostly),,,71.9,derived from pm2.5,67.0,from monitors,13.1,from monitors,1.37,9286148,4731,3630,5264,,,
 Seoul,South Korea,37.567,126.978,2003,25.6,satellite only (mostly),,,66.3,derived from pm2.5,69.6,from monitors,13.9,from monitors,2.02,9334405,6875,5308,7625,,,
 Seoul,South Korea,37.567,126.978,2004,21.2,satellite only (mostly),,,61.7,derived from pm2.5,,,14.0,from monitors,1.59,9371474,5542,4261,6158,,,
 Seoul,South Korea,37.567,126.978,2005,21.8,satellite only (mostly),68.4,satellite only (mostly),59.2,derived from pm2.5,78.2,from monitors,14.8,from monitors,1.65,9391363,5623,4325,6248,4803,2480,9019
 Seoul,South Korea,37.567,126.978,2006,24.5,satellite only (mostly),71.6,satellite only (mostly),60.9,derived from pm2.5,77.5,from monitors,15.4,from monitors,1.91,9440816,6456,4979,7164,5010,2592,9378
-Seoul,South Korea,37.567,126.978,2007,24.0,satellite only (mostly),72.7,satellite only (mostly),62.5,derived from pm2.5,81.3,from monitors,17.5,from monitors,1.86,9488634,6294,4852,6987,5189,2687,9696
+Seoul,South Korea,37.567,126.978,2007,24.0,satellite only (mostly),72.7,satellite only (mostly),62.6,derived from pm2.5,81.3,from monitors,17.5,from monitors,1.86,9488634,6294,4852,6987,5189,2687,9696
 Seoul,South Korea,37.567,126.978,2008,24.3,satellite only (mostly),72.5,satellite only (mostly),55.7,derived from pm2.5,83.3,from monitors,15.8,from monitors,1.89,9560958,6442,4966,7149,5217,2701,9751
 Seoul,South Korea,37.567,126.978,2009,22.7,satellite only (mostly),69.4,satellite only (mostly),56.5,derived from pm2.5,93.4,from monitors,14.7,from monitors,1.73,9610293,5994,4615,6657,5007,2588,9382
 Seoul,South Korea,37.567,126.978,2010,21.5,satellite only (mostly),68.5,satellite only (mostly),52.6,derived from pm2.5,81.5,from monitors,13.7,from monitors,1.62,9658294,5658,4350,6288,5003,2585,9388

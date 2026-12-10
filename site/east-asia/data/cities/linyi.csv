@@ -1,21 +1,21 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Linyi,China,35.105,118.356,1998,33.7,satellite only (mostly),,,95.3,derived from pm2.5,,,,,2.81,1239157,1536,1194,1698,,,
-Linyi,China,35.105,118.356,1999,30.1,satellite only (mostly),,,95.4,derived from pm2.5,,,,,2.46,1249933,1379,1068,1526,,,
-Linyi,China,35.105,118.356,2000,36.2,satellite only (mostly),,,60.0,derived from pm2.5,,,,,3.06,1259820,1697,1323,1874,,,
-Linyi,China,35.105,118.356,2001,38.9,satellite only (mostly),,,88.0,derived from pm2.5,,,,,3.32,1269005,1806,1410,1992,,,
-Linyi,China,35.105,118.356,2002,44.0,satellite only (mostly),,,123.2,derived from pm2.5,,,,,3.82,1277536,2047,1606,2253,,,
-Linyi,China,35.105,118.356,2003,51.8,satellite only (mostly),,,113.6,derived from pm2.5,,,17.6,from monitors,4.59,1285518,2392,1889,2624,,,
-Linyi,China,35.105,118.356,2004,49.5,satellite only (mostly),,,123.1,derived from pm2.5,,,17.1,from monitors,4.36,1293176,2298,1810,2523,,,
-Linyi,China,35.105,118.356,2005,54.4,satellite only (mostly),49.8,satellite only (mostly),125.7,derived from pm2.5,,,17.8,from monitors,4.84,1300804,2612,2068,2861,548,280,1048
-Linyi,China,35.105,118.356,2006,58.5,satellite only (mostly),51.4,satellite only (mostly),124.8,derived from pm2.5,,,17.1,from monitors,5.24,1308087,2880,2287,3151,582,298,1114
-Linyi,China,35.105,118.356,2007,61.9,satellite only (mostly),51.9,satellite only (mostly),137.3,derived from pm2.5,,,18.6,from monitors,5.58,1314937,3074,2447,3360,608,311,1163
-Linyi,China,35.105,118.356,2008,61.5,satellite only (mostly),52.4,satellite only (mostly),131.5,derived from pm2.5,,,16.9,from monitors,5.54,1321692,3141,2499,3433,608,311,1164
-Linyi,China,35.105,118.356,2009,59.8,satellite only (mostly),56.9,satellite only (mostly),130.2,derived from pm2.5,,,15.7,from monitors,5.37,1328282,3077,2445,3366,731,375,1390
-Linyi,China,35.105,118.356,2010,60.0,satellite only (mostly),51.3,satellite only (mostly),123.3,derived from pm2.5,,,14.8,from monitors,5.39,1334713,3067,2435,3356,626,320,1197
-Linyi,China,35.105,118.356,2011,59.4,satellite only (mostly),56.9,satellite only (mostly),113.7,derived from pm2.5,,,15.0,from monitors,5.33,1342026,3099,2460,3390,725,372,1380
-Linyi,China,35.105,118.356,2012,62.1,satellite only (mostly),55.3,satellite only (mostly),114.2,derived from pm2.5,,,15.1,from monitors,5.6,1351161,3239,2577,3541,728,373,1386
-Linyi,China,35.105,118.356,2013,85.1,satellite only (mostly),54.0,satellite only (mostly),149.1,derived from pm2.5,,,27.5,from monitors,7.85,1360190,4160,3367,4511,717,367,1365
-Linyi,China,35.105,118.356,2014,79.1,satellite-based,56.8,satellite-based,147.6,derived from pm2.5,100.4,from monitors,31.7,from monitors,7.26,1368791,4008,3233,4353,777,399,1475
+Linyi,China,35.105,118.356,1998,33.7,satellite only (mostly),,,69.9,derived from pm2.5,,,,,2.81,1239157,1536,1194,1698,,,
+Linyi,China,35.105,118.356,1999,30.1,satellite only (mostly),,,62.5,derived from pm2.5,,,,,2.46,1249933,1379,1068,1526,,,
+Linyi,China,35.105,118.356,2000,36.2,satellite only (mostly),,,75.1,derived from pm2.5,,,,,3.06,1259820,1697,1323,1874,,,
+Linyi,China,35.105,118.356,2001,38.9,satellite only (mostly),,,80.8,derived from pm2.5,,,,,3.32,1269005,1806,1410,1992,,,
+Linyi,China,35.105,118.356,2002,44.0,satellite only (mostly),,,91.3,derived from pm2.5,,,,,3.82,1277536,2047,1606,2253,,,
+Linyi,China,35.105,118.356,2003,51.8,satellite only (mostly),,,107.4,derived from pm2.5,,,17.6,from monitors,4.59,1285518,2392,1889,2624,,,
+Linyi,China,35.105,118.356,2004,49.5,satellite only (mostly),,,96.9,derived from pm2.5,,,17.1,from monitors,4.36,1293176,2298,1810,2523,,,
+Linyi,China,35.105,118.356,2005,54.4,satellite only (mostly),49.8,satellite only (mostly),99.4,derived from pm2.5,,,17.8,from monitors,4.84,1300804,2612,2068,2861,548,280,1048
+Linyi,China,35.105,118.356,2006,58.5,satellite only (mostly),51.4,satellite only (mostly),102.3,derived from pm2.5,,,17.1,from monitors,5.24,1308087,2880,2287,3151,582,298,1114
+Linyi,China,35.105,118.356,2007,61.9,satellite only (mostly),51.9,satellite only (mostly),109.2,derived from pm2.5,,,18.6,from monitors,5.58,1314937,3074,2447,3360,608,311,1163
+Linyi,China,35.105,118.356,2008,61.5,satellite only (mostly),52.4,satellite only (mostly),108.9,derived from pm2.5,,,16.9,from monitors,5.54,1321692,3141,2499,3433,608,311,1164
+Linyi,China,35.105,118.356,2009,59.8,satellite only (mostly),56.9,satellite only (mostly),102.7,derived from pm2.5,,,15.7,from monitors,5.37,1328282,3077,2445,3366,731,375,1390
+Linyi,China,35.105,118.356,2010,60.0,satellite only (mostly),51.3,satellite only (mostly),100.9,derived from pm2.5,,,14.8,from monitors,5.39,1334713,3067,2435,3356,626,320,1197
+Linyi,China,35.105,118.356,2011,59.4,satellite only (mostly),56.9,satellite only (mostly),99.3,derived from pm2.5,,,15.0,from monitors,5.33,1342026,3099,2460,3390,725,372,1380
+Linyi,China,35.105,118.356,2012,62.1,satellite only (mostly),55.3,satellite only (mostly),106.5,derived from pm2.5,,,15.1,from monitors,5.6,1351161,3239,2577,3541,728,373,1386
+Linyi,China,35.105,118.356,2013,85.1,satellite only (mostly),54.0,satellite only (mostly),150.5,derived from pm2.5,,,27.5,from monitors,7.85,1360190,4160,3367,4511,717,367,1365
+Linyi,China,35.105,118.356,2014,79.1,satellite-based,56.8,satellite-based,147.9,derived from pm2.5,100.4,from monitors,31.7,from monitors,7.26,1368791,4008,3233,4353,777,399,1475
 Linyi,China,35.105,118.356,2015,76.0,satellite-based,45.3,satellite-based,143.3,derived from pm2.5,133.8,from monitors,32.8,from monitors,6.96,1376773,3985,3213,4329,588,300,1129
 Linyi,China,35.105,118.356,2016,66.4,satellite-based,39.9,satellite-based,127.5,derived from pm2.5,119.4,from monitors,26.4,from monitors,6.02,1384686,3533,2824,3854,509,259,980
 Linyi,China,35.105,118.356,2017,57.4,satellite-based,41.6,satellite-based,114.4,derived from pm2.5,141.7,from monitors,21.7,from monitors,5.14,1393092,3126,2479,3422,527,269,1014

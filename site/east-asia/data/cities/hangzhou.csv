@@ -1,20 +1,20 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Hangzhou,China,30.274,120.155,1998,33.7,satellite only (mostly),,,81.4,derived from pm2.5,,,,,2.81,3033046,3701,2876,4092,,,
-Hangzhou,China,30.274,120.155,1999,34.0,satellite only (mostly),,,92.0,derived from pm2.5,,,,,2.84,3059421,3623,2814,4008,,,
-Hangzhou,China,30.274,120.155,2000,38.8,satellite only (mostly),,,54.9,derived from pm2.5,,,,,3.31,3083624,4205,3279,4641,,,
-Hangzhou,China,30.274,120.155,2001,43.0,satellite only (mostly),,,82.9,derived from pm2.5,,,,,3.72,3106104,4680,3662,5157,,,
-Hangzhou,China,30.274,120.155,2002,47.3,satellite only (mostly),,,113.0,derived from pm2.5,,,,,4.15,3126984,5101,4004,5612,,,
-Hangzhou,China,30.274,120.155,2003,50.7,satellite only (mostly),,,116.5,derived from pm2.5,,,33.1,from monitors,4.48,3146522,5533,4358,6078,,,
-Hangzhou,China,30.274,120.155,2004,49.3,satellite only (mostly),,,110.5,derived from pm2.5,,,35.2,from monitors,4.34,3165266,5421,4264,5958,,,
-Hangzhou,China,30.274,120.155,2005,52.7,satellite only (mostly),54.8,satellite only (mostly),112.0,derived from pm2.5,,,41.5,from monitors,4.67,3183936,5856,4618,6429,1403,718,2680
-Hangzhou,China,30.274,120.155,2006,54.7,satellite only (mostly),54.6,satellite only (mostly),110.8,derived from pm2.5,,,40.0,from monitors,4.87,3201764,6400,5056,7020,1483,759,2834
-Hangzhou,China,30.274,120.155,2007,64.5,satellite only (mostly),54.6,satellite only (mostly),110.0,derived from pm2.5,,,41.6,from monitors,5.83,3218530,7531,5994,8231,1583,811,3020
-Hangzhou,China,30.274,120.155,2008,68.2,satellite only (mostly),51.4,satellite only (mostly),112.0,derived from pm2.5,,,37.3,from monitors,6.19,3235064,8172,6527,8916,1509,772,2886
-Hangzhou,China,30.274,120.155,2009,61.3,satellite only (mostly),50.7,satellite only (mostly),99.5,derived from pm2.5,,,30.1,from monitors,5.52,3251194,7473,5935,8176,1553,795,2969
-Hangzhou,China,30.274,120.155,2010,52.9,satellite only (mostly),53.2,satellite only (mostly),98.5,derived from pm2.5,,,25.7,from monitors,4.69,3266934,6660,5255,7308,1582,810,3022
-Hangzhou,China,30.274,120.155,2011,64.5,satellite only (mostly),54.3,satellite only (mostly),96.2,derived from pm2.5,,,28.6,from monitors,5.83,3284836,7978,6352,8717,1665,853,3176
-Hangzhou,China,30.274,120.155,2012,68.3,satellite only (mostly),52.1,satellite only (mostly),90.1,derived from pm2.5,,,25.8,from monitors,6.2,3307194,8409,6715,9175,1671,856,3187
-Hangzhou,China,30.274,120.155,2013,69.4,satellite only (mostly),50.3,satellite only (mostly),104.9,derived from pm2.5,,,25.6,from monitors,6.31,3329296,8532,6817,9307,1660,850,3168
+Hangzhou,China,30.274,120.155,1998,34.6,satellite only (mostly),,,78.6,derived from pm2.5,,,,,2.9,3033046,3804,2958,4204,,,
+Hangzhou,China,30.274,120.155,1999,34.6,satellite only (mostly),,,78.5,derived from pm2.5,,,,,2.9,3059421,3683,2861,4073,,,
+Hangzhou,China,30.274,120.155,2000,38.8,satellite only (mostly),,,88.1,derived from pm2.5,,,,,3.31,3083624,4205,3279,4641,,,
+Hangzhou,China,30.274,120.155,2001,43.0,satellite only (mostly),,,97.7,derived from pm2.5,,,,,3.72,3106104,4680,3662,5157,,,
+Hangzhou,China,30.274,120.155,2002,47.3,satellite only (mostly),,,107.5,derived from pm2.5,,,,,4.15,3126984,5101,4004,5612,,,
+Hangzhou,China,30.274,120.155,2003,50.7,satellite only (mostly),,,115.3,derived from pm2.5,,,33.1,from monitors,4.48,3146522,5533,4358,6078,,,
+Hangzhou,China,30.274,120.155,2004,49.3,satellite only (mostly),,,107.8,derived from pm2.5,,,35.2,from monitors,4.34,3165266,5421,4264,5958,,,
+Hangzhou,China,30.274,120.155,2005,52.7,satellite only (mostly),54.8,satellite only (mostly),109.8,derived from pm2.5,,,41.5,from monitors,4.67,3183936,5856,4618,6429,1403,718,2680
+Hangzhou,China,30.274,120.155,2006,54.7,satellite only (mostly),54.6,satellite only (mostly),109.0,derived from pm2.5,,,40.0,from monitors,4.87,3201764,6400,5056,7020,1483,759,2834
+Hangzhou,China,30.274,120.155,2007,64.5,satellite only (mostly),54.6,satellite only (mostly),107.8,derived from pm2.5,,,41.6,from monitors,5.83,3218530,7531,5994,8231,1583,811,3020
+Hangzhou,China,30.274,120.155,2008,68.2,satellite only (mostly),51.4,satellite only (mostly),110.6,derived from pm2.5,,,37.3,from monitors,6.19,3235064,8172,6527,8916,1509,772,2886
+Hangzhou,China,30.274,120.155,2009,61.3,satellite only (mostly),50.7,satellite only (mostly),97.9,derived from pm2.5,,,30.1,from monitors,5.52,3251194,7473,5935,8176,1553,795,2969
+Hangzhou,China,30.274,120.155,2010,52.9,satellite only (mostly),53.2,satellite only (mostly),97.3,derived from pm2.5,,,25.7,from monitors,4.69,3266934,6660,5255,7308,1582,810,3022
+Hangzhou,China,30.274,120.155,2011,64.5,satellite only (mostly),54.3,satellite only (mostly),95.5,derived from pm2.5,,,28.6,from monitors,5.83,3284836,7978,6352,8717,1665,853,3176
+Hangzhou,China,30.274,120.155,2012,68.3,satellite only (mostly),52.1,satellite only (mostly),89.8,derived from pm2.5,,,25.8,from monitors,6.2,3307194,8409,6715,9175,1671,856,3187
+Hangzhou,China,30.274,120.155,2013,69.4,satellite only (mostly),50.3,satellite only (mostly),105.0,derived from pm2.5,,,25.6,from monitors,6.31,3329296,8532,6817,9307,1660,850,3168
 Hangzhou,China,30.274,120.155,2014,65.3,satellite-based,49.3,satellite-based,97.5,derived from pm2.5,108.8,from monitors,19.8,from monitors,5.91,3350348,8166,6505,8921,1581,809,3023
 Hangzhou,China,30.274,120.155,2015,55.8,satellite-based,47.3,satellite-based,85.0,derived from pm2.5,110.3,from monitors,14.5,from monitors,4.98,3369885,7092,5607,7776,1415,723,2716
 Hangzhou,China,30.274,120.155,2016,47.7,satellite-based,43.2,satellite-based,78.2,derived from pm2.5,111.7,from monitors,10.8,from monitors,4.18,3389252,6061,4758,6668,1294,660,2491

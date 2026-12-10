@@ -1,21 +1,21 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Yokohama,Japan,35.444,139.638,1998,15.0,satellite only (mostly),,,39.9,derived from pm2.5,,,14.9,from monitors,0.98,4551153,2395,1830,2669,,,
-Yokohama,Japan,35.444,139.638,1999,12.3,satellite only (mostly),,,36.6,derived from pm2.5,,,13.3,from monitors,0.72,4559470,1814,1383,2025,,,
-Yokohama,Japan,35.444,139.638,2000,18.9,satellite only (mostly),,,29.4,derived from pm2.5,,,15.2,from monitors,1.36,4567104,3262,2500,3631,,,
-Yokohama,Japan,35.444,139.638,2001,16.1,satellite only (mostly),,,34.3,derived from pm2.5,,,15.4,from monitors,1.09,4578122,2686,2054,2992,,,
-Yokohama,Japan,35.444,139.638,2002,15.6,satellite only (mostly),,,41.1,derived from pm2.5,,,12.6,from monitors,1.04,4588779,2539,1941,2831,,,
-Yokohama,Japan,35.444,139.638,2003,16.8,satellite only (mostly),,,33.3,derived from pm2.5,,,12.1,from monitors,1.16,4598609,2876,2200,3204,,,
-Yokohama,Japan,35.444,139.638,2004,15.4,satellite only (mostly),,,35.8,derived from pm2.5,,,12.1,from monitors,1.02,4600157,2691,2057,3000,,,
-Yokohama,Japan,35.444,139.638,2005,16.7,satellite only (mostly),48.7,satellite only (mostly),36.8,derived from pm2.5,,,11.2,from monitors,1.15,4600589,3155,2414,3515,2723,1395,5193
-Yokohama,Japan,35.444,139.638,2006,16.9,satellite only (mostly),46.6,satellite only (mostly),35.7,derived from pm2.5,,,10.3,from monitors,1.17,4603506,3334,2553,3713,2618,1340,5000
-Yokohama,Japan,35.444,139.638,2007,16.6,satellite only (mostly),42.1,satellite only (mostly),36.7,derived from pm2.5,,,8.8,from monitors,1.14,4608798,3044,2327,3392,2393,1223,4589
-Yokohama,Japan,35.444,139.638,2008,17.6,satellite only (mostly),40.7,satellite only (mostly),35.8,derived from pm2.5,,,8.7,from monitors,1.23,4611031,3532,2704,3933,2284,1165,4391
-Yokohama,Japan,35.444,139.638,2009,16.5,satellite only (mostly),38.8,satellite only (mostly),34.9,derived from pm2.5,,,8.2,from monitors,1.13,4610455,3228,2469,3596,2167,1105,4171
-Yokohama,Japan,35.444,139.638,2010,15.0,satellite only (mostly),36.6,satellite only (mostly),30.0,derived from pm2.5,,,7.1,from monitors,0.98,4611282,2840,2168,3166,2047,1042,3951
-Yokohama,Japan,35.444,139.638,2011,15.6,satellite only (mostly),35.7,satellite only (mostly),29.5,derived from pm2.5,,,7.0,from monitors,1.04,4602750,3285,2510,3661,2051,1044,3964
-Yokohama,Japan,35.444,139.638,2012,14.0,satellite only (mostly),33.2,satellite only (mostly),25.3,derived from pm2.5,,,5.2,from monitors,0.88,4595404,2761,2107,3080,1880,955,3640
-Yokohama,Japan,35.444,139.638,2013,15.5,satellite only (mostly),31.3,satellite only (mostly),26.2,derived from pm2.5,,,4.7,from monitors,1.03,4588779,3181,2430,3546,1719,873,3335
-Yokohama,Japan,35.444,139.638,2014,15.0,satellite-based,31.9,satellite-based,26.0,derived from pm2.5,,,4.8,from monitors,0.98,4582694,3066,2342,3419,1769,899,3431
+Yokohama,Japan,35.444,139.638,1998,15.0,satellite only (mostly),,,26.2,derived from pm2.5,,,14.9,from monitors,0.98,4551153,2395,1830,2669,,,
+Yokohama,Japan,35.444,139.638,1999,12.3,satellite only (mostly),,,21.5,derived from pm2.5,,,13.3,from monitors,0.72,4559470,1814,1383,2025,,,
+Yokohama,Japan,35.444,139.638,2000,18.9,satellite only (mostly),,,33.0,derived from pm2.5,,,15.2,from monitors,1.36,4567104,3262,2500,3631,,,
+Yokohama,Japan,35.444,139.638,2001,16.1,satellite only (mostly),,,28.2,derived from pm2.5,,,15.4,from monitors,1.09,4578122,2686,2054,2992,,,
+Yokohama,Japan,35.444,139.638,2002,15.6,satellite only (mostly),,,27.3,derived from pm2.5,,,12.6,from monitors,1.04,4588779,2539,1941,2831,,,
+Yokohama,Japan,35.444,139.638,2003,16.8,satellite only (mostly),,,29.3,derived from pm2.5,,,12.1,from monitors,1.16,4598609,2876,2200,3204,,,
+Yokohama,Japan,35.444,139.638,2004,15.4,satellite only (mostly),,,27.0,derived from pm2.5,,,12.1,from monitors,1.02,4600157,2691,2057,3000,,,
+Yokohama,Japan,35.444,139.638,2005,16.7,satellite only (mostly),48.7,satellite only (mostly),29.3,derived from pm2.5,,,11.2,from monitors,1.15,4600589,3155,2414,3515,2723,1395,5193
+Yokohama,Japan,35.444,139.638,2006,16.9,satellite only (mostly),46.6,satellite only (mostly),29.5,derived from pm2.5,,,10.3,from monitors,1.17,4603506,3334,2553,3713,2618,1340,5000
+Yokohama,Japan,35.444,139.638,2007,16.6,satellite only (mostly),42.1,satellite only (mostly),29.1,derived from pm2.5,,,8.8,from monitors,1.14,4608798,3044,2327,3392,2393,1223,4589
+Yokohama,Japan,35.444,139.638,2008,17.6,satellite only (mostly),40.7,satellite only (mostly),30.8,derived from pm2.5,,,8.7,from monitors,1.23,4611031,3532,2704,3933,2284,1165,4391
+Yokohama,Japan,35.444,139.638,2009,16.5,satellite only (mostly),38.8,satellite only (mostly),28.9,derived from pm2.5,,,8.2,from monitors,1.13,4610455,3228,2469,3596,2167,1105,4171
+Yokohama,Japan,35.444,139.638,2010,15.0,satellite only (mostly),36.6,satellite only (mostly),26.2,derived from pm2.5,,,7.1,from monitors,0.98,4611282,2840,2168,3166,2047,1042,3951
+Yokohama,Japan,35.444,139.638,2011,15.6,satellite only (mostly),35.7,satellite only (mostly),27.2,derived from pm2.5,,,7.0,from monitors,1.04,4602750,3285,2510,3661,2051,1044,3964
+Yokohama,Japan,35.444,139.638,2012,14.0,satellite only (mostly),33.2,satellite only (mostly),24.5,derived from pm2.5,,,5.2,from monitors,0.88,4595404,2761,2107,3080,1880,955,3640
+Yokohama,Japan,35.444,139.638,2013,15.5,satellite only (mostly),31.3,satellite only (mostly),27.1,derived from pm2.5,,,4.7,from monitors,1.03,4588779,3181,2430,3546,1719,873,3335
+Yokohama,Japan,35.444,139.638,2014,15.0,satellite-based,31.9,satellite-based,26.3,derived from pm2.5,,,4.8,from monitors,0.98,4582694,3066,2342,3419,1769,899,3431
 Yokohama,Japan,35.444,139.638,2015,13.8,satellite-based,31.0,satellite-based,24.0,derived from pm2.5,,,4.9,from monitors,0.86,4577834,2599,1982,2900,1743,885,3382
 Yokohama,Japan,35.444,139.638,2016,12.2,satellite-based,29.6,satellite-based,21.1,derived from pm2.5,,,4.9,from monitors,0.71,4575493,2124,1617,2371,1653,839,3211
 Yokohama,Japan,35.444,139.638,2017,11.3,satellite-based,29.4,satellite-based,20.0,derived from pm2.5,,,4.8,from monitors,0.62,4571748,1981,1508,2213,1654,839,3215

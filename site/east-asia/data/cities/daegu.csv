@@ -1,7 +1,7 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Daegu,South Korea,35.871,128.602,1998,17.6,satellite only (mostly),,,47.6,derived from pm2.5,,,,,1.23,2179049,1007,771,1121,,,
-Daegu,South Korea,35.871,128.602,1999,16.4,satellite only (mostly),,,49.9,derived from pm2.5,,,,,1.12,2194593,951,728,1059,,,
-Daegu,South Korea,35.871,128.602,2000,21.0,satellite only (mostly),,,33.3,derived from pm2.5,,,,,1.57,2213020,1267,974,1409,,,
+Daegu,South Korea,35.871,128.602,1998,17.6,satellite only (mostly),,,58.6,derived from pm2.5,,,,,1.23,2179049,1007,771,1121,,,
+Daegu,South Korea,35.871,128.602,1999,16.4,satellite only (mostly),,,54.8,derived from pm2.5,,,,,1.12,2194593,951,728,1059,,,
+Daegu,South Korea,35.871,128.602,2000,21.0,satellite only (mostly),,,69.9,derived from pm2.5,,,,,1.57,2213020,1267,974,1409,,,
 Daegu,South Korea,35.871,128.602,2001,19.1,satellite only (mostly),,,63.5,derived from pm2.5,82.2,from monitors,19.2,from monitors,1.38,2230065,1129,866,1256,,,
 Daegu,South Korea,35.871,128.602,2002,19.5,satellite only (mostly),,,65.2,derived from pm2.5,70.5,from monitors,15.0,from monitors,1.42,2242991,1162,892,1292,,,
 Daegu,South Korea,35.871,128.602,2003,25.3,satellite only (mostly),,,61.6,derived from pm2.5,82.4,from monitors,15.7,from monitors,1.99,2254647,1577,1217,1750,,,

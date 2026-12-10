@@ -1,9 +1,9 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Ulsan,South Korea,35.539,129.311,1998,17.8,satellite only (mostly),,,48.1,derived from pm2.5,,,10.5,from monitors,1.25,838279,369,283,411,,,
-Ulsan,South Korea,35.539,129.311,1999,16.4,satellite only (mostly),,,49.4,derived from pm2.5,,,10.3,from monitors,1.12,844259,336,257,374,,,
-Ulsan,South Korea,35.539,129.311,2000,20.8,satellite only (mostly),,,32.9,derived from pm2.5,,,10.1,from monitors,1.55,851348,458,352,510,,,
+Ulsan,South Korea,35.539,129.311,1998,17.8,satellite only (mostly),,,51.6,derived from pm2.5,,,10.5,from monitors,1.25,838279,369,283,411,,,
+Ulsan,South Korea,35.539,129.311,1999,16.4,satellite only (mostly),,,47.4,derived from pm2.5,,,10.3,from monitors,1.12,844259,336,257,374,,,
+Ulsan,South Korea,35.539,129.311,2000,20.8,satellite only (mostly),,,60.3,derived from pm2.5,,,10.1,from monitors,1.55,851348,458,352,510,,,
 Ulsan,South Korea,35.539,129.311,2001,18.5,satellite only (mostly),,,53.7,derived from pm2.5,66.3,from monitors,28.1,from monitors,1.32,857905,394,302,439,,,
-Ulsan,South Korea,35.539,129.311,2002,19.8,satellite only (mostly),,,55.3,derived from pm2.5,65.1,from monitors,20.5,from monitors,1.45,862878,433,332,482,,,
+Ulsan,South Korea,35.539,129.311,2002,19.8,satellite only (mostly),,,55.2,derived from pm2.5,65.1,from monitors,20.5,from monitors,1.45,862878,433,332,482,,,
 Ulsan,South Korea,35.539,129.311,2003,23.4,satellite only (mostly),,,41.3,derived from pm2.5,70.8,from monitors,23.0,from monitors,1.8,867362,541,416,601,,,
 Ulsan,South Korea,35.539,129.311,2004,19.8,satellite only (mostly),,,52.4,derived from pm2.5,,,20.6,from monitors,1.45,870806,433,332,482,,,
 Ulsan,South Korea,35.539,129.311,2005,21.1,satellite only (mostly),51.4,satellite only (mostly),50.4,derived from pm2.5,79.6,from monitors,17.7,from monitors,1.58,872654,481,369,534,272,139,522

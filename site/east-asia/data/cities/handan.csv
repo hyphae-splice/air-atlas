@@ -1,21 +1,21 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Handan,China,36.625,114.539,1998,41.9,satellite only (mostly),,,114.2,derived from pm2.5,,,,,3.62,2009085,3011,2355,3319,,,
-Handan,China,36.625,114.539,1999,37.2,satellite only (mostly),,,113.7,derived from pm2.5,,,,,3.16,2026556,2712,2114,2995,,,
-Handan,China,36.625,114.539,2000,55.9,satellite only (mostly),,,89.3,derived from pm2.5,,,,,4.99,2042588,4056,3211,4443,,,
-Handan,China,36.625,114.539,2001,57.3,satellite only (mostly),,,124.8,derived from pm2.5,,,,,5.13,2057478,4172,3308,4568,,,
-Handan,China,36.625,114.539,2002,62.5,satellite only (mostly),,,168.7,derived from pm2.5,,,,,5.63,2071310,4596,3663,5019,,,
-Handan,China,36.625,114.539,2003,71.9,satellite only (mostly),,,155.4,derived from pm2.5,,,46.2,from monitors,6.56,2084252,5121,4109,5575,,,
-Handan,China,36.625,114.539,2004,71.2,satellite only (mostly),,,152.7,derived from pm2.5,,,40.4,from monitors,6.49,2096668,5108,4095,5563,,,
-Handan,China,36.625,114.539,2005,79.7,satellite only (mostly),56.9,satellite only (mostly),158.1,derived from pm2.5,,,37.9,from monitors,7.32,2109035,5678,4581,6165,1094,562,2077
-Handan,China,36.625,114.539,2006,86.8,satellite only (mostly),54.6,satellite only (mostly),163.8,derived from pm2.5,,,35.7,from monitors,8.02,2120844,6385,5180,6915,1121,575,2131
-Handan,China,36.625,114.539,2007,90.5,satellite only (mostly),58.7,satellite only (mostly),163.8,derived from pm2.5,,,37.3,from monitors,8.38,2131950,6681,5431,7229,1288,663,2437
-Handan,China,36.625,114.539,2008,77.5,satellite only (mostly),52.1,satellite only (mostly),138.5,derived from pm2.5,,,34.5,from monitors,7.11,2142902,6060,4878,6588,1094,560,2085
-Handan,China,36.625,114.539,2009,76.3,satellite only (mostly),60.0,satellite only (mostly),129.4,derived from pm2.5,,,32.2,from monitors,6.99,2153586,6019,4840,6547,1343,691,2539
-Handan,China,36.625,114.539,2010,79.5,satellite only (mostly),52.6,satellite only (mostly),125.2,derived from pm2.5,,,31.4,from monitors,7.3,2164012,6264,5049,6806,1092,559,2083
-Handan,China,36.625,114.539,2011,94.8,satellite only (mostly),58.5,satellite only (mostly),137.7,derived from pm2.5,,,30.9,from monitors,8.8,2175870,7301,5956,7886,1287,661,2439
-Handan,China,36.625,114.539,2012,86.3,satellite only (mostly),56.4,satellite only (mostly),127.1,derived from pm2.5,,,30.8,from monitors,7.97,2190680,6833,5539,7403,1242,638,2360
-Handan,China,36.625,114.539,2013,137.5,satellite only (mostly),54.8,satellite only (mostly),241.1,derived from pm2.5,,,80.0,from monitors,12.99,2205320,9529,8016,10149,1232,632,2341
-Handan,China,36.625,114.539,2014,114.1,satellite-based,50.0,satellite-based,188.6,derived from pm2.5,106.3,from monitors,50.8,from monitors,10.69,2219265,8264,6819,8880,1134,581,2162
+Handan,China,36.625,114.539,1998,41.9,satellite only (mostly),,,77.4,derived from pm2.5,,,,,3.62,2009085,3011,2355,3319,,,
+Handan,China,36.625,114.539,1999,37.2,satellite only (mostly),,,68.8,derived from pm2.5,,,,,3.16,2026556,2712,2114,2995,,,
+Handan,China,36.625,114.539,2000,55.9,satellite only (mostly),,,103.2,derived from pm2.5,,,,,4.99,2042588,4056,3211,4443,,,
+Handan,China,36.625,114.539,2001,57.3,satellite only (mostly),,,105.8,derived from pm2.5,,,,,5.13,2057478,4172,3308,4568,,,
+Handan,China,36.625,114.539,2002,62.5,satellite only (mostly),,,115.5,derived from pm2.5,,,,,5.63,2071310,4596,3663,5019,,,
+Handan,China,36.625,114.539,2003,71.9,satellite only (mostly),,,132.8,derived from pm2.5,,,46.2,from monitors,6.56,2084252,5121,4109,5575,,,
+Handan,China,36.625,114.539,2004,71.2,satellite only (mostly),,,111.8,derived from pm2.5,,,40.4,from monitors,6.49,2096668,5108,4095,5563,,,
+Handan,China,36.625,114.539,2005,79.7,satellite only (mostly),56.9,satellite only (mostly),111.8,derived from pm2.5,,,37.9,from monitors,7.32,2109035,5678,4581,6165,1094,562,2077
+Handan,China,36.625,114.539,2006,86.8,satellite only (mostly),54.6,satellite only (mostly),111.7,derived from pm2.5,,,35.7,from monitors,8.02,2120844,6385,5180,6915,1121,575,2131
+Handan,China,36.625,114.539,2007,90.5,satellite only (mostly),58.7,satellite only (mostly),108.0,derived from pm2.5,,,37.3,from monitors,8.38,2131950,6681,5431,7229,1288,663,2437
+Handan,China,36.625,114.539,2008,77.5,satellite only (mostly),52.1,satellite only (mostly),90.7,derived from pm2.5,,,34.5,from monitors,7.11,2142902,6060,4878,6588,1094,560,2085
+Handan,China,36.625,114.539,2009,76.3,satellite only (mostly),60.0,satellite only (mostly),83.6,derived from pm2.5,,,32.2,from monitors,6.99,2153586,6019,4840,6547,1343,691,2539
+Handan,China,36.625,114.539,2010,79.5,satellite only (mostly),52.6,satellite only (mostly),87.5,derived from pm2.5,,,31.4,from monitors,7.3,2164012,6264,5049,6806,1092,559,2083
+Handan,China,36.625,114.539,2011,94.8,satellite only (mostly),58.5,satellite only (mostly),112.6,derived from pm2.5,,,30.9,from monitors,8.8,2175870,7301,5956,7886,1287,661,2439
+Handan,China,36.625,114.539,2012,86.3,satellite only (mostly),56.4,satellite only (mostly),123.3,derived from pm2.5,,,30.8,from monitors,7.97,2190680,6833,5539,7403,1242,638,2360
+Handan,China,36.625,114.539,2013,137.5,satellite only (mostly),54.8,satellite only (mostly),241.4,derived from pm2.5,,,80.0,from monitors,12.99,2205320,9529,8016,10149,1232,632,2341
+Handan,China,36.625,114.539,2014,114.1,satellite-based,50.0,satellite-based,188.7,derived from pm2.5,106.3,from monitors,50.8,from monitors,10.69,2219265,8264,6819,8880,1134,581,2162
 Handan,China,36.625,114.539,2015,92.4,satellite-based,44.1,satellite-based,167.6,derived from pm2.5,98.3,from monitors,43.8,from monitors,8.57,2232207,7277,5926,7867,977,499,1873
 Handan,China,36.625,114.539,2016,82.0,satellite-based,51.3,satellite-based,150.1,derived from pm2.5,112.2,from monitors,40.4,from monitors,7.55,2245035,6678,5398,7245,1168,599,2225
 Handan,China,36.625,114.539,2017,86.1,satellite-based,48.4,satellite-based,158.4,derived from pm2.5,138.1,from monitors,34.2,from monitors,7.95,2258664,6951,5633,7532,1071,548,2047

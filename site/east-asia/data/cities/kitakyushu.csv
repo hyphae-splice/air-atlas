@@ -1,21 +1,21 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Kitakyushu,Japan,33.883,130.875,1998,14.8,satellite only (mostly),,,39.6,derived from pm2.5,,,11.3,from monitors,0.96,810796,422,322,470,,,
-Kitakyushu,Japan,33.883,130.875,1999,13.2,satellite only (mostly),,,39.4,derived from pm2.5,,,11.1,from monitors,0.8,812278,376,287,420,,,
-Kitakyushu,Japan,33.883,130.875,2000,17.2,satellite only (mostly),,,26.9,derived from pm2.5,,,10.7,from monitors,1.2,813638,538,412,599,,,
-Kitakyushu,Japan,33.883,130.875,2001,16.8,satellite only (mostly),,,47.2,derived from pm2.5,76.8,from monitors,11.3,from monitors,1.16,815600,519,397,578,,,
-Kitakyushu,Japan,33.883,130.875,2002,16.5,satellite only (mostly),,,50.6,derived from pm2.5,74.3,from monitors,9.5,from monitors,1.13,817499,529,405,589,,,
-Kitakyushu,Japan,33.883,130.875,2003,17.9,satellite only (mostly),,,37.3,derived from pm2.5,78.7,from monitors,10.9,from monitors,1.26,819250,592,454,659,,,
-Kitakyushu,Japan,33.883,130.875,2004,16.0,satellite only (mostly),,,45.2,derived from pm2.5,,,10.4,from monitors,1.08,819526,538,412,600,,,
-Kitakyushu,Japan,33.883,130.875,2005,17.1,satellite only (mostly),38.6,satellite only (mostly),43.9,derived from pm2.5,83.1,from monitors,9.6,from monitors,1.19,819603,608,466,677,345,176,665
-Kitakyushu,Japan,33.883,130.875,2006,17.5,satellite only (mostly),40.3,satellite only (mostly),43.0,derived from pm2.5,81.1,from monitors,9.7,from monitors,1.23,820123,615,471,685,361,184,696
-Kitakyushu,Japan,33.883,130.875,2007,18.1,satellite only (mostly),35.8,satellite only (mostly),45.3,derived from pm2.5,84.3,from monitors,8.4,from monitors,1.28,821066,656,503,731,318,162,615
-Kitakyushu,Japan,33.883,130.875,2008,18.8,satellite only (mostly),35.9,satellite only (mostly),45.1,derived from pm2.5,89.7,from monitors,7.6,from monitors,1.35,821463,737,565,820,321,163,620
-Kitakyushu,Japan,33.883,130.875,2009,16.5,satellite only (mostly),32.8,satellite only (mostly),36.9,derived from pm2.5,94.3,from monitors,6.3,from monitors,1.13,821361,600,459,669,287,146,555
-Kitakyushu,Japan,33.883,130.875,2010,18.9,satellite only (mostly),32.1,satellite only (mostly),37.9,derived from pm2.5,85.1,from monitors,6.0,from monitors,1.36,821508,754,579,839,292,149,567
-Kitakyushu,Japan,33.883,130.875,2011,18.3,satellite only (mostly),32.0,satellite only (mostly),37.0,derived from pm2.5,86.6,from monitors,6.2,from monitors,1.3,819988,755,579,840,307,156,595
-Kitakyushu,Japan,33.883,130.875,2012,18.2,satellite only (mostly),31.2,satellite only (mostly),35.6,derived from pm2.5,94.4,from monitors,6.6,from monitors,1.29,818679,764,585,850,282,143,547
-Kitakyushu,Japan,33.883,130.875,2013,17.9,satellite only (mostly),29.2,satellite only (mostly),36.1,derived from pm2.5,98.3,from monitors,5.6,from monitors,1.26,817499,750,575,835,273,139,531
-Kitakyushu,Japan,33.883,130.875,2014,17.9,satellite-based,29.5,satellite-based,36.3,derived from pm2.5,102.7,from monitors,5.1,from monitors,1.26,816415,729,559,812,280,142,543
+Kitakyushu,Japan,33.883,130.875,1998,14.8,satellite only (mostly),,,241.1,derived from pm2.5,,,11.3,from monitors,0.96,810796,422,322,470,,,
+Kitakyushu,Japan,33.883,130.875,1999,13.2,satellite only (mostly),,,214.6,derived from pm2.5,,,11.1,from monitors,0.8,812278,376,287,420,,,
+Kitakyushu,Japan,33.883,130.875,2000,17.2,satellite only (mostly),,,279.8,derived from pm2.5,,,10.7,from monitors,1.2,813638,538,412,599,,,
+Kitakyushu,Japan,33.883,130.875,2001,16.8,satellite only (mostly),,,273.1,derived from pm2.5,76.8,from monitors,11.3,from monitors,1.16,815600,519,397,578,,,
+Kitakyushu,Japan,33.883,130.875,2002,16.5,satellite only (mostly),,,218.6,derived from pm2.5,74.3,from monitors,9.5,from monitors,1.13,817499,529,405,589,,,
+Kitakyushu,Japan,33.883,130.875,2003,17.9,satellite only (mostly),,,177.2,derived from pm2.5,78.7,from monitors,10.9,from monitors,1.26,819250,592,454,659,,,
+Kitakyushu,Japan,33.883,130.875,2004,16.0,satellite only (mostly),,,165.3,derived from pm2.5,,,10.4,from monitors,1.08,819526,538,412,600,,,
+Kitakyushu,Japan,33.883,130.875,2005,17.1,satellite only (mostly),38.6,satellite only (mostly),135.7,derived from pm2.5,83.1,from monitors,9.6,from monitors,1.19,819603,608,466,677,345,176,665
+Kitakyushu,Japan,33.883,130.875,2006,17.5,satellite only (mostly),40.3,satellite only (mostly),113.5,derived from pm2.5,81.1,from monitors,9.7,from monitors,1.23,820123,615,471,685,361,184,696
+Kitakyushu,Japan,33.883,130.875,2007,18.1,satellite only (mostly),35.8,satellite only (mostly),97.3,derived from pm2.5,84.3,from monitors,8.4,from monitors,1.28,821066,656,503,731,318,162,615
+Kitakyushu,Japan,33.883,130.875,2008,18.8,satellite only (mostly),35.9,satellite only (mostly),80.8,derived from pm2.5,89.7,from monitors,7.6,from monitors,1.35,821463,737,565,820,321,163,620
+Kitakyushu,Japan,33.883,130.875,2009,16.5,satellite only (mostly),32.8,satellite only (mostly),56.9,derived from pm2.5,94.3,from monitors,6.3,from monitors,1.13,821361,600,459,669,287,146,555
+Kitakyushu,Japan,33.883,130.875,2010,18.9,satellite only (mostly),32.1,satellite only (mostly),55.4,derived from pm2.5,85.1,from monitors,6.0,from monitors,1.36,821508,754,579,839,292,149,567
+Kitakyushu,Japan,33.883,130.875,2011,18.3,satellite only (mostly),32.0,satellite only (mostly),50.2,derived from pm2.5,86.6,from monitors,6.2,from monitors,1.3,819988,755,579,840,307,156,595
+Kitakyushu,Japan,33.883,130.875,2012,18.2,satellite only (mostly),31.2,satellite only (mostly),45.3,derived from pm2.5,94.4,from monitors,6.6,from monitors,1.29,818679,764,585,850,282,143,547
+Kitakyushu,Japan,33.883,130.875,2013,17.9,satellite only (mostly),29.2,satellite only (mostly),41.4,derived from pm2.5,98.3,from monitors,5.6,from monitors,1.26,817499,750,575,835,273,139,531
+Kitakyushu,Japan,33.883,130.875,2014,17.9,satellite-based,29.5,satellite-based,36.4,derived from pm2.5,102.7,from monitors,5.1,from monitors,1.26,816415,729,559,812,280,142,543
 Kitakyushu,Japan,33.883,130.875,2015,16.5,satellite-based,28.9,satellite-based,29.9,derived from pm2.5,102.5,from monitors,4.7,from monitors,1.13,815549,664,508,740,272,138,529
 Kitakyushu,Japan,33.883,130.875,2016,15.7,satellite-based,26.6,satellite-based,26.7,derived from pm2.5,104.3,from monitors,4.6,from monitors,1.05,815132,640,490,714,253,128,493
 Kitakyushu,Japan,33.883,130.875,2017,15.0,satellite-based,26.1,satellite-based,26.1,derived from pm2.5,107.2,from monitors,4.8,from monitors,0.98,814465,618,472,688,244,124,476

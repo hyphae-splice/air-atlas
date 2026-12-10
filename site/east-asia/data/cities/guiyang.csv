@@ -1,21 +1,21 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Guiyang,China,26.647,106.63,1998,23.9,satellite only (mostly),,,60.7,derived from pm2.5,,,,,1.85,2134246,1787,1377,1985,,,
-Guiyang,China,26.647,106.63,1999,24.6,satellite only (mostly),,,69.9,derived from pm2.5,,,,,1.92,2152806,1852,1428,2056,,,
-Guiyang,China,26.647,106.63,2000,26.2,satellite only (mostly),,,39.1,derived from pm2.5,,,,,2.08,2169836,2013,1554,2233,,,
-Guiyang,China,26.647,106.63,2001,26.0,satellite only (mostly),,,52.7,derived from pm2.5,,,,,2.06,2185654,2000,1544,2218,,,
-Guiyang,China,26.647,106.63,2002,28.0,satellite only (mostly),,,70.3,derived from pm2.5,,,,,2.25,2200348,2212,1710,2451,,,
-Guiyang,China,26.647,106.63,2003,30.7,satellite only (mostly),,,97.8,derived from pm2.5,,,71.9,from monitors,2.52,2214095,2428,1882,2688,,,
-Guiyang,China,26.647,106.63,2004,34.6,satellite only (mostly),,,82.3,derived from pm2.5,,,77.9,from monitors,2.9,2227285,2774,2157,3066,,,
-Guiyang,China,26.647,106.63,2005,35.5,satellite only (mostly),14.7,satellite only (mostly),75.8,derived from pm2.5,,,54.8,from monitors,2.99,2240422,2892,2251,3195,83,42,164
-Guiyang,China,26.647,106.63,2006,37.4,satellite only (mostly),18.4,satellite only (mostly),82.2,derived from pm2.5,,,56.4,from monitors,3.18,2252967,3221,2511,3556,181,91,357
-Guiyang,China,26.647,106.63,2007,37.5,satellite only (mostly),23.1,satellite only (mostly),84.3,derived from pm2.5,,,48.7,from monitors,3.19,2264765,3308,2580,3652,314,159,615
-Guiyang,China,26.647,106.63,2008,38.0,satellite only (mostly),23.1,satellite only (mostly),81.1,derived from pm2.5,,,53.8,from monitors,3.23,2276399,3435,2679,3791,305,154,599
-Guiyang,China,26.647,106.63,2009,33.5,satellite only (mostly),25.2,satellite only (mostly),73.3,derived from pm2.5,,,47.5,from monitors,2.79,2287750,3052,2372,3374,338,171,663
-Guiyang,China,26.647,106.63,2010,34.3,satellite only (mostly),25.9,satellite only (mostly),73.9,derived from pm2.5,,,46.0,from monitors,2.87,2298825,3127,2431,3457,367,185,718
-Guiyang,China,26.647,106.63,2011,35.6,satellite only (mostly),27.9,satellite only (mostly),77.3,derived from pm2.5,,,40.4,from monitors,3.0,2311422,3281,2554,3625,439,222,857
-Guiyang,China,26.647,106.63,2012,37.7,satellite only (mostly),29.8,satellite only (mostly),72.1,derived from pm2.5,,,27.0,from monitors,3.2,2327154,3473,2707,3834,477,242,931
-Guiyang,China,26.647,106.63,2013,50.4,satellite only (mostly),30.7,satellite only (mostly),84.6,derived from pm2.5,,,27.0,from monitors,4.45,2342707,4613,3634,5067,519,263,1011
-Guiyang,China,26.647,106.63,2014,45.0,satellite-based,28.8,satellite-based,71.0,derived from pm2.5,70.6,from monitors,18.6,from monitors,3.92,2357520,4227,3317,4652,490,248,955
+Guiyang,China,26.647,106.63,1998,23.9,satellite only (mostly),,,75.0,derived from pm2.5,,,,,1.85,2134246,1787,1377,1985,,,
+Guiyang,China,26.647,106.63,1999,24.6,satellite only (mostly),,,77.2,derived from pm2.5,,,,,1.92,2152806,1852,1428,2056,,,
+Guiyang,China,26.647,106.63,2000,26.2,satellite only (mostly),,,82.4,derived from pm2.5,,,,,2.08,2169836,2013,1554,2233,,,
+Guiyang,China,26.647,106.63,2001,26.0,satellite only (mostly),,,81.5,derived from pm2.5,,,,,2.06,2185654,2000,1544,2218,,,
+Guiyang,China,26.647,106.63,2002,28.0,satellite only (mostly),,,87.8,derived from pm2.5,,,,,2.25,2200348,2212,1710,2451,,,
+Guiyang,China,26.647,106.63,2003,30.7,satellite only (mostly),,,96.5,derived from pm2.5,,,71.9,from monitors,2.52,2214095,2428,1882,2688,,,
+Guiyang,China,26.647,106.63,2004,34.6,satellite only (mostly),,,79.9,derived from pm2.5,,,77.9,from monitors,2.9,2227285,2774,2157,3066,,,
+Guiyang,China,26.647,106.63,2005,35.5,satellite only (mostly),14.7,satellite only (mostly),74.0,derived from pm2.5,,,54.8,from monitors,2.99,2240422,2892,2251,3195,83,42,164
+Guiyang,China,26.647,106.63,2006,37.4,satellite only (mostly),18.4,satellite only (mostly),80.5,derived from pm2.5,,,56.4,from monitors,3.18,2252967,3221,2511,3556,181,91,357
+Guiyang,China,26.647,106.63,2007,37.5,satellite only (mostly),23.1,satellite only (mostly),82.3,derived from pm2.5,,,48.7,from monitors,3.19,2264765,3308,2580,3652,314,159,615
+Guiyang,China,26.647,106.63,2008,38.0,satellite only (mostly),23.1,satellite only (mostly),79.8,derived from pm2.5,,,53.8,from monitors,3.23,2276399,3435,2679,3791,305,154,599
+Guiyang,China,26.647,106.63,2009,33.5,satellite only (mostly),25.2,satellite only (mostly),71.8,derived from pm2.5,,,47.5,from monitors,2.79,2287750,3052,2372,3374,338,171,663
+Guiyang,China,26.647,106.63,2010,34.3,satellite only (mostly),25.9,satellite only (mostly),72.9,derived from pm2.5,,,46.0,from monitors,2.87,2298825,3127,2431,3457,367,185,718
+Guiyang,China,26.647,106.63,2011,35.6,satellite only (mostly),27.9,satellite only (mostly),76.6,derived from pm2.5,,,40.4,from monitors,3.0,2311422,3281,2554,3625,439,222,857
+Guiyang,China,26.647,106.63,2012,37.7,satellite only (mostly),29.8,satellite only (mostly),71.8,derived from pm2.5,,,27.0,from monitors,3.2,2327154,3473,2707,3834,477,242,931
+Guiyang,China,26.647,106.63,2013,50.4,satellite only (mostly),30.7,satellite only (mostly),84.9,derived from pm2.5,,,27.0,from monitors,4.45,2342707,4613,3634,5067,519,263,1011
+Guiyang,China,26.647,106.63,2014,45.0,satellite-based,28.8,satellite-based,71.1,derived from pm2.5,70.6,from monitors,18.6,from monitors,3.92,2357520,4227,3317,4652,490,248,955
 Guiyang,China,26.647,106.63,2015,40.0,satellite-based,26.9,satellite-based,63.5,derived from pm2.5,80.3,from monitors,14.6,from monitors,3.43,2371268,3781,2955,4169,466,236,909
 Guiyang,China,26.647,106.63,2016,37.3,satellite-based,26.9,satellite-based,65.2,derived from pm2.5,87.1,from monitors,12.0,from monitors,3.17,2384896,3473,2706,3835,476,241,928
 Guiyang,China,26.647,106.63,2017,33.4,satellite-based,26.1,satellite-based,55.5,derived from pm2.5,81.8,from monitors,11.6,from monitors,2.78,2399374,3107,2412,3436,421,213,823

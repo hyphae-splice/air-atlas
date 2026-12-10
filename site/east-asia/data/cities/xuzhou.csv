@@ -1,21 +1,21 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Xuzhou,China,34.262,117.185,1998,38.6,satellite only (mostly),,,104.9,derived from pm2.5,,,,,3.29,1533338,2137,1667,2358,,,
-Xuzhou,China,34.262,117.185,1999,35.7,satellite only (mostly),,,108.8,derived from pm2.5,,,,,3.01,1546672,2004,1560,2213,,,
-Xuzhou,China,34.262,117.185,2000,44.0,satellite only (mostly),,,70.1,derived from pm2.5,,,,,3.82,1558907,2484,1948,2734,,,
-Xuzhou,China,34.262,117.185,2001,46.2,satellite only (mostly),,,100.3,derived from pm2.5,,,,,4.04,1570272,2622,2060,2884,,,
-Xuzhou,China,34.262,117.185,2002,50.8,satellite only (mostly),,,136.5,derived from pm2.5,,,,,4.49,1580828,2910,2297,3194,,,
-Xuzhou,China,34.262,117.185,2003,57.7,satellite only (mostly),,,118.9,derived from pm2.5,,,19.8,from monitors,5.16,1590705,3207,2543,3512,,,
-Xuzhou,China,34.262,117.185,2004,54.1,satellite only (mostly),,,128.1,derived from pm2.5,,,19.8,from monitors,4.81,1600181,3096,2449,3394,,,
-Xuzhou,China,34.262,117.185,2005,59.6,satellite only (mostly),50.9,satellite only (mostly),132.2,derived from pm2.5,,,20.6,from monitors,5.35,1609620,3456,2747,3779,627,320,1202
-Xuzhou,China,34.262,117.185,2006,62.7,satellite only (mostly),52.5,satellite only (mostly),133.5,derived from pm2.5,,,20.3,from monitors,5.65,1618632,3891,3105,4247,640,327,1229
-Xuzhou,China,34.262,117.185,2007,66.6,satellite only (mostly),53.7,satellite only (mostly),146.9,derived from pm2.5,,,21.4,from monitors,6.04,1627108,4117,3292,4489,702,359,1345
-Xuzhou,China,34.262,117.185,2008,64.2,satellite only (mostly),51.1,satellite only (mostly),132.9,derived from pm2.5,,,19.4,from monitors,5.8,1635467,4014,3200,4383,679,347,1304
-Xuzhou,China,34.262,117.185,2009,61.8,satellite only (mostly),54.6,satellite only (mostly),131.2,derived from pm2.5,,,17.8,from monitors,5.57,1643622,3946,3142,4312,778,398,1488
-Xuzhou,China,34.262,117.185,2010,60.5,satellite only (mostly),51.5,satellite only (mostly),123.1,derived from pm2.5,,,16.7,from monitors,5.44,1651579,3999,3184,4369,696,355,1336
-Xuzhou,China,34.262,117.185,2011,61.3,satellite only (mostly),54.0,satellite only (mostly),117.3,derived from pm2.5,,,16.8,from monitors,5.52,1660629,4017,3198,4390,754,386,1444
-Xuzhou,China,34.262,117.185,2012,62.7,satellite only (mostly),54.6,satellite only (mostly),114.2,derived from pm2.5,,,16.5,from monitors,5.65,1671932,4084,3253,4462,848,434,1618
-Xuzhou,China,34.262,117.185,2013,79.3,satellite only (mostly),45.5,satellite only (mostly),125.2,derived from pm2.5,,,42.6,from monitors,7.28,1683105,5146,4164,5579,644,329,1241
-Xuzhou,China,34.262,117.185,2014,69.4,satellite-based,37.0,satellite-based,120.4,derived from pm2.5,109.6,from monitors,34.9,from monitors,6.31,1693748,4500,3604,4903,504,256,976
+Xuzhou,China,34.262,117.185,1998,38.6,satellite only (mostly),,,72.3,derived from pm2.5,,,,,3.29,1533338,2137,1667,2358,,,
+Xuzhou,China,34.262,117.185,1999,35.7,satellite only (mostly),,,66.9,derived from pm2.5,,,,,3.01,1546672,2004,1560,2213,,,
+Xuzhou,China,34.262,117.185,2000,44.0,satellite only (mostly),,,82.4,derived from pm2.5,,,,,3.82,1558907,2484,1948,2734,,,
+Xuzhou,China,34.262,117.185,2001,46.2,satellite only (mostly),,,86.5,derived from pm2.5,,,,,4.04,1570272,2622,2060,2884,,,
+Xuzhou,China,34.262,117.185,2002,50.8,satellite only (mostly),,,95.0,derived from pm2.5,,,,,4.49,1580828,2910,2297,3194,,,
+Xuzhou,China,34.262,117.185,2003,57.7,satellite only (mostly),,,108.0,derived from pm2.5,,,19.8,from monitors,5.16,1590705,3207,2543,3512,,,
+Xuzhou,China,34.262,117.185,2004,54.1,satellite only (mostly),,,97.9,derived from pm2.5,,,19.8,from monitors,4.81,1600181,3096,2449,3394,,,
+Xuzhou,China,34.262,117.185,2005,59.6,satellite only (mostly),50.9,satellite only (mostly),103.8,derived from pm2.5,,,20.6,from monitors,5.35,1609620,3456,2747,3779,627,320,1202
+Xuzhou,China,34.262,117.185,2006,62.7,satellite only (mostly),52.5,satellite only (mostly),106.8,derived from pm2.5,,,20.3,from monitors,5.65,1618632,3891,3105,4247,640,327,1229
+Xuzhou,China,34.262,117.185,2007,66.6,satellite only (mostly),53.7,satellite only (mostly),112.2,derived from pm2.5,,,21.4,from monitors,6.04,1627108,4117,3292,4489,702,359,1345
+Xuzhou,China,34.262,117.185,2008,64.2,satellite only (mostly),51.1,satellite only (mostly),106.9,derived from pm2.5,,,19.4,from monitors,5.8,1635467,4014,3200,4383,679,347,1304
+Xuzhou,China,34.262,117.185,2009,61.8,satellite only (mostly),54.6,satellite only (mostly),100.6,derived from pm2.5,,,17.8,from monitors,5.57,1643622,3946,3142,4312,778,398,1488
+Xuzhou,China,34.262,117.185,2010,60.5,satellite only (mostly),51.5,satellite only (mostly),97.2,derived from pm2.5,,,16.7,from monitors,5.44,1651579,3999,3184,4369,696,355,1336
+Xuzhou,China,34.262,117.185,2011,61.3,satellite only (mostly),54.0,satellite only (mostly),96.8,derived from pm2.5,,,16.8,from monitors,5.52,1660629,4017,3198,4390,754,386,1444
+Xuzhou,China,34.262,117.185,2012,62.7,satellite only (mostly),54.6,satellite only (mostly),98.8,derived from pm2.5,,,16.5,from monitors,5.65,1671932,4084,3253,4462,848,434,1618
+Xuzhou,China,34.262,117.185,2013,79.3,satellite only (mostly),45.5,satellite only (mostly),125.5,derived from pm2.5,,,42.6,from monitors,7.28,1683105,5146,4164,5579,644,329,1241
+Xuzhou,China,34.262,117.185,2014,69.4,satellite-based,37.0,satellite-based,120.5,derived from pm2.5,109.6,from monitors,34.9,from monitors,6.31,1693748,4500,3604,4903,504,256,976
 Xuzhou,China,34.262,117.185,2015,65.1,satellite-based,37.4,satellite-based,121.6,derived from pm2.5,111.5,from monitors,33.1,from monitors,5.89,1703625,4304,3437,4696,504,256,976
 Xuzhou,China,34.262,117.185,2016,60.6,satellite-based,42.2,satellite-based,117.7,derived from pm2.5,110.7,from monitors,31.6,from monitors,5.45,1713416,3965,3151,4337,601,306,1160
 Xuzhou,China,34.262,117.185,2017,68.0,satellite-based,42.7,satellite-based,126.0,derived from pm2.5,138.7,from monitors,20.0,from monitors,6.17,1723817,4304,3435,4698,592,302,1143

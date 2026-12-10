@@ -1,19 +1,19 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Suzhou,China,31.299,120.585,1998,27.5,satellite only (mostly),,,66.5,derived from pm2.5,,,,,2.21,4340058,4332,3349,4801,,,
-Suzhou,China,31.299,120.585,1999,29.7,satellite only (mostly),,,80.2,derived from pm2.5,,,,,2.42,4377798,4688,3630,5191,,,
-Suzhou,China,31.299,120.585,2000,34.0,satellite only (mostly),,,48.1,derived from pm2.5,,,,,2.84,4412430,5567,4330,6151,,,
-Suzhou,China,31.299,120.585,2001,37.7,satellite only (mostly),,,72.8,derived from pm2.5,,,,,3.2,4444598,6109,4765,6742,,,
-Suzhou,China,31.299,120.585,2002,43.2,satellite only (mostly),,,103.2,derived from pm2.5,,,,,3.74,4474477,6919,5420,7620,,,
-Suzhou,China,31.299,120.585,2003,45.5,satellite only (mostly),,,101.6,derived from pm2.5,,,19.1,from monitors,3.97,4502434,7357,5776,8094,,,
-Suzhou,China,31.299,120.585,2004,44.0,satellite only (mostly),,,104.9,derived from pm2.5,,,20.8,from monitors,3.82,4529254,7219,5661,7946,,,
-Suzhou,China,31.299,120.585,2005,46.5,satellite only (mostly),58.6,satellite only (mostly),102.1,derived from pm2.5,,,22.8,from monitors,4.07,4555970,7693,6044,8460,2246,1152,4272
-Suzhou,China,31.299,120.585,2006,47.6,satellite only (mostly),61.8,satellite only (mostly),97.9,derived from pm2.5,,,22.5,from monitors,4.17,4581481,8218,6460,9035,2424,1245,4604
-Suzhou,China,31.299,120.585,2007,53.6,satellite only (mostly),62.4,satellite only (mostly),102.3,derived from pm2.5,,,23.3,from monitors,4.76,4605472,9380,7410,10288,2588,1330,4908
-Suzhou,China,31.299,120.585,2008,56.2,satellite only (mostly),60.1,satellite only (mostly),99.0,derived from pm2.5,,,21.3,from monitors,5.02,4629130,10119,8015,11085,2526,1297,4800
-Suzhou,China,31.299,120.585,2009,52.2,satellite only (mostly),61.8,satellite only (mostly),93.4,derived from pm2.5,,,17.9,from monitors,4.63,4652212,9493,7493,10417,2730,1403,5174
-Suzhou,China,31.299,120.585,2010,47.0,satellite only (mostly),59.3,satellite only (mostly),91.6,derived from pm2.5,,,16.3,from monitors,4.12,4674734,8695,6833,9561,2520,1293,4791
-Suzhou,China,31.299,120.585,2011,51.6,satellite only (mostly),58.6,satellite only (mostly),90.6,derived from pm2.5,,,16.7,from monitors,4.57,4700350,9678,7639,10619,2577,1322,4899
-Suzhou,China,31.299,120.585,2012,56.9,satellite only (mostly),56.7,satellite only (mostly),85.6,derived from pm2.5,,,15.4,from monitors,5.09,4732343,10670,8461,11682,2598,1333,4940
+Suzhou,China,31.299,120.585,1998,27.7,satellite only (mostly),,,68.1,derived from pm2.5,,,,,2.22,4340058,4355,3367,4826,,,
+Suzhou,China,31.299,120.585,1999,29.8,satellite only (mostly),,,73.3,derived from pm2.5,,,,,2.43,4377798,4702,3642,5207,,,
+Suzhou,China,31.299,120.585,2000,34.0,satellite only (mostly),,,83.7,derived from pm2.5,,,,,2.84,4412430,5567,4330,6151,,,
+Suzhou,China,31.299,120.585,2001,37.7,satellite only (mostly),,,93.0,derived from pm2.5,,,,,3.2,4444598,6109,4765,6742,,,
+Suzhou,China,31.299,120.585,2002,43.2,satellite only (mostly),,,106.4,derived from pm2.5,,,,,3.74,4474477,6919,5420,7620,,,
+Suzhou,China,31.299,120.585,2003,45.5,satellite only (mostly),,,112.0,derived from pm2.5,,,19.1,from monitors,3.97,4502434,7357,5776,8094,,,
+Suzhou,China,31.299,120.585,2004,44.0,satellite only (mostly),,,107.7,derived from pm2.5,,,20.8,from monitors,3.82,4529254,7219,5661,7946,,,
+Suzhou,China,31.299,120.585,2005,46.5,satellite only (mostly),58.6,satellite only (mostly),103.7,derived from pm2.5,,,22.8,from monitors,4.07,4555970,7693,6044,8460,2246,1152,4272
+Suzhou,China,31.299,120.585,2006,47.6,satellite only (mostly),61.8,satellite only (mostly),97.3,derived from pm2.5,,,22.5,from monitors,4.17,4581481,8218,6460,9035,2424,1245,4604
+Suzhou,China,31.299,120.585,2007,53.6,satellite only (mostly),62.4,satellite only (mostly),99.0,derived from pm2.5,,,23.3,from monitors,4.76,4605472,9380,7410,10288,2588,1330,4908
+Suzhou,China,31.299,120.585,2008,56.2,satellite only (mostly),60.1,satellite only (mostly),98.8,derived from pm2.5,,,21.3,from monitors,5.02,4629130,10119,8015,11085,2526,1297,4800
+Suzhou,China,31.299,120.585,2009,52.2,satellite only (mostly),61.8,satellite only (mostly),93.9,derived from pm2.5,,,17.9,from monitors,4.63,4652212,9493,7493,10417,2730,1403,5174
+Suzhou,China,31.299,120.585,2010,47.0,satellite only (mostly),59.3,satellite only (mostly),89.6,derived from pm2.5,,,16.3,from monitors,4.12,4674734,8695,6833,9561,2520,1293,4791
+Suzhou,China,31.299,120.585,2011,51.6,satellite only (mostly),58.6,satellite only (mostly),85.9,derived from pm2.5,,,16.7,from monitors,4.57,4700350,9678,7639,10619,2577,1322,4899
+Suzhou,China,31.299,120.585,2012,56.9,satellite only (mostly),56.7,satellite only (mostly),81.6,derived from pm2.5,,,15.4,from monitors,5.09,4732343,10670,8461,11682,2598,1333,4940
 Suzhou,China,31.299,120.585,2013,71.9,satellite only (mostly),49.7,satellite only (mostly),100.0,derived from pm2.5,,,28.1,from monitors,6.56,4763968,12705,10177,13842,2211,1131,4231
 Suzhou,China,31.299,120.585,2014,65.9,satellite-based,49.9,satellite-based,90.7,derived from pm2.5,120.9,from monitors,22.6,from monitors,5.97,4794092,11836,9435,12926,2216,1133,4240
 Suzhou,China,31.299,120.585,2015,57.8,satellite-based,47.4,satellite-based,85.7,derived from pm2.5,113.7,from monitors,19.0,from monitors,5.17,4822049,10599,8397,11609,1993,1018,3826

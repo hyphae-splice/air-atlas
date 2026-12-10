@@ -1,18 +1,18 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Shenzhen,China,22.543,114.058,1998,18.4,satellite only (mostly),,,56.4,derived from pm2.5,,,12.9,from monitors,1.31,5395530,3001,2301,3340,,,
-Shenzhen,China,22.543,114.058,1999,16.9,satellite only (mostly),,,60.5,derived from pm2.5,,,19.4,from monitors,1.17,5444230,2634,2016,2934,,,
+Shenzhen,China,22.543,114.058,1998,18.7,satellite only (mostly),,,56.3,derived from pm2.5,,,12.9,from monitors,1.34,5395530,3063,2348,3408,,,
+Shenzhen,China,22.543,114.058,1999,17.2,satellite only (mostly),,,60.1,derived from pm2.5,,,19.4,from monitors,1.2,5444230,2687,2057,2992,,,
 Shenzhen,China,22.543,114.058,2000,33.1,satellite only (mostly),,,55.5,derived from pm2.5,,,16.0,from monitors,2.75,5489182,6064,4711,6706,,,
-Shenzhen,China,22.543,114.058,2001,37.9,satellite only (mostly),,,58.9,derived from pm2.5,,,16.1,from monitors,3.22,5529414,6864,5352,7577,,,
-Shenzhen,China,22.543,114.058,2002,35.6,satellite only (mostly),,,54.8,derived from pm2.5,,,16.4,from monitors,3.0,5561953,6551,5098,7237,,,
-Shenzhen,China,22.543,114.058,2003,41.1,satellite only (mostly),,,64.3,derived from pm2.5,,,17.2,from monitors,3.54,5579958,7845,6137,8646,,,
-Shenzhen,China,22.543,114.058,2004,49.5,satellite only (mostly),,,70.9,derived from pm2.5,,,26.1,from monitors,4.36,5617005,9335,7352,10254,,,
-Shenzhen,China,22.543,114.058,2005,47.0,satellite only (mostly),80.6,satellite only (mostly),66.3,derived from pm2.5,,,22.7,from monitors,4.12,5647022,9114,7161,10023,3890,2018,7246
-Shenzhen,China,22.543,114.058,2006,46.4,satellite only (mostly),84.3,satellite only (mostly),67.4,derived from pm2.5,,,22.9,from monitors,4.06,5680379,9265,7277,10190,4153,2157,7714
-Shenzhen,China,22.543,114.058,2007,48.2,satellite only (mostly),85.9,satellite only (mostly),71.1,derived from pm2.5,,,21.4,from monitors,4.23,5717160,9740,7657,10708,4399,2287,8154
-Shenzhen,China,22.543,114.058,2008,44.3,satellite only (mostly),83.6,satellite only (mostly),65.9,derived from pm2.5,,,20.4,from monitors,3.85,5748333,9355,7332,10300,4340,2253,8071
-Shenzhen,China,22.543,114.058,2009,37.6,satellite only (mostly),73.1,satellite only (mostly),59.1,derived from pm2.5,,,13.5,from monitors,3.19,5771046,7974,6215,8803,3898,2016,7299
-Shenzhen,China,22.543,114.058,2010,35.5,satellite only (mostly),78.9,satellite only (mostly),58.1,derived from pm2.5,,,11.8,from monitors,2.99,5804315,7581,5898,8377,4179,2165,7797
-Shenzhen,China,22.543,114.058,2011,41.1,satellite only (mostly),78.7,satellite only (mostly),61.4,derived from pm2.5,,,12.9,from monitors,3.54,5838812,8900,6957,9812,4255,2206,7937
+Shenzhen,China,22.543,114.058,2001,37.9,satellite only (mostly),,,58.8,derived from pm2.5,,,16.1,from monitors,3.22,5529414,6864,5352,7577,,,
+Shenzhen,China,22.543,114.058,2002,35.6,satellite only (mostly),,,54.6,derived from pm2.5,,,16.4,from monitors,3.0,5561953,6551,5098,7237,,,
+Shenzhen,China,22.543,114.058,2003,41.1,satellite only (mostly),,,64.2,derived from pm2.5,,,17.2,from monitors,3.54,5579958,7845,6137,8646,,,
+Shenzhen,China,22.543,114.058,2004,49.5,satellite only (mostly),,,70.6,derived from pm2.5,,,26.1,from monitors,4.36,5617005,9335,7352,10254,,,
+Shenzhen,China,22.543,114.058,2005,47.0,satellite only (mostly),80.6,satellite only (mostly),66.1,derived from pm2.5,,,22.7,from monitors,4.12,5647022,9114,7161,10023,3890,2018,7246
+Shenzhen,China,22.543,114.058,2006,46.4,satellite only (mostly),84.3,satellite only (mostly),67.2,derived from pm2.5,,,22.9,from monitors,4.06,5680379,9265,7277,10190,4153,2157,7714
+Shenzhen,China,22.543,114.058,2007,48.2,satellite only (mostly),85.9,satellite only (mostly),70.9,derived from pm2.5,,,21.4,from monitors,4.23,5717160,9740,7657,10708,4399,2287,8154
+Shenzhen,China,22.543,114.058,2008,44.3,satellite only (mostly),83.6,satellite only (mostly),65.8,derived from pm2.5,,,20.4,from monitors,3.85,5748333,9355,7332,10300,4340,2253,8071
+Shenzhen,China,22.543,114.058,2009,37.6,satellite only (mostly),73.1,satellite only (mostly),59.0,derived from pm2.5,,,13.5,from monitors,3.19,5771046,7974,6215,8803,3898,2016,7299
+Shenzhen,China,22.543,114.058,2010,35.5,satellite only (mostly),78.9,satellite only (mostly),58.0,derived from pm2.5,,,11.8,from monitors,2.99,5804315,7581,5898,8377,4179,2165,7797
+Shenzhen,China,22.543,114.058,2011,41.1,satellite only (mostly),78.7,satellite only (mostly),61.3,derived from pm2.5,,,12.9,from monitors,3.54,5838812,8900,6957,9812,4255,2206,7937
 Shenzhen,China,22.543,114.058,2012,35.3,satellite only (mostly),71.9,satellite only (mostly),52.9,derived from pm2.5,,,10.9,from monitors,2.97,5887727,7901,6150,8728,3826,1976,7185
 Shenzhen,China,22.543,114.058,2013,39.4,satellite only (mostly),63.6,satellite only (mostly),60.3,derived from pm2.5,,,12.2,from monitors,3.37,5921340,8904,6957,9817,3366,1732,6363
 Shenzhen,China,22.543,114.058,2014,35.7,satellite-based,59.2,satellite-based,53.7,derived from pm2.5,76.1,from monitors,9.7,from monitors,3.01,5960354,8047,6264,8890,3162,1624,6000

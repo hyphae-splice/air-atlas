@@ -1,21 +1,21 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Dalian,China,38.914,121.615,1998,30.7,satellite only (mostly),,,81.5,derived from pm2.5,,,,,2.52,2457336,2785,2160,3083,,,
-Dalian,China,38.914,121.615,1999,22.8,satellite only (mostly),,,67.8,derived from pm2.5,,,,,1.74,2478706,2001,1540,2222,,,
-Dalian,China,38.914,121.615,2000,24.8,satellite only (mostly),,,38.6,derived from pm2.5,,,,,1.94,2498314,2226,1717,2470,,,
-Dalian,China,38.914,121.615,2001,28.5,satellite only (mostly),,,60.4,derived from pm2.5,,,,,2.3,2516527,2546,1969,2821,,,
-Dalian,China,38.914,121.615,2002,26.4,satellite only (mostly),,,69.4,derived from pm2.5,,,,,2.1,2533444,2326,1795,2580,,,
-Dalian,China,38.914,121.615,2003,34.5,satellite only (mostly),,,94.2,derived from pm2.5,,,11.8,from monitors,2.89,2549273,3102,2411,3429,,,
-Dalian,China,38.914,121.615,2004,31.5,satellite only (mostly),,,83.6,derived from pm2.5,,,12.5,from monitors,2.6,2564459,2930,2274,3242,,,
-Dalian,China,38.914,121.615,2005,31.6,satellite only (mostly),37.6,satellite only (mostly),69.3,derived from pm2.5,,,,,2.61,2579586,2979,2311,3296,487,247,949
-Dalian,China,38.914,121.615,2006,39.4,satellite only (mostly),41.8,satellite only (mostly),83.3,derived from pm2.5,,,,,3.37,2594030,3885,3033,4286,624,317,1211
-Dalian,China,38.914,121.615,2007,39.1,satellite only (mostly),41.1,satellite only (mostly),86.2,derived from pm2.5,,,,,3.34,2607613,3973,3102,4382,608,308,1181
-Dalian,China,38.914,121.615,2008,38.1,satellite only (mostly),41.2,satellite only (mostly),77.3,derived from pm2.5,,,,,3.24,2621009,4022,3139,4438,643,326,1249
-Dalian,China,38.914,121.615,2009,37.5,satellite only (mostly),41.0,satellite only (mostly),78.9,derived from pm2.5,,,,,3.19,2634078,3935,3069,4343,628,319,1220
-Dalian,China,38.914,121.615,2010,33.5,satellite only (mostly),36.4,satellite only (mostly),66.9,derived from pm2.5,,,,,2.79,2646830,3528,2742,3901,543,275,1057
-Dalian,China,38.914,121.615,2011,37.5,satellite only (mostly),42.2,satellite only (mostly),71.1,derived from pm2.5,,,,,3.19,2661333,4005,3123,4421,674,342,1309
-Dalian,China,38.914,121.615,2012,34.6,satellite only (mostly),40.0,satellite only (mostly),83.8,derived from pm2.5,,,23.6,from monitors,2.9,2679448,3610,2806,3991,628,319,1220
-Dalian,China,38.914,121.615,2013,50.2,satellite only (mostly),31.0,satellite only (mostly),85.1,derived from pm2.5,,,27.1,from monitors,4.43,2697354,5336,4205,5860,427,216,836
-Dalian,China,38.914,121.615,2014,53.1,satellite-based,37.0,satellite-based,85.7,derived from pm2.5,107.0,from monitors,25.0,from monitors,4.71,2714410,5757,4552,6313,567,287,1104
+Dalian,China,38.914,121.615,1998,30.7,satellite only (mostly),,,82.6,derived from pm2.5,,,,,2.52,2457336,2785,2160,3083,,,
+Dalian,China,38.914,121.615,1999,22.8,satellite only (mostly),,,61.4,derived from pm2.5,,,,,1.74,2478706,2001,1540,2222,,,
+Dalian,China,38.914,121.615,2000,24.8,satellite only (mostly),,,66.9,derived from pm2.5,,,,,1.94,2498314,2226,1717,2470,,,
+Dalian,China,38.914,121.615,2001,28.5,satellite only (mostly),,,76.7,derived from pm2.5,,,,,2.3,2516527,2546,1969,2821,,,
+Dalian,China,38.914,121.615,2002,26.4,satellite only (mostly),,,71.1,derived from pm2.5,,,,,2.1,2533444,2326,1795,2580,,,
+Dalian,China,38.914,121.615,2003,34.5,satellite only (mostly),,,93.0,derived from pm2.5,,,11.8,from monitors,2.89,2549273,3102,2411,3429,,,
+Dalian,China,38.914,121.615,2004,31.5,satellite only (mostly),,,81.1,derived from pm2.5,,,12.5,from monitors,2.6,2564459,2930,2274,3242,,,
+Dalian,China,38.914,121.615,2005,31.6,satellite only (mostly),37.6,satellite only (mostly),76.5,derived from pm2.5,,,,,2.61,2579586,2979,2311,3296,487,247,949
+Dalian,China,38.914,121.615,2006,39.4,satellite only (mostly),41.8,satellite only (mostly),95.2,derived from pm2.5,,,,,3.37,2594030,3885,3033,4286,624,317,1211
+Dalian,China,38.914,121.615,2007,39.1,satellite only (mostly),41.1,satellite only (mostly),94.5,derived from pm2.5,,,,,3.34,2607613,3973,3102,4382,608,308,1181
+Dalian,China,38.914,121.615,2008,38.1,satellite only (mostly),41.2,satellite only (mostly),92.0,derived from pm2.5,,,,,3.24,2621009,4022,3139,4438,643,326,1249
+Dalian,China,38.914,121.615,2009,37.5,satellite only (mostly),41.0,satellite only (mostly),90.4,derived from pm2.5,,,,,3.19,2634078,3935,3069,4343,628,319,1220
+Dalian,China,38.914,121.615,2010,33.5,satellite only (mostly),36.4,satellite only (mostly),80.7,derived from pm2.5,,,,,2.79,2646830,3528,2742,3901,543,275,1057
+Dalian,China,38.914,121.615,2011,37.5,satellite only (mostly),42.2,satellite only (mostly),90.5,derived from pm2.5,,,,,3.19,2661333,4005,3123,4421,674,342,1309
+Dalian,China,38.914,121.615,2012,34.6,satellite only (mostly),40.0,satellite only (mostly),83.5,derived from pm2.5,,,23.6,from monitors,2.9,2679448,3610,2806,3991,628,319,1220
+Dalian,China,38.914,121.615,2013,50.2,satellite only (mostly),31.0,satellite only (mostly),85.4,derived from pm2.5,,,27.1,from monitors,4.43,2697354,5336,4205,5860,427,216,836
+Dalian,China,38.914,121.615,2014,53.1,satellite-based,37.0,satellite-based,85.8,derived from pm2.5,107.0,from monitors,25.0,from monitors,4.71,2714410,5757,4552,6313,567,287,1104
 Dalian,China,38.914,121.615,2015,47.8,satellite-based,38.8,satellite-based,81.1,derived from pm2.5,121.4,from monitors,28.9,from monitors,4.19,2730239,5049,3968,5551,627,318,1219
 Dalian,China,38.914,121.615,2016,38.6,satellite-based,34.6,satellite-based,69.9,derived from pm2.5,121.1,from monitors,25.1,from monitors,3.29,2745930,4127,3219,4554,525,266,1024
 Dalian,China,38.914,121.615,2017,33.6,satellite-based,31.4,satellite-based,60.4,derived from pm2.5,125.7,from monitors,16.2,from monitors,2.8,2762600,3640,2828,4025,423,214,828

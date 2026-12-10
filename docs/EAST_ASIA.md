@@ -227,3 +227,35 @@ Government Data License) and OpenAQ are fine with credit.
 - **Build order** (the station files are regenerated from the archives by `ea_stations2.py`, so the additions follow it):
   `ea_stations2.py` → `ea_yearbook_st.py` → `ea_embassy_st.py` → `ea_hk_st.py` → `EA_KS=pm ea_build.py` →
   `ea_base2.py` → `EA_KS=no2,so2,o3 ea_build.py` → `ea_base2.py ratio` → `EA_KS=pm10 ea_build.py` → `ea_export.py`.
+
+## Markers, emissions, health and an early-years fix (10 Dec 2026)
+
+- **Policy markers** (`tools/build/policies_ea.py` → `tools/regions/ea_policies.json`, loaded as `POLICIES`): China's 11th
+  Five-Year Plan SO₂ target (2006), Greater Tokyo's diesel low-emission zones (2003), Korea's Special Act on Seoul
+  Metropolitan Air Quality (2005), China's 2013 Action Plan, clean winter heating in the "2+26" cities (2017) and the 2018
+  Three-Year Blue Sky plan. Each cites its study; four carry a before/after from our monitors (same stations, both
+  periods), e.g. "2+26" PM2.5 74.8 (2015–16) → 56.3 (2018–19), 149 stations. The numbers use the full station files,
+  including China's national network, which is not republished. The page's marker filter now also shows markers on the
+  ozone layer.
+- **Emissions chart**: CEDS v2024_07_08 by country and sector (`ceds_export.py east_asia`), China, Hong Kong, Macau,
+  Taiwan, Japan, both Koreas and Mongolia.
+- **Health toll** (`tools/build/ea_health.py`, EEA method as Europe and North America): population GHSL GHS-POP 2020,
+  30″ tiles from the JRC server resampled to 0.01° with an area-weighted sum (`ea_popdens.py`; Earth Engine was in
+  restricted mode). Baseline: World Bank crude death rates × 0.95; Taiwan (not in World Bank data) from the Ministry of
+  the Interior (Health and Welfare Report 2024, table 1). National rates only, so younger cities (Tokyo, Shenzhen) are
+  probably overestimated; provinces/prefectures are a next step. NO₂ from 2005 (the page chart now handles years without
+  an estimate). 2019 PM2.5: China 2.10 million (1.65–2.32), against GBD 2019's 1.42 million: the EEA function keeps rising
+  in a straight line where GBD's curve flattens at China's levels; the page says so. Japan 45,000, South Korea 35,000,
+  Taiwan 14,600. Japan's 2025 figure rises about 30 % because its 2025 PM2.5 is about 1 µg/m³ higher (the same NIES
+  stations show 8.4 → 9.3), close to the 5 µg/m³ threshold.
+- **Early-years fix** (`ea_build.py`): (1) corrections without an overall offset fade away from the monitors, so they now
+  run with 3 monitors instead of 5. Taiwan's five PM2.5 stations of 1998–99 had been left out, so Taipei read 12–13 µg/m³
+  then and 24 from 2000 (now 31, 20, 24). (2) PM10 before 2015 has no overall offset: its base (PM2.5 × the 2015–17
+  corrected ratio) is already scaled. With the offset taken from Taiwan and Hong Kong alone before 2001, all of China
+  moved ×1.53, ×1.68, ×0.89, ×1.23 in 1998–2001 (Beijing 111, 112, 77, 112). (3) Years are done newest first, and away from
+  that year's monitors the next monitored year's correction is carried back, fading in over ~100 km. This removes the
+  jumps where monitors start (Beijing 2002 → 2003 was 94 → 142; Seoul 2000 → 2001, 43 → 68). Beijing 1998–2004 now reads
+  89, 80, 105, 112, 114, 142, 146.
+- **Known gap**: Beijing has no PM10 station-years in 2015–16 (PM2.5 and NO₂ have 9 stations each), so those two years
+  are the base map (154, 140 µg/m³, against the official ~100). To check in the quotsoft/Leeds PM10 coverage.
+- City pages for English-only regions have no language menu.

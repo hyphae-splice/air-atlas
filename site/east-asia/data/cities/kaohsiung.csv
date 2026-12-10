@@ -1,17 +1,17 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Kaohsiung,Taiwan,22.627,120.301,1998,17.7,satellite only (mostly),,,74.7,derived from pm2.5,108.6,from monitors,21.5,from monitors,1.24,2102187,1013,775,1128,,,
-Kaohsiung,Taiwan,22.627,120.301,1999,16.2,satellite only (mostly),,,74.6,derived from pm2.5,106.3,from monitors,20.8,from monitors,1.1,2102187,859,657,958,,,
+Kaohsiung,Taiwan,22.627,120.301,1998,49.6,satellite only (mostly),,,75.9,derived from pm2.5,108.6,from monitors,21.5,from monitors,4.37,2102187,3170,2493,3484,,,
+Kaohsiung,Taiwan,22.627,120.301,1999,43.0,satellite only (mostly),,,76.2,derived from pm2.5,106.3,from monitors,20.8,from monitors,3.72,2102187,2666,2083,2940,,,
 Kaohsiung,Taiwan,22.627,120.301,2000,45.9,satellite only (mostly),,,83.3,derived from pm2.5,104.5,from monitors,17.4,from monitors,4.01,2102187,2982,2339,3282,,,
 Kaohsiung,Taiwan,22.627,120.301,2001,42.3,satellite only (mostly),,,74.5,derived from pm2.5,114.7,from monitors,18.3,from monitors,3.66,2111492,2826,2210,3115,,,
 Kaohsiung,Taiwan,22.627,120.301,2002,43.5,satellite only (mostly),,,63.3,derived from pm2.5,108.5,from monitors,16.0,from monitors,3.77,2120796,2924,2289,3222,,,
 Kaohsiung,Taiwan,22.627,120.301,2003,42.3,satellite only (mostly),,,70.4,derived from pm2.5,107.3,from monitors,15.7,from monitors,3.66,2130100,2993,2343,3298,,,
 Kaohsiung,Taiwan,22.627,120.301,2004,53.4,satellite only (mostly),,,81.3,derived from pm2.5,112.6,from monitors,18.1,from monitors,4.74,2139405,3689,2911,4048,,,
-Kaohsiung,Taiwan,22.627,120.301,2005,48.7,satellite only (mostly),38.7,satellite only (mostly),84.0,derived from pm2.5,107.3,from monitors,22.7,from monitors,4.28,2148710,3417,2685,3757,367,186,711
+Kaohsiung,Taiwan,22.627,120.301,2005,48.7,satellite only (mostly),38.7,satellite only (mostly),83.9,derived from pm2.5,107.3,from monitors,22.7,from monitors,4.28,2148710,3417,2685,3757,367,186,711
 Kaohsiung,Taiwan,22.627,120.301,2006,44.4,satellite only (mostly),36.3,satellite only (mostly),77.2,derived from pm2.5,113.4,from monitors,19.0,from monitors,3.86,2156108,3116,2439,3433,339,172,659
-Kaohsiung,Taiwan,22.627,120.301,2007,46.2,satellite only (mostly),37.0,satellite only (mostly),76.4,derived from pm2.5,117.5,from monitors,18.8,from monitors,4.04,2163506,3307,2594,3641,348,177,676
+Kaohsiung,Taiwan,22.627,120.301,2007,46.2,satellite only (mostly),37.0,satellite only (mostly),76.3,derived from pm2.5,117.5,from monitors,18.8,from monitors,4.04,2163506,3307,2594,3641,348,177,676
 Kaohsiung,Taiwan,22.627,120.301,2008,44.4,satellite only (mostly),35.2,satellite only (mostly),75.9,derived from pm2.5,104.9,from monitors,17.5,from monitors,3.86,2170904,3148,2464,3469,319,162,620
 Kaohsiung,Taiwan,22.627,120.301,2009,45.1,satellite only (mostly),34.6,satellite only (mostly),79.0,derived from pm2.5,113.8,from monitors,17.1,from monitors,3.93,2178302,3369,2642,3709,313,159,608
-Kaohsiung,Taiwan,22.627,120.301,2010,39.0,satellite only (mostly),35.5,satellite only (mostly),70.4,derived from pm2.5,106.1,from monitors,16.9,from monitors,3.33,2185701,2742,2135,3029,327,166,635
+Kaohsiung,Taiwan,22.627,120.301,2010,39.0,satellite only (mostly),35.5,satellite only (mostly),70.3,derived from pm2.5,106.1,from monitors,16.9,from monitors,3.33,2185701,2742,2135,3029,327,166,635
 Kaohsiung,Taiwan,22.627,120.301,2011,43.3,satellite only (mostly),32.6,satellite only (mostly),73.3,derived from pm2.5,103.9,from monitors,15.7,from monitors,3.75,2192967,3230,2525,3560,302,153,589
 Kaohsiung,Taiwan,22.627,120.301,2012,38.0,satellite only (mostly),30.0,satellite only (mostly),67.3,derived from pm2.5,106.4,from monitors,12.7,from monitors,3.23,2200233,2914,2269,3219,266,135,518
 Kaohsiung,Taiwan,22.627,120.301,2013,39.4,satellite only (mostly),30.8,satellite only (mostly),68.2,derived from pm2.5,105.3,from monitors,13.1,from monitors,3.37,2205706,3126,2438,3450,285,144,555

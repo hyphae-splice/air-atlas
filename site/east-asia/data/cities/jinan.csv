@@ -1,21 +1,21 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Jinan,China,36.651,117.121,1998,34.1,satellite only (mostly),,,95.5,derived from pm2.5,,,,,2.85,2674493,3451,2686,3813,,,
-Jinan,China,36.651,117.121,1999,29.8,satellite only (mostly),,,93.6,derived from pm2.5,,,,,2.43,2697751,2952,2288,3268,,,
-Jinan,China,36.651,117.121,2000,38.5,satellite only (mostly),,,63.1,derived from pm2.5,,,,,3.28,2719092,3906,3051,4307,,,
-Jinan,China,36.651,117.121,2001,40.7,satellite only (mostly),,,91.1,derived from pm2.5,,,,,3.5,2738915,4155,3252,4578,,,
-Jinan,China,36.651,117.121,2002,49.3,satellite only (mostly),,,136.7,derived from pm2.5,,,,,4.34,2757327,4931,3886,5414,,,
-Jinan,China,36.651,117.121,2003,59.0,satellite only (mostly),,,146.0,derived from pm2.5,,,48.3,from monitors,5.29,2774555,5795,4603,6339,,,
-Jinan,China,36.651,117.121,2004,58.1,satellite only (mostly),,,147.7,derived from pm2.5,,,36.2,from monitors,5.2,2791083,5744,4558,6287,,,
-Jinan,China,36.651,117.121,2005,58.2,satellite only (mostly),27.1,satellite only (mostly),128.3,derived from pm2.5,,,45.4,from monitors,5.21,2807546,5963,4737,6523,620,315,1207
-Jinan,China,36.651,117.121,2006,67.4,satellite only (mostly),24.5,satellite only (mostly),117.2,derived from pm2.5,,,32.8,from monitors,6.12,2823267,7157,5732,7800,560,284,1092
-Jinan,China,36.651,117.121,2007,67.6,satellite only (mostly),26.4,satellite only (mostly),121.2,derived from pm2.5,,,43.4,from monitors,6.13,2838050,7281,5828,7935,633,321,1234
-Jinan,China,36.651,117.121,2008,61.8,satellite only (mostly),25.1,satellite only (mostly),126.2,derived from pm2.5,,,40.1,from monitors,5.57,2852630,6936,5527,7576,606,307,1182
-Jinan,China,36.651,117.121,2009,64.3,satellite only (mostly),28.5,satellite only (mostly),124.3,derived from pm2.5,,,38.3,from monitors,5.81,2866854,7128,5687,7782,725,368,1409
-Jinan,China,36.651,117.121,2010,66.4,satellite only (mostly),29.3,satellite only (mostly),118.7,derived from pm2.5,,,34.8,from monitors,6.02,2880733,7403,5916,8074,748,380,1454
-Jinan,China,36.651,117.121,2011,67.9,satellite only (mostly),37.4,satellite only (mostly),106.5,derived from pm2.5,,,38.3,from monitors,6.16,2896518,7576,6060,8260,1047,533,2019
-Jinan,China,36.651,117.121,2012,68.3,satellite only (mostly),56.5,satellite only (mostly),106.2,derived from pm2.5,,,40.8,from monitors,6.2,2916233,7652,6122,8341,1699,873,3223
-Jinan,China,36.651,117.121,2013,106.2,satellite only (mostly),56.7,satellite only (mostly),196.3,derived from pm2.5,,,69.5,from monitors,9.92,2935722,10741,8842,11553,1688,867,3203
-Jinan,China,36.651,117.121,2014,82.9,satellite-based,54.1,satellite-based,166.1,derived from pm2.5,129.2,from monitors,57.5,from monitors,7.63,2954286,8996,7279,9756,1632,837,3101
+Jinan,China,36.651,117.121,1998,34.1,satellite only (mostly),,,83.3,derived from pm2.5,,,,,2.85,2674493,3451,2686,3813,,,
+Jinan,China,36.651,117.121,1999,29.8,satellite only (mostly),,,72.9,derived from pm2.5,,,,,2.43,2697751,2952,2288,3268,,,
+Jinan,China,36.651,117.121,2000,38.5,satellite only (mostly),,,93.9,derived from pm2.5,,,,,3.28,2719092,3906,3051,4307,,,
+Jinan,China,36.651,117.121,2001,40.7,satellite only (mostly),,,99.4,derived from pm2.5,,,,,3.5,2738915,4155,3252,4578,,,
+Jinan,China,36.651,117.121,2002,49.3,satellite only (mostly),,,120.4,derived from pm2.5,,,,,4.34,2757327,4931,3886,5414,,,
+Jinan,China,36.651,117.121,2003,59.0,satellite only (mostly),,,144.2,derived from pm2.5,,,48.3,from monitors,5.29,2774555,5795,4603,6339,,,
+Jinan,China,36.651,117.121,2004,58.1,satellite only (mostly),,,143.6,derived from pm2.5,,,36.2,from monitors,5.2,2791083,5744,4558,6287,,,
+Jinan,China,36.651,117.121,2005,58.2,satellite only (mostly),27.1,satellite only (mostly),125.4,derived from pm2.5,,,45.4,from monitors,5.21,2807546,5963,4737,6523,620,315,1207
+Jinan,China,36.651,117.121,2006,67.4,satellite only (mostly),24.5,satellite only (mostly),114.9,derived from pm2.5,,,32.8,from monitors,6.12,2823267,7157,5732,7800,560,284,1092
+Jinan,China,36.651,117.121,2007,67.6,satellite only (mostly),26.4,satellite only (mostly),118.4,derived from pm2.5,,,43.4,from monitors,6.13,2838050,7281,5828,7935,633,321,1234
+Jinan,China,36.651,117.121,2008,61.8,satellite only (mostly),25.1,satellite only (mostly),124.3,derived from pm2.5,,,40.1,from monitors,5.57,2852630,6936,5527,7576,606,307,1182
+Jinan,China,36.651,117.121,2009,64.3,satellite only (mostly),28.5,satellite only (mostly),122.0,derived from pm2.5,,,38.3,from monitors,5.81,2866854,7128,5687,7782,725,368,1409
+Jinan,China,36.651,117.121,2010,66.4,satellite only (mostly),29.3,satellite only (mostly),117.0,derived from pm2.5,,,34.8,from monitors,6.02,2880733,7403,5916,8074,748,380,1454
+Jinan,China,36.651,117.121,2011,67.9,satellite only (mostly),37.4,satellite only (mostly),105.6,derived from pm2.5,,,38.3,from monitors,6.16,2896518,7576,6060,8260,1047,533,2019
+Jinan,China,36.651,117.121,2012,68.3,satellite only (mostly),56.5,satellite only (mostly),105.9,derived from pm2.5,,,40.8,from monitors,6.2,2916233,7652,6122,8341,1699,873,3223
+Jinan,China,36.651,117.121,2013,106.2,satellite only (mostly),56.7,satellite only (mostly),196.8,derived from pm2.5,,,69.5,from monitors,9.92,2935722,10741,8842,11553,1688,867,3203
+Jinan,China,36.651,117.121,2014,82.9,satellite-based,54.1,satellite-based,166.2,derived from pm2.5,129.2,from monitors,57.5,from monitors,7.63,2954286,8996,7279,9756,1632,837,3101
 Jinan,China,36.651,117.121,2015,81.8,satellite-based,48.8,satellite-based,150.4,derived from pm2.5,130.0,from monitors,43.3,from monitors,7.53,2971513,9227,7483,9995,1322,676,2532
 Jinan,China,36.651,117.121,2016,72.2,satellite-based,43.8,satellite-based,139.0,derived from pm2.5,133.2,from monitors,34.9,from monitors,6.59,2988590,8245,6627,8969,1185,605,2279
 Jinan,China,36.651,117.121,2017,62.4,satellite-based,42.1,satellite-based,123.7,derived from pm2.5,142.3,from monitors,23.5,from monitors,5.63,3006733,7365,5872,8043,1193,609,2294

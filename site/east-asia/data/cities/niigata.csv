@@ -1,21 +1,21 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Niigata,Japan,37.916,139.036,1998,12.3,satellite only (mostly),,,32.8,derived from pm2.5,,,8.7,from monitors,0.72,495762,187,142,209,,,
-Niigata,Japan,37.916,139.036,1999,9.5,satellite only (mostly),,,28.3,derived from pm2.5,,,6.9,from monitors,0.44,496668,116,88,129,,,
-Niigata,Japan,37.916,139.036,2000,13.8,satellite only (mostly),,,21.6,derived from pm2.5,,,7.8,from monitors,0.86,497499,234,178,261,,,
-Niigata,Japan,37.916,139.036,2001,14.2,satellite only (mostly),,,30.2,derived from pm2.5,,,7.3,from monitors,0.9,498700,228,174,254,,,
-Niigata,Japan,37.916,139.036,2002,14.3,satellite only (mostly),,,37.8,derived from pm2.5,,,6.6,from monitors,0.91,499861,224,171,250,,,
-Niigata,Japan,37.916,139.036,2003,16.5,satellite only (mostly),,,32.8,derived from pm2.5,,,7.5,from monitors,1.13,500931,318,243,354,,,
-Niigata,Japan,37.916,139.036,2004,13.2,satellite only (mostly),,,30.6,derived from pm2.5,,,6.6,from monitors,0.8,501100,219,167,244,,,
-Niigata,Japan,37.916,139.036,2005,14.9,satellite only (mostly),15.0,satellite only (mostly),32.8,derived from pm2.5,,,5.8,from monitors,0.97,501147,287,219,320,68,35,134
-Niigata,Japan,37.916,139.036,2006,17.4,satellite only (mostly),13.9,satellite only (mostly),36.9,derived from pm2.5,,,4.2,from monitors,1.22,501465,306,234,341,65,33,128
-Niigata,Japan,37.916,139.036,2007,13.6,satellite only (mostly),13.2,satellite only (mostly),30.1,derived from pm2.5,,,3.9,from monitors,0.84,502041,260,198,290,55,28,109
-Niigata,Japan,37.916,139.036,2008,16.0,satellite only (mostly),12.7,satellite only (mostly),32.4,derived from pm2.5,,,3.6,from monitors,1.08,502284,367,281,409,53,27,105
-Niigata,Japan,37.916,139.036,2009,14.1,satellite only (mostly),13.1,satellite only (mostly),29.7,derived from pm2.5,,,3.5,from monitors,0.89,502222,272,208,304,50,25,98
-Niigata,Japan,37.916,139.036,2010,13.1,satellite only (mostly),12.0,satellite only (mostly),26.3,derived from pm2.5,,,3.4,from monitors,0.79,502312,261,199,292,46,23,91
-Niigata,Japan,37.916,139.036,2011,12.0,satellite only (mostly),12.2,satellite only (mostly),22.7,derived from pm2.5,,,3.9,from monitors,0.69,501382,259,198,289,52,26,103
-Niigata,Japan,37.916,139.036,2012,13.0,satellite only (mostly),10.5,satellite only (mostly),23.4,derived from pm2.5,,,3.9,from monitors,0.78,500582,264,201,295,32,16,63
-Niigata,Japan,37.916,139.036,2013,12.8,satellite only (mostly),10.0,satellite only (mostly),21.7,derived from pm2.5,,,3.8,from monitors,0.76,499861,276,210,308,30,15,59
-Niigata,Japan,37.916,139.036,2014,12.2,satellite-based,11.1,satellite-based,21.2,derived from pm2.5,,,3.0,from monitors,0.71,499198,249,190,278,33,17,65
+Niigata,Japan,37.916,139.036,1998,12.3,satellite only (mostly),,,21.6,derived from pm2.5,,,8.7,from monitors,0.72,495762,187,142,209,,,
+Niigata,Japan,37.916,139.036,1999,9.5,satellite only (mostly),,,16.6,derived from pm2.5,,,6.9,from monitors,0.44,496668,116,88,129,,,
+Niigata,Japan,37.916,139.036,2000,13.8,satellite only (mostly),,,24.2,derived from pm2.5,,,7.8,from monitors,0.86,497499,234,178,261,,,
+Niigata,Japan,37.916,139.036,2001,14.2,satellite only (mostly),,,24.9,derived from pm2.5,,,7.3,from monitors,0.9,498700,228,174,254,,,
+Niigata,Japan,37.916,139.036,2002,14.3,satellite only (mostly),,,25.1,derived from pm2.5,,,6.6,from monitors,0.91,499861,224,171,250,,,
+Niigata,Japan,37.916,139.036,2003,16.5,satellite only (mostly),,,28.9,derived from pm2.5,,,7.5,from monitors,1.13,500931,318,243,354,,,
+Niigata,Japan,37.916,139.036,2004,13.2,satellite only (mostly),,,23.1,derived from pm2.5,,,6.6,from monitors,0.8,501100,219,167,244,,,
+Niigata,Japan,37.916,139.036,2005,14.9,satellite only (mostly),15.0,satellite only (mostly),26.2,derived from pm2.5,,,5.8,from monitors,0.97,501147,287,219,320,68,35,134
+Niigata,Japan,37.916,139.036,2006,17.4,satellite only (mostly),13.9,satellite only (mostly),30.5,derived from pm2.5,,,4.2,from monitors,1.22,501465,306,234,341,65,33,128
+Niigata,Japan,37.916,139.036,2007,13.6,satellite only (mostly),13.2,satellite only (mostly),23.9,derived from pm2.5,,,3.9,from monitors,0.84,502041,260,198,290,55,28,109
+Niigata,Japan,37.916,139.036,2008,16.0,satellite only (mostly),12.7,satellite only (mostly),27.9,derived from pm2.5,,,3.6,from monitors,1.08,502284,367,281,409,53,27,105
+Niigata,Japan,37.916,139.036,2009,14.1,satellite only (mostly),13.1,satellite only (mostly),24.7,derived from pm2.5,,,3.5,from monitors,0.89,502222,272,208,304,50,25,98
+Niigata,Japan,37.916,139.036,2010,13.1,satellite only (mostly),12.0,satellite only (mostly),23.0,derived from pm2.5,,,3.4,from monitors,0.79,502312,261,199,292,46,23,91
+Niigata,Japan,37.916,139.036,2011,12.0,satellite only (mostly),12.2,satellite only (mostly),20.9,derived from pm2.5,,,3.9,from monitors,0.69,501382,259,198,289,52,26,103
+Niigata,Japan,37.916,139.036,2012,13.0,satellite only (mostly),10.5,satellite only (mostly),22.7,derived from pm2.5,,,3.9,from monitors,0.78,500582,264,201,295,32,16,63
+Niigata,Japan,37.916,139.036,2013,12.8,satellite only (mostly),10.0,satellite only (mostly),22.4,derived from pm2.5,,,3.8,from monitors,0.76,499861,276,210,308,30,15,59
+Niigata,Japan,37.916,139.036,2014,12.2,satellite-based,11.1,satellite-based,21.4,derived from pm2.5,,,3.0,from monitors,0.71,499198,249,190,278,33,17,65
 Niigata,Japan,37.916,139.036,2015,11.2,satellite-based,9.6,satellite-based,19.6,derived from pm2.5,,,3.0,from monitors,0.61,498668,229,175,256,24,12,47
 Niigata,Japan,37.916,139.036,2016,9.6,satellite-based,8.8,satellite-based,16.7,derived from pm2.5,,,2.8,from monitors,0.45,498413,146,111,164,15,8,30
 Niigata,Japan,37.916,139.036,2017,8.8,satellite-based,8.9,satellite-based,15.6,derived from pm2.5,,,3.3,from monitors,0.37,498005,137,104,153,16,8,32

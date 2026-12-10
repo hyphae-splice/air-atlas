@@ -1,7 +1,7 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Incheon,South Korea,37.456,126.705,1998,19.9,satellite only (mostly),,,58.2,derived from pm2.5,,,,,1.46,3466184,1880,1443,2091,,,
-Incheon,South Korea,37.456,126.705,1999,19.3,satellite only (mostly),,,63.1,derived from pm2.5,,,,,1.4,3490910,1851,1421,2060,,,
-Incheon,South Korea,37.456,126.705,2000,22.8,satellite only (mostly),,,39.0,derived from pm2.5,,,,,1.74,3520223,2239,1723,2487,,,
+Incheon,South Korea,37.456,126.705,1998,19.9,satellite only (mostly),,,54.8,derived from pm2.5,,,,,1.46,3466184,1880,1443,2091,,,
+Incheon,South Korea,37.456,126.705,1999,19.3,satellite only (mostly),,,53.1,derived from pm2.5,,,,,1.4,3490910,1851,1421,2060,,,
+Incheon,South Korea,37.456,126.705,2000,22.8,satellite only (mostly),,,62.8,derived from pm2.5,,,,,1.74,3520223,2239,1723,2487,,,
 Incheon,South Korea,37.456,126.705,2001,23.0,satellite only (mostly),,,63.4,derived from pm2.5,70.3,from monitors,17.0,from monitors,1.76,3547335,2235,1721,2483,,,
 Incheon,South Korea,37.456,126.705,2002,19.1,satellite only (mostly),,,68.1,derived from pm2.5,68.5,from monitors,14.7,from monitors,1.38,3567896,1777,1363,1977,,,
 Incheon,South Korea,37.456,126.705,2003,26.5,satellite only (mostly),,,66.4,derived from pm2.5,71.4,from monitors,16.5,from monitors,2.11,3586438,2638,2037,2926,,,
