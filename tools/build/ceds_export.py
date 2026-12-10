@@ -2,6 +2,7 @@
 
     python3 tools/build/ceds_export.py europe site/europe/ceds.json
     python3 tools/build/ceds_export.py north_america site/north-america/ceds.json
+    python3 tools/build/ceds_export.py east_asia site/east-asia/ceds.json
 
 Reads the CEDS "emissions_by_country_sector" CSVs (kt per year) from dl/ceds/
 (download: doi:10.5281/zenodo.12803197). CEDS's ~60 sectors are grouped into the
@@ -22,9 +23,10 @@ SPECIES = {"nox": "NOx", "so2": "SO2", "nh3": "NH3", "bc": "BC"}
 REGIONS = {
     "europe": "AL AT BA BE BG BY CH CY CZ DE DK EE ES FI FR GB GR HR HU IE IS IT LT LU LV MD ME MK MT NL NO PL PT RO RS RU SE SI SK TR UA".split(),
     "north_america": "US CA MX".split(),
+    "east_asia": "CN HK MO TW JP KR KP MN".split(),
 }
 # ISO-2 (site) to ISO-3 (CEDS); only the codes the regions use
-ISO3 = {"AL": "alb", "AT": "aut", "BA": "bih", "BE": "bel", "BG": "bgr", "BY": "blr", "CH": "che", "CY": "cyp",
+ISO3 = {"CN": "chn", "HK": "hkg", "MO": "mac", "TW": "twn", "JP": "jpn", "KR": "kor", "KP": "prk", "MN": "mng", "AL": "alb", "AT": "aut", "BA": "bih", "BE": "bel", "BG": "bgr", "BY": "blr", "CH": "che", "CY": "cyp",
         "CZ": "cze", "DE": "deu", "DK": "dnk", "EE": "est", "ES": "esp", "FI": "fin", "FR": "fra", "GB": "gbr",
         "GR": "grc", "HR": "hrv", "HU": "hun", "IE": "irl", "IS": "isl", "IT": "ita", "LT": "ltu", "LU": "lux",
         "LV": "lva", "MD": "mda", "ME": "mne", "MK": "mkd", "MT": "mlt", "NL": "nld", "NO": "nor", "PL": "pol",
