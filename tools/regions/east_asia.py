@@ -19,7 +19,7 @@ REGION = {
     "cmp0": 2014,          # the city card measures change from this year (when monitors start correcting the maps over China)
     "res": "10 km",
     "marks": {"so2": [{"v": 20, "l": "Yearly level 20"}]},
-    "feat": {"live": False, "fires": False, "health": False, "photos": False, "emis": False, "regions": False},
+    "feat": {"live": False, "fires": False, "health": False, "photos": False, "emis": True, "regions": False},
     "langs": ["en"],
     "aqi": "us",
     "liveSt": False,
