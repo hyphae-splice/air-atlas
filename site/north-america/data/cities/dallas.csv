@@ -1,37 +1,37 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Dallas,US,32.777,-96.797,1990,17.4,reconstruction,39.8,estimated,27.6,derived from pm2.5,96.8,from monitors,18.2,from monitors,1.22,853632,464,355,517,295,150,568
-Dallas,US,32.777,-96.797,1991,15.3,reconstruction,41.9,estimated,27.2,derived from pm2.5,87.0,from monitors,9.8,from monitors,1.01,865115,396,303,442,319,163,613
-Dallas,US,32.777,-96.797,1992,15.7,reconstruction,49.0,estimated,25.2,derived from pm2.5,92.8,from monitors,11.5,from monitors,1.05,877197,409,313,456,390,200,746
-Dallas,US,32.777,-96.797,1993,16.1,reconstruction,42.3,estimated,25.2,derived from pm2.5,90.6,from monitors,9.6,from monitors,1.09,888841,450,344,502,340,173,654
-Dallas,US,32.777,-96.797,1994,17.6,reconstruction,50.0,estimated,25.8,derived from pm2.5,98.7,from monitors,9.4,from monitors,1.23,899808,515,394,574,425,217,811
-Dallas,US,32.777,-96.797,1995,14.1,reconstruction,53.6,estimated,28.0,derived from pm2.5,110.9,from monitors,8.1,from monitors,0.89,910586,376,287,420,467,240,890
-Dallas,US,32.777,-96.797,1996,14.5,reconstruction,48.9,estimated,29.3,derived from pm2.5,102.2,from monitors,8.1,from monitors,0.93,921242,398,303,443,423,217,809
-Dallas,US,32.777,-96.797,1997,14.9,reconstruction,44.7,estimated,27.6,derived from pm2.5,105.2,from monitors,9.4,from monitors,0.97,932401,417,319,465,378,193,726
-Dallas,US,32.777,-96.797,1998,14.0,satellite-based,41.4,estimated,29.9,derived from pm2.5,112.9,from monitors,7.8,from monitors,0.88,943333,400,305,446,343,175,660
-Dallas,US,32.777,-96.797,1999,14.0,satellite-based,41.1,estimated,26.8,derived from pm2.5,108.4,from monitors,7.8,from monitors,0.88,954228,394,301,440,344,175,662
-Dallas,US,32.777,-96.797,2000,12.5,satellite-based,44.0,estimated,26.7,derived from pm2.5,104.3,from monitors,7.4,from monitors,0.73,964906,340,259,379,375,191,719
-Dallas,US,32.777,-96.797,2001,12.6,satellite-based,38.9,estimated,25.5,derived from pm2.5,102.2,from monitors,5.8,from monitors,0.74,974504,338,258,377,322,164,621
-Dallas,US,32.777,-96.797,2002,12.4,satellite-based,39.7,estimated,24.9,derived from pm2.5,101.6,from monitors,5.0,from monitors,0.73,983587,339,258,378,335,170,645
-Dallas,US,32.777,-96.797,2003,12.7,satellite-based,40.7,estimated,26.9,derived from pm2.5,104.7,from monitors,5.6,from monitors,0.75,992077,350,267,390,344,175,663
-Dallas,US,32.777,-96.797,2004,11.9,satellite-based,40.4,estimated,23.9,derived from pm2.5,97.8,from monitors,5.0,from monitors,0.68,1001301,310,236,346,336,171,648
-Dallas,US,32.777,-96.797,2005,12.2,satellite-based,44.3,satellite-based,26.7,derived from pm2.5,109.2,from monitors,5.4,from monitors,0.71,1010573,332,253,371,386,197,741
-Dallas,US,32.777,-96.797,2006,11.0,satellite-based,37.9,satellite-based,24.4,derived from pm2.5,106.7,from monitors,4.7,from monitors,0.59,1020365,275,209,307,314,160,606
-Dallas,US,32.777,-96.797,2007,11.1,satellite-based,39.4,satellite-based,21.5,derived from pm2.5,89.8,from monitors,4.2,from monitors,0.6,1030115,279,213,312,325,165,626
-Dallas,US,32.777,-96.797,2008,10.4,satellite-based,36.6,satellite-based,20.4,derived from pm2.5,92.6,from monitors,3.2,from monitors,0.53,1039905,254,194,284,299,152,578
-Dallas,US,32.777,-96.797,2009,9.8,satellite-based,30.9,satellite-based,17.6,derived from pm2.5,93.7,from monitors,2.6,from monitors,0.47,1049062,222,168,248,231,117,450
-Dallas,US,32.777,-96.797,2010,10.1,satellite-based,34.0,satellite-based,21.8,derived from pm2.5,88.9,from monitors,2.7,from monitors,0.5,1057976,242,184,270,269,136,521
-Dallas,US,32.777,-96.797,2011,10.4,satellite-based,32.6,satellite-based,22.6,derived from pm2.5,104.3,from monitors,2.9,from monitors,0.53,1066392,261,199,292,263,134,510
-Dallas,US,32.777,-96.797,2012,10.7,satellite-based,31.1,satellite-based,24.0,derived from pm2.5,99.8,from monitors,2.5,from monitors,0.56,1074940,272,207,304,243,123,471
-Dallas,US,32.777,-96.797,2013,10.1,satellite-based,30.3,satellite-based,23.1,derived from pm2.5,94.9,from monitors,2.2,from monitors,0.5,1083104,254,193,284,241,122,469
-Dallas,US,32.777,-96.797,2014,9.7,satellite-based,26.0,satellite-based,23.8,derived from pm2.5,87.1,from monitors,2.0,from monitors,0.46,1091760,234,178,262,191,97,373
-Dallas,US,32.777,-96.797,2015,9.1,satellite-based,25.3,satellite-based,19.1,derived from pm2.5,86.3,from monitors,1.8,from monitors,0.4,1100506,209,159,234,193,98,377
-Dallas,US,32.777,-96.797,2016,8.3,satellite-based,24.5,satellite-based,17.0,derived from pm2.5,85.1,from monitors,1.4,from monitors,0.32,1109186,175,133,196,187,95,365
-Dallas,US,32.777,-96.797,2017,8.7,satellite-based,22.0,satellite-based,17.2,derived from pm2.5,88.5,from monitors,2.6,from monitors,0.36,1116898,199,151,223,158,80,310
-Dallas,US,32.777,-96.797,2018,9.1,satellite-based,22.7,satellite-based,20.1,derived from pm2.5,91.6,from monitors,2.4,from monitors,0.4,1123467,221,168,247,170,86,333
-Dallas,US,32.777,-96.797,2019,8.4,satellite-based,23.4,satellite-based,19.0,derived from pm2.5,87.1,from monitors,1.5,from monitors,0.33,1129269,190,144,212,182,92,357
-Dallas,US,32.777,-96.797,2020,9.1,satellite-based,20.4,satellite-based,21.2,derived from pm2.5,84.2,from monitors,1.9,from monitors,0.4,1133892,270,205,302,165,83,324
-Dallas,US,32.777,-96.797,2021,9.2,satellite-based,20.4,satellite-based,19.8,derived from pm2.5,85.3,from monitors,1.9,from monitors,0.41,1135678,280,213,313,173,87,340
-Dallas,US,32.777,-96.797,2022,9.0,satellite-based,23.2,satellite-based,26.3,derived from pm2.5,92.6,from monitors,2.3,from monitors,0.39,1142162,246,187,275,210,106,410
-Dallas,US,32.777,-96.797,2023,9.8,satellite-based,19.8,satellite-based,25.9,derived from pm2.5,99.3,from monitors,2.1,from monitors,0.47,1151596,283,215,316,145,73,285
-Dallas,US,32.777,-96.797,2024,9.3,satellite-based,22.0,satellite-based,25.1,derived from pm2.5,95.3,from monitors,2.1,from monitors,0.42,1162705,252,191,281,171,87,336
-Dallas,US,32.777,-96.797,2025,9.0,satellite-based,23.9,satellite-based,30.0,derived from pm2.5,89.4,from monitors,2.0,from monitors,0.39,1168796,238,181,266,201,102,393
+Dallas,US,32.777,-96.797,1990,17.4,reconstruction,39.8,estimated,27.6,derived from pm2.5,96.8,"from monitors, extended",18.2,from monitors,1.22,853632,464,355,517,295,150,568
+Dallas,US,32.777,-96.797,1991,15.3,reconstruction,41.9,estimated,27.2,derived from pm2.5,87.0,"from monitors, extended",9.8,from monitors,1.01,865115,396,303,442,319,163,613
+Dallas,US,32.777,-96.797,1992,15.7,reconstruction,49.0,estimated,25.2,derived from pm2.5,92.8,"from monitors, extended",11.5,from monitors,1.05,877197,409,313,456,390,200,746
+Dallas,US,32.777,-96.797,1993,16.1,reconstruction,42.3,estimated,25.2,derived from pm2.5,90.6,"from monitors, extended",9.6,from monitors,1.09,888841,450,344,502,340,173,654
+Dallas,US,32.777,-96.797,1994,17.6,reconstruction,50.0,estimated,25.8,derived from pm2.5,98.7,"from monitors, extended",9.4,from monitors,1.23,899808,515,394,574,425,217,811
+Dallas,US,32.777,-96.797,1995,14.1,reconstruction,53.6,estimated,28.0,derived from pm2.5,110.9,"from monitors, extended",8.1,from monitors,0.89,910586,376,287,420,467,240,890
+Dallas,US,32.777,-96.797,1996,14.5,reconstruction,48.9,estimated,29.3,derived from pm2.5,102.2,"from monitors, extended",8.1,from monitors,0.93,921242,398,303,443,423,217,809
+Dallas,US,32.777,-96.797,1997,14.9,reconstruction,44.7,estimated,27.6,derived from pm2.5,105.2,"from monitors, extended",9.4,from monitors,0.97,932401,417,319,465,378,193,726
+Dallas,US,32.777,-96.797,1998,14.0,satellite-based,41.4,estimated,29.9,derived from pm2.5,112.9,"from monitors, extended",7.8,from monitors,0.88,943333,400,305,446,343,175,660
+Dallas,US,32.777,-96.797,1999,14.0,satellite-based,41.1,estimated,26.8,derived from pm2.5,108.4,"from monitors, extended",7.8,from monitors,0.88,954228,394,301,440,344,175,662
+Dallas,US,32.777,-96.797,2000,12.5,satellite-based,44.0,estimated,26.7,derived from pm2.5,104.3,"from monitors, extended",7.4,from monitors,0.73,964906,340,259,379,375,191,719
+Dallas,US,32.777,-96.797,2001,12.6,satellite-based,38.9,estimated,25.5,derived from pm2.5,102.2,"from monitors, extended",5.8,from monitors,0.74,974504,338,258,377,322,164,621
+Dallas,US,32.777,-96.797,2002,12.4,satellite-based,39.7,estimated,24.9,derived from pm2.5,101.6,"from monitors, extended",5.0,from monitors,0.73,983587,339,258,378,335,170,645
+Dallas,US,32.777,-96.797,2003,12.7,satellite-based,40.7,estimated,26.9,derived from pm2.5,104.7,"from monitors, extended",5.6,from monitors,0.75,992077,350,267,390,344,175,663
+Dallas,US,32.777,-96.797,2004,11.9,satellite-based,40.4,estimated,23.9,derived from pm2.5,97.8,"from monitors, extended",5.0,from monitors,0.68,1001301,310,236,346,336,171,648
+Dallas,US,32.777,-96.797,2005,12.2,satellite-based,44.3,satellite-based,26.7,derived from pm2.5,109.2,"from monitors, extended",5.4,from monitors,0.71,1010573,332,253,371,386,197,741
+Dallas,US,32.777,-96.797,2006,11.0,satellite-based,37.9,satellite-based,24.4,derived from pm2.5,106.7,"from monitors, extended",4.7,from monitors,0.59,1020365,275,209,307,314,160,606
+Dallas,US,32.777,-96.797,2007,11.1,satellite-based,39.4,satellite-based,21.5,derived from pm2.5,89.8,"from monitors, extended",4.2,from monitors,0.6,1030115,279,213,312,325,165,626
+Dallas,US,32.777,-96.797,2008,10.4,satellite-based,36.6,satellite-based,20.4,derived from pm2.5,92.6,"from monitors, extended",3.2,from monitors,0.53,1039905,254,194,284,299,152,578
+Dallas,US,32.777,-96.797,2009,9.8,satellite-based,30.9,satellite-based,17.6,derived from pm2.5,93.7,"from monitors, extended",2.6,from monitors,0.47,1049062,222,168,248,231,117,450
+Dallas,US,32.777,-96.797,2010,10.1,satellite-based,34.0,satellite-based,21.8,derived from pm2.5,88.9,"from monitors, extended",2.7,from monitors,0.5,1057976,242,184,270,269,136,521
+Dallas,US,32.777,-96.797,2011,10.4,satellite-based,32.6,satellite-based,22.6,derived from pm2.5,104.3,"from monitors, extended",2.9,from monitors,0.53,1066392,261,199,292,263,134,510
+Dallas,US,32.777,-96.797,2012,10.7,satellite-based,31.1,satellite-based,24.0,derived from pm2.5,99.8,"from monitors, extended",2.5,from monitors,0.56,1074940,272,207,304,243,123,471
+Dallas,US,32.777,-96.797,2013,10.1,satellite-based,30.3,satellite-based,23.1,derived from pm2.5,94.9,"from monitors, extended",2.2,from monitors,0.5,1083104,254,193,284,241,122,469
+Dallas,US,32.777,-96.797,2014,9.7,satellite-based,26.0,satellite-based,23.8,derived from pm2.5,87.1,"from monitors, extended",2.0,from monitors,0.46,1091760,234,178,262,191,97,373
+Dallas,US,32.777,-96.797,2015,9.1,satellite-based,25.3,satellite-based,19.1,derived from pm2.5,86.3,"from monitors, extended",1.8,from monitors,0.4,1100506,209,159,234,193,98,377
+Dallas,US,32.777,-96.797,2016,8.3,satellite-based,24.5,satellite-based,17.0,derived from pm2.5,85.1,"from monitors, extended",1.4,from monitors,0.32,1109186,175,133,196,187,95,365
+Dallas,US,32.777,-96.797,2017,8.7,satellite-based,22.0,satellite-based,17.2,derived from pm2.5,88.5,"from monitors, extended",2.6,from monitors,0.36,1116898,199,151,223,158,80,310
+Dallas,US,32.777,-96.797,2018,9.1,satellite-based,22.7,satellite-based,20.1,derived from pm2.5,91.6,"from monitors, extended",2.4,from monitors,0.4,1123467,221,168,247,170,86,333
+Dallas,US,32.777,-96.797,2019,8.4,satellite-based,23.4,satellite-based,19.0,derived from pm2.5,87.1,"from monitors, extended",1.5,from monitors,0.33,1129269,190,144,212,182,92,357
+Dallas,US,32.777,-96.797,2020,9.1,satellite-based,20.4,satellite-based,21.2,derived from pm2.5,84.2,"from monitors, extended",1.9,from monitors,0.4,1133892,270,205,302,165,83,324
+Dallas,US,32.777,-96.797,2021,9.2,satellite-based,20.4,satellite-based,19.8,derived from pm2.5,85.3,"from monitors, extended",1.9,from monitors,0.41,1135678,280,213,313,173,87,340
+Dallas,US,32.777,-96.797,2022,9.0,satellite-based,23.2,satellite-based,26.3,derived from pm2.5,92.6,"from monitors, extended",2.3,from monitors,0.39,1142162,246,187,275,210,106,410
+Dallas,US,32.777,-96.797,2023,9.8,satellite-based,19.8,satellite-based,25.9,derived from pm2.5,99.3,"from monitors, extended",2.1,from monitors,0.47,1151596,283,215,316,145,73,285
+Dallas,US,32.777,-96.797,2024,9.3,satellite-based,22.0,satellite-based,25.1,derived from pm2.5,95.3,"from monitors, extended",2.1,from monitors,0.42,1162705,252,191,281,171,87,336
+Dallas,US,32.777,-96.797,2025,9.0,satellite-based,23.9,satellite-based,30.0,derived from pm2.5,89.4,"from monitors, extended",2.0,from monitors,0.39,1168796,238,181,266,201,102,393

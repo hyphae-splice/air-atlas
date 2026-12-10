@@ -1,37 +1,37 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Grand Rapids,US,42.963,-85.668,1990,19.0,reconstruction,43.3,estimated,32.8,derived from pm2.5,89.9,from monitors,23.1,from monitors,1.37,385875,303,232,337,168,86,325
-Grand Rapids,US,42.963,-85.668,1991,16.3,reconstruction,42.3,estimated,28.2,derived from pm2.5,98.0,from monitors,24.2,from monitors,1.11,391066,249,190,277,164,83,317
-Grand Rapids,US,42.963,-85.668,1992,17.2,reconstruction,45.5,estimated,29.7,derived from pm2.5,82.9,from monitors,20.4,from monitors,1.2,396528,274,210,306,184,94,355
-Grand Rapids,US,42.963,-85.668,1993,16.3,reconstruction,46.5,estimated,22.3,derived from pm2.5,84.3,from monitors,20.9,from monitors,1.11,401791,273,208,304,198,101,382
-Grand Rapids,US,42.963,-85.668,1994,18.6,reconstruction,50.0,estimated,25.0,derived from pm2.5,91.6,from monitors,18.9,from monitors,1.33,406749,324,248,361,221,113,425
-Grand Rapids,US,42.963,-85.668,1995,14.4,reconstruction,47.8,estimated,23.5,derived from pm2.5,95.1,from monitors,15.0,from monitors,0.92,411621,225,172,252,211,107,406
-Grand Rapids,US,42.963,-85.668,1996,14.6,reconstruction,44.7,estimated,22.1,derived from pm2.5,90.1,from monitors,15.1,from monitors,0.94,416438,236,180,263,195,99,377
-Grand Rapids,US,42.963,-85.668,1997,14.3,reconstruction,43.3,estimated,21.4,derived from pm2.5,89.8,from monitors,16.8,from monitors,0.91,421482,224,171,250,188,95,363
-Grand Rapids,US,42.963,-85.668,1998,13.8,satellite-based,44.1,estimated,20.8,derived from pm2.5,100.1,from monitors,16.8,from monitors,0.86,426424,258,197,288,192,98,371
-Grand Rapids,US,42.963,-85.668,1999,13.6,satellite-based,40.2,estimated,15.3,derived from pm2.5,97.7,from monitors,16.2,from monitors,0.84,431349,243,185,271,170,86,329
-Grand Rapids,US,42.963,-85.668,2000,13.1,satellite-based,41.8,estimated,20.0,derived from pm2.5,86.1,from monitors,15.4,from monitors,0.79,436176,226,173,253,180,92,349
-Grand Rapids,US,42.963,-85.668,2001,13.4,satellite-based,38.7,estimated,19.1,derived from pm2.5,95.1,from monitors,16.5,from monitors,0.82,440514,238,182,266,163,83,316
-Grand Rapids,US,42.963,-85.668,2002,12.5,satellite-based,38.8,estimated,17.8,derived from pm2.5,99.6,from monitors,13.9,from monitors,0.73,444620,215,164,240,165,84,319
-Grand Rapids,US,42.963,-85.668,2003,12.4,satellite-based,43.2,estimated,19.7,derived from pm2.5,94.3,from monitors,12.6,from monitors,0.73,448458,217,166,243,190,97,368
-Grand Rapids,US,42.963,-85.668,2004,11.5,satellite-based,37.2,estimated,17.2,derived from pm2.5,86.6,from monitors,12.4,from monitors,0.64,452628,183,140,205,152,77,295
-Grand Rapids,US,42.963,-85.668,2005,13.8,satellite-based,34.4,satellite-based,20.3,derived from pm2.5,99.6,from monitors,12.4,from monitors,0.86,456819,254,194,284,138,70,268
-Grand Rapids,US,42.963,-85.668,2006,11.6,satellite-based,32.7,satellite-based,17.3,derived from pm2.5,89.1,from monitors,12.4,from monitors,0.65,461245,182,139,203,128,65,249
-Grand Rapids,US,42.963,-85.668,2007,12.1,satellite-based,29.5,satellite-based,19.2,derived from pm2.5,95.1,from monitors,11.5,from monitors,0.7,465653,201,153,224,105,53,206
-Grand Rapids,US,42.963,-85.668,2008,10.7,satellite-based,26.8,satellite-based,14.2,derived from pm2.5,88.5,from monitors,11.1,from monitors,0.56,470078,158,120,177,95,48,186
-Grand Rapids,US,42.963,-85.668,2009,9.8,satellite-based,26.5,satellite-based,17.3,derived from pm2.5,83.2,from monitors,7.7,from monitors,0.47,474217,136,104,152,86,43,168
-Grand Rapids,US,42.963,-85.668,2010,10.0,satellite-based,26.5,satellite-based,16.1,derived from pm2.5,89.8,from monitors,7.1,from monitors,0.49,478247,143,109,160,90,46,176
-Grand Rapids,US,42.963,-85.668,2011,9.5,satellite-based,22.0,satellite-based,15.1,derived from pm2.5,86.9,from monitors,6.0,from monitors,0.44,482052,131,100,147,66,33,129
-Grand Rapids,US,42.963,-85.668,2012,9.6,satellite-based,20.3,satellite-based,15.3,derived from pm2.5,98.0,from monitors,5.3,from monitors,0.45,485916,129,98,145,60,30,117
-Grand Rapids,US,42.963,-85.668,2013,8.6,satellite-based,19.0,satellite-based,14.9,derived from pm2.5,88.0,from monitors,4.4,from monitors,0.35,489606,108,82,121,45,23,90
-Grand Rapids,US,42.963,-85.668,2014,9.4,satellite-based,20.1,satellite-based,14.3,derived from pm2.5,86.7,from monitors,4.5,from monitors,0.43,493519,129,98,144,54,27,106
-Grand Rapids,US,42.963,-85.668,2015,8.9,satellite-based,18.0,satellite-based,17.5,derived from pm2.5,86.5,from monitors,3.5,from monitors,0.38,497472,117,89,131,44,22,86
-Grand Rapids,US,42.963,-85.668,2016,7.7,satellite-based,19.5,satellite-based,16.0,derived from pm2.5,88.3,from monitors,2.7,from monitors,0.26,501396,77,58,86,54,27,107
-Grand Rapids,US,42.963,-85.668,2017,7.6,satellite-based,17.9,satellite-based,15.2,derived from pm2.5,88.6,from monitors,2.3,from monitors,0.25,504882,74,56,83,43,21,84
-Grand Rapids,US,42.963,-85.668,2018,7.8,satellite-based,17.1,satellite-based,14.6,derived from pm2.5,90.3,from monitors,2.0,from monitors,0.27,507852,87,66,97,43,21,84
-Grand Rapids,US,42.963,-85.668,2019,7.7,satellite-based,19.4,satellite-based,15.1,derived from pm2.5,85.5,from monitors,2.3,from monitors,0.26,510474,76,58,85,54,27,106
-Grand Rapids,US,42.963,-85.668,2020,7.4,satellite-based,16.2,satellite-based,9.8,derived from pm2.5,85.9,from monitors,2.5,from monitors,0.24,512564,86,65,96,38,19,74
-Grand Rapids,US,42.963,-85.668,2021,8.7,satellite-based,17.7,satellite-based,19.0,derived from pm2.5,88.9,from monitors,2.7,from monitors,0.36,513371,138,105,154,60,30,118
-Grand Rapids,US,42.963,-85.668,2022,7.9,satellite-based,16.9,satellite-based,18.2,derived from pm2.5,86.4,from monitors,2.4,from monitors,0.28,516302,97,73,108,51,26,101
-Grand Rapids,US,42.963,-85.668,2023,10.4,satellite-based,16.6,satellite-based,21.8,derived from pm2.5,94.8,from monitors,2.0,from monitors,0.53,520567,186,141,208,38,19,74
-Grand Rapids,US,42.963,-85.668,2024,7.5,satellite-based,14.2,satellite-based,16.5,derived from pm2.5,90.0,from monitors,1.9,from monitors,0.24,525589,68,52,77,20,10,40
-Grand Rapids,US,42.963,-85.668,2025,8.6,satellite-based,15.0,satellite-based,17.7,derived from pm2.5,88.7,from monitors,2.1,from monitors,0.35,528342,108,82,121,27,13,53
+Grand Rapids,US,42.963,-85.668,1990,19.0,reconstruction,43.3,estimated,32.8,derived from pm2.5,89.9,"from monitors, extended",23.1,from monitors,1.37,385875,303,232,337,168,86,325
+Grand Rapids,US,42.963,-85.668,1991,16.3,reconstruction,42.3,estimated,28.2,derived from pm2.5,98.0,"from monitors, extended",24.2,from monitors,1.11,391066,249,190,277,164,83,317
+Grand Rapids,US,42.963,-85.668,1992,17.2,reconstruction,45.5,estimated,29.7,derived from pm2.5,82.9,"from monitors, extended",20.4,from monitors,1.2,396528,274,210,306,184,94,355
+Grand Rapids,US,42.963,-85.668,1993,16.3,reconstruction,46.5,estimated,22.3,derived from pm2.5,84.3,"from monitors, extended",20.9,from monitors,1.11,401791,273,208,304,198,101,382
+Grand Rapids,US,42.963,-85.668,1994,18.6,reconstruction,50.0,estimated,25.0,derived from pm2.5,91.6,"from monitors, extended",18.9,from monitors,1.33,406749,324,248,361,221,113,425
+Grand Rapids,US,42.963,-85.668,1995,14.4,reconstruction,47.8,estimated,23.5,derived from pm2.5,95.1,"from monitors, extended",15.0,from monitors,0.92,411621,225,172,252,211,107,406
+Grand Rapids,US,42.963,-85.668,1996,14.6,reconstruction,44.7,estimated,22.1,derived from pm2.5,90.1,"from monitors, extended",15.1,from monitors,0.94,416438,236,180,263,195,99,377
+Grand Rapids,US,42.963,-85.668,1997,14.3,reconstruction,43.3,estimated,21.4,derived from pm2.5,89.8,"from monitors, extended",16.8,from monitors,0.91,421482,224,171,250,188,95,363
+Grand Rapids,US,42.963,-85.668,1998,13.8,satellite-based,44.1,estimated,20.8,derived from pm2.5,100.1,"from monitors, extended",16.8,from monitors,0.86,426424,258,197,288,192,98,371
+Grand Rapids,US,42.963,-85.668,1999,13.6,satellite-based,40.2,estimated,15.3,derived from pm2.5,97.7,"from monitors, extended",16.2,from monitors,0.84,431349,243,185,271,170,86,329
+Grand Rapids,US,42.963,-85.668,2000,13.1,satellite-based,41.8,estimated,20.0,derived from pm2.5,86.1,"from monitors, extended",15.4,from monitors,0.79,436176,226,173,253,180,92,349
+Grand Rapids,US,42.963,-85.668,2001,13.4,satellite-based,38.7,estimated,19.1,derived from pm2.5,95.1,"from monitors, extended",16.5,from monitors,0.82,440514,238,182,266,163,83,316
+Grand Rapids,US,42.963,-85.668,2002,12.5,satellite-based,38.8,estimated,17.8,derived from pm2.5,99.6,"from monitors, extended",13.9,from monitors,0.73,444620,215,164,240,165,84,319
+Grand Rapids,US,42.963,-85.668,2003,12.4,satellite-based,43.2,estimated,19.7,derived from pm2.5,94.3,"from monitors, extended",12.6,from monitors,0.73,448458,217,166,243,190,97,368
+Grand Rapids,US,42.963,-85.668,2004,11.5,satellite-based,37.2,estimated,17.2,derived from pm2.5,86.6,"from monitors, extended",12.4,from monitors,0.64,452628,183,140,205,152,77,295
+Grand Rapids,US,42.963,-85.668,2005,13.8,satellite-based,34.4,satellite-based,20.3,derived from pm2.5,99.6,"from monitors, extended",12.4,from monitors,0.86,456819,254,194,284,138,70,268
+Grand Rapids,US,42.963,-85.668,2006,11.6,satellite-based,32.7,satellite-based,17.3,derived from pm2.5,89.1,"from monitors, extended",12.4,from monitors,0.65,461245,182,139,203,128,65,249
+Grand Rapids,US,42.963,-85.668,2007,12.1,satellite-based,29.5,satellite-based,19.2,derived from pm2.5,95.1,"from monitors, extended",11.5,from monitors,0.7,465653,201,153,224,105,53,206
+Grand Rapids,US,42.963,-85.668,2008,10.7,satellite-based,26.8,satellite-based,14.2,derived from pm2.5,88.5,"from monitors, extended",11.1,from monitors,0.56,470078,158,120,177,95,48,186
+Grand Rapids,US,42.963,-85.668,2009,9.8,satellite-based,26.5,satellite-based,17.3,derived from pm2.5,83.2,"from monitors, extended",7.7,from monitors,0.47,474217,136,104,152,86,43,168
+Grand Rapids,US,42.963,-85.668,2010,10.0,satellite-based,26.5,satellite-based,16.1,derived from pm2.5,89.8,"from monitors, extended",7.1,from monitors,0.49,478247,143,109,160,90,46,176
+Grand Rapids,US,42.963,-85.668,2011,9.5,satellite-based,22.0,satellite-based,15.1,derived from pm2.5,86.9,"from monitors, extended",6.0,from monitors,0.44,482052,131,100,147,66,33,129
+Grand Rapids,US,42.963,-85.668,2012,9.6,satellite-based,20.3,satellite-based,15.3,derived from pm2.5,98.0,"from monitors, extended",5.3,from monitors,0.45,485916,129,98,145,60,30,117
+Grand Rapids,US,42.963,-85.668,2013,8.6,satellite-based,19.0,satellite-based,14.9,derived from pm2.5,88.0,"from monitors, extended",4.4,from monitors,0.35,489606,108,82,121,45,23,90
+Grand Rapids,US,42.963,-85.668,2014,9.4,satellite-based,20.1,satellite-based,14.3,derived from pm2.5,86.7,"from monitors, extended",4.5,from monitors,0.43,493519,129,98,144,54,27,106
+Grand Rapids,US,42.963,-85.668,2015,8.9,satellite-based,18.0,satellite-based,17.5,derived from pm2.5,86.5,"from monitors, extended",3.5,from monitors,0.38,497472,117,89,131,44,22,86
+Grand Rapids,US,42.963,-85.668,2016,7.7,satellite-based,19.5,satellite-based,16.0,derived from pm2.5,88.3,"from monitors, extended",2.7,from monitors,0.26,501396,77,58,86,54,27,107
+Grand Rapids,US,42.963,-85.668,2017,7.6,satellite-based,17.9,satellite-based,15.2,derived from pm2.5,88.6,"from monitors, extended",2.3,from monitors,0.25,504882,74,56,83,43,21,84
+Grand Rapids,US,42.963,-85.668,2018,7.8,satellite-based,17.1,satellite-based,14.6,derived from pm2.5,90.3,"from monitors, extended",2.0,from monitors,0.27,507852,87,66,97,43,21,84
+Grand Rapids,US,42.963,-85.668,2019,7.7,satellite-based,19.4,satellite-based,15.1,derived from pm2.5,85.5,"from monitors, extended",2.3,from monitors,0.26,510474,76,58,85,54,27,106
+Grand Rapids,US,42.963,-85.668,2020,7.4,satellite-based,16.2,satellite-based,9.8,derived from pm2.5,85.9,"from monitors, extended",2.5,from monitors,0.24,512564,86,65,96,38,19,74
+Grand Rapids,US,42.963,-85.668,2021,8.7,satellite-based,17.7,satellite-based,19.0,derived from pm2.5,88.9,"from monitors, extended",2.7,from monitors,0.36,513371,138,105,154,60,30,118
+Grand Rapids,US,42.963,-85.668,2022,7.9,satellite-based,16.9,satellite-based,18.2,derived from pm2.5,86.4,"from monitors, extended",2.4,from monitors,0.28,516302,97,73,108,51,26,101
+Grand Rapids,US,42.963,-85.668,2023,10.4,satellite-based,16.6,satellite-based,21.8,derived from pm2.5,94.8,"from monitors, extended",2.0,from monitors,0.53,520567,186,141,208,38,19,74
+Grand Rapids,US,42.963,-85.668,2024,7.5,satellite-based,14.2,satellite-based,16.5,derived from pm2.5,90.0,"from monitors, extended",1.9,from monitors,0.24,525589,68,52,77,20,10,40
+Grand Rapids,US,42.963,-85.668,2025,8.6,satellite-based,15.0,satellite-based,17.7,derived from pm2.5,88.7,"from monitors, extended",2.1,from monitors,0.35,528342,108,82,121,27,13,53

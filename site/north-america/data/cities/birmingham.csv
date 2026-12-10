@@ -1,37 +1,37 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Birmingham,US,33.519,-86.81,1990,20.6,reconstruction,37.2,estimated,34.7,derived from pm2.5,109.6,from monitors,25.3,from monitors,1.53,327284,361,277,401,149,76,289
-Birmingham,US,33.519,-86.81,1991,16.9,reconstruction,35.8,estimated,31.8,derived from pm2.5,92.2,from monitors,22.9,from monitors,1.17,331686,282,216,314,142,72,276
-Birmingham,US,33.519,-86.81,1992,16.9,reconstruction,35.9,estimated,29.4,derived from pm2.5,90.4,from monitors,23.2,from monitors,1.17,336319,283,217,315,144,73,278
-Birmingham,US,33.519,-86.81,1993,17.1,reconstruction,36.4,estimated,28.1,derived from pm2.5,98.6,from monitors,25.5,from monitors,1.19,340783,304,233,338,153,78,297
-Birmingham,US,33.519,-86.81,1994,17.8,reconstruction,36.2,estimated,27.2,derived from pm2.5,94.1,from monitors,21.7,from monitors,1.25,344988,313,240,349,155,79,301
-Birmingham,US,33.519,-86.81,1995,14.4,reconstruction,33.6,estimated,27.6,derived from pm2.5,106.3,from monitors,16.6,from monitors,0.92,349120,243,186,272,141,72,274
-Birmingham,US,33.519,-86.81,1996,14.6,reconstruction,34.2,estimated,25.3,derived from pm2.5,102.1,from monitors,15.2,from monitors,0.94,353206,250,191,279,147,75,285
-Birmingham,US,33.519,-86.81,1997,15.5,reconstruction,33.1,estimated,25.7,derived from pm2.5,100.3,from monitors,15.2,from monitors,1.03,357484,273,208,304,139,71,271
-Birmingham,US,33.519,-86.81,1998,17.4,satellite-based,37.3,estimated,29.0,derived from pm2.5,110.4,from monitors,15.7,from monitors,1.22,361676,323,247,360,166,84,321
-Birmingham,US,33.519,-86.81,1999,20.4,satellite-based,35.8,estimated,28.8,derived from pm2.5,114.1,from monitors,15.7,from monitors,1.51,365853,397,305,442,159,81,308
-Birmingham,US,33.519,-86.81,2000,18.6,satellite-based,36.9,estimated,33.5,derived from pm2.5,108.6,from monitors,18.5,from monitors,1.33,369947,356,273,396,165,84,320
-Birmingham,US,33.519,-86.81,2001,16.4,satellite-based,34.9,estimated,26.8,derived from pm2.5,99.1,from monitors,14.0,from monitors,1.12,373626,298,228,332,154,78,299
-Birmingham,US,33.519,-86.81,2002,15.4,satellite-based,33.8,estimated,23.5,derived from pm2.5,100.1,from monitors,12.8,from monitors,1.02,377109,281,215,314,149,75,288
-Birmingham,US,33.519,-86.81,2003,15.1,satellite-based,29.7,estimated,24.0,derived from pm2.5,93.3,from monitors,11.9,from monitors,0.99,380364,274,210,306,122,62,237
-Birmingham,US,33.519,-86.81,2004,15.2,satellite-based,29.7,estimated,24.8,derived from pm2.5,92.0,from monitors,10.8,from monitors,1.0,383901,272,207,303,121,61,235
-Birmingham,US,33.519,-86.81,2005,16.2,satellite-based,29.8,satellite-based,26.4,derived from pm2.5,98.6,from monitors,12.0,from monitors,1.1,387455,302,231,337,123,62,240
-Birmingham,US,33.519,-86.81,2006,16.0,satellite-based,28.3,satellite-based,26.6,derived from pm2.5,105.5,from monitors,11.8,from monitors,1.08,391209,294,225,328,111,56,218
-Birmingham,US,33.519,-86.81,2007,15.8,satellite-based,28.3,satellite-based,27.8,derived from pm2.5,107.3,from monitors,12.6,from monitors,1.06,394948,292,223,325,111,56,217
-Birmingham,US,33.519,-86.81,2008,13.5,satellite-based,23.9,satellite-based,22.6,derived from pm2.5,96.0,from monitors,11.0,from monitors,0.83,398701,232,177,259,85,43,166
-Birmingham,US,33.519,-86.81,2009,11.3,satellite-based,20.0,satellite-based,19.5,derived from pm2.5,85.2,from monitors,5.7,from monitors,0.62,402212,173,132,193,58,29,114
-Birmingham,US,33.519,-86.81,2010,12.7,satellite-based,22.2,satellite-based,26.0,derived from pm2.5,94.2,from monitors,6.4,from monitors,0.75,405630,213,162,238,75,38,148
-Birmingham,US,33.519,-86.81,2011,12.4,satellite-based,20.0,satellite-based,22.5,derived from pm2.5,95.2,from monitors,5.1,from monitors,0.73,408856,208,158,232,63,32,124
-Birmingham,US,33.519,-86.81,2012,10.8,satellite-based,18.5,satellite-based,18.7,derived from pm2.5,93.2,from monitors,4.4,from monitors,0.57,412134,167,127,187,53,26,103
-Birmingham,US,33.519,-86.81,2013,9.7,satellite-based,18.1,satellite-based,17.2,derived from pm2.5,81.4,from monitors,2.7,from monitors,0.46,415264,141,107,158,48,24,95
-Birmingham,US,33.519,-86.81,2014,10.3,satellite-based,19.1,satellite-based,18.2,derived from pm2.5,85.0,from monitors,3.9,from monitors,0.52,418582,157,119,175,52,26,103
-Birmingham,US,33.519,-86.81,2015,9.9,satellite-based,18.5,satellite-based,19.2,derived from pm2.5,81.6,from monitors,2.9,from monitors,0.48,421936,144,110,161,48,24,95
-Birmingham,US,33.519,-86.81,2016,9.2,satellite-based,19.0,satellite-based,17.9,derived from pm2.5,88.5,from monitors,2.8,from monitors,0.41,425264,127,97,142,51,26,100
-Birmingham,US,33.519,-86.81,2017,9.2,satellite-based,17.3,satellite-based,15.9,derived from pm2.5,81.3,from monitors,2.0,from monitors,0.41,428220,129,98,144,41,21,81
-Birmingham,US,33.519,-86.81,2018,9.0,satellite-based,16.1,satellite-based,17.3,derived from pm2.5,86.2,from monitors,2.1,from monitors,0.39,430739,121,92,136,34,17,68
-Birmingham,US,33.519,-86.81,2019,9.0,satellite-based,17.4,satellite-based,17.9,derived from pm2.5,86.5,from monitors,2.4,from monitors,0.39,432964,131,99,146,42,21,83
-Birmingham,US,33.519,-86.81,2020,8.4,satellite-based,16.7,satellite-based,17.6,derived from pm2.5,77.6,from monitors,2.1,from monitors,0.33,434736,131,99,146,48,24,96
-Birmingham,US,33.519,-86.81,2021,9.0,satellite-based,16.7,satellite-based,18.1,derived from pm2.5,79.0,from monitors,2.0,from monitors,0.39,435421,152,116,170,51,26,100
-Birmingham,US,33.519,-86.81,2022,8.8,satellite-based,15.6,satellite-based,19.0,derived from pm2.5,82.2,from monitors,1.9,from monitors,0.37,437907,139,105,155,41,21,81
-Birmingham,US,33.519,-86.81,2023,10.0,satellite-based,15.8,satellite-based,20.1,derived from pm2.5,89.5,from monitors,2.2,from monitors,0.49,441524,172,131,192,37,19,73
-Birmingham,US,33.519,-86.81,2024,8.7,satellite-based,15.4,satellite-based,18.8,derived from pm2.5,86.0,from monitors,2.0,from monitors,0.36,445783,124,94,138,38,19,75
-Birmingham,US,33.519,-86.81,2025,8.5,satellite-based,16.4,satellite-based,17.5,derived from pm2.5,78.9,from monitors,2.1,from monitors,0.34,448118,120,91,134,47,24,93
+Birmingham,US,33.519,-86.81,1990,20.6,reconstruction,37.2,estimated,34.7,derived from pm2.5,109.6,"from monitors, extended",25.3,from monitors,1.53,327284,361,277,401,149,76,289
+Birmingham,US,33.519,-86.81,1991,16.9,reconstruction,35.8,estimated,31.8,derived from pm2.5,92.2,"from monitors, extended",22.9,from monitors,1.17,331686,282,216,314,142,72,276
+Birmingham,US,33.519,-86.81,1992,16.9,reconstruction,35.9,estimated,29.4,derived from pm2.5,90.4,"from monitors, extended",23.2,from monitors,1.17,336319,283,217,315,144,73,278
+Birmingham,US,33.519,-86.81,1993,17.1,reconstruction,36.4,estimated,28.1,derived from pm2.5,98.6,"from monitors, extended",25.5,from monitors,1.19,340783,304,233,338,153,78,297
+Birmingham,US,33.519,-86.81,1994,17.8,reconstruction,36.2,estimated,27.2,derived from pm2.5,94.1,"from monitors, extended",21.7,from monitors,1.25,344988,313,240,349,155,79,301
+Birmingham,US,33.519,-86.81,1995,14.4,reconstruction,33.6,estimated,27.6,derived from pm2.5,106.3,"from monitors, extended",16.6,from monitors,0.92,349120,243,186,272,141,72,274
+Birmingham,US,33.519,-86.81,1996,14.6,reconstruction,34.2,estimated,25.3,derived from pm2.5,102.1,"from monitors, extended",15.2,from monitors,0.94,353206,250,191,279,147,75,285
+Birmingham,US,33.519,-86.81,1997,15.5,reconstruction,33.1,estimated,25.7,derived from pm2.5,100.3,"from monitors, extended",15.2,from monitors,1.03,357484,273,208,304,139,71,271
+Birmingham,US,33.519,-86.81,1998,17.4,satellite-based,37.3,estimated,29.0,derived from pm2.5,110.4,"from monitors, extended",15.7,from monitors,1.22,361676,323,247,360,166,84,321
+Birmingham,US,33.519,-86.81,1999,20.4,satellite-based,35.8,estimated,28.8,derived from pm2.5,114.1,"from monitors, extended",15.7,from monitors,1.51,365853,397,305,442,159,81,308
+Birmingham,US,33.519,-86.81,2000,18.6,satellite-based,36.9,estimated,33.5,derived from pm2.5,108.6,"from monitors, extended",18.5,from monitors,1.33,369947,356,273,396,165,84,320
+Birmingham,US,33.519,-86.81,2001,16.4,satellite-based,34.9,estimated,26.8,derived from pm2.5,99.1,"from monitors, extended",14.0,from monitors,1.12,373626,298,228,332,154,78,299
+Birmingham,US,33.519,-86.81,2002,15.4,satellite-based,33.8,estimated,23.5,derived from pm2.5,100.1,"from monitors, extended",12.8,from monitors,1.02,377109,281,215,314,149,75,288
+Birmingham,US,33.519,-86.81,2003,15.1,satellite-based,29.7,estimated,24.0,derived from pm2.5,93.3,"from monitors, extended",11.9,from monitors,0.99,380364,274,210,306,122,62,237
+Birmingham,US,33.519,-86.81,2004,15.2,satellite-based,29.7,estimated,24.8,derived from pm2.5,92.0,"from monitors, extended",10.8,from monitors,1.0,383901,272,207,303,121,61,235
+Birmingham,US,33.519,-86.81,2005,16.2,satellite-based,29.8,satellite-based,26.4,derived from pm2.5,98.6,"from monitors, extended",12.0,from monitors,1.1,387455,302,231,337,123,62,240
+Birmingham,US,33.519,-86.81,2006,16.0,satellite-based,28.3,satellite-based,26.6,derived from pm2.5,105.5,"from monitors, extended",11.8,from monitors,1.08,391209,294,225,328,111,56,218
+Birmingham,US,33.519,-86.81,2007,15.8,satellite-based,28.3,satellite-based,27.8,derived from pm2.5,107.3,"from monitors, extended",12.6,from monitors,1.06,394948,292,223,325,111,56,217
+Birmingham,US,33.519,-86.81,2008,13.5,satellite-based,23.9,satellite-based,22.6,derived from pm2.5,96.0,"from monitors, extended",11.0,from monitors,0.83,398701,232,177,259,85,43,166
+Birmingham,US,33.519,-86.81,2009,11.3,satellite-based,20.0,satellite-based,19.5,derived from pm2.5,85.2,"from monitors, extended",5.7,from monitors,0.62,402212,173,132,193,58,29,114
+Birmingham,US,33.519,-86.81,2010,12.7,satellite-based,22.2,satellite-based,26.0,derived from pm2.5,94.2,"from monitors, extended",6.4,from monitors,0.75,405630,213,162,238,75,38,148
+Birmingham,US,33.519,-86.81,2011,12.4,satellite-based,20.0,satellite-based,22.5,derived from pm2.5,95.2,"from monitors, extended",5.1,from monitors,0.73,408856,208,158,232,63,32,124
+Birmingham,US,33.519,-86.81,2012,10.8,satellite-based,18.5,satellite-based,18.7,derived from pm2.5,93.2,"from monitors, extended",4.4,from monitors,0.57,412134,167,127,187,53,26,103
+Birmingham,US,33.519,-86.81,2013,9.7,satellite-based,18.1,satellite-based,17.2,derived from pm2.5,81.4,"from monitors, extended",2.7,from monitors,0.46,415264,141,107,158,48,24,95
+Birmingham,US,33.519,-86.81,2014,10.3,satellite-based,19.1,satellite-based,18.2,derived from pm2.5,85.0,"from monitors, extended",3.9,from monitors,0.52,418582,157,119,175,52,26,103
+Birmingham,US,33.519,-86.81,2015,9.9,satellite-based,18.5,satellite-based,19.2,derived from pm2.5,81.6,"from monitors, extended",2.9,from monitors,0.48,421936,144,110,161,48,24,95
+Birmingham,US,33.519,-86.81,2016,9.2,satellite-based,19.0,satellite-based,17.9,derived from pm2.5,88.5,"from monitors, extended",2.8,from monitors,0.41,425264,127,97,142,51,26,100
+Birmingham,US,33.519,-86.81,2017,9.2,satellite-based,17.3,satellite-based,15.9,derived from pm2.5,81.3,"from monitors, extended",2.0,from monitors,0.41,428220,129,98,144,41,21,81
+Birmingham,US,33.519,-86.81,2018,9.0,satellite-based,16.1,satellite-based,17.3,derived from pm2.5,86.2,"from monitors, extended",2.1,from monitors,0.39,430739,121,92,136,34,17,68
+Birmingham,US,33.519,-86.81,2019,9.0,satellite-based,17.4,satellite-based,17.9,derived from pm2.5,86.5,"from monitors, extended",2.4,from monitors,0.39,432964,131,99,146,42,21,83
+Birmingham,US,33.519,-86.81,2020,8.4,satellite-based,16.7,satellite-based,17.6,derived from pm2.5,77.6,"from monitors, extended",2.1,from monitors,0.33,434736,131,99,146,48,24,96
+Birmingham,US,33.519,-86.81,2021,9.0,satellite-based,16.7,satellite-based,18.1,derived from pm2.5,79.0,"from monitors, extended",2.0,from monitors,0.39,435421,152,116,170,51,26,100
+Birmingham,US,33.519,-86.81,2022,8.8,satellite-based,15.6,satellite-based,19.0,derived from pm2.5,82.2,"from monitors, extended",1.9,from monitors,0.37,437907,139,105,155,41,21,81
+Birmingham,US,33.519,-86.81,2023,10.0,satellite-based,15.8,satellite-based,20.1,derived from pm2.5,89.5,"from monitors, extended",2.2,from monitors,0.49,441524,172,131,192,37,19,73
+Birmingham,US,33.519,-86.81,2024,8.7,satellite-based,15.4,satellite-based,18.8,derived from pm2.5,86.0,"from monitors, extended",2.0,from monitors,0.36,445783,124,94,138,38,19,75
+Birmingham,US,33.519,-86.81,2025,8.5,satellite-based,16.4,satellite-based,17.5,derived from pm2.5,78.9,"from monitors, extended",2.1,from monitors,0.34,448118,120,91,134,47,24,93

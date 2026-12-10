@@ -1,37 +1,37 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Toronto,Canada,43.653,-79.383,1990,19.7,reconstruction,47.7,estimated,24.7,derived from pm2.5,82.8,from monitors,24.1,from monitors,1.44,1495552,1071,822,1192,709,363,1355
-Toronto,Canada,43.653,-79.383,1991,19.0,reconstruction,45.6,estimated,31.9,derived from pm2.5,89.9,from monitors,23.3,from monitors,1.37,1514254,990,759,1102,651,333,1246
-Toronto,Canada,43.653,-79.383,1992,18.2,reconstruction,44.0,estimated,26.8,derived from pm2.5,81.2,from monitors,24.1,from monitors,1.29,1532284,940,720,1046,622,318,1192
-Toronto,Canada,43.653,-79.383,1993,17.8,reconstruction,47.1,estimated,24.1,derived from pm2.5,87.3,from monitors,21.2,from monitors,1.25,1549216,947,726,1055,702,359,1343
-Toronto,Canada,43.653,-79.383,1994,20.7,reconstruction,46.1,estimated,24.1,derived from pm2.5,91.4,from monitors,20.7,from monitors,1.54,1566277,1137,873,1265,695,355,1329
-Toronto,Canada,43.653,-79.383,1995,15.3,reconstruction,45.3,estimated,23.2,derived from pm2.5,90.5,from monitors,19.2,from monitors,1.01,1582569,796,608,887,694,355,1330
-Toronto,Canada,43.653,-79.383,1996,16.0,reconstruction,50.9,estimated,24.1,derived from pm2.5,87.4,from monitors,20.3,from monitors,1.08,1599198,857,655,955,805,413,1534
-Toronto,Canada,43.653,-79.383,1997,12.9,reconstruction,45.9,estimated,20.7,derived from pm2.5,88.4,from monitors,21.6,from monitors,0.77,1615170,627,478,699,720,368,1378
-Toronto,Canada,43.653,-79.383,1998,11.2,satellite-based,49.3,estimated,18.3,derived from pm2.5,97.1,from monitors,19.8,from monitors,0.61,1628630,508,387,567,791,405,1510
-Toronto,Canada,43.653,-79.383,1999,11.9,satellite-based,51.9,estimated,20.9,derived from pm2.5,98.5,from monitors,19.0,from monitors,0.68,1641922,565,431,631,849,435,1616
-Toronto,Canada,43.653,-79.383,2000,10.8,satellite-based,46.1,estimated,19.6,derived from pm2.5,86.8,from monitors,18.3,from monitors,0.57,1657285,483,367,539,734,375,1405
-Toronto,Canada,43.653,-79.383,2001,11.4,satellite-based,46.8,estimated,20.6,derived from pm2.5,98.8,from monitors,16.3,from monitors,0.63,1675384,516,393,576,751,384,1437
-Toronto,Canada,43.653,-79.383,2002,11.2,satellite-based,44.1,estimated,17.8,derived from pm2.5,99.7,from monitors,14.5,from monitors,0.61,1693658,525,399,586,706,361,1354
-Toronto,Canada,43.653,-79.383,2003,10.6,satellite-based,45.4,estimated,17.9,derived from pm2.5,92.5,from monitors,12.8,from monitors,0.55,1708956,480,365,536,753,385,1443
-Toronto,Canada,43.653,-79.383,2004,9.4,satellite-based,39.6,estimated,16.3,derived from pm2.5,85.7,from monitors,11.2,from monitors,0.43,1724962,381,290,426,626,319,1206
-Toronto,Canada,43.653,-79.383,2005,10.8,satellite-based,39.5,satellite-based,19.6,derived from pm2.5,98.0,from monitors,11.0,from monitors,0.57,1741376,519,395,580,641,327,1235
-Toronto,Canada,43.653,-79.383,2006,9.2,satellite-based,36.1,satellite-based,18.8,derived from pm2.5,91.2,from monitors,8.8,from monitors,0.41,1759116,366,278,409,555,282,1072
-Toronto,Canada,43.653,-79.383,2007,9.3,satellite-based,35.5,satellite-based,17.9,derived from pm2.5,93.2,from monitors,10.4,from monitors,0.42,1776274,397,302,444,566,288,1093
-Toronto,Canada,43.653,-79.383,2008,8.6,satellite-based,30.8,satellite-based,17.9,derived from pm2.5,90.9,from monitors,8.3,from monitors,0.35,1795631,334,254,373,467,237,906
-Toronto,Canada,43.653,-79.383,2009,7.2,satellite-based,29.5,satellite-based,15.2,derived from pm2.5,85.0,from monitors,6.2,from monitors,0.22,1816304,207,157,231,434,220,844
-Toronto,Canada,43.653,-79.383,2010,7.3,satellite-based,26.9,satellite-based,14.1,derived from pm2.5,92.0,from monitors,5.1,from monitors,0.23,1836602,212,161,238,384,195,748
-Toronto,Canada,43.653,-79.383,2011,7.3,satellite-based,27.5,satellite-based,14.3,derived from pm2.5,86.2,from monitors,6.3,from monitors,0.23,1854604,213,161,238,402,204,782
-Toronto,Canada,43.653,-79.383,2012,7.6,satellite-based,25.2,satellite-based,15.2,derived from pm2.5,94.7,from monitors,4.3,from monitors,0.25,1874812,249,189,279,349,177,682
-Toronto,Canada,43.653,-79.383,2013,8.6,satellite-based,24.6,satellite-based,14.3,derived from pm2.5,86.4,from monitors,3.8,from monitors,0.35,1894666,338,257,378,349,177,682
-Toronto,Canada,43.653,-79.383,2014,8.9,satellite-based,24.7,satellite-based,16.1,derived from pm2.5,85.1,from monitors,4.2,from monitors,0.38,1913734,380,289,425,363,183,708
-Toronto,Canada,43.653,-79.383,2015,9.0,satellite-based,25.3,satellite-based,15.9,derived from pm2.5,85.9,from monitors,3.6,from monitors,0.39,1928340,391,297,437,373,189,729
-Toronto,Canada,43.653,-79.383,2016,7.7,satellite-based,21.9,satellite-based,14.0,derived from pm2.5,87.7,from monitors,2.0,from monitors,0.26,1950284,258,196,289,308,156,602
-Toronto,Canada,43.653,-79.383,2017,7.9,satellite-based,21.8,satellite-based,14.9,derived from pm2.5,83.8,from monitors,1.5,from monitors,0.28,1973738,296,225,331,299,151,586
-Toronto,Canada,43.653,-79.383,2018,7.7,satellite-based,19.6,satellite-based,14.2,derived from pm2.5,88.8,from monitors,1.3,from monitors,0.26,2002230,299,227,335,266,134,521
-Toronto,Canada,43.653,-79.383,2019,7.4,satellite-based,19.6,satellite-based,13.1,derived from pm2.5,83.0,from monitors,1.2,from monitors,0.24,2031712,265,201,297,269,136,527
-Toronto,Canada,43.653,-79.383,2020,7.0,satellite-based,17.4,satellite-based,11.6,derived from pm2.5,83.1,from monitors,1.1,from monitors,0.2,2053863,236,179,264,214,108,421
-Toronto,Canada,43.653,-79.383,2021,8.0,satellite-based,17.0,satellite-based,15.6,derived from pm2.5,85.6,from monitors,1.2,from monitors,0.29,2065271,361,274,404,203,102,399
-Toronto,Canada,43.653,-79.383,2022,7.4,satellite-based,17.7,satellite-based,16.2,derived from pm2.5,84.0,from monitors,1.2,from monitors,0.24,2103631,301,228,337,244,123,479
-Toronto,Canada,43.653,-79.383,2023,10.0,satellite-based,18.0,satellite-based,17.8,derived from pm2.5,88.0,from monitors,1.0,from monitors,0.49,2162984,599,455,669,240,121,472
-Toronto,Canada,43.653,-79.383,2024,7.0,satellite-based,16.6,satellite-based,15.3,derived from pm2.5,84.8,from monitors,0.8,from monitors,0.2,2228509,255,194,286,213,107,418
-Toronto,Canada,43.653,-79.383,2025,8.0,satellite-based,22.2,satellite-based,14.8,derived from pm2.5,86.6,from monitors,1.3,from monitors,0.29,2249536,376,286,421,396,200,774
+Toronto,Canada,43.653,-79.383,1990,19.7,reconstruction,47.7,estimated,24.7,derived from pm2.5,82.8,"from monitors, extended",24.1,from monitors,1.44,1495552,1071,822,1192,709,363,1355
+Toronto,Canada,43.653,-79.383,1991,19.0,reconstruction,45.6,estimated,31.9,derived from pm2.5,89.9,"from monitors, extended",23.3,from monitors,1.37,1514254,990,759,1102,651,333,1246
+Toronto,Canada,43.653,-79.383,1992,18.2,reconstruction,44.0,estimated,26.8,derived from pm2.5,81.2,"from monitors, extended",24.1,from monitors,1.29,1532284,940,720,1046,622,318,1192
+Toronto,Canada,43.653,-79.383,1993,17.8,reconstruction,47.1,estimated,24.1,derived from pm2.5,87.3,"from monitors, extended",21.2,from monitors,1.25,1549216,947,726,1055,702,359,1343
+Toronto,Canada,43.653,-79.383,1994,20.7,reconstruction,46.1,estimated,24.1,derived from pm2.5,91.4,"from monitors, extended",20.7,from monitors,1.54,1566277,1137,873,1265,695,355,1329
+Toronto,Canada,43.653,-79.383,1995,15.3,reconstruction,45.3,estimated,23.2,derived from pm2.5,90.5,"from monitors, extended",19.2,from monitors,1.01,1582569,796,608,887,694,355,1330
+Toronto,Canada,43.653,-79.383,1996,16.0,reconstruction,50.9,estimated,24.1,derived from pm2.5,87.4,"from monitors, extended",20.3,from monitors,1.08,1599198,857,655,955,805,413,1534
+Toronto,Canada,43.653,-79.383,1997,12.9,reconstruction,45.9,estimated,20.7,derived from pm2.5,88.4,"from monitors, extended",21.6,from monitors,0.77,1615170,627,478,699,720,368,1378
+Toronto,Canada,43.653,-79.383,1998,11.2,satellite-based,49.3,estimated,18.3,derived from pm2.5,97.1,"from monitors, extended",19.8,from monitors,0.61,1628630,508,387,567,791,405,1510
+Toronto,Canada,43.653,-79.383,1999,11.9,satellite-based,51.9,estimated,20.9,derived from pm2.5,98.5,"from monitors, extended",19.0,from monitors,0.68,1641922,565,431,631,849,435,1616
+Toronto,Canada,43.653,-79.383,2000,10.8,satellite-based,46.1,estimated,19.6,derived from pm2.5,86.8,"from monitors, extended",18.3,from monitors,0.57,1657285,483,367,539,734,375,1405
+Toronto,Canada,43.653,-79.383,2001,11.4,satellite-based,46.8,estimated,20.6,derived from pm2.5,98.8,"from monitors, extended",16.3,from monitors,0.63,1675384,516,393,576,751,384,1437
+Toronto,Canada,43.653,-79.383,2002,11.2,satellite-based,44.1,estimated,17.8,derived from pm2.5,99.7,"from monitors, extended",14.5,from monitors,0.61,1693658,525,399,586,706,361,1354
+Toronto,Canada,43.653,-79.383,2003,10.6,satellite-based,45.4,estimated,17.9,derived from pm2.5,92.5,"from monitors, extended",12.8,from monitors,0.55,1708956,480,365,536,753,385,1443
+Toronto,Canada,43.653,-79.383,2004,9.4,satellite-based,39.6,estimated,16.3,derived from pm2.5,85.7,"from monitors, extended",11.2,from monitors,0.43,1724962,381,290,426,626,319,1206
+Toronto,Canada,43.653,-79.383,2005,10.8,satellite-based,39.5,satellite-based,19.6,derived from pm2.5,98.0,"from monitors, extended",11.0,from monitors,0.57,1741376,519,395,580,641,327,1235
+Toronto,Canada,43.653,-79.383,2006,9.2,satellite-based,36.1,satellite-based,18.8,derived from pm2.5,91.2,"from monitors, extended",8.8,from monitors,0.41,1759116,366,278,409,555,282,1072
+Toronto,Canada,43.653,-79.383,2007,9.3,satellite-based,35.5,satellite-based,17.9,derived from pm2.5,93.2,"from monitors, extended",10.4,from monitors,0.42,1776274,397,302,444,566,288,1093
+Toronto,Canada,43.653,-79.383,2008,8.6,satellite-based,30.8,satellite-based,17.9,derived from pm2.5,90.9,"from monitors, extended",8.3,from monitors,0.35,1795631,334,254,373,467,237,906
+Toronto,Canada,43.653,-79.383,2009,7.2,satellite-based,29.5,satellite-based,15.2,derived from pm2.5,85.0,"from monitors, extended",6.2,from monitors,0.22,1816304,207,157,231,434,220,844
+Toronto,Canada,43.653,-79.383,2010,7.3,satellite-based,26.9,satellite-based,14.1,derived from pm2.5,92.0,"from monitors, extended",5.1,from monitors,0.23,1836602,212,161,238,384,195,748
+Toronto,Canada,43.653,-79.383,2011,7.3,satellite-based,27.5,satellite-based,14.3,derived from pm2.5,86.2,"from monitors, extended",6.3,from monitors,0.23,1854604,213,161,238,402,204,782
+Toronto,Canada,43.653,-79.383,2012,7.6,satellite-based,25.2,satellite-based,15.2,derived from pm2.5,94.7,"from monitors, extended",4.3,from monitors,0.25,1874812,249,189,279,349,177,682
+Toronto,Canada,43.653,-79.383,2013,8.6,satellite-based,24.6,satellite-based,14.3,derived from pm2.5,86.4,"from monitors, extended",3.8,from monitors,0.35,1894666,338,257,378,349,177,682
+Toronto,Canada,43.653,-79.383,2014,8.9,satellite-based,24.7,satellite-based,16.1,derived from pm2.5,85.1,"from monitors, extended",4.2,from monitors,0.38,1913734,380,289,425,363,183,708
+Toronto,Canada,43.653,-79.383,2015,9.0,satellite-based,25.3,satellite-based,15.9,derived from pm2.5,85.9,"from monitors, extended",3.6,from monitors,0.39,1928340,391,297,437,373,189,729
+Toronto,Canada,43.653,-79.383,2016,7.7,satellite-based,21.9,satellite-based,14.0,derived from pm2.5,87.7,"from monitors, extended",2.0,from monitors,0.26,1950284,258,196,289,308,156,602
+Toronto,Canada,43.653,-79.383,2017,7.9,satellite-based,21.8,satellite-based,14.9,derived from pm2.5,83.8,"from monitors, extended",1.5,from monitors,0.28,1973738,296,225,331,299,151,586
+Toronto,Canada,43.653,-79.383,2018,7.7,satellite-based,19.6,satellite-based,14.2,derived from pm2.5,88.8,"from monitors, extended",1.3,from monitors,0.26,2002230,299,227,335,266,134,521
+Toronto,Canada,43.653,-79.383,2019,7.4,satellite-based,19.6,satellite-based,13.1,derived from pm2.5,83.0,"from monitors, extended",1.2,from monitors,0.24,2031712,265,201,297,269,136,527
+Toronto,Canada,43.653,-79.383,2020,7.0,satellite-based,17.4,satellite-based,11.6,derived from pm2.5,83.1,"from monitors, extended",1.1,from monitors,0.2,2053863,236,179,264,214,108,421
+Toronto,Canada,43.653,-79.383,2021,8.0,satellite-based,17.0,satellite-based,15.6,derived from pm2.5,85.6,"from monitors, extended",1.2,from monitors,0.29,2065271,361,274,404,203,102,399
+Toronto,Canada,43.653,-79.383,2022,7.4,satellite-based,17.7,satellite-based,16.2,derived from pm2.5,84.0,"from monitors, extended",1.2,from monitors,0.24,2103631,301,228,337,244,123,479
+Toronto,Canada,43.653,-79.383,2023,10.0,satellite-based,18.0,satellite-based,17.8,derived from pm2.5,88.0,"from monitors, extended",1.0,from monitors,0.49,2162984,599,455,669,240,121,472
+Toronto,Canada,43.653,-79.383,2024,7.0,satellite-based,16.6,satellite-based,15.3,derived from pm2.5,84.8,"from monitors, extended",0.8,from monitors,0.2,2228509,255,194,286,213,107,418
+Toronto,Canada,43.653,-79.383,2025,8.0,satellite-based,22.2,satellite-based,14.8,derived from pm2.5,86.6,"from monitors, extended",1.3,from monitors,0.29,2249536,376,286,421,396,200,774

@@ -209,3 +209,16 @@ where a two-year window has none) for its 200 stations (`data/mx/stations_sinaic
 PM2.5, PM10, NO₂ and SO₂, 1997–2016, and saves yearly means with hour coverage to `monitor-data:mx/`. Guadalajara has
 records from at least 2006, Mexico City's suburbs from 2007, Monterrey from about 2012. Next: merge into the North America
 station files and give the Mexico diesel card a comparison area (cities without 15 ppm diesel in 2009).
+
+## Ozone far from monitors (10 Dec 2026)
+
+Ozone had been blank more than 250 km from a monitor (most of northern Canada, Canada before 2005, Mexico). Filling
+those areas was tested by leaving whole areas' monitors out, 2010–24 (typical error, µg/m³; flat median / monitors'
+smooth ~400 km level / CAMS EAC4 adjusted to the monitors / CAMS × a): Canada north of 50°N 10.9 / 8.7 / 9.2 / 10.7;
+all Canada 12.7 / 7.6 / 7.0 / 8.9; US interior West 16.3 / 5.8 / 6.7 / 28.6; Texas + Louisiana 9.9 / 8.1 / 6.8 / 9.8;
+Florida 10.5 / 6.9 / 5.8 / 9.5; Mexico City 33.7 / 44.8 / 64.0 / 66.8 (all far too low). Adopted
+(`tools/build/na_o3_fill.py`, used by `na_export.py`): on US, Canadian and Puerto Rican land plus a ~30 km coastal
+strip, the map blends from the monitor-based map into the CAMS fill between 150 and 350 km from the nearest monitor;
+near monitors nothing changes (city values change only where they were blank, and by under 1.5 µg/m³ at a few cities
+150–350 km from monitors). Mexico, Central America and the open sea keep the 250 km blanking. Source label "From
+monitors, extended"; the how-to text (all six languages) says ozone far from monitors is a broad CAMS-based estimate.

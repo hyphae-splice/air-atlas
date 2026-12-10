@@ -1,37 +1,37 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Richmond,US,37.541,-77.436,1990,19.0,reconstruction,55.4,estimated,27.8,derived from pm2.5,102.8,from monitors,27.5,from monitors,1.37,454347,310,237,345,232,119,444
-Richmond,US,37.541,-77.436,1991,17.5,reconstruction,56.5,estimated,28.4,derived from pm2.5,110.2,from monitors,27.9,from monitors,1.23,460459,286,218,318,241,123,461
-Richmond,US,37.541,-77.436,1992,16.7,reconstruction,56.5,estimated,23.9,derived from pm2.5,98.8,from monitors,23.7,from monitors,1.15,466889,266,204,297,241,123,461
-Richmond,US,37.541,-77.436,1993,17.4,reconstruction,56.5,estimated,24.5,derived from pm2.5,112.0,from monitors,25.0,from monitors,1.22,473087,302,231,336,253,130,484
-Richmond,US,37.541,-77.436,1994,17.4,reconstruction,57.0,estimated,22.0,derived from pm2.5,106.1,from monitors,25.2,from monitors,1.22,478924,298,228,332,260,133,498
-Richmond,US,37.541,-77.436,1995,13.7,reconstruction,50.0,estimated,23.7,derived from pm2.5,105.2,from monitors,22.1,from monitors,0.85,484661,208,159,233,224,114,431
-Richmond,US,37.541,-77.436,1996,14.7,reconstruction,49.6,estimated,23.1,derived from pm2.5,101.3,from monitors,22.2,from monitors,0.95,490333,245,187,274,224,114,431
-Richmond,US,37.541,-77.436,1997,15.0,reconstruction,47.1,estimated,23.0,derived from pm2.5,108.9,from monitors,24.1,from monitors,0.98,496272,250,191,279,210,107,404
-Richmond,US,37.541,-77.436,1998,14.5,satellite-based,50.5,estimated,23.0,derived from pm2.5,116.2,from monitors,22.0,from monitors,0.93,502091,257,196,287,229,117,440
-Richmond,US,37.541,-77.436,1999,15.8,satellite-based,51.3,estimated,21.2,derived from pm2.5,112.0,from monitors,20.2,from monitors,1.06,507890,293,224,327,237,121,454
-Richmond,US,37.541,-77.436,2000,15.7,satellite-based,47.7,estimated,21.8,derived from pm2.5,98.2,from monitors,19.4,from monitors,1.05,513573,296,226,329,215,110,415
-Richmond,US,37.541,-77.436,2001,14.9,satellite-based,48.6,estimated,19.9,derived from pm2.5,106.9,from monitors,18.1,from monitors,0.97,518681,272,208,303,223,114,429
-Richmond,US,37.541,-77.436,2002,13.9,satellite-based,46.9,estimated,18.3,derived from pm2.5,111.7,from monitors,17.0,from monitors,0.87,523516,257,196,287,215,109,413
-Richmond,US,37.541,-77.436,2003,13.5,satellite-based,44.0,estimated,17.4,derived from pm2.5,95.7,from monitors,16.4,from monitors,0.83,528035,247,188,275,195,99,377
-Richmond,US,37.541,-77.436,2004,13.6,satellite-based,44.5,estimated,19.1,derived from pm2.5,95.2,from monitors,16.7,from monitors,0.84,532944,243,185,271,196,100,378
-Richmond,US,37.541,-77.436,2005,14.1,satellite-based,41.8,satellite-based,21.5,derived from pm2.5,102.2,from monitors,16.7,from monitors,0.89,537879,264,202,295,185,94,357
-Richmond,US,37.541,-77.436,2006,13.5,satellite-based,39.6,satellite-based,21.6,derived from pm2.5,102.2,from monitors,13.2,from monitors,0.83,543091,241,184,268,173,88,335
-Richmond,US,37.541,-77.436,2007,13.6,satellite-based,36.3,satellite-based,21.0,derived from pm2.5,105.7,from monitors,12.3,from monitors,0.84,548280,241,184,269,152,77,295
-Richmond,US,37.541,-77.436,2008,11.9,satellite-based,33.3,satellite-based,19.2,derived from pm2.5,98.7,from monitors,10.5,from monitors,0.68,553491,196,149,218,133,67,258
-Richmond,US,37.541,-77.436,2009,9.7,satellite-based,32.1,satellite-based,16.3,derived from pm2.5,88.0,from monitors,8.4,from monitors,0.46,558365,135,103,151,118,60,230
-Richmond,US,37.541,-77.436,2010,11.0,satellite-based,33.3,satellite-based,18.2,derived from pm2.5,101.5,from monitors,6.4,from monitors,0.59,563109,174,132,194,131,66,254
-Richmond,US,37.541,-77.436,2011,9.9,satellite-based,30.6,satellite-based,16.3,derived from pm2.5,97.1,from monitors,4.9,from monitors,0.48,567589,147,112,165,115,58,225
-Richmond,US,37.541,-77.436,2012,9.0,satellite-based,27.6,satellite-based,14.2,derived from pm2.5,97.0,from monitors,3.4,from monitors,0.39,572138,125,95,140,102,52,200
-Richmond,US,37.541,-77.436,2013,8.4,satellite-based,24.1,satellite-based,12.8,derived from pm2.5,86.4,from monitors,3.0,from monitors,0.33,576484,102,78,114,78,39,153
-Richmond,US,37.541,-77.436,2014,8.7,satellite-based,26.4,satellite-based,12.3,derived from pm2.5,89.6,from monitors,3.0,from monitors,0.36,581091,114,87,128,90,46,176
-Richmond,US,37.541,-77.436,2015,8.4,satellite-based,25.4,satellite-based,13.5,derived from pm2.5,91.0,from monitors,2.3,from monitors,0.33,585746,103,78,115,94,47,183
-Richmond,US,37.541,-77.436,2016,7.4,satellite-based,23.3,satellite-based,12.6,derived from pm2.5,88.9,from monitors,1.6,from monitors,0.24,590366,79,60,88,78,40,154
-Richmond,US,37.541,-77.436,2017,7.4,satellite-based,23.3,satellite-based,12.1,derived from pm2.5,88.6,from monitors,1.6,from monitors,0.24,594471,79,60,88,73,37,144
-Richmond,US,37.541,-77.436,2018,7.4,satellite-based,20.8,satellite-based,11.8,derived from pm2.5,87.9,from monitors,1.6,from monitors,0.24,597967,72,55,81,65,33,127
-Richmond,US,37.541,-77.436,2019,7.3,satellite-based,21.2,satellite-based,10.0,derived from pm2.5,90.5,from monitors,1.4,from monitors,0.23,601055,73,56,82,62,31,122
-Richmond,US,37.541,-77.436,2020,7.0,satellite-based,18.5,satellite-based,10.9,derived from pm2.5,81.5,from monitors,1.0,from monitors,0.2,603516,63,48,71,58,29,114
-Richmond,US,37.541,-77.436,2021,7.9,satellite-based,19.4,satellite-based,13.7,derived from pm2.5,85.9,from monitors,1.2,from monitors,0.28,604466,105,80,117,69,35,135
-Richmond,US,37.541,-77.436,2022,7.0,satellite-based,19.8,satellite-based,11.6,derived from pm2.5,86.6,from monitors,1.1,from monitors,0.2,607917,68,52,76,68,34,133
-Richmond,US,37.541,-77.436,2023,9.0,satellite-based,19.4,satellite-based,13.1,derived from pm2.5,92.3,from monitors,1.1,from monitors,0.39,612938,135,103,151,59,30,116
-Richmond,US,37.541,-77.436,2024,6.8,satellite-based,18.1,satellite-based,12.3,derived from pm2.5,88.1,from monitors,1.0,from monitors,0.18,618852,59,45,66,53,27,105
-Richmond,US,37.541,-77.436,2025,6.9,satellite-based,18.9,satellite-based,12.5,derived from pm2.5,84.7,from monitors,1.1,from monitors,0.19,622093,62,47,69,60,30,119
+Richmond,US,37.541,-77.436,1990,19.0,reconstruction,55.4,estimated,27.8,derived from pm2.5,102.8,"from monitors, extended",27.5,from monitors,1.37,454347,310,237,345,232,119,444
+Richmond,US,37.541,-77.436,1991,17.5,reconstruction,56.5,estimated,28.4,derived from pm2.5,110.2,"from monitors, extended",27.9,from monitors,1.23,460459,286,218,318,241,123,461
+Richmond,US,37.541,-77.436,1992,16.7,reconstruction,56.5,estimated,23.9,derived from pm2.5,98.8,"from monitors, extended",23.7,from monitors,1.15,466889,266,204,297,241,123,461
+Richmond,US,37.541,-77.436,1993,17.4,reconstruction,56.5,estimated,24.5,derived from pm2.5,112.0,"from monitors, extended",25.0,from monitors,1.22,473087,302,231,336,253,130,484
+Richmond,US,37.541,-77.436,1994,17.4,reconstruction,57.0,estimated,22.0,derived from pm2.5,106.1,"from monitors, extended",25.2,from monitors,1.22,478924,298,228,332,260,133,498
+Richmond,US,37.541,-77.436,1995,13.7,reconstruction,50.0,estimated,23.7,derived from pm2.5,105.2,"from monitors, extended",22.1,from monitors,0.85,484661,208,159,233,224,114,431
+Richmond,US,37.541,-77.436,1996,14.7,reconstruction,49.6,estimated,23.1,derived from pm2.5,101.3,"from monitors, extended",22.2,from monitors,0.95,490333,245,187,274,224,114,431
+Richmond,US,37.541,-77.436,1997,15.0,reconstruction,47.1,estimated,23.0,derived from pm2.5,108.9,"from monitors, extended",24.1,from monitors,0.98,496272,250,191,279,210,107,404
+Richmond,US,37.541,-77.436,1998,14.5,satellite-based,50.5,estimated,23.0,derived from pm2.5,116.2,"from monitors, extended",22.0,from monitors,0.93,502091,257,196,287,229,117,440
+Richmond,US,37.541,-77.436,1999,15.8,satellite-based,51.3,estimated,21.2,derived from pm2.5,112.0,"from monitors, extended",20.2,from monitors,1.06,507890,293,224,327,237,121,454
+Richmond,US,37.541,-77.436,2000,15.7,satellite-based,47.7,estimated,21.8,derived from pm2.5,98.2,"from monitors, extended",19.4,from monitors,1.05,513573,296,226,329,215,110,415
+Richmond,US,37.541,-77.436,2001,14.9,satellite-based,48.6,estimated,19.9,derived from pm2.5,106.9,"from monitors, extended",18.1,from monitors,0.97,518681,272,208,303,223,114,429
+Richmond,US,37.541,-77.436,2002,13.9,satellite-based,46.9,estimated,18.3,derived from pm2.5,111.7,"from monitors, extended",17.0,from monitors,0.87,523516,257,196,287,215,109,413
+Richmond,US,37.541,-77.436,2003,13.5,satellite-based,44.0,estimated,17.4,derived from pm2.5,95.7,"from monitors, extended",16.4,from monitors,0.83,528035,247,188,275,195,99,377
+Richmond,US,37.541,-77.436,2004,13.6,satellite-based,44.5,estimated,19.1,derived from pm2.5,95.2,"from monitors, extended",16.7,from monitors,0.84,532944,243,185,271,196,100,378
+Richmond,US,37.541,-77.436,2005,14.1,satellite-based,41.8,satellite-based,21.5,derived from pm2.5,102.2,"from monitors, extended",16.7,from monitors,0.89,537879,264,202,295,185,94,357
+Richmond,US,37.541,-77.436,2006,13.5,satellite-based,39.6,satellite-based,21.6,derived from pm2.5,102.2,"from monitors, extended",13.2,from monitors,0.83,543091,241,184,268,173,88,335
+Richmond,US,37.541,-77.436,2007,13.6,satellite-based,36.3,satellite-based,21.0,derived from pm2.5,105.7,"from monitors, extended",12.3,from monitors,0.84,548280,241,184,269,152,77,295
+Richmond,US,37.541,-77.436,2008,11.9,satellite-based,33.3,satellite-based,19.2,derived from pm2.5,98.7,"from monitors, extended",10.5,from monitors,0.68,553491,196,149,218,133,67,258
+Richmond,US,37.541,-77.436,2009,9.7,satellite-based,32.1,satellite-based,16.3,derived from pm2.5,88.0,"from monitors, extended",8.4,from monitors,0.46,558365,135,103,151,118,60,230
+Richmond,US,37.541,-77.436,2010,11.0,satellite-based,33.3,satellite-based,18.2,derived from pm2.5,101.5,"from monitors, extended",6.4,from monitors,0.59,563109,174,132,194,131,66,254
+Richmond,US,37.541,-77.436,2011,9.9,satellite-based,30.6,satellite-based,16.3,derived from pm2.5,97.1,"from monitors, extended",4.9,from monitors,0.48,567589,147,112,165,115,58,225
+Richmond,US,37.541,-77.436,2012,9.0,satellite-based,27.6,satellite-based,14.2,derived from pm2.5,97.0,"from monitors, extended",3.4,from monitors,0.39,572138,125,95,140,102,52,200
+Richmond,US,37.541,-77.436,2013,8.4,satellite-based,24.1,satellite-based,12.8,derived from pm2.5,86.4,"from monitors, extended",3.0,from monitors,0.33,576484,102,78,114,78,39,153
+Richmond,US,37.541,-77.436,2014,8.7,satellite-based,26.4,satellite-based,12.3,derived from pm2.5,89.6,"from monitors, extended",3.0,from monitors,0.36,581091,114,87,128,90,46,176
+Richmond,US,37.541,-77.436,2015,8.4,satellite-based,25.4,satellite-based,13.5,derived from pm2.5,91.0,"from monitors, extended",2.3,from monitors,0.33,585746,103,78,115,94,47,183
+Richmond,US,37.541,-77.436,2016,7.4,satellite-based,23.3,satellite-based,12.6,derived from pm2.5,88.9,"from monitors, extended",1.6,from monitors,0.24,590366,79,60,88,78,40,154
+Richmond,US,37.541,-77.436,2017,7.4,satellite-based,23.3,satellite-based,12.1,derived from pm2.5,88.6,"from monitors, extended",1.6,from monitors,0.24,594471,79,60,88,73,37,144
+Richmond,US,37.541,-77.436,2018,7.4,satellite-based,20.8,satellite-based,11.8,derived from pm2.5,87.9,"from monitors, extended",1.6,from monitors,0.24,597967,72,55,81,65,33,127
+Richmond,US,37.541,-77.436,2019,7.3,satellite-based,21.2,satellite-based,10.0,derived from pm2.5,90.5,"from monitors, extended",1.4,from monitors,0.23,601055,73,56,82,62,31,122
+Richmond,US,37.541,-77.436,2020,7.0,satellite-based,18.5,satellite-based,10.9,derived from pm2.5,81.5,"from monitors, extended",1.0,from monitors,0.2,603516,63,48,71,58,29,114
+Richmond,US,37.541,-77.436,2021,7.9,satellite-based,19.4,satellite-based,13.7,derived from pm2.5,85.9,"from monitors, extended",1.2,from monitors,0.28,604466,105,80,117,69,35,135
+Richmond,US,37.541,-77.436,2022,7.0,satellite-based,19.8,satellite-based,11.6,derived from pm2.5,86.6,"from monitors, extended",1.1,from monitors,0.2,607917,68,52,76,68,34,133
+Richmond,US,37.541,-77.436,2023,9.0,satellite-based,19.4,satellite-based,13.1,derived from pm2.5,92.3,"from monitors, extended",1.1,from monitors,0.39,612938,135,103,151,59,30,116
+Richmond,US,37.541,-77.436,2024,6.8,satellite-based,18.1,satellite-based,12.3,derived from pm2.5,88.1,"from monitors, extended",1.0,from monitors,0.18,618852,59,45,66,53,27,105
+Richmond,US,37.541,-77.436,2025,6.9,satellite-based,18.9,satellite-based,12.5,derived from pm2.5,84.7,"from monitors, extended",1.1,from monitors,0.19,622093,62,47,69,60,30,119

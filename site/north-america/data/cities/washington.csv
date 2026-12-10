@@ -1,37 +1,37 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Washington,US,38.907,-77.037,1990,19.1,reconstruction,76.2,estimated,28.7,derived from pm2.5,99.1,from monitors,31.9,from monitors,1.38,1530741,1117,856,1243,1262,653,2363
-Washington,US,38.907,-77.037,1991,18.2,reconstruction,77.3,estimated,29.9,derived from pm2.5,111.1,from monitors,30.8,from monitors,1.29,1551333,1064,815,1184,1302,674,2435
-Washington,US,38.907,-77.037,1992,17.4,reconstruction,78.9,estimated,25.6,derived from pm2.5,96.1,from monitors,28.7,from monitors,1.22,1572998,1012,775,1128,1337,693,2496
-Washington,US,38.907,-77.037,1993,18.4,reconstruction,75.8,estimated,25.7,derived from pm2.5,108.2,from monitors,29.1,from monitors,1.31,1593878,1146,878,1276,1340,693,2508
-Washington,US,38.907,-77.037,1994,19.4,reconstruction,73.8,estimated,24.7,derived from pm2.5,105.1,from monitors,29.7,from monitors,1.41,1613544,1228,942,1367,1315,679,2465
-Washington,US,38.907,-77.037,1995,14.5,reconstruction,62.5,estimated,24.1,derived from pm2.5,104.6,from monitors,24.8,from monitors,0.93,1632873,832,635,928,1099,565,2082
-Washington,US,38.907,-77.037,1996,15.5,reconstruction,66.3,estimated,22.7,derived from pm2.5,99.6,from monitors,25.1,from monitors,1.03,1651981,935,715,1043,1191,613,2248
-Washington,US,38.907,-77.037,1997,15.4,reconstruction,59.5,estimated,23.0,derived from pm2.5,104.9,from monitors,26.0,from monitors,1.02,1671990,927,709,1034,1051,540,1996
-Washington,US,38.907,-77.037,1998,15.0,satellite-based,65.2,estimated,23.8,derived from pm2.5,113.3,from monitors,23.7,from monitors,0.98,1691595,888,678,990,1173,604,2216
-Washington,US,38.907,-77.037,1999,15.3,satellite-based,64.9,estimated,21.2,derived from pm2.5,110.4,from monitors,22.1,from monitors,1.01,1711132,939,717,1047,1179,607,2228
-Washington,US,38.907,-77.037,2000,15.1,satellite-based,60.2,estimated,21.2,derived from pm2.5,94.6,from monitors,21.2,from monitors,0.99,1730279,941,719,1049,1079,555,2048
-Washington,US,38.907,-77.037,2001,15.5,satellite-based,61.7,estimated,20.3,derived from pm2.5,106.1,from monitors,19.9,from monitors,1.03,1747490,958,732,1068,1121,576,2124
-Washington,US,38.907,-77.037,2002,14.9,satellite-based,61.1,estimated,19.7,derived from pm2.5,110.6,from monitors,18.4,from monitors,0.97,1763778,929,710,1036,1117,574,2117
-Washington,US,38.907,-77.037,2003,14.4,satellite-based,62.2,estimated,19.1,derived from pm2.5,94.8,from monitors,18.6,from monitors,0.92,1779003,877,669,978,1139,586,2158
-Washington,US,38.907,-77.037,2004,14.5,satellite-based,56.8,estimated,20.0,derived from pm2.5,95.4,from monitors,18.5,from monitors,0.93,1795544,878,671,979,1010,518,1922
-Washington,US,38.907,-77.037,2005,15.5,satellite-based,51.2,satellite-based,22.8,derived from pm2.5,101.4,from monitors,18.6,from monitors,1.03,1812170,978,748,1090,911,466,1742
-Washington,US,38.907,-77.037,2006,13.5,satellite-based,46.7,satellite-based,21.2,derived from pm2.5,100.8,from monitors,15.4,from monitors,0.83,1829728,786,599,876,788,403,1514
-Washington,US,38.907,-77.037,2007,14.1,satellite-based,43.8,satellite-based,21.9,derived from pm2.5,103.3,from monitors,14.1,from monitors,0.89,1847213,833,636,929,739,377,1422
-Washington,US,38.907,-77.037,2008,11.9,satellite-based,44.1,satellite-based,18.2,derived from pm2.5,98.2,from monitors,12.0,from monitors,0.68,1864768,674,514,753,733,374,1412
-Washington,US,38.907,-77.037,2009,10.1,satellite-based,43.1,satellite-based,16.0,derived from pm2.5,88.1,from monitors,9.5,from monitors,0.5,1881188,480,365,536,708,361,1364
-Washington,US,38.907,-77.037,2010,11.2,satellite-based,45.6,satellite-based,18.2,derived from pm2.5,101.1,from monitors,7.5,from monitors,0.61,1897172,593,452,662,773,395,1487
-Washington,US,38.907,-77.037,2011,10.5,satellite-based,39.6,satellite-based,15.5,derived from pm2.5,96.3,from monitors,5.6,from monitors,0.54,1912265,542,412,605,640,326,1237
-Washington,US,38.907,-77.037,2012,10.1,satellite-based,35.0,satellite-based,15.0,derived from pm2.5,99.1,from monitors,4.0,from monitors,0.5,1927594,484,368,541,553,281,1072
-Washington,US,38.907,-77.037,2013,9.4,satellite-based,31.3,satellite-based,13.9,derived from pm2.5,89.1,from monitors,3.5,from monitors,0.43,1942232,426,324,476,504,255,979
-Washington,US,38.907,-77.037,2014,9.8,satellite-based,30.9,satellite-based,14.1,derived from pm2.5,90.1,from monitors,3.5,from monitors,0.47,1957754,466,354,521,490,249,954
-Washington,US,38.907,-77.037,2015,9.9,satellite-based,29.9,satellite-based,15.5,derived from pm2.5,92.4,from monitors,2.7,from monitors,0.48,1973438,480,365,536,473,240,922
-Washington,US,38.907,-77.037,2016,8.5,satellite-based,27.8,satellite-based,13.7,derived from pm2.5,91.0,from monitors,1.9,from monitors,0.34,1989003,344,262,385,454,230,886
-Washington,US,38.907,-77.037,2017,8.3,satellite-based,27.8,satellite-based,13.1,derived from pm2.5,88.9,from monitors,1.7,from monitors,0.32,2002833,323,245,361,440,223,858
-Washington,US,38.907,-77.037,2018,8.1,satellite-based,24.2,satellite-based,12.6,derived from pm2.5,88.3,from monitors,1.7,from monitors,0.3,2014612,300,228,335,358,181,701
-Washington,US,38.907,-77.037,2019,8.3,satellite-based,25.6,satellite-based,11.1,derived from pm2.5,90.8,from monitors,1.3,from monitors,0.32,2025017,338,256,378,409,207,800
-Washington,US,38.907,-77.037,2020,7.6,satellite-based,23.6,satellite-based,10.9,derived from pm2.5,83.4,from monitors,1.0,from monitors,0.25,2033307,313,237,350,427,216,835
-Washington,US,38.907,-77.037,2021,8.9,satellite-based,24.3,satellite-based,14.3,derived from pm2.5,87.2,from monitors,1.3,from monitors,0.38,2036508,473,359,529,471,238,921
-Washington,US,38.907,-77.037,2022,8.0,satellite-based,24.3,satellite-based,12.7,derived from pm2.5,87.9,from monitors,1.2,from monitors,0.29,2048136,344,261,385,447,226,873
-Washington,US,38.907,-77.037,2023,10.1,satellite-based,24.8,satellite-based,15.5,derived from pm2.5,94.0,from monitors,1.1,from monitors,0.5,2065053,565,429,631,434,220,849
-Washington,US,38.907,-77.037,2024,7.5,satellite-based,23.3,satellite-based,14.1,derived from pm2.5,89.6,from monitors,1.0,from monitors,0.24,2084975,250,190,280,387,196,757
-Washington,US,38.907,-77.037,2025,7.7,satellite-based,22.9,satellite-based,12.8,derived from pm2.5,86.6,from monitors,1.2,from monitors,0.26,2095897,274,208,307,377,191,738
+Washington,US,38.907,-77.037,1990,19.1,reconstruction,76.2,estimated,28.7,derived from pm2.5,99.1,"from monitors, extended",31.9,from monitors,1.38,1530741,1117,856,1243,1262,653,2363
+Washington,US,38.907,-77.037,1991,18.2,reconstruction,77.3,estimated,29.9,derived from pm2.5,111.1,"from monitors, extended",30.8,from monitors,1.29,1551333,1064,815,1184,1302,674,2435
+Washington,US,38.907,-77.037,1992,17.4,reconstruction,78.9,estimated,25.6,derived from pm2.5,96.1,"from monitors, extended",28.7,from monitors,1.22,1572998,1012,775,1128,1337,693,2496
+Washington,US,38.907,-77.037,1993,18.4,reconstruction,75.8,estimated,25.7,derived from pm2.5,108.2,"from monitors, extended",29.1,from monitors,1.31,1593878,1146,878,1276,1340,693,2508
+Washington,US,38.907,-77.037,1994,19.4,reconstruction,73.8,estimated,24.7,derived from pm2.5,105.1,"from monitors, extended",29.7,from monitors,1.41,1613544,1228,942,1367,1315,679,2465
+Washington,US,38.907,-77.037,1995,14.5,reconstruction,62.5,estimated,24.1,derived from pm2.5,104.6,"from monitors, extended",24.8,from monitors,0.93,1632873,832,635,928,1099,565,2082
+Washington,US,38.907,-77.037,1996,15.5,reconstruction,66.3,estimated,22.7,derived from pm2.5,99.6,"from monitors, extended",25.1,from monitors,1.03,1651981,935,715,1043,1191,613,2248
+Washington,US,38.907,-77.037,1997,15.4,reconstruction,59.5,estimated,23.0,derived from pm2.5,104.9,"from monitors, extended",26.0,from monitors,1.02,1671990,927,709,1034,1051,540,1996
+Washington,US,38.907,-77.037,1998,15.0,satellite-based,65.2,estimated,23.8,derived from pm2.5,113.3,"from monitors, extended",23.7,from monitors,0.98,1691595,888,678,990,1173,604,2216
+Washington,US,38.907,-77.037,1999,15.3,satellite-based,64.9,estimated,21.2,derived from pm2.5,110.4,"from monitors, extended",22.1,from monitors,1.01,1711132,939,717,1047,1179,607,2228
+Washington,US,38.907,-77.037,2000,15.1,satellite-based,60.2,estimated,21.2,derived from pm2.5,94.6,"from monitors, extended",21.2,from monitors,0.99,1730279,941,719,1049,1079,555,2048
+Washington,US,38.907,-77.037,2001,15.5,satellite-based,61.7,estimated,20.3,derived from pm2.5,106.1,"from monitors, extended",19.9,from monitors,1.03,1747490,958,732,1068,1121,576,2124
+Washington,US,38.907,-77.037,2002,14.9,satellite-based,61.1,estimated,19.7,derived from pm2.5,110.6,"from monitors, extended",18.4,from monitors,0.97,1763778,929,710,1036,1117,574,2117
+Washington,US,38.907,-77.037,2003,14.4,satellite-based,62.2,estimated,19.1,derived from pm2.5,94.8,"from monitors, extended",18.6,from monitors,0.92,1779003,877,669,978,1139,586,2158
+Washington,US,38.907,-77.037,2004,14.5,satellite-based,56.8,estimated,20.0,derived from pm2.5,95.4,"from monitors, extended",18.5,from monitors,0.93,1795544,878,671,979,1010,518,1922
+Washington,US,38.907,-77.037,2005,15.5,satellite-based,51.2,satellite-based,22.8,derived from pm2.5,101.4,"from monitors, extended",18.6,from monitors,1.03,1812170,978,748,1090,911,466,1742
+Washington,US,38.907,-77.037,2006,13.5,satellite-based,46.7,satellite-based,21.2,derived from pm2.5,100.8,"from monitors, extended",15.4,from monitors,0.83,1829728,786,599,876,788,403,1514
+Washington,US,38.907,-77.037,2007,14.1,satellite-based,43.8,satellite-based,21.9,derived from pm2.5,103.3,"from monitors, extended",14.1,from monitors,0.89,1847213,833,636,929,739,377,1422
+Washington,US,38.907,-77.037,2008,11.9,satellite-based,44.1,satellite-based,18.2,derived from pm2.5,98.2,"from monitors, extended",12.0,from monitors,0.68,1864768,674,514,753,733,374,1412
+Washington,US,38.907,-77.037,2009,10.1,satellite-based,43.1,satellite-based,16.0,derived from pm2.5,88.1,"from monitors, extended",9.5,from monitors,0.5,1881188,480,365,536,708,361,1364
+Washington,US,38.907,-77.037,2010,11.2,satellite-based,45.6,satellite-based,18.2,derived from pm2.5,101.1,"from monitors, extended",7.5,from monitors,0.61,1897172,593,452,662,773,395,1487
+Washington,US,38.907,-77.037,2011,10.5,satellite-based,39.6,satellite-based,15.5,derived from pm2.5,96.3,"from monitors, extended",5.6,from monitors,0.54,1912265,542,412,605,640,326,1237
+Washington,US,38.907,-77.037,2012,10.1,satellite-based,35.0,satellite-based,15.0,derived from pm2.5,99.1,"from monitors, extended",4.0,from monitors,0.5,1927594,484,368,541,553,281,1072
+Washington,US,38.907,-77.037,2013,9.4,satellite-based,31.3,satellite-based,13.9,derived from pm2.5,89.1,"from monitors, extended",3.5,from monitors,0.43,1942232,426,324,476,504,255,979
+Washington,US,38.907,-77.037,2014,9.8,satellite-based,30.9,satellite-based,14.1,derived from pm2.5,90.1,"from monitors, extended",3.5,from monitors,0.47,1957754,466,354,521,490,249,954
+Washington,US,38.907,-77.037,2015,9.9,satellite-based,29.9,satellite-based,15.5,derived from pm2.5,92.4,"from monitors, extended",2.7,from monitors,0.48,1973438,480,365,536,473,240,922
+Washington,US,38.907,-77.037,2016,8.5,satellite-based,27.8,satellite-based,13.7,derived from pm2.5,91.0,"from monitors, extended",1.9,from monitors,0.34,1989003,344,262,385,454,230,886
+Washington,US,38.907,-77.037,2017,8.3,satellite-based,27.8,satellite-based,13.1,derived from pm2.5,88.9,"from monitors, extended",1.7,from monitors,0.32,2002833,323,245,361,440,223,858
+Washington,US,38.907,-77.037,2018,8.1,satellite-based,24.2,satellite-based,12.6,derived from pm2.5,88.3,"from monitors, extended",1.7,from monitors,0.3,2014612,300,228,335,358,181,701
+Washington,US,38.907,-77.037,2019,8.3,satellite-based,25.6,satellite-based,11.1,derived from pm2.5,90.8,"from monitors, extended",1.3,from monitors,0.32,2025017,338,256,378,409,207,800
+Washington,US,38.907,-77.037,2020,7.6,satellite-based,23.6,satellite-based,10.9,derived from pm2.5,83.4,"from monitors, extended",1.0,from monitors,0.25,2033307,313,237,350,427,216,835
+Washington,US,38.907,-77.037,2021,8.9,satellite-based,24.3,satellite-based,14.3,derived from pm2.5,87.2,"from monitors, extended",1.3,from monitors,0.38,2036508,473,359,529,471,238,921
+Washington,US,38.907,-77.037,2022,8.0,satellite-based,24.3,satellite-based,12.7,derived from pm2.5,87.9,"from monitors, extended",1.2,from monitors,0.29,2048136,344,261,385,447,226,873
+Washington,US,38.907,-77.037,2023,10.1,satellite-based,24.8,satellite-based,15.5,derived from pm2.5,94.0,"from monitors, extended",1.1,from monitors,0.5,2065053,565,429,631,434,220,849
+Washington,US,38.907,-77.037,2024,7.5,satellite-based,23.3,satellite-based,14.1,derived from pm2.5,89.6,"from monitors, extended",1.0,from monitors,0.24,2084975,250,190,280,387,196,757
+Washington,US,38.907,-77.037,2025,7.7,satellite-based,22.9,satellite-based,12.8,derived from pm2.5,86.6,"from monitors, extended",1.2,from monitors,0.26,2095897,274,208,307,377,191,738

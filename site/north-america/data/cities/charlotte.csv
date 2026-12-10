@@ -1,37 +1,37 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Charlotte,US,35.227,-80.843,1990,23.1,reconstruction,53.9,estimated,34.7,derived from pm2.5,112.7,from monitors,18.6,from monitors,1.77,548196,558,429,620,319,163,609
-Charlotte,US,35.227,-80.843,1991,19.5,reconstruction,52.9,estimated,33.5,derived from pm2.5,99.9,from monitors,20.9,from monitors,1.42,555570,456,350,507,315,161,603
-Charlotte,US,35.227,-80.843,1992,19.3,reconstruction,50.6,estimated,31.5,derived from pm2.5,97.7,from monitors,15.1,from monitors,1.4,563329,447,343,498,298,152,572
-Charlotte,US,35.227,-80.843,1993,19.5,reconstruction,50.0,estimated,29.5,derived from pm2.5,112.8,from monitors,13.5,from monitors,1.42,570807,482,369,536,307,157,589
-Charlotte,US,35.227,-80.843,1994,20.1,reconstruction,50.2,estimated,29.1,derived from pm2.5,102.1,from monitors,15.1,from monitors,1.48,577850,499,382,555,311,159,597
-Charlotte,US,35.227,-80.843,1995,16.2,reconstruction,46.8,estimated,28.1,derived from pm2.5,105.7,from monitors,12.9,from monitors,1.1,584772,382,292,425,288,147,554
-Charlotte,US,35.227,-80.843,1996,17.3,reconstruction,45.6,estimated,28.0,derived from pm2.5,105.5,from monitors,15.7,from monitors,1.21,591615,429,329,478,282,144,544
-Charlotte,US,35.227,-80.843,1997,17.5,reconstruction,50.7,estimated,28.8,derived from pm2.5,110.5,from monitors,15.0,from monitors,1.23,598781,427,327,476,326,166,625
-Charlotte,US,35.227,-80.843,1998,16.7,satellite-based,50.1,estimated,27.1,derived from pm2.5,118.9,from monitors,15.2,from monitors,1.15,605802,431,330,480,319,163,613
-Charlotte,US,35.227,-80.843,1999,17.8,satellite-based,48.2,estimated,26.4,derived from pm2.5,115.5,from monitors,14.5,from monitors,1.25,612799,471,361,524,310,158,596
-Charlotte,US,35.227,-80.843,2000,17.8,satellite-based,48.2,estimated,25.9,derived from pm2.5,108.8,from monitors,16.1,from monitors,1.25,619656,465,356,518,309,158,593
-Charlotte,US,35.227,-80.843,2001,15.3,satellite-based,44.6,estimated,24.1,derived from pm2.5,109.3,from monitors,13.9,from monitors,1.01,625819,383,293,427,282,144,544
-Charlotte,US,35.227,-80.843,2002,15.2,satellite-based,48.0,estimated,23.1,derived from pm2.5,111.9,from monitors,12.1,from monitors,1.0,631652,386,295,430,314,160,604
-Charlotte,US,35.227,-80.843,2003,14.8,satellite-based,43.9,estimated,21.5,derived from pm2.5,97.6,from monitors,11.7,from monitors,0.96,637105,377,288,421,277,141,534
-Charlotte,US,35.227,-80.843,2004,15.2,satellite-based,42.6,estimated,22.5,derived from pm2.5,95.9,from monitors,11.7,from monitors,1.0,643028,382,292,426,263,134,508
-Charlotte,US,35.227,-80.843,2005,15.6,satellite-based,38.7,satellite-based,22.6,derived from pm2.5,103.0,from monitors,11.4,from monitors,1.04,648983,413,316,460,238,121,460
-Charlotte,US,35.227,-80.843,2006,15.7,satellite-based,32.6,satellite-based,24.4,derived from pm2.5,104.5,from monitors,10.2,from monitors,1.05,655271,400,306,446,183,93,356
-Charlotte,US,35.227,-80.843,2007,14.5,satellite-based,40.6,satellite-based,24.8,derived from pm2.5,111.3,from monitors,9.5,from monitors,0.93,661532,363,277,405,249,127,481
-Charlotte,US,35.227,-80.843,2008,13.2,satellite-based,31.9,satellite-based,20.8,derived from pm2.5,101.7,from monitors,9.6,from monitors,0.8,667819,320,244,357,177,90,345
-Charlotte,US,35.227,-80.843,2009,10.8,satellite-based,30.4,satellite-based,17.8,derived from pm2.5,88.3,from monitors,5.4,from monitors,0.57,673700,230,175,257,164,83,319
-Charlotte,US,35.227,-80.843,2010,12.0,satellite-based,31.8,satellite-based,19.4,derived from pm2.5,99.2,from monitors,4.3,from monitors,0.69,679424,273,208,304,173,88,337
-Charlotte,US,35.227,-80.843,2011,11.5,satellite-based,26.7,satellite-based,16.8,derived from pm2.5,99.8,from monitors,3.3,from monitors,0.64,684829,258,197,288,138,70,270
-Charlotte,US,35.227,-80.843,2012,10.1,satellite-based,24.6,satellite-based,15.9,derived from pm2.5,93.7,from monitors,2.0,from monitors,0.5,690319,211,161,236,117,59,229
-Charlotte,US,35.227,-80.843,2013,9.6,satellite-based,23.6,satellite-based,16.1,derived from pm2.5,82.5,from monitors,1.8,from monitors,0.45,695561,192,146,215,109,55,213
-Charlotte,US,35.227,-80.843,2014,9.7,satellite-based,27.0,satellite-based,14.6,derived from pm2.5,88.5,from monitors,2.0,from monitors,0.46,701120,191,145,213,133,67,261
-Charlotte,US,35.227,-80.843,2015,9.0,satellite-based,23.0,satellite-based,16.1,derived from pm2.5,89.1,from monitors,2.1,from monitors,0.39,706737,169,128,189,111,56,218
-Charlotte,US,35.227,-80.843,2016,9.0,satellite-based,22.6,satellite-based,15.2,derived from pm2.5,90.1,from monitors,1.0,from monitors,0.39,712311,176,134,197,105,53,206
-Charlotte,US,35.227,-80.843,2017,8.7,satellite-based,22.0,satellite-based,15.3,derived from pm2.5,87.8,from monitors,1.4,from monitors,0.36,717264,159,121,178,103,52,203
-Charlotte,US,35.227,-80.843,2018,8.3,satellite-based,19.4,satellite-based,15.0,derived from pm2.5,88.3,from monitors,1.2,from monitors,0.32,721482,143,109,160,77,39,152
-Charlotte,US,35.227,-80.843,2019,8.2,satellite-based,21.3,satellite-based,14.6,derived from pm2.5,91.3,from monitors,1.2,from monitors,0.31,725208,148,112,166,96,49,189
-Charlotte,US,35.227,-80.843,2020,7.6,satellite-based,19.4,satellite-based,12.7,derived from pm2.5,79.4,from monitors,1.3,from monitors,0.25,728177,138,105,155,97,49,192
-Charlotte,US,35.227,-80.843,2021,8.9,satellite-based,20.2,satellite-based,16.5,derived from pm2.5,85.3,from monitors,1.3,from monitors,0.38,729324,201,153,225,111,56,218
-Charlotte,US,35.227,-80.843,2022,8.1,satellite-based,22.1,satellite-based,14.4,derived from pm2.5,86.8,from monitors,1.3,from monitors,0.3,733488,157,120,176,132,67,260
-Charlotte,US,35.227,-80.843,2023,9.8,satellite-based,22.8,satellite-based,15.6,derived from pm2.5,92.0,from monitors,1.2,from monitors,0.47,739546,227,173,254,127,64,249
-Charlotte,US,35.227,-80.843,2024,8.1,satellite-based,21.6,satellite-based,14.9,derived from pm2.5,89.9,from monitors,1.2,from monitors,0.3,746681,150,114,167,111,56,218
-Charlotte,US,35.227,-80.843,2025,8.1,satellite-based,21.9,satellite-based,14.4,derived from pm2.5,84.7,from monitors,1.1,from monitors,0.3,750592,151,115,169,115,58,226
+Charlotte,US,35.227,-80.843,1990,23.1,reconstruction,53.9,estimated,34.7,derived from pm2.5,112.7,"from monitors, extended",18.6,from monitors,1.77,548196,558,429,620,319,163,609
+Charlotte,US,35.227,-80.843,1991,19.5,reconstruction,52.9,estimated,33.5,derived from pm2.5,99.9,"from monitors, extended",20.9,from monitors,1.42,555570,456,350,507,315,161,603
+Charlotte,US,35.227,-80.843,1992,19.3,reconstruction,50.6,estimated,31.5,derived from pm2.5,97.7,"from monitors, extended",15.1,from monitors,1.4,563329,447,343,498,298,152,572
+Charlotte,US,35.227,-80.843,1993,19.5,reconstruction,50.0,estimated,29.5,derived from pm2.5,112.8,"from monitors, extended",13.5,from monitors,1.42,570807,482,369,536,307,157,589
+Charlotte,US,35.227,-80.843,1994,20.1,reconstruction,50.2,estimated,29.1,derived from pm2.5,102.1,"from monitors, extended",15.1,from monitors,1.48,577850,499,382,555,311,159,597
+Charlotte,US,35.227,-80.843,1995,16.2,reconstruction,46.8,estimated,28.1,derived from pm2.5,105.7,"from monitors, extended",12.9,from monitors,1.1,584772,382,292,425,288,147,554
+Charlotte,US,35.227,-80.843,1996,17.3,reconstruction,45.6,estimated,28.0,derived from pm2.5,105.5,"from monitors, extended",15.7,from monitors,1.21,591615,429,329,478,282,144,544
+Charlotte,US,35.227,-80.843,1997,17.5,reconstruction,50.7,estimated,28.8,derived from pm2.5,110.5,"from monitors, extended",15.0,from monitors,1.23,598781,427,327,476,326,166,625
+Charlotte,US,35.227,-80.843,1998,16.7,satellite-based,50.1,estimated,27.1,derived from pm2.5,118.9,"from monitors, extended",15.2,from monitors,1.15,605802,431,330,480,319,163,613
+Charlotte,US,35.227,-80.843,1999,17.8,satellite-based,48.2,estimated,26.4,derived from pm2.5,115.5,"from monitors, extended",14.5,from monitors,1.25,612799,471,361,524,310,158,596
+Charlotte,US,35.227,-80.843,2000,17.8,satellite-based,48.2,estimated,25.9,derived from pm2.5,108.8,"from monitors, extended",16.1,from monitors,1.25,619656,465,356,518,309,158,593
+Charlotte,US,35.227,-80.843,2001,15.3,satellite-based,44.6,estimated,24.1,derived from pm2.5,109.3,"from monitors, extended",13.9,from monitors,1.01,625819,383,293,427,282,144,544
+Charlotte,US,35.227,-80.843,2002,15.2,satellite-based,48.0,estimated,23.1,derived from pm2.5,111.9,"from monitors, extended",12.1,from monitors,1.0,631652,386,295,430,314,160,604
+Charlotte,US,35.227,-80.843,2003,14.8,satellite-based,43.9,estimated,21.5,derived from pm2.5,97.6,"from monitors, extended",11.7,from monitors,0.96,637105,377,288,421,277,141,534
+Charlotte,US,35.227,-80.843,2004,15.2,satellite-based,42.6,estimated,22.5,derived from pm2.5,95.9,"from monitors, extended",11.7,from monitors,1.0,643028,382,292,426,263,134,508
+Charlotte,US,35.227,-80.843,2005,15.6,satellite-based,38.7,satellite-based,22.6,derived from pm2.5,103.0,"from monitors, extended",11.4,from monitors,1.04,648983,413,316,460,238,121,460
+Charlotte,US,35.227,-80.843,2006,15.7,satellite-based,32.6,satellite-based,24.4,derived from pm2.5,104.5,"from monitors, extended",10.2,from monitors,1.05,655271,400,306,446,183,93,356
+Charlotte,US,35.227,-80.843,2007,14.5,satellite-based,40.6,satellite-based,24.8,derived from pm2.5,111.3,"from monitors, extended",9.5,from monitors,0.93,661532,363,277,405,249,127,481
+Charlotte,US,35.227,-80.843,2008,13.2,satellite-based,31.9,satellite-based,20.8,derived from pm2.5,101.7,"from monitors, extended",9.6,from monitors,0.8,667819,320,244,357,177,90,345
+Charlotte,US,35.227,-80.843,2009,10.8,satellite-based,30.4,satellite-based,17.8,derived from pm2.5,88.3,"from monitors, extended",5.4,from monitors,0.57,673700,230,175,257,164,83,319
+Charlotte,US,35.227,-80.843,2010,12.0,satellite-based,31.8,satellite-based,19.4,derived from pm2.5,99.2,"from monitors, extended",4.3,from monitors,0.69,679424,273,208,304,173,88,337
+Charlotte,US,35.227,-80.843,2011,11.5,satellite-based,26.7,satellite-based,16.8,derived from pm2.5,99.8,"from monitors, extended",3.3,from monitors,0.64,684829,258,197,288,138,70,270
+Charlotte,US,35.227,-80.843,2012,10.1,satellite-based,24.6,satellite-based,15.9,derived from pm2.5,93.7,"from monitors, extended",2.0,from monitors,0.5,690319,211,161,236,117,59,229
+Charlotte,US,35.227,-80.843,2013,9.6,satellite-based,23.6,satellite-based,16.1,derived from pm2.5,82.5,"from monitors, extended",1.8,from monitors,0.45,695561,192,146,215,109,55,213
+Charlotte,US,35.227,-80.843,2014,9.7,satellite-based,27.0,satellite-based,14.6,derived from pm2.5,88.5,"from monitors, extended",2.0,from monitors,0.46,701120,191,145,213,133,67,261
+Charlotte,US,35.227,-80.843,2015,9.0,satellite-based,23.0,satellite-based,16.1,derived from pm2.5,89.1,"from monitors, extended",2.1,from monitors,0.39,706737,169,128,189,111,56,218
+Charlotte,US,35.227,-80.843,2016,9.0,satellite-based,22.6,satellite-based,15.2,derived from pm2.5,90.1,"from monitors, extended",1.0,from monitors,0.39,712311,176,134,197,105,53,206
+Charlotte,US,35.227,-80.843,2017,8.7,satellite-based,22.0,satellite-based,15.3,derived from pm2.5,87.8,"from monitors, extended",1.4,from monitors,0.36,717264,159,121,178,103,52,203
+Charlotte,US,35.227,-80.843,2018,8.3,satellite-based,19.4,satellite-based,15.0,derived from pm2.5,88.3,"from monitors, extended",1.2,from monitors,0.32,721482,143,109,160,77,39,152
+Charlotte,US,35.227,-80.843,2019,8.2,satellite-based,21.3,satellite-based,14.6,derived from pm2.5,91.3,"from monitors, extended",1.2,from monitors,0.31,725208,148,112,166,96,49,189
+Charlotte,US,35.227,-80.843,2020,7.6,satellite-based,19.4,satellite-based,12.7,derived from pm2.5,79.4,"from monitors, extended",1.3,from monitors,0.25,728177,138,105,155,97,49,192
+Charlotte,US,35.227,-80.843,2021,8.9,satellite-based,20.2,satellite-based,16.5,derived from pm2.5,85.3,"from monitors, extended",1.3,from monitors,0.38,729324,201,153,225,111,56,218
+Charlotte,US,35.227,-80.843,2022,8.1,satellite-based,22.1,satellite-based,14.4,derived from pm2.5,86.8,"from monitors, extended",1.3,from monitors,0.3,733488,157,120,176,132,67,260
+Charlotte,US,35.227,-80.843,2023,9.8,satellite-based,22.8,satellite-based,15.6,derived from pm2.5,92.0,"from monitors, extended",1.2,from monitors,0.47,739546,227,173,254,127,64,249
+Charlotte,US,35.227,-80.843,2024,8.1,satellite-based,21.6,satellite-based,14.9,derived from pm2.5,89.9,"from monitors, extended",1.2,from monitors,0.3,746681,150,114,167,111,56,218
+Charlotte,US,35.227,-80.843,2025,8.1,satellite-based,21.9,satellite-based,14.4,derived from pm2.5,84.7,"from monitors, extended",1.1,from monitors,0.3,750592,151,115,169,115,58,226

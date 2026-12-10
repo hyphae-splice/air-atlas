@@ -1,37 +1,37 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Omaha,US,41.257,-95.935,1990,15.1,reconstruction,48.2,estimated,39.8,derived from pm2.5,73.6,from monitors,10.1,from monitors,0.99,436868,221,168,246,214,109,412
-Omaha,US,41.257,-95.935,1991,13.5,reconstruction,47.3,estimated,38.8,derived from pm2.5,78.3,from monitors,9.8,from monitors,0.83,442745,187,143,209,212,108,408
-Omaha,US,41.257,-95.935,1992,13.9,reconstruction,46.2,estimated,36.3,derived from pm2.5,75.1,from monitors,10.5,from monitors,0.87,448928,199,151,222,206,105,397
-Omaha,US,41.257,-95.935,1993,13.9,reconstruction,49.3,estimated,34.4,derived from pm2.5,66.7,from monitors,10.6,from monitors,0.87,454887,208,159,232,235,120,451
-Omaha,US,41.257,-95.935,1994,15.1,reconstruction,50.2,estimated,35.3,derived from pm2.5,76.5,from monitors,10.9,from monitors,0.99,460500,242,184,270,243,124,467
-Omaha,US,41.257,-95.935,1995,12.1,reconstruction,49.5,estimated,34.0,derived from pm2.5,77.8,from monitors,13.0,from monitors,0.7,466016,167,127,186,242,124,464
-Omaha,US,41.257,-95.935,1996,12.9,reconstruction,47.7,estimated,38.2,derived from pm2.5,76.2,from monitors,15.6,from monitors,0.77,471470,191,145,213,233,119,449
-Omaha,US,41.257,-95.935,1997,12.9,reconstruction,47.3,estimated,36.8,derived from pm2.5,79.6,from monitors,14.8,from monitors,0.77,477180,191,146,213,231,118,445
-Omaha,US,41.257,-95.935,1998,11.4,satellite-based,44.0,estimated,35.9,derived from pm2.5,82.4,from monitors,9.0,from monitors,0.63,482775,183,139,204,211,107,406
-Omaha,US,41.257,-95.935,1999,11.4,satellite-based,47.6,estimated,37.6,derived from pm2.5,85.7,from monitors,9.2,from monitors,0.63,488351,180,137,201,236,120,454
-Omaha,US,41.257,-95.935,2000,10.3,satellite-based,43.8,estimated,32.6,derived from pm2.5,87.4,from monitors,7.8,from monitors,0.52,493816,157,119,175,211,108,407
-Omaha,US,41.257,-95.935,2001,11.1,satellite-based,40.6,estimated,33.7,derived from pm2.5,83.6,from monitors,7.0,from monitors,0.6,498727,174,133,195,193,98,372
-Omaha,US,41.257,-95.935,2002,11.2,satellite-based,40.0,estimated,33.0,derived from pm2.5,88.6,from monitors,5.3,from monitors,0.61,503376,178,135,198,190,97,368
-Omaha,US,41.257,-95.935,2003,10.8,satellite-based,43.9,estimated,32.1,derived from pm2.5,87.8,from monitors,5.2,from monitors,0.57,507721,173,131,193,215,109,414
-Omaha,US,41.257,-95.935,2004,9.3,satellite-based,38.0,estimated,28.5,derived from pm2.5,84.3,from monitors,7.2,from monitors,0.42,512442,130,99,145,174,88,336
-Omaha,US,41.257,-95.935,2005,11.2,satellite-based,37.5,satellite-based,30.4,derived from pm2.5,92.5,from monitors,7.2,from monitors,0.61,517187,193,147,215,175,89,340
-Omaha,US,41.257,-95.935,2006,9.6,satellite-based,35.0,satellite-based,32.0,derived from pm2.5,89.5,from monitors,5.0,from monitors,0.45,522198,141,107,157,157,80,305
-Omaha,US,41.257,-95.935,2007,11.0,satellite-based,33.6,satellite-based,29.3,derived from pm2.5,86.6,from monitors,5.5,from monitors,0.59,527188,170,129,190,144,73,280
-Omaha,US,41.257,-95.935,2008,9.8,satellite-based,32.9,satellite-based,27.6,derived from pm2.5,81.4,from monitors,3.8,from monitors,0.47,532198,143,109,160,145,74,282
-Omaha,US,41.257,-95.935,2009,9.4,satellite-based,29.2,satellite-based,23.4,derived from pm2.5,80.7,from monitors,3.3,from monitors,0.43,536884,134,102,150,118,60,230
-Omaha,US,41.257,-95.935,2010,10.3,satellite-based,30.2,satellite-based,27.6,derived from pm2.5,83.1,from monitors,2.9,from monitors,0.52,541446,168,128,188,131,67,256
-Omaha,US,41.257,-95.935,2011,9.8,satellite-based,30.1,satellite-based,25.4,derived from pm2.5,84.6,from monitors,,,0.47,545754,155,118,174,130,66,253
-Omaha,US,41.257,-95.935,2012,9.5,satellite-based,27.2,satellite-based,31.1,derived from pm2.5,99.0,from monitors,3.2,from monitors,0.44,550128,145,110,162,113,57,220
-Omaha,US,41.257,-95.935,2013,9.4,satellite-based,25.8,satellite-based,24.3,derived from pm2.5,86.8,from monitors,2.3,from monitors,0.43,554306,144,110,161,103,52,202
-Omaha,US,41.257,-95.935,2014,9.1,satellite-based,27.0,satellite-based,23.6,derived from pm2.5,84.8,from monitors,2.6,from monitors,0.4,558736,129,98,145,107,54,210
-Omaha,US,41.257,-95.935,2015,8.2,satellite-based,25.6,satellite-based,22.1,derived from pm2.5,84.5,from monitors,2.2,from monitors,0.31,563212,100,76,112,102,52,200
-Omaha,US,41.257,-95.935,2016,7.5,satellite-based,24.4,satellite-based,21.8,derived from pm2.5,83.8,from monitors,1.6,from monitors,0.24,567654,78,59,87,100,50,195
-Omaha,US,41.257,-95.935,2017,8.3,satellite-based,25.2,satellite-based,23.4,derived from pm2.5,86.1,from monitors,1.9,from monitors,0.32,571601,106,81,119,100,50,195
-Omaha,US,41.257,-95.935,2018,8.3,satellite-based,22.6,satellite-based,21.0,derived from pm2.5,89.0,from monitors,1.7,from monitors,0.32,574963,116,88,129,87,44,170
-Omaha,US,41.257,-95.935,2019,7.6,satellite-based,21.7,satellite-based,19.3,derived from pm2.5,84.3,from monitors,1.8,from monitors,0.25,577933,89,68,100,78,39,154
-Omaha,US,41.257,-95.935,2020,7.8,satellite-based,23.1,satellite-based,22.4,derived from pm2.5,80.0,from monitors,2.2,from monitors,0.27,580299,114,87,128,106,54,208
-Omaha,US,41.257,-95.935,2021,8.5,satellite-based,21.4,satellite-based,23.5,derived from pm2.5,87.3,from monitors,3.1,from monitors,0.34,581212,147,112,164,102,52,201
-Omaha,US,41.257,-95.935,2022,6.9,satellite-based,21.4,satellite-based,23.5,derived from pm2.5,87.9,from monitors,2.8,from monitors,0.19,584531,79,60,88,91,46,179
-Omaha,US,41.257,-95.935,2023,9.3,satellite-based,21.9,satellite-based,23.9,derived from pm2.5,100.9,from monitors,1.9,from monitors,0.42,589359,164,125,183,86,43,169
-Omaha,US,41.257,-95.935,2024,7.5,satellite-based,20.1,satellite-based,24.8,derived from pm2.5,88.4,from monitors,1.9,from monitors,0.24,595044,95,72,107,72,36,142
-Omaha,US,41.257,-95.935,2025,7.6,satellite-based,21.5,satellite-based,26.0,derived from pm2.5,85.7,from monitors,2.1,from monitors,0.25,598162,97,74,109,84,43,165
+Omaha,US,41.257,-95.935,1990,15.1,reconstruction,48.2,estimated,39.8,derived from pm2.5,73.6,"from monitors, extended",10.1,from monitors,0.99,436868,221,168,246,214,109,412
+Omaha,US,41.257,-95.935,1991,13.5,reconstruction,47.3,estimated,38.8,derived from pm2.5,78.3,"from monitors, extended",9.8,from monitors,0.83,442745,187,143,209,212,108,408
+Omaha,US,41.257,-95.935,1992,13.9,reconstruction,46.2,estimated,36.3,derived from pm2.5,75.1,"from monitors, extended",10.5,from monitors,0.87,448928,199,151,222,206,105,397
+Omaha,US,41.257,-95.935,1993,13.9,reconstruction,49.3,estimated,34.4,derived from pm2.5,66.7,"from monitors, extended",10.6,from monitors,0.87,454887,208,159,232,235,120,451
+Omaha,US,41.257,-95.935,1994,15.1,reconstruction,50.2,estimated,35.3,derived from pm2.5,76.5,"from monitors, extended",10.9,from monitors,0.99,460500,242,184,270,243,124,467
+Omaha,US,41.257,-95.935,1995,12.1,reconstruction,49.5,estimated,34.0,derived from pm2.5,77.8,"from monitors, extended",13.0,from monitors,0.7,466016,167,127,186,242,124,464
+Omaha,US,41.257,-95.935,1996,12.9,reconstruction,47.7,estimated,38.2,derived from pm2.5,76.2,"from monitors, extended",15.6,from monitors,0.77,471470,191,145,213,233,119,449
+Omaha,US,41.257,-95.935,1997,12.9,reconstruction,47.3,estimated,36.8,derived from pm2.5,79.6,"from monitors, extended",14.8,from monitors,0.77,477180,191,146,213,231,118,445
+Omaha,US,41.257,-95.935,1998,11.4,satellite-based,44.0,estimated,35.9,derived from pm2.5,82.4,"from monitors, extended",9.0,from monitors,0.63,482775,183,139,204,211,107,406
+Omaha,US,41.257,-95.935,1999,11.4,satellite-based,47.6,estimated,37.6,derived from pm2.5,85.7,"from monitors, extended",9.2,from monitors,0.63,488351,180,137,201,236,120,454
+Omaha,US,41.257,-95.935,2000,10.3,satellite-based,43.8,estimated,32.6,derived from pm2.5,87.4,"from monitors, extended",7.8,from monitors,0.52,493816,157,119,175,211,108,407
+Omaha,US,41.257,-95.935,2001,11.1,satellite-based,40.6,estimated,33.7,derived from pm2.5,83.6,"from monitors, extended",7.0,from monitors,0.6,498727,174,133,195,193,98,372
+Omaha,US,41.257,-95.935,2002,11.2,satellite-based,40.0,estimated,33.0,derived from pm2.5,88.6,"from monitors, extended",5.3,from monitors,0.61,503376,178,135,198,190,97,368
+Omaha,US,41.257,-95.935,2003,10.8,satellite-based,43.9,estimated,32.1,derived from pm2.5,87.8,"from monitors, extended",5.2,from monitors,0.57,507721,173,131,193,215,109,414
+Omaha,US,41.257,-95.935,2004,9.3,satellite-based,38.0,estimated,28.5,derived from pm2.5,84.3,"from monitors, extended",7.2,from monitors,0.42,512442,130,99,145,174,88,336
+Omaha,US,41.257,-95.935,2005,11.2,satellite-based,37.5,satellite-based,30.4,derived from pm2.5,92.5,"from monitors, extended",7.2,from monitors,0.61,517187,193,147,215,175,89,340
+Omaha,US,41.257,-95.935,2006,9.6,satellite-based,35.0,satellite-based,32.0,derived from pm2.5,89.5,"from monitors, extended",5.0,from monitors,0.45,522198,141,107,157,157,80,305
+Omaha,US,41.257,-95.935,2007,11.0,satellite-based,33.6,satellite-based,29.3,derived from pm2.5,86.6,"from monitors, extended",5.5,from monitors,0.59,527188,170,129,190,144,73,280
+Omaha,US,41.257,-95.935,2008,9.8,satellite-based,32.9,satellite-based,27.6,derived from pm2.5,81.4,"from monitors, extended",3.8,from monitors,0.47,532198,143,109,160,145,74,282
+Omaha,US,41.257,-95.935,2009,9.4,satellite-based,29.2,satellite-based,23.4,derived from pm2.5,80.7,"from monitors, extended",3.3,from monitors,0.43,536884,134,102,150,118,60,230
+Omaha,US,41.257,-95.935,2010,10.3,satellite-based,30.2,satellite-based,27.6,derived from pm2.5,83.1,"from monitors, extended",2.9,from monitors,0.52,541446,168,128,188,131,67,256
+Omaha,US,41.257,-95.935,2011,9.8,satellite-based,30.1,satellite-based,25.4,derived from pm2.5,84.6,"from monitors, extended",,,0.47,545754,155,118,174,130,66,253
+Omaha,US,41.257,-95.935,2012,9.5,satellite-based,27.2,satellite-based,31.1,derived from pm2.5,99.0,"from monitors, extended",3.2,from monitors,0.44,550128,145,110,162,113,57,220
+Omaha,US,41.257,-95.935,2013,9.4,satellite-based,25.8,satellite-based,24.3,derived from pm2.5,86.8,"from monitors, extended",2.3,from monitors,0.43,554306,144,110,161,103,52,202
+Omaha,US,41.257,-95.935,2014,9.1,satellite-based,27.0,satellite-based,23.6,derived from pm2.5,84.8,"from monitors, extended",2.6,from monitors,0.4,558736,129,98,145,107,54,210
+Omaha,US,41.257,-95.935,2015,8.2,satellite-based,25.6,satellite-based,22.1,derived from pm2.5,84.5,"from monitors, extended",2.2,from monitors,0.31,563212,100,76,112,102,52,200
+Omaha,US,41.257,-95.935,2016,7.5,satellite-based,24.4,satellite-based,21.8,derived from pm2.5,83.8,"from monitors, extended",1.6,from monitors,0.24,567654,78,59,87,100,50,195
+Omaha,US,41.257,-95.935,2017,8.3,satellite-based,25.2,satellite-based,23.4,derived from pm2.5,86.1,"from monitors, extended",1.9,from monitors,0.32,571601,106,81,119,100,50,195
+Omaha,US,41.257,-95.935,2018,8.3,satellite-based,22.6,satellite-based,21.0,derived from pm2.5,89.0,"from monitors, extended",1.7,from monitors,0.32,574963,116,88,129,87,44,170
+Omaha,US,41.257,-95.935,2019,7.6,satellite-based,21.7,satellite-based,19.3,derived from pm2.5,84.3,"from monitors, extended",1.8,from monitors,0.25,577933,89,68,100,78,39,154
+Omaha,US,41.257,-95.935,2020,7.8,satellite-based,23.1,satellite-based,22.4,derived from pm2.5,80.0,"from monitors, extended",2.2,from monitors,0.27,580299,114,87,128,106,54,208
+Omaha,US,41.257,-95.935,2021,8.5,satellite-based,21.4,satellite-based,23.5,derived from pm2.5,87.3,"from monitors, extended",3.1,from monitors,0.34,581212,147,112,164,102,52,201
+Omaha,US,41.257,-95.935,2022,6.9,satellite-based,21.4,satellite-based,23.5,derived from pm2.5,87.9,"from monitors, extended",2.8,from monitors,0.19,584531,79,60,88,91,46,179
+Omaha,US,41.257,-95.935,2023,9.3,satellite-based,21.9,satellite-based,23.9,derived from pm2.5,100.9,"from monitors, extended",1.9,from monitors,0.42,589359,164,125,183,86,43,169
+Omaha,US,41.257,-95.935,2024,7.5,satellite-based,20.1,satellite-based,24.8,derived from pm2.5,88.4,"from monitors, extended",1.9,from monitors,0.24,595044,95,72,107,72,36,142
+Omaha,US,41.257,-95.935,2025,7.6,satellite-based,21.5,satellite-based,26.0,derived from pm2.5,85.7,"from monitors, extended",2.1,from monitors,0.25,598162,97,74,109,84,43,165
