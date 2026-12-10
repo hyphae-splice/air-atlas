@@ -1,37 +1,37 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Halifax,Canada,44.649,-63.575,1990,11.2,reconstruction,24.0,estimated,20.1,derived from pm2.5,75.9,from monitors,21.0,from monitors,0.61,200919,53,41,60,25,13,49
-Halifax,Canada,44.649,-63.575,1991,9.5,reconstruction,27.5,estimated,19.4,derived from pm2.5,81.4,from monitors,19.3,from monitors,0.44,203432,33,25,37,33,16,64
-Halifax,Canada,44.649,-63.575,1992,10.7,reconstruction,26.4,estimated,20.0,derived from pm2.5,77.3,from monitors,18.6,from monitors,0.56,205854,40,31,45,30,15,59
-Halifax,Canada,44.649,-63.575,1993,9.6,reconstruction,25.2,estimated,17.1,derived from pm2.5,66.5,from monitors,24.7,from monitors,0.45,208128,33,25,37,28,14,55
-Halifax,Canada,44.649,-63.575,1994,9.9,reconstruction,26.2,estimated,16.6,derived from pm2.5,74.6,from monitors,19.4,from monitors,0.48,210421,36,27,40,31,16,61
-Halifax,Canada,44.649,-63.575,1995,7.3,reconstruction,25.3,estimated,15.4,derived from pm2.5,67.6,from monitors,17.4,from monitors,0.23,212609,9,7,10,29,15,58
-Halifax,Canada,44.649,-63.575,1996,7.5,reconstruction,24.3,estimated,14.6,derived from pm2.5,74.4,from monitors,25.7,from monitors,0.24,214843,15,12,17,27,14,53
-Halifax,Canada,44.649,-63.575,1997,8.7,reconstruction,20.8,estimated,16.8,derived from pm2.5,74.4,from monitors,,,0.36,216989,21,16,23,18,9,36
-Halifax,Canada,44.649,-63.575,1998,6.6,satellite-based,24.7,estimated,13.2,derived from pm2.5,82.9,from monitors,23.8,from monitors,0.16,218797,17,13,19,29,14,56
-Halifax,Canada,44.649,-63.575,1999,6.8,satellite-based,21.1,estimated,12.6,derived from pm2.5,85.1,from monitors,,,0.18,220583,15,12,17,19,10,38
-Halifax,Canada,44.649,-63.575,2000,6.6,satellite-based,22.9,estimated,12.6,derived from pm2.5,73.3,from monitors,14.5,from monitors,0.16,222647,8,6,9,24,12,47
-Halifax,Canada,44.649,-63.575,2001,6.6,satellite-based,22.3,estimated,12.8,derived from pm2.5,79.8,from monitors,22.8,from monitors,0.16,225078,7,5,8,23,11,44
-Halifax,Canada,44.649,-63.575,2002,6.3,satellite-based,22.2,estimated,11.6,derived from pm2.5,78.8,from monitors,26.9,from monitors,0.13,227533,5,4,5,22,11,44
-Halifax,Canada,44.649,-63.575,2003,6.9,satellite-based,18.4,estimated,14.0,derived from pm2.5,77.6,from monitors,18.3,from monitors,0.19,229589,12,9,13,13,6,25
-Halifax,Canada,44.649,-63.575,2004,6.9,satellite-based,16.9,estimated,12.4,derived from pm2.5,74.8,from monitors,16.1,from monitors,0.19,231739,5,4,6,8,4,17
-Halifax,Canada,44.649,-63.575,2005,5.5,satellite-based,17.2,satellite-based,10.4,derived from pm2.5,70.6,from monitors,13.3,from monitors,0.05,233944,1,0,1,10,5,19
-Halifax,Canada,44.649,-63.575,2006,6.5,satellite-based,17.9,satellite-based,14.0,derived from pm2.5,72.2,from monitors,13.4,from monitors,0.15,236327,8,6,9,13,7,26
-Halifax,Canada,44.649,-63.575,2007,6.2,satellite-based,16.6,satellite-based,12.9,derived from pm2.5,69.7,from monitors,6.2,from monitors,0.12,238632,3,2,4,13,6,25
-Halifax,Canada,44.649,-63.575,2008,5.8,satellite-based,12.5,satellite-based,11.6,derived from pm2.5,78.1,from monitors,,,0.08,241233,1,1,1,2,1,3
-Halifax,Canada,44.649,-63.575,2009,5.9,satellite-based,11.5,satellite-based,11.5,derived from pm2.5,73.6,from monitors,1.9,from monitors,0.09,244010,1,1,2,0,0,1
-Halifax,Canada,44.649,-63.575,2010,6.4,satellite-based,13.3,satellite-based,11.6,derived from pm2.5,71.4,from monitors,2.2,from monitors,0.14,246737,3,3,4,2,1,3
-Halifax,Canada,44.649,-63.575,2011,6.2,satellite-based,11.1,satellite-based,11.4,derived from pm2.5,71.4,from monitors,5.5,from monitors,0.12,249156,3,2,4,0,0,1
-Halifax,Canada,44.649,-63.575,2012,6.6,satellite-based,9.6,satellite-based,12.5,derived from pm2.5,70.3,from monitors,2.9,from monitors,0.16,251871,8,6,9,0,0,0
-Halifax,Canada,44.649,-63.575,2013,6.4,satellite-based,8.9,satellite-based,12.7,derived from pm2.5,73.4,from monitors,2.7,from monitors,0.14,254538,11,8,12,0,0,0
-Halifax,Canada,44.649,-63.575,2014,5.6,satellite-based,8.1,satellite-based,11.5,derived from pm2.5,71.0,from monitors,2.3,from monitors,0.06,257099,7,6,8,0,0,0
-Halifax,Canada,44.649,-63.575,2015,5.8,satellite-based,9.5,satellite-based,12.2,derived from pm2.5,74.6,from monitors,1.5,from monitors,0.08,259062,4,3,4,0,0,0
-Halifax,Canada,44.649,-63.575,2016,5.6,satellite-based,7.1,satellite-based,11.7,derived from pm2.5,70.0,from monitors,0.9,from monitors,0.06,262010,3,2,3,0,0,0
-Halifax,Canada,44.649,-63.575,2017,5.6,satellite-based,6.1,satellite-based,10.8,derived from pm2.5,74.1,from monitors,0.8,from monitors,0.06,265161,4,3,4,0,0,0
-Halifax,Canada,44.649,-63.575,2018,5.8,satellite-based,5.8,satellite-based,12.3,derived from pm2.5,79.5,from monitors,0.9,from monitors,0.08,268988,3,2,4,0,0,0
-Halifax,Canada,44.649,-63.575,2019,5.4,satellite-based,7.3,satellite-based,11.7,derived from pm2.5,77.0,from monitors,1.1,from monitors,0.04,272949,0,0,0,0,0,0
-Halifax,Canada,44.649,-63.575,2020,5.6,satellite-based,6.6,satellite-based,12.3,derived from pm2.5,76.1,from monitors,1.0,from monitors,0.06,275925,2,2,3,0,0,0
-Halifax,Canada,44.649,-63.575,2021,5.2,satellite-based,5.4,satellite-based,11.4,derived from pm2.5,77.2,from monitors,1.0,from monitors,0.02,277458,0,0,0,0,0,0
-Halifax,Canada,44.649,-63.575,2022,5.4,satellite-based,5.5,satellite-based,12.2,derived from pm2.5,76.5,from monitors,1.0,from monitors,0.04,282611,1,1,1,0,0,0
-Halifax,Canada,44.649,-63.575,2023,5.2,satellite-based,5.8,satellite-based,11.2,derived from pm2.5,79.2,from monitors,0.8,from monitors,0.02,290585,0,0,0,0,0,0
-Halifax,Canada,44.649,-63.575,2024,4.6,satellite-based,5.9,satellite-based,11.4,derived from pm2.5,75.4,from monitors,0.6,from monitors,0.0,299388,0,0,0,0,0,0
-Halifax,Canada,44.649,-63.575,2025,5.0,satellite-based,7.8,satellite-based,11.3,derived from pm2.5,,,,,0.0,302213,0,0,0,0,0,0
+Halifax,Canada,44.649,-63.575,1990,11.2,reconstruction,24.0,estimated,20.1,derived from pm2.5,75.9,"from monitors, extended",21.0,from monitors,0.61,200919,53,41,60,25,13,49
+Halifax,Canada,44.649,-63.575,1991,9.5,reconstruction,27.5,estimated,19.4,derived from pm2.5,81.4,"from monitors, extended",19.3,from monitors,0.44,203432,33,25,37,33,16,64
+Halifax,Canada,44.649,-63.575,1992,10.7,reconstruction,26.4,estimated,20.0,derived from pm2.5,77.3,"from monitors, extended",18.6,from monitors,0.56,205854,40,31,45,30,15,59
+Halifax,Canada,44.649,-63.575,1993,9.6,reconstruction,25.2,estimated,17.1,derived from pm2.5,66.5,"from monitors, extended",24.7,from monitors,0.45,208128,33,25,37,28,14,55
+Halifax,Canada,44.649,-63.575,1994,9.9,reconstruction,26.2,estimated,16.6,derived from pm2.5,74.6,"from monitors, extended",19.4,from monitors,0.48,210421,36,27,40,31,16,61
+Halifax,Canada,44.649,-63.575,1995,7.3,reconstruction,25.3,estimated,15.4,derived from pm2.5,67.6,"from monitors, extended",17.4,from monitors,0.23,212609,9,7,10,29,15,58
+Halifax,Canada,44.649,-63.575,1996,7.5,reconstruction,24.3,estimated,14.6,derived from pm2.5,74.4,"from monitors, extended",25.7,from monitors,0.24,214843,15,12,17,27,14,53
+Halifax,Canada,44.649,-63.575,1997,8.7,reconstruction,20.8,estimated,16.8,derived from pm2.5,74.4,"from monitors, extended",,,0.36,216989,21,16,23,18,9,36
+Halifax,Canada,44.649,-63.575,1998,6.6,satellite-based,24.7,estimated,13.2,derived from pm2.5,82.9,"from monitors, extended",23.8,from monitors,0.16,218797,17,13,19,29,14,56
+Halifax,Canada,44.649,-63.575,1999,6.8,satellite-based,21.1,estimated,12.6,derived from pm2.5,85.1,"from monitors, extended",,,0.18,220583,15,12,17,19,10,38
+Halifax,Canada,44.649,-63.575,2000,6.6,satellite-based,22.9,estimated,12.6,derived from pm2.5,73.3,"from monitors, extended",14.5,from monitors,0.16,222647,8,6,9,24,12,47
+Halifax,Canada,44.649,-63.575,2001,6.6,satellite-based,22.3,estimated,12.8,derived from pm2.5,79.8,"from monitors, extended",22.8,from monitors,0.16,225078,7,5,8,23,11,44
+Halifax,Canada,44.649,-63.575,2002,6.3,satellite-based,22.2,estimated,11.6,derived from pm2.5,78.8,"from monitors, extended",26.9,from monitors,0.13,227533,5,4,5,22,11,44
+Halifax,Canada,44.649,-63.575,2003,6.9,satellite-based,18.4,estimated,14.0,derived from pm2.5,77.6,"from monitors, extended",18.3,from monitors,0.19,229589,12,9,13,13,6,25
+Halifax,Canada,44.649,-63.575,2004,6.9,satellite-based,16.9,estimated,12.4,derived from pm2.5,74.8,"from monitors, extended",16.1,from monitors,0.19,231739,5,4,6,8,4,17
+Halifax,Canada,44.649,-63.575,2005,5.5,satellite-based,17.2,satellite-based,10.4,derived from pm2.5,70.6,"from monitors, extended",13.3,from monitors,0.05,233944,1,0,1,10,5,19
+Halifax,Canada,44.649,-63.575,2006,6.5,satellite-based,17.9,satellite-based,14.0,derived from pm2.5,72.2,"from monitors, extended",13.4,from monitors,0.15,236327,8,6,9,13,7,26
+Halifax,Canada,44.649,-63.575,2007,6.2,satellite-based,16.6,satellite-based,12.9,derived from pm2.5,69.7,"from monitors, extended",6.2,from monitors,0.12,238632,3,2,4,13,6,25
+Halifax,Canada,44.649,-63.575,2008,5.8,satellite-based,12.5,satellite-based,11.6,derived from pm2.5,78.1,"from monitors, extended",,,0.08,241233,1,1,1,2,1,3
+Halifax,Canada,44.649,-63.575,2009,5.9,satellite-based,11.5,satellite-based,11.5,derived from pm2.5,73.6,"from monitors, extended",1.9,from monitors,0.09,244010,1,1,2,0,0,1
+Halifax,Canada,44.649,-63.575,2010,6.4,satellite-based,13.3,satellite-based,11.6,derived from pm2.5,71.4,"from monitors, extended",2.2,from monitors,0.14,246737,3,3,4,2,1,3
+Halifax,Canada,44.649,-63.575,2011,6.2,satellite-based,11.1,satellite-based,11.4,derived from pm2.5,71.4,"from monitors, extended",5.5,from monitors,0.12,249156,3,2,4,0,0,1
+Halifax,Canada,44.649,-63.575,2012,6.6,satellite-based,9.6,satellite-based,12.5,derived from pm2.5,70.3,"from monitors, extended",2.9,from monitors,0.16,251871,8,6,9,0,0,0
+Halifax,Canada,44.649,-63.575,2013,6.4,satellite-based,8.9,satellite-based,12.7,derived from pm2.5,73.4,"from monitors, extended",2.7,from monitors,0.14,254538,11,8,12,0,0,0
+Halifax,Canada,44.649,-63.575,2014,5.6,satellite-based,8.1,satellite-based,11.5,derived from pm2.5,71.0,"from monitors, extended",2.3,from monitors,0.06,257099,7,6,8,0,0,0
+Halifax,Canada,44.649,-63.575,2015,5.8,satellite-based,9.5,satellite-based,12.2,derived from pm2.5,74.6,"from monitors, extended",1.5,from monitors,0.08,259062,4,3,4,0,0,0
+Halifax,Canada,44.649,-63.575,2016,5.6,satellite-based,7.1,satellite-based,11.7,derived from pm2.5,70.0,"from monitors, extended",0.9,from monitors,0.06,262010,3,2,3,0,0,0
+Halifax,Canada,44.649,-63.575,2017,5.6,satellite-based,6.1,satellite-based,10.8,derived from pm2.5,74.1,"from monitors, extended",0.8,from monitors,0.06,265161,4,3,4,0,0,0
+Halifax,Canada,44.649,-63.575,2018,5.8,satellite-based,5.8,satellite-based,12.3,derived from pm2.5,79.5,"from monitors, extended",0.9,from monitors,0.08,268988,3,2,4,0,0,0
+Halifax,Canada,44.649,-63.575,2019,5.4,satellite-based,7.3,satellite-based,11.7,derived from pm2.5,77.0,"from monitors, extended",1.1,from monitors,0.04,272949,0,0,0,0,0,0
+Halifax,Canada,44.649,-63.575,2020,5.6,satellite-based,6.6,satellite-based,12.3,derived from pm2.5,76.1,"from monitors, extended",1.0,from monitors,0.06,275925,2,2,3,0,0,0
+Halifax,Canada,44.649,-63.575,2021,5.2,satellite-based,5.4,satellite-based,11.4,derived from pm2.5,77.2,"from monitors, extended",1.0,from monitors,0.02,277458,0,0,0,0,0,0
+Halifax,Canada,44.649,-63.575,2022,5.4,satellite-based,5.5,satellite-based,12.2,derived from pm2.5,76.5,"from monitors, extended",1.0,from monitors,0.04,282611,1,1,1,0,0,0
+Halifax,Canada,44.649,-63.575,2023,5.2,satellite-based,5.8,satellite-based,11.2,derived from pm2.5,79.2,"from monitors, extended",0.8,from monitors,0.02,290585,0,0,0,0,0,0
+Halifax,Canada,44.649,-63.575,2024,4.6,satellite-based,5.9,satellite-based,11.4,derived from pm2.5,75.4,"from monitors, extended",0.6,from monitors,0.0,299388,0,0,0,0,0,0
+Halifax,Canada,44.649,-63.575,2025,5.0,satellite-based,7.8,satellite-based,11.3,derived from pm2.5,83.3,"from monitors, extended",,,0.0,302213,0,0,0,0,0,0

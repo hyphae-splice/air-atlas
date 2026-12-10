@@ -1,37 +1,37 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-San Jose,US,37.338,-121.886,1990,16.5,reconstruction,82.8,estimated,41.0,derived from pm2.5,82.4,from monitors,7.9,from monitors,1.13,1129360,467,357,521,754,390,1415
-San Jose,US,37.338,-121.886,1991,14.4,reconstruction,86.0,estimated,42.1,derived from pm2.5,83.7,from monitors,7.4,from monitors,0.92,1144553,378,288,422,798,413,1493
-San Jose,US,37.338,-121.886,1992,14.3,reconstruction,81.7,estimated,37.3,derived from pm2.5,87.6,from monitors,6.4,from monitors,0.91,1160537,359,273,400,757,391,1421
-San Jose,US,37.338,-121.886,1993,13.6,reconstruction,77.0,estimated,33.1,derived from pm2.5,86.2,from monitors,6.7,from monitors,0.84,1175942,351,268,392,744,384,1401
-San Jose,US,37.338,-121.886,1994,15.1,reconstruction,80.3,estimated,31.7,derived from pm2.5,85.5,from monitors,6.8,from monitors,0.99,1190451,414,316,462,790,408,1484
-San Jose,US,37.338,-121.886,1995,11.0,reconstruction,72.9,estimated,29.8,derived from pm2.5,88.4,from monitors,6.2,from monitors,0.59,1204712,240,182,268,713,367,1347
-San Jose,US,37.338,-121.886,1996,10.5,reconstruction,76.0,estimated,28.1,derived from pm2.5,94.2,from monitors,6.3,from monitors,0.54,1218810,228,173,255,761,392,1433
-San Jose,US,37.338,-121.886,1997,11.1,reconstruction,66.2,estimated,30.6,derived from pm2.5,84.3,from monitors,6.6,from monitors,0.6,1233572,240,182,268,648,333,1230
-San Jose,US,37.338,-121.886,1998,8.5,satellite-based,71.2,estimated,22.1,derived from pm2.5,90.3,from monitors,7.0,from monitors,0.34,1248036,169,129,189,706,363,1335
-San Jose,US,37.338,-121.886,1999,15.3,satellite-based,73.2,estimated,27.8,derived from pm2.5,90.6,from monitors,6.8,from monitors,1.01,1262450,485,370,541,736,379,1390
-San Jose,US,37.338,-121.886,2000,12.8,satellite-based,67.7,estimated,23.5,derived from pm2.5,87.0,from monitors,6.2,from monitors,0.76,1276577,365,278,407,672,345,1275
-San Jose,US,37.338,-121.886,2001,13.6,satellite-based,66.4,estimated,26.3,derived from pm2.5,88.8,from monitors,5.7,from monitors,0.84,1289275,395,301,441,664,341,1261
-San Jose,US,37.338,-121.886,2002,14.5,satellite-based,67.0,estimated,26.0,derived from pm2.5,92.2,from monitors,5.7,from monitors,0.93,1301292,463,353,517,677,348,1285
-San Jose,US,37.338,-121.886,2003,11.6,satellite-based,60.4,estimated,24.0,derived from pm2.5,93.7,from monitors,5.1,from monitors,0.65,1312525,319,242,356,594,304,1132
-San Jose,US,37.338,-121.886,2004,11.9,satellite-based,57.1,estimated,23.1,derived from pm2.5,88.2,from monitors,5.2,from monitors,0.68,1324728,307,233,343,547,280,1046
-San Jose,US,37.338,-121.886,2005,11.7,satellite-based,56.3,satellite-based,21.8,derived from pm2.5,86.1,from monitors,0.9,from monitors,0.66,1336995,297,226,332,552,282,1055
-San Jose,US,37.338,-121.886,2006,11.7,satellite-based,55.6,satellite-based,23.3,derived from pm2.5,93.1,from monitors,4.8,from monitors,0.66,1349949,296,225,330,527,269,1009
-San Jose,US,37.338,-121.886,2007,11.0,satellite-based,54.3,satellite-based,21.8,derived from pm2.5,87.2,from monitors,4.1,from monitors,0.59,1362850,235,179,263,515,263,987
-San Jose,US,37.338,-121.886,2008,11.2,satellite-based,54.1,satellite-based,22.6,derived from pm2.5,93.2,from monitors,4.1,from monitors,0.61,1375801,279,212,311,522,267,1000
-San Jose,US,37.338,-121.886,2009,9.9,satellite-based,47.4,satellite-based,18.5,derived from pm2.5,88.1,from monitors,3.0,from monitors,0.48,1387915,215,163,240,420,214,810
-San Jose,US,37.338,-121.886,2010,9.1,satellite-based,43.0,satellite-based,18.3,derived from pm2.5,86.6,from monitors,2.3,from monitors,0.4,1399709,215,163,240,357,182,691
-San Jose,US,37.338,-121.886,2011,10.0,satellite-based,42.3,satellite-based,18.7,derived from pm2.5,88.5,from monitors,2.9,from monitors,0.49,1410844,247,188,276,374,190,724
-San Jose,US,37.338,-121.886,2012,9.3,satellite-based,38.5,satellite-based,19.1,derived from pm2.5,91.6,from monitors,2.5,from monitors,0.42,1422153,188,143,210,331,168,641
-San Jose,US,37.338,-121.886,2013,11.5,satellite-based,40.6,satellite-based,22.4,derived from pm2.5,85.8,from monitors,2.1,from monitors,0.64,1432953,303,231,339,363,185,704
-San Jose,US,37.338,-121.886,2014,8.9,satellite-based,36.8,satellite-based,18.5,derived from pm2.5,90.2,from monitors,2.3,from monitors,0.38,1444405,192,146,215,317,161,616
-San Jose,US,37.338,-121.886,2015,9.7,satellite-based,37.3,satellite-based,20.3,derived from pm2.5,89.8,from monitors,2.4,from monitors,0.46,1455976,236,179,264,340,172,659
-San Jose,US,37.338,-121.886,2016,8.4,satellite-based,30.5,satellite-based,18.2,derived from pm2.5,87.7,from monitors,2.4,from monitors,0.33,1467460,164,124,183,263,133,514
-San Jose,US,37.338,-121.886,2017,10.2,satellite-based,34.2,satellite-based,23.6,derived from pm2.5,88.9,from monitors,2.1,from monitors,0.51,1477664,275,209,307,301,153,586
-San Jose,US,37.338,-121.886,2018,12.3,satellite-based,31.1,satellite-based,23.5,derived from pm2.5,88.7,from monitors,1.7,from monitors,0.72,1486354,385,293,430,276,140,538
-San Jose,US,37.338,-121.886,2019,8.2,satellite-based,31.2,satellite-based,20.1,derived from pm2.5,86.1,from monitors,1.7,from monitors,0.31,1494030,165,126,185,275,139,537
-San Jose,US,37.338,-121.886,2020,11.7,satellite-based,29.5,satellite-based,25.7,derived from pm2.5,86.3,from monitors,1.8,from monitors,0.66,1500147,483,367,539,316,160,616
-San Jose,US,37.338,-121.886,2021,9.0,satellite-based,24.8,satellite-based,20.8,derived from pm2.5,87.1,from monitors,1.6,from monitors,0.39,1502509,231,175,258,244,123,477
-San Jose,US,37.338,-121.886,2022,9.4,satellite-based,27.0,satellite-based,22.7,derived from pm2.5,85.8,from monitors,2.1,from monitors,0.43,1511087,275,209,308,269,136,526
-San Jose,US,37.338,-121.886,2023,8.7,satellite-based,24.3,satellite-based,21.6,derived from pm2.5,84.8,from monitors,1.5,from monitors,0.36,1523569,194,148,217,193,98,378
-San Jose,US,37.338,-121.886,2024,7.4,satellite-based,20.0,satellite-based,20.4,derived from pm2.5,95.1,from monitors,1.3,from monitors,0.24,1538267,102,77,114,130,65,255
-San Jose,US,37.338,-121.886,2025,7.4,satellite-based,18.9,satellite-based,18.3,derived from pm2.5,90.5,from monitors,,,0.24,1546325,98,74,110,115,58,226
+San Jose,US,37.338,-121.886,1990,16.5,reconstruction,82.8,estimated,41.0,derived from pm2.5,82.4,"from monitors, extended",7.9,from monitors,1.13,1129360,467,357,521,754,390,1415
+San Jose,US,37.338,-121.886,1991,14.4,reconstruction,86.0,estimated,42.1,derived from pm2.5,83.7,"from monitors, extended",7.4,from monitors,0.92,1144553,378,288,422,798,413,1493
+San Jose,US,37.338,-121.886,1992,14.3,reconstruction,81.7,estimated,37.3,derived from pm2.5,87.6,"from monitors, extended",6.4,from monitors,0.91,1160537,359,273,400,757,391,1421
+San Jose,US,37.338,-121.886,1993,13.6,reconstruction,77.0,estimated,33.1,derived from pm2.5,86.2,"from monitors, extended",6.7,from monitors,0.84,1175942,351,268,392,744,384,1401
+San Jose,US,37.338,-121.886,1994,15.1,reconstruction,80.3,estimated,31.7,derived from pm2.5,85.5,"from monitors, extended",6.8,from monitors,0.99,1190451,414,316,462,790,408,1484
+San Jose,US,37.338,-121.886,1995,11.0,reconstruction,72.9,estimated,29.8,derived from pm2.5,88.4,"from monitors, extended",6.2,from monitors,0.59,1204712,240,182,268,713,367,1347
+San Jose,US,37.338,-121.886,1996,10.5,reconstruction,76.0,estimated,28.1,derived from pm2.5,94.2,"from monitors, extended",6.3,from monitors,0.54,1218810,228,173,255,761,392,1433
+San Jose,US,37.338,-121.886,1997,11.1,reconstruction,66.2,estimated,30.6,derived from pm2.5,84.3,"from monitors, extended",6.6,from monitors,0.6,1233572,240,182,268,648,333,1230
+San Jose,US,37.338,-121.886,1998,8.5,satellite-based,71.2,estimated,22.1,derived from pm2.5,90.3,"from monitors, extended",7.0,from monitors,0.34,1248036,169,129,189,706,363,1335
+San Jose,US,37.338,-121.886,1999,15.3,satellite-based,73.2,estimated,27.8,derived from pm2.5,90.6,"from monitors, extended",6.8,from monitors,1.01,1262450,485,370,541,736,379,1390
+San Jose,US,37.338,-121.886,2000,12.8,satellite-based,67.7,estimated,23.5,derived from pm2.5,87.0,"from monitors, extended",6.2,from monitors,0.76,1276577,365,278,407,672,345,1275
+San Jose,US,37.338,-121.886,2001,13.6,satellite-based,66.4,estimated,26.3,derived from pm2.5,88.8,"from monitors, extended",5.7,from monitors,0.84,1289275,395,301,441,664,341,1261
+San Jose,US,37.338,-121.886,2002,14.5,satellite-based,67.0,estimated,26.0,derived from pm2.5,92.2,"from monitors, extended",5.7,from monitors,0.93,1301292,463,353,517,677,348,1285
+San Jose,US,37.338,-121.886,2003,11.6,satellite-based,60.4,estimated,24.0,derived from pm2.5,93.7,"from monitors, extended",5.1,from monitors,0.65,1312525,319,242,356,594,304,1132
+San Jose,US,37.338,-121.886,2004,11.9,satellite-based,57.1,estimated,23.1,derived from pm2.5,88.2,"from monitors, extended",5.2,from monitors,0.68,1324728,307,233,343,547,280,1046
+San Jose,US,37.338,-121.886,2005,11.7,satellite-based,56.3,satellite-based,21.8,derived from pm2.5,86.1,"from monitors, extended",0.9,from monitors,0.66,1336995,297,226,332,552,282,1055
+San Jose,US,37.338,-121.886,2006,11.7,satellite-based,55.6,satellite-based,23.3,derived from pm2.5,93.1,"from monitors, extended",4.8,from monitors,0.66,1349949,296,225,330,527,269,1009
+San Jose,US,37.338,-121.886,2007,11.0,satellite-based,54.3,satellite-based,21.8,derived from pm2.5,87.2,"from monitors, extended",4.1,from monitors,0.59,1362850,235,179,263,515,263,987
+San Jose,US,37.338,-121.886,2008,11.2,satellite-based,54.1,satellite-based,22.6,derived from pm2.5,93.2,"from monitors, extended",4.1,from monitors,0.61,1375801,279,212,311,522,267,1000
+San Jose,US,37.338,-121.886,2009,9.9,satellite-based,47.4,satellite-based,18.5,derived from pm2.5,88.1,"from monitors, extended",3.0,from monitors,0.48,1387915,215,163,240,420,214,810
+San Jose,US,37.338,-121.886,2010,9.1,satellite-based,43.0,satellite-based,18.3,derived from pm2.5,86.6,"from monitors, extended",2.3,from monitors,0.4,1399709,215,163,240,357,182,691
+San Jose,US,37.338,-121.886,2011,10.0,satellite-based,42.3,satellite-based,18.7,derived from pm2.5,88.5,"from monitors, extended",2.9,from monitors,0.49,1410844,247,188,276,374,190,724
+San Jose,US,37.338,-121.886,2012,9.3,satellite-based,38.5,satellite-based,19.1,derived from pm2.5,91.6,"from monitors, extended",2.5,from monitors,0.42,1422153,188,143,210,331,168,641
+San Jose,US,37.338,-121.886,2013,11.5,satellite-based,40.6,satellite-based,22.4,derived from pm2.5,85.8,"from monitors, extended",2.1,from monitors,0.64,1432953,303,231,339,363,185,704
+San Jose,US,37.338,-121.886,2014,8.9,satellite-based,36.8,satellite-based,18.5,derived from pm2.5,90.2,"from monitors, extended",2.3,from monitors,0.38,1444405,192,146,215,317,161,616
+San Jose,US,37.338,-121.886,2015,9.7,satellite-based,37.3,satellite-based,20.3,derived from pm2.5,89.8,"from monitors, extended",2.4,from monitors,0.46,1455976,236,179,264,340,172,659
+San Jose,US,37.338,-121.886,2016,8.4,satellite-based,30.5,satellite-based,18.2,derived from pm2.5,87.7,"from monitors, extended",2.4,from monitors,0.33,1467460,164,124,183,263,133,514
+San Jose,US,37.338,-121.886,2017,10.2,satellite-based,34.2,satellite-based,23.6,derived from pm2.5,88.9,"from monitors, extended",2.1,from monitors,0.51,1477664,275,209,307,301,153,586
+San Jose,US,37.338,-121.886,2018,12.3,satellite-based,31.1,satellite-based,23.5,derived from pm2.5,88.7,"from monitors, extended",1.7,from monitors,0.72,1486354,385,293,430,276,140,538
+San Jose,US,37.338,-121.886,2019,8.2,satellite-based,31.2,satellite-based,20.1,derived from pm2.5,86.1,"from monitors, extended",1.7,from monitors,0.31,1494030,165,126,185,275,139,537
+San Jose,US,37.338,-121.886,2020,11.7,satellite-based,29.5,satellite-based,25.7,derived from pm2.5,86.3,"from monitors, extended",1.8,from monitors,0.66,1500147,483,367,539,316,160,616
+San Jose,US,37.338,-121.886,2021,9.0,satellite-based,24.8,satellite-based,20.8,derived from pm2.5,87.1,"from monitors, extended",1.6,from monitors,0.39,1502509,231,175,258,244,123,477
+San Jose,US,37.338,-121.886,2022,9.4,satellite-based,27.0,satellite-based,22.7,derived from pm2.5,85.8,"from monitors, extended",2.1,from monitors,0.43,1511087,275,209,308,269,136,526
+San Jose,US,37.338,-121.886,2023,8.7,satellite-based,24.3,satellite-based,21.6,derived from pm2.5,84.8,"from monitors, extended",1.5,from monitors,0.36,1523569,194,148,217,193,98,378
+San Jose,US,37.338,-121.886,2024,7.4,satellite-based,20.0,satellite-based,20.4,derived from pm2.5,95.1,"from monitors, extended",1.3,from monitors,0.24,1538267,102,77,114,130,65,255
+San Jose,US,37.338,-121.886,2025,7.4,satellite-based,18.9,satellite-based,18.3,derived from pm2.5,90.5,"from monitors, extended",,,0.24,1546325,98,74,110,115,58,226

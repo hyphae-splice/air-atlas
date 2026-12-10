@@ -1,37 +1,37 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Pittsburgh,US,40.441,-79.996,1990,20.2,reconstruction,71.0,estimated,36.3,derived from pm2.5,89.2,from monitors,49.0,from monitors,1.49,595015,575,441,640,575,296,1084
-Pittsburgh,US,40.441,-79.996,1991,18.6,reconstruction,73.7,estimated,37.3,derived from pm2.5,105.7,from monitors,47.1,from monitors,1.33,603020,530,406,590,608,314,1143
-Pittsburgh,US,40.441,-79.996,1992,18.7,reconstruction,70.7,estimated,33.1,derived from pm2.5,89.2,from monitors,44.6,from monitors,1.34,611441,543,416,605,581,299,1095
-Pittsburgh,US,40.441,-79.996,1993,18.3,reconstruction,73.1,estimated,32.0,derived from pm2.5,98.3,from monitors,44.0,from monitors,1.3,619558,565,432,629,633,326,1191
-Pittsburgh,US,40.441,-79.996,1994,20.4,reconstruction,72.6,estimated,35.2,derived from pm2.5,101.5,from monitors,42.8,from monitors,1.51,627202,634,486,705,636,328,1197
-Pittsburgh,US,40.441,-79.996,1995,15.9,reconstruction,69.4,estimated,33.4,derived from pm2.5,102.2,from monitors,33.6,from monitors,1.07,634715,461,352,514,611,315,1154
-Pittsburgh,US,40.441,-79.996,1996,16.5,reconstruction,66.5,estimated,31.2,derived from pm2.5,98.4,from monitors,34.1,from monitors,1.13,642143,495,378,551,589,303,1114
-Pittsburgh,US,40.441,-79.996,1997,16.1,reconstruction,62.3,estimated,29.2,derived from pm2.5,98.2,from monitors,36.0,from monitors,1.09,649920,476,364,530,545,280,1034
-Pittsburgh,US,40.441,-79.996,1998,16.9,satellite-based,66.5,estimated,29.2,derived from pm2.5,109.9,from monitors,33.8,from monitors,1.17,657541,545,417,607,589,303,1114
-Pittsburgh,US,40.441,-79.996,1999,18.9,satellite-based,63.9,estimated,27.3,derived from pm2.5,108.1,from monitors,33.4,from monitors,1.36,665135,633,485,705,568,292,1077
-Pittsburgh,US,40.441,-79.996,2000,18.4,satellite-based,58.8,estimated,27.0,derived from pm2.5,94.0,from monitors,31.4,from monitors,1.31,672578,606,464,675,514,263,978
-Pittsburgh,US,40.441,-79.996,2001,18.0,satellite-based,57.0,estimated,27.7,derived from pm2.5,104.7,from monitors,30.7,from monitors,1.27,679268,598,458,666,500,256,954
-Pittsburgh,US,40.441,-79.996,2002,16.9,satellite-based,56.0,estimated,25.9,derived from pm2.5,108.9,from monitors,28.1,from monitors,1.17,685600,562,430,626,494,253,943
-Pittsburgh,US,40.441,-79.996,2003,17.0,satellite-based,53.7,estimated,26.8,derived from pm2.5,96.2,from monitors,29.0,from monitors,1.18,691518,556,425,619,468,239,895
-Pittsburgh,US,40.441,-79.996,2004,16.5,satellite-based,51.4,estimated,25.8,derived from pm2.5,92.4,from monitors,26.5,from monitors,1.13,697947,513,392,571,436,223,836
-Pittsburgh,US,40.441,-79.996,2005,17.6,satellite-based,52.5,satellite-based,26.5,derived from pm2.5,103.2,from monitors,26.9,from monitors,1.23,704410,593,454,661,458,234,877
-Pittsburgh,US,40.441,-79.996,2006,14.9,satellite-based,45.8,satellite-based,23.6,derived from pm2.5,96.7,from monitors,22.8,from monitors,0.97,711235,466,356,520,373,190,718
-Pittsburgh,US,40.441,-79.996,2007,16.4,satellite-based,47.6,satellite-based,25.5,derived from pm2.5,100.7,from monitors,21.5,from monitors,1.12,718032,533,407,593,411,210,789
-Pittsburgh,US,40.441,-79.996,2008,14.4,satellite-based,46.1,satellite-based,23.2,derived from pm2.5,96.4,from monitors,18.6,from monitors,0.92,724855,436,333,486,383,195,737
-Pittsburgh,US,40.441,-79.996,2009,12.3,satellite-based,40.4,satellite-based,20.3,derived from pm2.5,87.7,from monitors,14.8,from monitors,0.72,731238,339,258,379,308,157,596
-Pittsburgh,US,40.441,-79.996,2010,14.4,satellite-based,39.8,satellite-based,23.2,derived from pm2.5,97.6,from monitors,12.2,from monitors,0.92,737451,433,330,482,313,159,605
-Pittsburgh,US,40.441,-79.996,2011,12.6,satellite-based,37.8,satellite-based,20.2,derived from pm2.5,92.7,from monitors,10.1,from monitors,0.74,743318,361,275,403,293,149,568
-Pittsburgh,US,40.441,-79.996,2012,11.5,satellite-based,34.3,satellite-based,19.8,derived from pm2.5,99.9,from monitors,8.4,from monitors,0.64,749276,319,243,356,259,131,504
-Pittsburgh,US,40.441,-79.996,2013,11.7,satellite-based,29.7,satellite-based,18.6,derived from pm2.5,89.2,from monitors,7.0,from monitors,0.66,754966,321,244,358,211,107,412
-Pittsburgh,US,40.441,-79.996,2014,12.1,satellite-based,27.4,satellite-based,18.6,derived from pm2.5,88.3,from monitors,7.1,from monitors,0.7,761000,341,260,381,186,94,363
-Pittsburgh,US,40.441,-79.996,2015,11.1,satellite-based,27.4,satellite-based,19.3,derived from pm2.5,90.2,from monitors,5.4,from monitors,0.6,767097,315,240,352,194,98,379
-Pittsburgh,US,40.441,-79.996,2016,10.2,satellite-based,25.2,satellite-based,18.4,derived from pm2.5,90.1,from monitors,3.3,from monitors,0.51,773147,258,196,288,170,86,332
-Pittsburgh,US,40.441,-79.996,2017,10.1,satellite-based,24.1,satellite-based,17.4,derived from pm2.5,88.5,from monitors,2.7,from monitors,0.5,778523,265,201,296,155,78,303
-Pittsburgh,US,40.441,-79.996,2018,10.1,satellite-based,22.0,satellite-based,17.0,derived from pm2.5,88.9,from monitors,2.5,from monitors,0.5,783102,252,191,281,135,68,265
-Pittsburgh,US,40.441,-79.996,2019,9.8,satellite-based,26.1,satellite-based,16.7,derived from pm2.5,88.0,from monitors,2.3,from monitors,0.47,787146,246,187,275,192,97,375
-Pittsburgh,US,40.441,-79.996,2020,9.0,satellite-based,18.3,satellite-based,16.7,derived from pm2.5,85.3,from monitors,1.9,from monitors,0.39,790368,230,175,257,114,57,223
-Pittsburgh,US,40.441,-79.996,2021,10.7,satellite-based,21.8,satellite-based,19.2,derived from pm2.5,86.4,from monitors,2.7,from monitors,0.56,791613,353,269,394,179,90,351
-Pittsburgh,US,40.441,-79.996,2022,9.3,satellite-based,24.5,satellite-based,17.9,derived from pm2.5,87.0,from monitors,2.7,from monitors,0.42,796132,240,182,269,216,109,422
-Pittsburgh,US,40.441,-79.996,2023,11.4,satellite-based,23.9,satellite-based,20.1,derived from pm2.5,93.6,from monitors,2.4,from monitors,0.63,802708,345,263,386,179,90,351
-Pittsburgh,US,40.441,-79.996,2024,8.7,satellite-based,19.7,satellite-based,17.4,derived from pm2.5,90.4,from monitors,1.8,from monitors,0.36,810452,181,137,202,133,67,261
-Pittsburgh,US,40.441,-79.996,2025,9.6,satellite-based,20.9,satellite-based,18.2,derived from pm2.5,88.6,from monitors,2.4,from monitors,0.45,814698,231,176,259,150,76,295
+Pittsburgh,US,40.441,-79.996,1990,20.2,reconstruction,71.0,estimated,36.3,derived from pm2.5,89.2,"from monitors, extended",49.0,from monitors,1.49,595015,575,441,640,575,296,1084
+Pittsburgh,US,40.441,-79.996,1991,18.6,reconstruction,73.7,estimated,37.3,derived from pm2.5,105.7,"from monitors, extended",47.1,from monitors,1.33,603020,530,406,590,608,314,1143
+Pittsburgh,US,40.441,-79.996,1992,18.7,reconstruction,70.7,estimated,33.1,derived from pm2.5,89.2,"from monitors, extended",44.6,from monitors,1.34,611441,543,416,605,581,299,1095
+Pittsburgh,US,40.441,-79.996,1993,18.3,reconstruction,73.1,estimated,32.0,derived from pm2.5,98.3,"from monitors, extended",44.0,from monitors,1.3,619558,565,432,629,633,326,1191
+Pittsburgh,US,40.441,-79.996,1994,20.4,reconstruction,72.6,estimated,35.2,derived from pm2.5,101.5,"from monitors, extended",42.8,from monitors,1.51,627202,634,486,705,636,328,1197
+Pittsburgh,US,40.441,-79.996,1995,15.9,reconstruction,69.4,estimated,33.4,derived from pm2.5,102.2,"from monitors, extended",33.6,from monitors,1.07,634715,461,352,514,611,315,1154
+Pittsburgh,US,40.441,-79.996,1996,16.5,reconstruction,66.5,estimated,31.2,derived from pm2.5,98.4,"from monitors, extended",34.1,from monitors,1.13,642143,495,378,551,589,303,1114
+Pittsburgh,US,40.441,-79.996,1997,16.1,reconstruction,62.3,estimated,29.2,derived from pm2.5,98.2,"from monitors, extended",36.0,from monitors,1.09,649920,476,364,530,545,280,1034
+Pittsburgh,US,40.441,-79.996,1998,16.9,satellite-based,66.5,estimated,29.2,derived from pm2.5,109.9,"from monitors, extended",33.8,from monitors,1.17,657541,545,417,607,589,303,1114
+Pittsburgh,US,40.441,-79.996,1999,18.9,satellite-based,63.9,estimated,27.3,derived from pm2.5,108.1,"from monitors, extended",33.4,from monitors,1.36,665135,633,485,705,568,292,1077
+Pittsburgh,US,40.441,-79.996,2000,18.4,satellite-based,58.8,estimated,27.0,derived from pm2.5,94.0,"from monitors, extended",31.4,from monitors,1.31,672578,606,464,675,514,263,978
+Pittsburgh,US,40.441,-79.996,2001,18.0,satellite-based,57.0,estimated,27.7,derived from pm2.5,104.7,"from monitors, extended",30.7,from monitors,1.27,679268,598,458,666,500,256,954
+Pittsburgh,US,40.441,-79.996,2002,16.9,satellite-based,56.0,estimated,25.9,derived from pm2.5,108.9,"from monitors, extended",28.1,from monitors,1.17,685600,562,430,626,494,253,943
+Pittsburgh,US,40.441,-79.996,2003,17.0,satellite-based,53.7,estimated,26.8,derived from pm2.5,96.2,"from monitors, extended",29.0,from monitors,1.18,691518,556,425,619,468,239,895
+Pittsburgh,US,40.441,-79.996,2004,16.5,satellite-based,51.4,estimated,25.8,derived from pm2.5,92.4,"from monitors, extended",26.5,from monitors,1.13,697947,513,392,571,436,223,836
+Pittsburgh,US,40.441,-79.996,2005,17.6,satellite-based,52.5,satellite-based,26.5,derived from pm2.5,103.2,"from monitors, extended",26.9,from monitors,1.23,704410,593,454,661,458,234,877
+Pittsburgh,US,40.441,-79.996,2006,14.9,satellite-based,45.8,satellite-based,23.6,derived from pm2.5,96.7,"from monitors, extended",22.8,from monitors,0.97,711235,466,356,520,373,190,718
+Pittsburgh,US,40.441,-79.996,2007,16.4,satellite-based,47.6,satellite-based,25.5,derived from pm2.5,100.7,"from monitors, extended",21.5,from monitors,1.12,718032,533,407,593,411,210,789
+Pittsburgh,US,40.441,-79.996,2008,14.4,satellite-based,46.1,satellite-based,23.2,derived from pm2.5,96.4,"from monitors, extended",18.6,from monitors,0.92,724855,436,333,486,383,195,737
+Pittsburgh,US,40.441,-79.996,2009,12.3,satellite-based,40.4,satellite-based,20.3,derived from pm2.5,87.7,"from monitors, extended",14.8,from monitors,0.72,731238,339,258,379,308,157,596
+Pittsburgh,US,40.441,-79.996,2010,14.4,satellite-based,39.8,satellite-based,23.2,derived from pm2.5,97.6,"from monitors, extended",12.2,from monitors,0.92,737451,433,330,482,313,159,605
+Pittsburgh,US,40.441,-79.996,2011,12.6,satellite-based,37.8,satellite-based,20.2,derived from pm2.5,92.7,"from monitors, extended",10.1,from monitors,0.74,743318,361,275,403,293,149,568
+Pittsburgh,US,40.441,-79.996,2012,11.5,satellite-based,34.3,satellite-based,19.8,derived from pm2.5,99.9,"from monitors, extended",8.4,from monitors,0.64,749276,319,243,356,259,131,504
+Pittsburgh,US,40.441,-79.996,2013,11.7,satellite-based,29.7,satellite-based,18.6,derived from pm2.5,89.2,"from monitors, extended",7.0,from monitors,0.66,754966,321,244,358,211,107,412
+Pittsburgh,US,40.441,-79.996,2014,12.1,satellite-based,27.4,satellite-based,18.6,derived from pm2.5,88.3,"from monitors, extended",7.1,from monitors,0.7,761000,341,260,381,186,94,363
+Pittsburgh,US,40.441,-79.996,2015,11.1,satellite-based,27.4,satellite-based,19.3,derived from pm2.5,90.2,"from monitors, extended",5.4,from monitors,0.6,767097,315,240,352,194,98,379
+Pittsburgh,US,40.441,-79.996,2016,10.2,satellite-based,25.2,satellite-based,18.4,derived from pm2.5,90.1,"from monitors, extended",3.3,from monitors,0.51,773147,258,196,288,170,86,332
+Pittsburgh,US,40.441,-79.996,2017,10.1,satellite-based,24.1,satellite-based,17.4,derived from pm2.5,88.5,"from monitors, extended",2.7,from monitors,0.5,778523,265,201,296,155,78,303
+Pittsburgh,US,40.441,-79.996,2018,10.1,satellite-based,22.0,satellite-based,17.0,derived from pm2.5,88.9,"from monitors, extended",2.5,from monitors,0.5,783102,252,191,281,135,68,265
+Pittsburgh,US,40.441,-79.996,2019,9.8,satellite-based,26.1,satellite-based,16.7,derived from pm2.5,88.0,"from monitors, extended",2.3,from monitors,0.47,787146,246,187,275,192,97,375
+Pittsburgh,US,40.441,-79.996,2020,9.0,satellite-based,18.3,satellite-based,16.7,derived from pm2.5,85.3,"from monitors, extended",1.9,from monitors,0.39,790368,230,175,257,114,57,223
+Pittsburgh,US,40.441,-79.996,2021,10.7,satellite-based,21.8,satellite-based,19.2,derived from pm2.5,86.4,"from monitors, extended",2.7,from monitors,0.56,791613,353,269,394,179,90,351
+Pittsburgh,US,40.441,-79.996,2022,9.3,satellite-based,24.5,satellite-based,17.9,derived from pm2.5,87.0,"from monitors, extended",2.7,from monitors,0.42,796132,240,182,269,216,109,422
+Pittsburgh,US,40.441,-79.996,2023,11.4,satellite-based,23.9,satellite-based,20.1,derived from pm2.5,93.6,"from monitors, extended",2.4,from monitors,0.63,802708,345,263,386,179,90,351
+Pittsburgh,US,40.441,-79.996,2024,8.7,satellite-based,19.7,satellite-based,17.4,derived from pm2.5,90.4,"from monitors, extended",1.8,from monitors,0.36,810452,181,137,202,133,67,261
+Pittsburgh,US,40.441,-79.996,2025,9.6,satellite-based,20.9,satellite-based,18.2,derived from pm2.5,88.6,"from monitors, extended",2.4,from monitors,0.45,814698,231,176,259,150,76,295

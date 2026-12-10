@@ -35,9 +35,10 @@ REGION = {
         "back": "2005 satellite pattern carried back with monitor trends, station-corrected",
         "ratio": "PM2.5 map × PM10/PM2.5 ratio at monitors, station-corrected",
         "mon": "Interpolated between monitors (blank far from any monitor)",
+        "monf": "Interpolated between monitors; far from them in the US and Canada, a broad estimate from the CAMS reanalysis adjusted to the nearest monitors (blank far from monitors in Mexico)",
     },
     "srcs": {"meng": "Reconstruction", "sat": "Satellite-based", "sat25": "Satellite-based", "back": "Estimated",
-             "ratio": "Derived from PM2.5", "mon": "From monitors"},
+             "ratio": "Derived from PM2.5", "mon": "From monitors", "monf": "From monitors, extended"},
     "noteSome": ". Dashed line: years reconstructed before satellite data.",
 }
 
@@ -71,7 +72,7 @@ HOWTO = f'''<details class="howto" id="howto">
   <summary><h2>Using the map</h2></summary>
   <div class="cols c4" data-i18n="howto">
    <p><b>Colours</b> are yearly averages. Green meets the WHO guideline; yellow, orange, red and purple mean more pollution. <b>Squares</b> are monitoring stations (US EPA, Environment Canada, Mexico's national network from 2016 and Mexico City's own from 1988) and <b>dots</b> are 80 large metro areas. Hover or tap anywhere for the value, and pick a city to see its trend since 1990.</p>
-   <p><b>Detail</b>: the map is drawn in 10 km squares; zoom in on the 80 cities, their suburbs or nearby towns (190 areas) to see NO₂ at 100 m, street by street, for every year since 2005. Ozone and SO₂ come from monitors alone, so they're left blank far from a monitor: beyond 250 km, or beyond 60 km where one city's monitors are the only ones around. That leaves most of Mexico and the far north empty for those two. Canadian ozone monitors are included from 2005.</p>
+   <p><b>Detail</b>: the map is drawn in 10 km squares; zoom in on the 80 cities, their suburbs or nearby towns (190 areas) to see NO₂ at 100 m, street by street, for every year since 2005. Ozone and SO₂ come from monitors, so SO₂ is left blank far from a monitor: beyond 250 km, or beyond 60 km where one city's monitors are the only ones around, which leaves most of Mexico and the far north empty. Far from ozone monitors in the US and Canada (mostly the far north), ozone is a broad estimate from the CAMS reanalysis adjusted to the nearest monitors; in Mexico it is left blank like SO₂. Canadian ozone monitors are included from 2005.</p>
    <p class="hy"><b>Years</b>: press ▶ to play from 1990, drag along the bars or use the ← → keys. Striped bars are years reconstructed before satellite data (PM2.5 before 1998, NO₂ before 2005). Each ◆ marks a law or decision that changed the air: click it to see what it did and what our monitors measured.</p>
    <p class="hf" hidden><b>Forecast</b>: the US Air Quality Index hour by hour for the last two days, today and three days ahead, from the CAMS global forecast (about 40 km), with PM2.5 corrected by the AirNow monitors. Click a bar for that hour or a day’s name for the whole day, and press ▶ to play the hours. The switch on the map shows NO₂ instead. Squares are official monitors (AirNow, preliminary) for yesterday and today.</p>
    <p><b>Tools</b>: {I_BG} switches between the standard map and a satellite photo of the year on screen, sharper around 433 cities and towns and down to individual streets around the 80 largest from 2017. {I_FIRE} shows wildfires and {I_FS} goes full screen. Next to the timeline, {I_CMP} compares two years side by side and {I_SH} shares this view.</p>

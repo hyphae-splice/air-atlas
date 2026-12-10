@@ -1,37 +1,37 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Kansas City,US,39.1,-94.579,1990,18.2,reconstruction,48.7,estimated,33.9,derived from pm2.5,77.9,from monitors,12.0,from monitors,1.29,479639,403,309,449,305,156,584
-Kansas City,US,39.1,-94.579,1991,16.0,reconstruction,46.8,estimated,36.6,derived from pm2.5,89.8,from monitors,12.8,from monitors,1.08,486091,341,261,380,295,151,566
-Kansas City,US,39.1,-94.579,1992,16.4,reconstruction,46.9,estimated,33.3,derived from pm2.5,83.0,from monitors,11.0,from monitors,1.12,492880,358,274,399,297,152,568
-Kansas City,US,39.1,-94.579,1993,16.4,reconstruction,46.5,estimated,30.7,derived from pm2.5,82.7,from monitors,12.2,from monitors,1.12,499422,373,286,416,308,157,590
-Kansas City,US,39.1,-94.579,1994,18.3,reconstruction,49.6,estimated,32.3,derived from pm2.5,93.8,from monitors,12.1,from monitors,1.3,505584,440,337,490,337,173,644
-Kansas City,US,39.1,-94.579,1995,14.1,reconstruction,49.7,estimated,25.5,derived from pm2.5,97.3,from monitors,13.1,from monitors,0.89,511641,306,234,342,343,175,655
-Kansas City,US,39.1,-94.579,1996,15.2,reconstruction,53.8,estimated,31.9,derived from pm2.5,93.7,from monitors,15.0,from monitors,1.0,517628,352,269,392,380,195,724
-Kansas City,US,39.1,-94.579,1997,14.9,reconstruction,51.2,estimated,27.6,derived from pm2.5,94.8,from monitors,13.9,from monitors,0.97,523898,343,262,382,360,184,687
-Kansas City,US,39.1,-94.579,1998,13.9,satellite-based,45.5,estimated,28.6,derived from pm2.5,100.9,from monitors,11.3,from monitors,0.87,530041,317,242,354,311,159,597
-Kansas City,US,39.1,-94.579,1999,13.2,satellite-based,51.3,estimated,31.5,derived from pm2.5,99.4,from monitors,9.1,from monitors,0.8,536162,295,225,329,363,186,693
-Kansas City,US,39.1,-94.579,2000,12.3,satellite-based,46.7,estimated,27.9,derived from pm2.5,100.6,from monitors,9.1,from monitors,0.72,542162,264,201,294,323,165,619
-Kansas City,US,39.1,-94.579,2001,12.9,satellite-based,42.7,estimated,29.4,derived from pm2.5,99.1,from monitors,7.2,from monitors,0.77,547555,285,218,318,292,149,561
-Kansas City,US,39.1,-94.579,2002,12.9,satellite-based,36.9,estimated,29.7,derived from pm2.5,101.4,from monitors,8.3,from monitors,0.77,552658,288,220,321,244,124,471
-Kansas City,US,39.1,-94.579,2003,12.4,satellite-based,45.0,estimated,28.9,derived from pm2.5,101.3,from monitors,7.3,from monitors,0.73,557429,270,206,302,314,160,603
-Kansas City,US,39.1,-94.579,2004,10.9,satellite-based,34.9,estimated,24.4,derived from pm2.5,90.1,from monitors,8.4,from monitors,0.58,562612,213,162,238,221,112,428
-Kansas City,US,39.1,-94.579,2005,13.0,satellite-based,42.0,satellite-based,27.9,derived from pm2.5,103.1,from monitors,10.3,from monitors,0.78,567821,301,230,336,289,148,557
-Kansas City,US,39.1,-94.579,2006,10.9,satellite-based,38.7,satellite-based,28.4,derived from pm2.5,100.3,from monitors,8.1,from monitors,0.58,573323,220,167,246,253,129,489
-Kansas City,US,39.1,-94.579,2007,11.5,satellite-based,39.5,satellite-based,29.5,derived from pm2.5,95.5,from monitors,9.2,from monitors,0.64,578802,240,183,268,263,134,506
-Kansas City,US,39.1,-94.579,2008,10.7,satellite-based,36.6,satellite-based,28.2,derived from pm2.5,89.6,from monitors,10.7,from monitors,0.56,584302,213,162,237,238,121,460
-Kansas City,US,39.1,-94.579,2009,9.7,satellite-based,30.1,satellite-based,23.8,derived from pm2.5,88.4,from monitors,7.2,from monitors,0.46,589447,179,136,200,174,88,339
-Kansas City,US,39.1,-94.579,2010,11.0,satellite-based,32.5,satellite-based,27.3,derived from pm2.5,91.6,from monitors,7.5,from monitors,0.59,594456,228,173,254,205,104,398
-Kansas City,US,39.1,-94.579,2011,10.4,satellite-based,31.3,satellite-based,25.8,derived from pm2.5,95.3,from monitors,6.8,from monitors,0.53,599185,211,160,235,196,100,381
-Kansas City,US,39.1,-94.579,2012,9.2,satellite-based,30.4,satellite-based,26.9,derived from pm2.5,105.4,from monitors,6.0,from monitors,0.41,603988,166,126,186,191,97,372
-Kansas City,US,39.1,-94.579,2013,9.9,satellite-based,24.8,satellite-based,22.7,derived from pm2.5,89.9,from monitors,4.0,from monitors,0.48,608575,194,147,217,139,70,272
-Kansas City,US,39.1,-94.579,2014,10.1,satellite-based,30.3,satellite-based,24.6,derived from pm2.5,87.7,from monitors,5.2,from monitors,0.5,613439,203,155,227,193,98,375
-Kansas City,US,39.1,-94.579,2015,9.0,satellite-based,30.3,satellite-based,24.4,derived from pm2.5,85.8,from monitors,4.3,from monitors,0.39,618353,161,123,180,201,102,391
-Kansas City,US,39.1,-94.579,2016,8.3,satellite-based,26.3,satellite-based,23.2,derived from pm2.5,86.4,from monitors,2.7,from monitors,0.32,623230,140,107,157,171,87,334
-Kansas City,US,39.1,-94.579,2017,8.5,satellite-based,26.8,satellite-based,23.3,derived from pm2.5,89.3,from monitors,2.7,from monitors,0.34,627563,148,113,166,177,90,346
-Kansas City,US,39.1,-94.579,2018,9.1,satellite-based,24.3,satellite-based,22.1,derived from pm2.5,92.4,from monitors,2.4,from monitors,0.4,631254,179,136,200,150,76,294
-Kansas City,US,39.1,-94.579,2019,8.7,satellite-based,21.9,satellite-based,24.1,derived from pm2.5,87.3,from monitors,2.5,from monitors,0.36,634514,161,122,180,120,61,236
-Kansas City,US,39.1,-94.579,2020,8.9,satellite-based,23.2,satellite-based,27.3,derived from pm2.5,82.2,from monitors,2.3,from monitors,0.38,637112,196,149,219,163,82,319
-Kansas City,US,39.1,-94.579,2021,9.6,satellite-based,21.2,satellite-based,28.1,derived from pm2.5,86.7,from monitors,2.4,from monitors,0.45,638115,239,181,267,144,73,282
-Kansas City,US,39.1,-94.579,2022,8.5,satellite-based,22.8,satellite-based,28.2,derived from pm2.5,89.0,from monitors,2.2,from monitors,0.34,641758,171,130,192,150,76,294
-Kansas City,US,39.1,-94.579,2023,10.0,satellite-based,24.7,satellite-based,27.2,derived from pm2.5,101.2,from monitors,2.0,from monitors,0.49,647059,233,177,261,162,82,316
-Kansas City,US,39.1,-94.579,2024,8.0,satellite-based,23.0,satellite-based,26.9,derived from pm2.5,90.2,from monitors,1.7,from monitors,0.29,653302,142,108,159,142,72,278
-Kansas City,US,39.1,-94.579,2025,8.4,satellite-based,23.4,satellite-based,27.0,derived from pm2.5,86.4,from monitors,1.8,from monitors,0.33,656724,159,121,178,147,75,289
+Kansas City,US,39.1,-94.579,1990,18.2,reconstruction,48.7,estimated,33.9,derived from pm2.5,77.9,"from monitors, extended",12.0,from monitors,1.29,479639,403,309,449,305,156,584
+Kansas City,US,39.1,-94.579,1991,16.0,reconstruction,46.8,estimated,36.6,derived from pm2.5,89.8,"from monitors, extended",12.8,from monitors,1.08,486091,341,261,380,295,151,566
+Kansas City,US,39.1,-94.579,1992,16.4,reconstruction,46.9,estimated,33.3,derived from pm2.5,83.0,"from monitors, extended",11.0,from monitors,1.12,492880,358,274,399,297,152,568
+Kansas City,US,39.1,-94.579,1993,16.4,reconstruction,46.5,estimated,30.7,derived from pm2.5,82.7,"from monitors, extended",12.2,from monitors,1.12,499422,373,286,416,308,157,590
+Kansas City,US,39.1,-94.579,1994,18.3,reconstruction,49.6,estimated,32.3,derived from pm2.5,93.8,"from monitors, extended",12.1,from monitors,1.3,505584,440,337,490,337,173,644
+Kansas City,US,39.1,-94.579,1995,14.1,reconstruction,49.7,estimated,25.5,derived from pm2.5,97.3,"from monitors, extended",13.1,from monitors,0.89,511641,306,234,342,343,175,655
+Kansas City,US,39.1,-94.579,1996,15.2,reconstruction,53.8,estimated,31.9,derived from pm2.5,93.7,"from monitors, extended",15.0,from monitors,1.0,517628,352,269,392,380,195,724
+Kansas City,US,39.1,-94.579,1997,14.9,reconstruction,51.2,estimated,27.6,derived from pm2.5,94.8,"from monitors, extended",13.9,from monitors,0.97,523898,343,262,382,360,184,687
+Kansas City,US,39.1,-94.579,1998,13.9,satellite-based,45.5,estimated,28.6,derived from pm2.5,100.9,"from monitors, extended",11.3,from monitors,0.87,530041,317,242,354,311,159,597
+Kansas City,US,39.1,-94.579,1999,13.2,satellite-based,51.3,estimated,31.5,derived from pm2.5,99.4,"from monitors, extended",9.1,from monitors,0.8,536162,295,225,329,363,186,693
+Kansas City,US,39.1,-94.579,2000,12.3,satellite-based,46.7,estimated,27.9,derived from pm2.5,100.6,"from monitors, extended",9.1,from monitors,0.72,542162,264,201,294,323,165,619
+Kansas City,US,39.1,-94.579,2001,12.9,satellite-based,42.7,estimated,29.4,derived from pm2.5,99.1,"from monitors, extended",7.2,from monitors,0.77,547555,285,218,318,292,149,561
+Kansas City,US,39.1,-94.579,2002,12.9,satellite-based,36.9,estimated,29.7,derived from pm2.5,101.4,"from monitors, extended",8.3,from monitors,0.77,552658,288,220,321,244,124,471
+Kansas City,US,39.1,-94.579,2003,12.4,satellite-based,45.0,estimated,28.9,derived from pm2.5,101.3,"from monitors, extended",7.3,from monitors,0.73,557429,270,206,302,314,160,603
+Kansas City,US,39.1,-94.579,2004,10.9,satellite-based,34.9,estimated,24.4,derived from pm2.5,90.1,"from monitors, extended",8.4,from monitors,0.58,562612,213,162,238,221,112,428
+Kansas City,US,39.1,-94.579,2005,13.0,satellite-based,42.0,satellite-based,27.9,derived from pm2.5,103.1,"from monitors, extended",10.3,from monitors,0.78,567821,301,230,336,289,148,557
+Kansas City,US,39.1,-94.579,2006,10.9,satellite-based,38.7,satellite-based,28.4,derived from pm2.5,100.3,"from monitors, extended",8.1,from monitors,0.58,573323,220,167,246,253,129,489
+Kansas City,US,39.1,-94.579,2007,11.5,satellite-based,39.5,satellite-based,29.5,derived from pm2.5,95.5,"from monitors, extended",9.2,from monitors,0.64,578802,240,183,268,263,134,506
+Kansas City,US,39.1,-94.579,2008,10.7,satellite-based,36.6,satellite-based,28.2,derived from pm2.5,89.6,"from monitors, extended",10.7,from monitors,0.56,584302,213,162,237,238,121,460
+Kansas City,US,39.1,-94.579,2009,9.7,satellite-based,30.1,satellite-based,23.8,derived from pm2.5,88.4,"from monitors, extended",7.2,from monitors,0.46,589447,179,136,200,174,88,339
+Kansas City,US,39.1,-94.579,2010,11.0,satellite-based,32.5,satellite-based,27.3,derived from pm2.5,91.6,"from monitors, extended",7.5,from monitors,0.59,594456,228,173,254,205,104,398
+Kansas City,US,39.1,-94.579,2011,10.4,satellite-based,31.3,satellite-based,25.8,derived from pm2.5,95.3,"from monitors, extended",6.8,from monitors,0.53,599185,211,160,235,196,100,381
+Kansas City,US,39.1,-94.579,2012,9.2,satellite-based,30.4,satellite-based,26.9,derived from pm2.5,105.4,"from monitors, extended",6.0,from monitors,0.41,603988,166,126,186,191,97,372
+Kansas City,US,39.1,-94.579,2013,9.9,satellite-based,24.8,satellite-based,22.7,derived from pm2.5,89.9,"from monitors, extended",4.0,from monitors,0.48,608575,194,147,217,139,70,272
+Kansas City,US,39.1,-94.579,2014,10.1,satellite-based,30.3,satellite-based,24.6,derived from pm2.5,87.7,"from monitors, extended",5.2,from monitors,0.5,613439,203,155,227,193,98,375
+Kansas City,US,39.1,-94.579,2015,9.0,satellite-based,30.3,satellite-based,24.4,derived from pm2.5,85.8,"from monitors, extended",4.3,from monitors,0.39,618353,161,123,180,201,102,391
+Kansas City,US,39.1,-94.579,2016,8.3,satellite-based,26.3,satellite-based,23.2,derived from pm2.5,86.4,"from monitors, extended",2.7,from monitors,0.32,623230,140,107,157,171,87,334
+Kansas City,US,39.1,-94.579,2017,8.5,satellite-based,26.8,satellite-based,23.3,derived from pm2.5,89.3,"from monitors, extended",2.7,from monitors,0.34,627563,148,113,166,177,90,346
+Kansas City,US,39.1,-94.579,2018,9.1,satellite-based,24.3,satellite-based,22.1,derived from pm2.5,92.4,"from monitors, extended",2.4,from monitors,0.4,631254,179,136,200,150,76,294
+Kansas City,US,39.1,-94.579,2019,8.7,satellite-based,21.9,satellite-based,24.1,derived from pm2.5,87.3,"from monitors, extended",2.5,from monitors,0.36,634514,161,122,180,120,61,236
+Kansas City,US,39.1,-94.579,2020,8.9,satellite-based,23.2,satellite-based,27.3,derived from pm2.5,82.2,"from monitors, extended",2.3,from monitors,0.38,637112,196,149,219,163,82,319
+Kansas City,US,39.1,-94.579,2021,9.6,satellite-based,21.2,satellite-based,28.1,derived from pm2.5,86.7,"from monitors, extended",2.4,from monitors,0.45,638115,239,181,267,144,73,282
+Kansas City,US,39.1,-94.579,2022,8.5,satellite-based,22.8,satellite-based,28.2,derived from pm2.5,89.0,"from monitors, extended",2.2,from monitors,0.34,641758,171,130,192,150,76,294
+Kansas City,US,39.1,-94.579,2023,10.0,satellite-based,24.7,satellite-based,27.2,derived from pm2.5,101.2,"from monitors, extended",2.0,from monitors,0.49,647059,233,177,261,162,82,316
+Kansas City,US,39.1,-94.579,2024,8.0,satellite-based,23.0,satellite-based,26.9,derived from pm2.5,90.2,"from monitors, extended",1.7,from monitors,0.29,653302,142,108,159,142,72,278
+Kansas City,US,39.1,-94.579,2025,8.4,satellite-based,23.4,satellite-based,27.0,derived from pm2.5,86.4,"from monitors, extended",1.8,from monitors,0.33,656724,159,121,178,147,75,289

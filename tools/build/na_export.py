@@ -41,14 +41,36 @@ def src(k, y):
         return 'back' if y < 2005 else ('sat25' if y > 2024 else 'sat')
     if k == 'pm10':
         return 'ratio'
+    if k == 'o3' and O3F is not None:
+        return 'monf'
     return 'mon'
 
 
 REACH = np.load(f'{D}/reach.npz') if os.path.exists(f'{D}/reach.npz') else None   # na_reach.py: 60 km around isolated city networks
 
 
+O3F = np.load(f'{D}/o3_fill.npz') if os.path.exists(f'{D}/o3_fill.npz') else None   # na_o3_fill.py
+def _fillarea():   # land of the US, Canada and Puerto Rico plus a ~30 km coastal strip, 0.1 deg, row 0 = south
+    import rasterio.features as rf
+    from rasterio.transform import from_origin
+    from scipy.ndimage import binary_dilation
+    g = json.load(open('/home/claude/dl/ne_50m_admin0.geojson'))
+    m = rf.rasterize([(f['geometry'], 1) for f in g['features'] if f['properties']['ADM0_A3'] in ('USA', 'CAN', 'PRI')],
+                     out_shape=(NY, NX), transform=from_origin(LO0 - 0.05, LA0 - 0.05 + NY * 0.1, 0.1, 0.1), fill=0, dtype='uint8')
+    return binary_dilation(m[::-1].astype(bool), iterations=3)   # the strip keeps coastal cities' sampling whole
+FILLA = _fillarea() if O3F is not None else None
+
+
 def grid(k, y):
     a = F[f'{k}_{y}'].astype(np.float32).copy()
+    if k == 'o3' and O3F is not None and f'o3_{y}' in N.files:
+        # US, Canada, Puerto Rico and their coasts: beyond 150 km from a monitor blend into the CAMS-based fill, fully beyond 350 km (na_o3_fill.py)
+        d = N[f'o3_{y}'].astype(np.float32); w = np.clip((d - 150) / 200, 0, 1) * FILLA   # near.npz is uint16 km
+        f = O3F[f'o3_{y}']; ok = np.isfinite(a) & (a > 0) & (f > 0)
+        a = np.where(ok, np.exp((1 - w) * np.log(np.where(ok, a, 1)) + w * np.log(np.where(ok, f, 1))), a).astype(np.float32)
+        lim = REACH[f'o3_{y}'] if REACH is not None and f'o3_{y}' in REACH.files else NEAR_KM['o3']
+        a[(d > lim) & ~FILLA] = np.nan            # Mexico, Central America, the open sea: blank far from monitors, as before
+        return a
     if k in NEAR_KM and f'{k}_{y}' in N.files:
         lim = REACH[f'{k}_{y}'] if REACH is not None and f'{k}_{y}' in REACH.files else NEAR_KM[k]
         a[N[f'{k}_{y}'] > lim] = np.nan
