@@ -65,7 +65,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ptr);outline-of
 .brand{margin:0;font-size:inherit;max-width:none}.brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
 .kick,.yrs{font-size:13px;color:var(--mute);letter-spacing:.06em}.ttl{line-height:1}
 .mnav{display:flex;gap:18px;font-size:14px;padding-bottom:4px}.mnav a{color:var(--mute);text-decoration:none}.mnav a:hover{color:var(--ink)}
-.mast.v3{padding-top:26px}.v3 .mwrap{border-bottom:2px solid var(--ink);padding-bottom:12px}.v3 .brand{flex-direction:column;align-items:flex-start;gap:4px}.v3 .kick{color:var(--ptr);text-transform:uppercase;font-weight:600;font-size:12px;letter-spacing:.14em}.v3 .ttl{font-size:clamp(38px,5vw,64px);font-weight:500;letter-spacing:-.045em}.v3 .yrs{font-size:15px;letter-spacing:0}
+.mast.v3{padding-top:26px}.v3 .mwrap{border-bottom:1px solid var(--rule);padding-bottom:12px}.v3 .brand{flex-direction:column;align-items:flex-start;gap:4px}.v3 .kick{color:var(--ptr);text-transform:uppercase;font-weight:600;font-size:12px;letter-spacing:.14em}.v3 .ttl{font-size:clamp(38px,5vw,64px);font-weight:500;letter-spacing:-.045em}.v3 .yrs{font-size:15px;letter-spacing:0}
 @media(max-width:600px){.mnav{gap:12px;font-size:13px}.v3 .ttl{font-size:40px}}
 .mast+.band{padding-top:12px}.mast+.band .reads{margin-top:0}.mast.v1+.band .reads,.mast.v3+.band .reads{border-top:0}
 /* the side column ends where the map column ends: the ranking list scrolls instead of leaving empty space */
@@ -228,7 +228,7 @@ html.fs-lock,html.fs-lock body{overflow:hidden}
 @media(min-width:1061px){
  .mwrap>h1{grid-area:t}.mwrap>.intro{grid-area:i;margin-bottom:2px}.mwrap .reads{grid-area:r;margin:0;align-self:end}
  .mwrap .read b{font-size:22px}.mwrap .read span{font-size:12px;min-height:0}
- .mapbox{height:min(76vh,760px);min-height:480px}.scale{height:168px}.rank{min-height:390px}}
+ .mapbox{height:min(76vh,760px);min-height:480px}.scale{height:168px}.rank{min-height:200px}}
 @media(max-width:600px){.mwrap .reads{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:46%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:8px calc(-1 * max(3vw,14px)) 0;padding:0 max(3vw,14px);width:auto;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
  .mwrap .reads::-webkit-scrollbar{display:none}.mwrap .read{scroll-snap-align:start}.mwrap .read span{min-height:0}}
 
