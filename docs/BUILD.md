@@ -47,3 +47,16 @@ Pacific time; when it runs out the project is in restricted mode (few concurrent
 (`photos-tlhx.yml`, parallel 1-2), the burned-area history (`tools/build/fires_burned.py`, which now resumes) and any
 new street-level inputs (`lur_ghsl.py`, `lur_landuse.py`). The population grid for East Asia comes from the JRC server
 instead (`ea_popdens.py`), so it does not need Earth Engine.
+
+## GPU (WebGL) colouring: evaluated, not built yet (11 Dec 2026)
+
+What it would take: the per-pixel colouring (`rasterRows` in the page) blends up to six sources per pixel: the yearly
+map, the 5 km detail (`d1`), 1 km tiles (`d2`, one year), all visible street-level windows (`d3`, often 20-50 at once,
+blended by distance from each window's edge), the year cross-fade while playing, the live-street adjustment in
+Forecast view, the edge fade and the street-zoom transparency. A WebGL 2 version needs each as a texture (the street
+windows packed into one atlas, with their offsets in a uniform array), the same 4-texel sampling with the "skip empty
+cells, need 30% weight" rule as `sampleQ`, and the colour table as a lookup texture. Rounding differs slightly between
+GPU and JavaScript, so a few pixels per view would land on the neighbouring colour step; it must be checked against
+the current pictures (`/tmp/same.py`-style screenshot comparison) before switching on, with the JavaScript path kept as
+the fallback (WebGL 2 missing, context lost). Estimated a few days. The progressive drawing above already removes most
+of the visible freezing, so this is a speed-up rather than a fix.
