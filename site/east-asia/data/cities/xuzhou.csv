@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Xuzhou,China,34.262,117.185,1998,38.6,satellite only (mostly),,,72.3,derived from pm2.5,,,,,3.29,1533338,2137,1667,2358,,,
-Xuzhou,China,34.262,117.185,1999,35.7,satellite only (mostly),,,66.9,derived from pm2.5,,,,,3.01,1546672,2004,1560,2213,,,
-Xuzhou,China,34.262,117.185,2000,44.0,satellite only (mostly),,,82.4,derived from pm2.5,,,,,3.82,1558907,2484,1948,2734,,,
-Xuzhou,China,34.262,117.185,2001,46.2,satellite only (mostly),,,86.5,derived from pm2.5,,,,,4.04,1570272,2622,2060,2884,,,
-Xuzhou,China,34.262,117.185,2002,50.8,satellite only (mostly),,,95.0,derived from pm2.5,,,,,4.49,1580828,2910,2297,3194,,,
-Xuzhou,China,34.262,117.185,2003,57.7,satellite only (mostly),,,108.0,derived from pm2.5,,,19.8,from monitors,5.16,1590705,3207,2543,3512,,,
-Xuzhou,China,34.262,117.185,2004,54.1,satellite only (mostly),,,97.9,derived from pm2.5,,,19.8,from monitors,4.81,1600181,3096,2449,3394,,,
 Xuzhou,China,34.262,117.185,2005,59.6,satellite only (mostly),50.9,satellite only (mostly),103.8,derived from pm2.5,,,20.6,from monitors,5.35,1609620,3456,2747,3779,627,320,1202
 Xuzhou,China,34.262,117.185,2006,62.7,satellite only (mostly),52.5,satellite only (mostly),106.8,derived from pm2.5,,,20.3,from monitors,5.65,1618632,3891,3105,4247,640,327,1229
 Xuzhou,China,34.262,117.185,2007,66.6,satellite only (mostly),53.7,satellite only (mostly),112.2,derived from pm2.5,,,21.4,from monitors,6.04,1627108,4117,3292,4489,702,359,1345

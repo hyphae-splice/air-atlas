@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Nanchang,China,28.683,115.858,1998,28.7,satellite only (mostly),,,63.5,derived from pm2.5,,,,,2.32,2972532,3052,2361,3382,,,
-Nanchang,China,28.683,115.858,1999,27.8,satellite only (mostly),,,61.4,derived from pm2.5,,,,,2.23,2998381,2970,2296,3292,,,
-Nanchang,China,28.683,115.858,2000,33.1,satellite only (mostly),,,73.1,derived from pm2.5,,,,,2.75,3022100,3609,2803,3991,,,
-Nanchang,China,28.683,115.858,2001,33.3,satellite only (mostly),,,73.6,derived from pm2.5,,,,,2.77,3044132,3651,2836,4037,,,
-Nanchang,China,28.683,115.858,2002,39.4,satellite only (mostly),,,87.1,derived from pm2.5,,,,,3.37,3064596,4325,3377,4770,,,
-Nanchang,China,28.683,115.858,2003,44.1,satellite only (mostly),,,97.4,derived from pm2.5,,,35.6,from monitors,3.83,3083744,4892,3837,5385,,,
-Nanchang,China,28.683,115.858,2004,45.6,satellite only (mostly),,,96.9,derived from pm2.5,,,40.3,from monitors,3.98,3102114,5083,3991,5592,,,
 Nanchang,China,28.683,115.858,2005,49.6,satellite only (mostly),30.2,satellite only (mostly),88.9,derived from pm2.5,,,37.8,from monitors,4.37,3120412,5602,4412,6153,665,337,1294
 Nanchang,China,28.683,115.858,2006,52.4,satellite only (mostly),31.3,satellite only (mostly),86.8,derived from pm2.5,,,41.0,from monitors,4.65,3137884,6200,4895,6802,731,371,1422
 Nanchang,China,28.683,115.858,2007,54.5,satellite only (mostly),32.6,satellite only (mostly),84.5,derived from pm2.5,,,39.9,from monitors,4.85,3154316,6586,5209,7219,798,405,1549

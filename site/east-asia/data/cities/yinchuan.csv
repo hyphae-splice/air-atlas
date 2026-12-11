@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Yinchuan,China,38.487,106.231,1998,28.1,satellite only (mostly),,,95.9,derived from pm2.5,,,,,2.26,1684876,1668,1289,1849,,,
-Yinchuan,China,38.487,106.231,1999,27.2,satellite only (mostly),,,92.9,derived from pm2.5,,,,,2.18,1699528,1597,1233,1771,,,
-Yinchuan,China,38.487,106.231,2000,33.2,satellite only (mostly),,,113.3,derived from pm2.5,,,,,2.76,1712972,2007,1558,2220,,,
-Yinchuan,China,38.487,106.231,2001,35.8,satellite only (mostly),,,122.2,derived from pm2.5,,,,,3.02,1725460,2187,1702,2416,,,
-Yinchuan,China,38.487,106.231,2002,34.1,satellite only (mostly),,,116.7,derived from pm2.5,,,,,2.85,1737060,2080,1616,2300,,,
-Yinchuan,China,38.487,106.231,2003,36.8,satellite only (mostly),,,125.7,derived from pm2.5,,,58.4,from monitors,3.12,1747913,2233,1738,2467,,,
-Yinchuan,China,38.487,106.231,2004,35.7,satellite only (mostly),,,116.7,derived from pm2.5,,,50.2,from monitors,3.01,1758325,2179,1694,2408,,,
 Yinchuan,China,38.487,106.231,2005,37.8,satellite only (mostly),25.4,satellite only (mostly),89.5,derived from pm2.5,,,50.1,from monitors,3.21,1768697,2346,1827,2591,275,139,538
 Yinchuan,China,38.487,106.231,2006,44.1,satellite only (mostly),26.8,satellite only (mostly),97.4,derived from pm2.5,,,45.0,from monitors,3.83,1778600,2901,2272,3195,320,162,625
 Yinchuan,China,38.487,106.231,2007,43.3,satellite only (mostly),26.1,satellite only (mostly),92.7,derived from pm2.5,,,46.2,from monitors,3.75,1787914,2890,2261,3184,313,158,612

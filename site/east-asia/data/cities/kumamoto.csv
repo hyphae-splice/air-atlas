@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Kumamoto,Japan,32.803,130.708,1998,14.6,satellite only (mostly),,,112.0,derived from pm2.5,,,10.8,from monitors,0.94,895964,470,359,524,,,
-Kumamoto,Japan,32.803,130.708,1999,13.6,satellite only (mostly),,,104.8,derived from pm2.5,,,11.1,from monitors,0.84,897601,425,325,475,,,
-Kumamoto,Japan,32.803,130.708,2000,17.4,satellite only (mostly),,,133.5,derived from pm2.5,,,10.6,from monitors,1.22,899104,624,478,694,,,
-Kumamoto,Japan,32.803,130.708,2001,17.4,satellite only (mostly),,,133.6,derived from pm2.5,,,11.6,from monitors,1.22,901273,636,487,708,,,
-Kumamoto,Japan,32.803,130.708,2002,17.9,satellite only (mostly),,,120.9,derived from pm2.5,,,10.9,from monitors,1.26,903371,655,502,729,,,
-Kumamoto,Japan,32.803,130.708,2003,18.2,satellite only (mostly),,,103.7,derived from pm2.5,,,10.9,from monitors,1.29,905306,692,530,770,,,
-Kumamoto,Japan,32.803,130.708,2004,16.4,satellite only (mostly),,,88.5,derived from pm2.5,,,10.2,from monitors,1.12,905611,626,479,697,,,
 Kumamoto,Japan,32.803,130.708,2005,17.7,satellite only (mostly),33.8,satellite only (mostly),80.6,derived from pm2.5,,,9.5,from monitors,1.24,905696,717,550,798,231,117,450
 Kumamoto,Japan,32.803,130.708,2006,17.8,satellite only (mostly),30.1,satellite only (mostly),70.9,derived from pm2.5,,,8.1,from monitors,1.25,906270,732,561,815,199,101,388
 Kumamoto,Japan,32.803,130.708,2007,18.4,satellite only (mostly),28.6,satellite only (mostly),64.1,derived from pm2.5,,,8.6,from monitors,1.31,907312,782,600,870,182,92,356

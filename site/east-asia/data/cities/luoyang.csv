@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Luoyang,China,34.62,112.454,1998,36.8,satellite only (mostly),,,58.9,derived from pm2.5,,,,,3.12,1660554,2151,1674,2376,,,
-Luoyang,China,34.62,112.454,1999,32.6,satellite only (mostly),,,52.2,derived from pm2.5,,,,,2.7,1674994,1910,1482,2114,,,
-Luoyang,China,34.62,112.454,2000,51.8,satellite only (mostly),,,83.0,derived from pm2.5,,,,,4.59,1688245,3103,2448,3406,,,
-Luoyang,China,34.62,112.454,2001,49.9,satellite only (mostly),,,79.9,derived from pm2.5,,,,,4.4,1700553,2980,2346,3274,,,
-Luoyang,China,34.62,112.454,2002,54.7,satellite only (mostly),,,87.6,derived from pm2.5,,,,,4.87,1711985,3287,2599,3604,,,
-Luoyang,China,34.62,112.454,2003,61.9,satellite only (mostly),,,99.2,derived from pm2.5,,,48.1,from monitors,5.58,1722681,3680,2927,4023,,,
-Luoyang,China,34.62,112.454,2004,60.8,satellite only (mostly),,,96.5,derived from pm2.5,,,47.3,from monitors,5.47,1732943,3597,2855,3935,,,
 Luoyang,China,34.62,112.454,2005,74.2,satellite only (mostly),52.8,satellite only (mostly),106.8,derived from pm2.5,,,47.3,from monitors,6.78,1743165,4429,3559,4819,737,377,1409
 Luoyang,China,34.62,112.454,2006,76.8,satellite only (mostly),55.1,satellite only (mostly),107.0,derived from pm2.5,,,47.6,from monitors,7.04,1752926,4827,3888,5246,799,409,1526
 Luoyang,China,34.62,112.454,2007,76.7,satellite only (mostly),56.6,satellite only (mostly),103.4,derived from pm2.5,,,49.9,from monitors,7.03,1762105,4938,3978,5366,839,430,1602

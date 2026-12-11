@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Nanjing,China,32.06,118.797,1998,30.0,satellite only (mostly),,,69.0,derived from pm2.5,,,,,2.45,5253446,5840,4527,6465,,,
-Nanjing,China,32.06,118.797,1999,33.5,satellite only (mostly),,,77.0,derived from pm2.5,,,,,2.79,5299130,6578,5115,7271,,,
-Nanjing,China,32.06,118.797,2000,38.0,satellite only (mostly),,,87.4,derived from pm2.5,,,,,3.23,5341050,7410,5781,8176,,,
-Nanjing,China,32.06,118.797,2001,40.4,satellite only (mostly),,,92.9,derived from pm2.5,,,,,3.47,5379987,7912,6185,8721,,,
-Nanjing,China,32.06,118.797,2002,45.3,satellite only (mostly),,,104.1,derived from pm2.5,,,,,3.95,5416154,8838,6938,9723,,,
-Nanjing,China,32.06,118.797,2003,50.3,satellite only (mostly),,,115.7,derived from pm2.5,,,23.9,from monitors,4.44,5449994,9767,7698,10724,,,
-Nanjing,China,32.06,118.797,2004,51.2,satellite only (mostly),,,117.3,derived from pm2.5,,,33.0,from monitors,4.53,5482460,10116,7983,11101,,,
 Nanjing,China,32.06,118.797,2005,51.4,satellite only (mostly),53.1,satellite only (mostly),107.3,derived from pm2.5,,,37.9,from monitors,4.55,5514799,10174,8023,11168,2442,1250,4666
 Nanjing,China,32.06,118.797,2006,49.4,satellite only (mostly),52.2,satellite only (mostly),106.1,derived from pm2.5,,,44.2,from monitors,4.35,5545678,10394,8186,11417,2410,1232,4614
 Nanjing,China,32.06,118.797,2007,54.5,satellite only (mostly),51.5,satellite only (mostly),106.0,derived from pm2.5,,,41.7,from monitors,4.85,5574718,11535,9120,12647,2542,1300,4862

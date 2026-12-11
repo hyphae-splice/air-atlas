@@ -28,11 +28,7 @@ P = [
       found='Independent NASA satellite measurements show the target was met: China’s SO₂ emissions fell about 11% over the five years.',
       src=['Stoerk T, Compliance, efficiency and instrument choice: evidence from air pollution control in China (Grantham Research Institute, LSE)', 'https://www.lse.ac.uk/granthaminstitute/publication/compliance-efficiency-and-instrument-choice-evidence-from-air-pollution-control-in-china/'],
       meas=dict(pol='so2', f=sel(srcs=YB), b=yrs(2003, 2005), a=yrs(2009, 2011), ref=None), where_m='in 31 provincial capitals'),
- dict(id='tokyolez', y=2003, m=10, t='Greater Tokyo bans dirty diesel trucks and buses', where='Tokyo, Saitama, Kanagawa and Chiba', pol=['pm10', 'no2'], at=[35.7, 139.6, 9],
-      what='Four prefectures around Tokyo, home to about 36 million people, barred diesel trucks and buses that broke their particle limits unless they were fitted with an approved particle filter. Tokyo and Saitama tightened the limits in 2006.',
-      found='A study of 2000–2008 found the low-emission zones cut hourly particle concentrations at roadside monitors by about 5% on average, relative to prefectures without them, and reduced the share of low-birthweight babies.',
-      src=['Nishitateno S, Burke PJ, Effects of low emission zones on air quality, new vehicle registrations, and birthweights: evidence from Japan, Environmental and Resource Economics, 2024', 'https://link.springer.com/article/10.1007/s10640-024-00875-w'],
-      meas=None, note=None),
+    # Greater Tokyo's 2003 diesel ban (Nishitateno & Burke 2024) is not a marker since the page starts in 2005
  dict(id='seoulact', y=2005, m=1, t='Special Act on Seoul Metropolitan Air Quality', where='Seoul, Incheon and Gyeonggi', pol=['pm10', 'no2'], at=[37.5, 127.0, 8],
       what='Korea’s Special Act, passed in December 2003, took effect in January 2005 with a ten-year plan for the capital region: emission caps for large plants, low-emission vehicles and filters for older diesels. Its targets for 2014 were 40 µg/m³ of PM10 and 22 ppb of NO₂.',
       found='In December 2013 Korea adopted a second ten-year plan for 2015–2024, which switched the goal from concentration targets to reducing the risk to people’s health.',

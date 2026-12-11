@@ -21,7 +21,7 @@ from rasterio.transform import from_origin
 
 D = '/home/claude/dl/ea'; DL = '/home/claude/dl'
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..', '..', 'site', 'east-asia')
-Y = list(range(1998, 2026))
+Y = list(range(2005, 2026))   # as the page (ea_export.py)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from regionlib import RR   # EEA relative risks, shared
 EAC = {'CHN': 'CN', 'HKG': 'HK', 'MAC': 'MO', 'TWN': 'TW', 'JPN': 'JP', 'KOR': 'KR', 'PRK': 'KP', 'MNG': 'MN'}

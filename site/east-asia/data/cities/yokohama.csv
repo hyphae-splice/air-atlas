@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Yokohama,Japan,35.444,139.638,1998,15.0,satellite only (mostly),,,26.2,derived from pm2.5,,,14.9,from monitors,0.98,4551153,2395,1830,2669,,,
-Yokohama,Japan,35.444,139.638,1999,12.3,satellite only (mostly),,,21.5,derived from pm2.5,,,13.3,from monitors,0.72,4559470,1814,1383,2025,,,
-Yokohama,Japan,35.444,139.638,2000,18.9,satellite only (mostly),,,33.0,derived from pm2.5,,,15.2,from monitors,1.36,4567104,3262,2500,3631,,,
-Yokohama,Japan,35.444,139.638,2001,16.1,satellite only (mostly),,,28.2,derived from pm2.5,,,15.4,from monitors,1.09,4578122,2686,2054,2992,,,
-Yokohama,Japan,35.444,139.638,2002,15.6,satellite only (mostly),,,27.3,derived from pm2.5,,,12.6,from monitors,1.04,4588779,2539,1941,2831,,,
-Yokohama,Japan,35.444,139.638,2003,16.8,satellite only (mostly),,,29.3,derived from pm2.5,,,12.1,from monitors,1.16,4598609,2876,2200,3204,,,
-Yokohama,Japan,35.444,139.638,2004,15.4,satellite only (mostly),,,27.0,derived from pm2.5,,,12.1,from monitors,1.02,4600157,2691,2057,3000,,,
 Yokohama,Japan,35.444,139.638,2005,16.7,satellite only (mostly),48.7,satellite only (mostly),29.3,derived from pm2.5,,,11.2,from monitors,1.15,4600589,3155,2414,3515,2723,1395,5193
 Yokohama,Japan,35.444,139.638,2006,16.9,satellite only (mostly),46.6,satellite only (mostly),29.5,derived from pm2.5,,,10.3,from monitors,1.17,4603506,3334,2553,3713,2618,1340,5000
 Yokohama,Japan,35.444,139.638,2007,16.6,satellite only (mostly),42.1,satellite only (mostly),29.1,derived from pm2.5,,,8.8,from monitors,1.14,4608798,3044,2327,3392,2393,1223,4589

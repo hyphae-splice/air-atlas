@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Qingdao,China,36.067,120.383,1998,32.6,satellite only (mostly),,,57.1,derived from pm2.5,,,,,2.7,1837749,2166,1681,2396,,,
-Qingdao,China,36.067,120.383,1999,25.8,satellite only (mostly),,,45.1,derived from pm2.5,,,,,2.04,1853730,1682,1298,1866,,,
-Qingdao,China,36.067,120.383,2000,29.8,satellite only (mostly),,,52.3,derived from pm2.5,,,,,2.43,1868395,2001,1550,2216,,,
-Qingdao,China,36.067,120.383,2001,29.9,satellite only (mostly),,,52.5,derived from pm2.5,,,,,2.44,1882016,2018,1563,2235,,,
-Qingdao,China,36.067,120.383,2002,30.1,satellite only (mostly),,,52.8,derived from pm2.5,,,,,2.46,1894668,2051,1589,2271,,,
-Qingdao,China,36.067,120.383,2003,37.7,satellite only (mostly),,,66.1,derived from pm2.5,,,,,3.2,1906506,2580,2012,2848,,,
-Qingdao,China,36.067,120.383,2004,34.1,satellite only (mostly),,,59.0,derived from pm2.5,,,,,2.85,1917863,2354,1830,2602,,,
 Qingdao,China,36.067,120.383,2005,35.8,satellite only (mostly),21.2,satellite only (mostly),61.2,derived from pm2.5,,,,,3.02,1929175,2545,1982,2810,165,84,324
 Qingdao,China,36.067,120.383,2006,41.2,satellite only (mostly),22.2,satellite only (mostly),70.1,derived from pm2.5,,,,,3.55,1939977,3070,2401,3383,195,99,382
 Qingdao,China,36.067,120.383,2007,42.2,satellite only (mostly),22.0,satellite only (mostly),71.9,derived from pm2.5,,,,,3.65,1950136,3236,2534,3564,192,97,375

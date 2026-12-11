@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Chengdu,China,30.659,104.066,1998,40.2,satellite only (mostly),,,94.7,derived from pm2.5,,,,,3.45,4560434,6415,5006,7078,,,
-Chengdu,China,30.659,104.066,1999,37.6,satellite only (mostly),,,88.4,derived from pm2.5,,,,,3.19,4600092,6064,4723,6696,,,
-Chengdu,China,30.659,104.066,2000,41.6,satellite only (mostly),,,98.1,derived from pm2.5,,,,,3.59,4636482,6720,5251,7409,,,
-Chengdu,China,30.659,104.066,2001,42.1,satellite only (mostly),,,99.2,derived from pm2.5,,,,,3.64,4670283,6822,5333,7521,,,
-Chengdu,China,30.659,104.066,2002,45.9,satellite only (mostly),,,108.1,derived from pm2.5,,,,,4.01,4701679,7483,5869,8237,,,
-Chengdu,China,30.659,104.066,2003,48.3,satellite only (mostly),,,113.8,derived from pm2.5,,,50.9,from monitors,4.24,4731055,7857,6173,8640,,,
-Chengdu,China,30.659,104.066,2004,51.0,satellite only (mostly),,,111.9,derived from pm2.5,,,62.9,from monitors,4.51,4759238,8436,6645,9265,,,
 Chengdu,China,30.659,104.066,2005,55.9,satellite only (mostly),51.7,satellite only (mostly),121.5,derived from pm2.5,,,68.3,from monitors,4.99,4787311,9355,7398,10255,1921,981,3680
 Chengdu,China,30.659,104.066,2006,60.5,satellite only (mostly),49.4,satellite only (mostly),120.7,derived from pm2.5,,,59.5,from monitors,5.44,4814117,10544,8369,11539,1995,1019,3826
 Chengdu,China,30.659,104.066,2007,55.8,satellite only (mostly),49.8,satellite only (mostly),109.2,derived from pm2.5,,,56.7,from monitors,4.98,4839326,10018,7920,10983,2039,1042,3909

@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Guiyang,China,26.647,106.63,1998,23.9,satellite only (mostly),,,75.0,derived from pm2.5,,,,,1.85,2134246,1787,1377,1985,,,
-Guiyang,China,26.647,106.63,1999,24.6,satellite only (mostly),,,77.2,derived from pm2.5,,,,,1.92,2152806,1852,1428,2056,,,
-Guiyang,China,26.647,106.63,2000,26.2,satellite only (mostly),,,82.4,derived from pm2.5,,,,,2.08,2169836,2013,1554,2233,,,
-Guiyang,China,26.647,106.63,2001,26.0,satellite only (mostly),,,81.5,derived from pm2.5,,,,,2.06,2185654,2000,1544,2218,,,
-Guiyang,China,26.647,106.63,2002,28.0,satellite only (mostly),,,87.8,derived from pm2.5,,,,,2.25,2200348,2212,1710,2451,,,
-Guiyang,China,26.647,106.63,2003,30.7,satellite only (mostly),,,96.5,derived from pm2.5,,,71.9,from monitors,2.52,2214095,2428,1882,2688,,,
-Guiyang,China,26.647,106.63,2004,34.6,satellite only (mostly),,,79.9,derived from pm2.5,,,77.9,from monitors,2.9,2227285,2774,2157,3066,,,
 Guiyang,China,26.647,106.63,2005,35.5,satellite only (mostly),14.7,satellite only (mostly),74.0,derived from pm2.5,,,54.8,from monitors,2.99,2240422,2892,2251,3195,83,42,164
 Guiyang,China,26.647,106.63,2006,37.4,satellite only (mostly),18.4,satellite only (mostly),80.5,derived from pm2.5,,,56.4,from monitors,3.18,2252967,3221,2511,3556,181,91,357
 Guiyang,China,26.647,106.63,2007,37.5,satellite only (mostly),23.1,satellite only (mostly),82.3,derived from pm2.5,,,48.7,from monitors,3.19,2264765,3308,2580,3652,314,159,615

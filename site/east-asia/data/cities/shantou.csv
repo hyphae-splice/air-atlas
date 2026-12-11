@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Shantou,China,23.354,116.682,1998,26.8,satellite only (mostly),,,48.9,derived from pm2.5,,,11.0,from monitors,2.14,1909507,1836,1418,2035,,,
-Shantou,China,23.354,116.682,1999,22.4,satellite only (mostly),,,36.6,derived from pm2.5,,,11.3,from monitors,1.71,1926112,1473,1133,1637,,,
-Shantou,China,23.354,116.682,2000,30.1,satellite only (mostly),,,39.7,derived from pm2.5,,,10.3,from monitors,2.46,1941349,2089,1618,2313,,,
-Shantou,China,23.354,116.682,2001,35.0,satellite only (mostly),,,46.0,derived from pm2.5,,,10.3,from monitors,2.94,1955502,2410,1873,2663,,,
-Shantou,China,23.354,116.682,2002,35.7,satellite only (mostly),,,47.6,derived from pm2.5,96.5,from monitors,9.7,from monitors,3.01,1968648,2511,1955,2774,,,
-Shantou,China,23.354,116.682,2003,39.1,satellite only (mostly),,,53.4,derived from pm2.5,,,10.0,from monitors,3.34,1980948,2776,2167,3062,,,
-Shantou,China,23.354,116.682,2004,44.8,satellite only (mostly),,,62.3,derived from pm2.5,103.8,from monitors,12.7,from monitors,3.9,1992749,3206,2516,3528,,,
 Shantou,China,23.354,116.682,2005,43.7,satellite only (mostly),18.8,satellite only (mostly),63.8,derived from pm2.5,99.2,from monitors,15.1,from monitors,3.79,2004503,3279,2573,3609,222,112,436
 Shantou,China,23.354,116.682,2006,44.5,satellite only (mostly),21.0,satellite only (mostly),66.9,derived from pm2.5,103.3,from monitors,14.3,from monitors,3.87,2015727,3517,2761,3868,286,145,560
 Shantou,China,23.354,116.682,2007,47.4,satellite only (mostly),21.6,satellite only (mostly),72.6,derived from pm2.5,103.5,from monitors,14.3,from monitors,4.16,2026282,3766,2963,4139,318,161,622

@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Shijiazhuang,China,38.042,114.515,1998,47.4,satellite only (mostly),,,107.7,derived from pm2.5,,,,,4.16,2921396,4413,3453,4863,,,
-Shijiazhuang,China,38.042,114.515,1999,42.7,satellite only (mostly),,,96.9,derived from pm2.5,,,,,3.69,2946802,3964,3090,4376,,,
-Shijiazhuang,China,38.042,114.515,2000,63.3,satellite only (mostly),,,143.8,derived from pm2.5,,,,,5.71,2970112,6016,4769,6587,,,
-Shijiazhuang,China,38.042,114.515,2001,62.2,satellite only (mostly),,,141.1,derived from pm2.5,,,,,5.61,2991766,5834,4617,6394,,,
-Shijiazhuang,China,38.042,114.515,2002,69.3,satellite only (mostly),,,157.3,derived from pm2.5,,,,,6.3,3011878,6644,5294,7257,,,
-Shijiazhuang,China,38.042,114.515,2003,76.4,satellite only (mostly),,,173.4,derived from pm2.5,,,109.7,from monitors,7.0,3030696,7262,5818,7912,,,
-Shijiazhuang,China,38.042,114.515,2004,75.9,satellite only (mostly),,,128.5,derived from pm2.5,,,69.5,from monitors,6.95,3048750,7231,5789,7882,,,
 Shijiazhuang,China,38.042,114.515,2005,82.2,satellite only (mostly),43.7,satellite only (mostly),136.2,derived from pm2.5,,,47.5,from monitors,7.57,3066733,7975,6418,8669,976,497,1883
 Shijiazhuang,China,38.042,114.515,2006,89.3,satellite only (mostly),41.4,satellite only (mostly),145.8,derived from pm2.5,,,40.2,from monitors,8.26,3083905,8921,7215,9676,928,472,1794
 Shijiazhuang,China,38.042,114.515,2007,95.5,satellite only (mostly),38.1,satellite only (mostly),134.0,derived from pm2.5,,,39.7,from monitors,8.87,3100054,9514,7721,10302,892,453,1728

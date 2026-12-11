@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Dongguan,China,23.021,113.752,1998,22.4,satellite only (mostly),,,72.3,derived from pm2.5,,,12.6,from monitors,1.71,2942980,2232,1717,2480,,,
-Dongguan,China,23.021,113.752,1999,19.9,satellite only (mostly),,,63.5,derived from pm2.5,,,16.8,from monitors,1.46,2968572,1933,1483,2150,,,
-Dongguan,China,23.021,113.752,2000,36.7,satellite only (mostly),,,58.4,derived from pm2.5,,,14.6,from monitors,3.11,2992056,3908,3043,4316,,,
-Dongguan,China,23.021,113.752,2001,39.9,satellite only (mostly),,,59.8,derived from pm2.5,,,14.9,from monitors,3.42,3013868,4245,3314,4682,,,
-Dongguan,China,23.021,113.752,2002,40.4,satellite only (mostly),,,59.8,derived from pm2.5,,,15.0,from monitors,3.47,3034129,4325,3378,4769,,,
-Dongguan,China,23.021,113.752,2003,45.3,satellite only (mostly),,,70.3,derived from pm2.5,,,18.0,from monitors,3.95,3053086,4917,3858,5411,,,
-Dongguan,China,23.021,113.752,2004,53.8,satellite only (mostly),,,75.4,derived from pm2.5,,,25.2,from monitors,4.78,3071274,5822,4600,6384,,,
 Dongguan,China,23.021,113.752,2005,51.2,satellite only (mostly),75.8,satellite only (mostly),71.3,derived from pm2.5,,,22.5,from monitors,4.53,3089390,5679,4478,6234,1960,1012,3681
 Dongguan,China,23.021,113.752,2006,52.3,satellite only (mostly),77.9,satellite only (mostly),73.5,derived from pm2.5,,,22.8,from monitors,4.64,3106688,6127,4837,6722,2124,1098,3982
 Dongguan,China,23.021,113.752,2007,54.6,satellite only (mostly),87.2,satellite only (mostly),77.2,derived from pm2.5,,,22.1,from monitors,4.86,3122956,6452,5101,7074,2495,1295,4639

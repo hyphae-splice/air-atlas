@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Changsha,China,28.228,112.939,1998,34.4,satellite only (mostly),,,91.3,derived from pm2.5,,,,,2.88,3022980,3740,2907,4134,,,
-Changsha,China,28.228,112.939,1999,33.4,satellite only (mostly),,,88.5,derived from pm2.5,,,,,2.78,3049268,3674,2854,4062,,,
-Changsha,China,28.228,112.939,2000,40.0,satellite only (mostly),,,106.1,derived from pm2.5,,,,,3.43,3073390,4417,3450,4871,,,
-Changsha,China,28.228,112.939,2001,40.8,satellite only (mostly),,,108.2,derived from pm2.5,,,,,3.51,3095796,4502,3518,4963,,,
-Changsha,China,28.228,112.939,2002,44.5,satellite only (mostly),,,118.0,derived from pm2.5,,,,,3.87,3116608,4930,3865,5427,,,
-Changsha,China,28.228,112.939,2003,48.0,satellite only (mostly),,,127.4,derived from pm2.5,,,53.3,from monitors,4.21,3136080,5372,4226,5904,,,
-Changsha,China,28.228,112.939,2004,51.9,satellite only (mostly),,,132.6,derived from pm2.5,,,59.2,from monitors,4.6,3154762,5798,4574,6363,,,
 Changsha,China,28.228,112.939,2005,56.2,satellite only (mostly),34.6,satellite only (mostly),118.3,derived from pm2.5,,,58.5,from monitors,5.02,3173370,6307,4992,6911,873,444,1691
 Changsha,China,28.228,112.939,2006,59.0,satellite only (mostly),37.6,satellite only (mostly),109.4,derived from pm2.5,,,58.9,from monitors,5.29,3191139,6965,5527,7623,997,507,1926
 Changsha,China,28.228,112.939,2007,58.5,satellite only (mostly),39.0,satellite only (mostly),103.1,derived from pm2.5,,,48.9,from monitors,5.24,3207850,7034,5578,7701,1077,548,2079

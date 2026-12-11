@@ -2,7 +2,7 @@
 
 Inputs: dl/ea/fin.npz and near.npz (ea_build.py), dl/ea/st/*.json, work/ea_cv_*.json, dl/ne_50m_admin0.geojson.
 Output (OUT, default site/east-asia):
-  meta.json   grid, years 1998-2025, layers, the cities in ea_cities.py with yearly values, city means, held-out errors
+  meta.json   grid, years 2005-2025, layers, the cities in ea_cities.py with yearly values, city means, held-out errors
   b/<k>/<y>.png  8-bit maps (row 0 = south), 0 = no data. Shown only over China (with Hong Kong and Macau), Taiwan,
               Japan, both Koreas and Mongolia: the monitors that correct the maps are there, and the page is about them.
               NO2 has no map before 2005 (satellite record); SO2 is blank more than 250 km from a monitor.
@@ -20,7 +20,7 @@ from ea_cities import CITIES
 
 D = '/home/claude/dl/ea'; W = '/home/claude/work'
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..', '..', 'site', 'east-asia')
-Y = list(range(1998, 2026))
+Y = list(range(2005, 2026))   # the page starts in 2005 (11 Dec 2026): satellite NO2 starts then, and 1998-2004 had almost no Chinese monitors
 KS = ['pm', 'no2', 'pm10', 'so2'] + (['o3'] if os.path.exists('/home/claude/dl/ea/st/o3.json') else [])   # o3 once the archives carry it
 Q = {'pm': [0.5, 150], 'no2': [0.5, 150], 'pm10': [0.5, 200], 'o3': [20, 200], 'so2': [0.05, 100]}   # same as Europe
 NEAR_KM = {'so2': 250, 'o3': 250}   # ozone from 2015 is not blanked (see grid): with China's network its smooth level held up 500-1,500 km out

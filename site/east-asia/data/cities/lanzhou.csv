@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Lanzhou,China,36.061,103.834,1998,25.1,satellite only (mostly),,,112.2,derived from pm2.5,,,,,1.97,2202756,1697,1305,1885,,,
-Lanzhou,China,36.061,103.834,1999,26.0,satellite only (mostly),,,116.2,derived from pm2.5,,,,,2.06,2221912,1814,1397,2014,,,
-Lanzhou,China,36.061,103.834,2000,33.5,satellite only (mostly),,,149.9,derived from pm2.5,,,,,2.79,2239489,2514,1950,2782,,,
-Lanzhou,China,36.061,103.834,2001,36.2,satellite only (mostly),,,161.9,derived from pm2.5,,,,,3.06,2255815,2789,2168,3082,,,
-Lanzhou,China,36.061,103.834,2002,34.9,satellite only (mostly),,,156.1,derived from pm2.5,,,,,2.93,2270980,2661,2067,2944,,,
-Lanzhou,China,36.061,103.834,2003,36.2,satellite only (mostly),,,161.7,derived from pm2.5,,,73.1,from monitors,3.06,2285169,2761,2146,3053,,,
-Lanzhou,China,36.061,103.834,2004,35.9,satellite only (mostly),,,159.4,derived from pm2.5,,,61.0,from monitors,3.03,2298782,2736,2125,3026,,,
 Lanzhou,China,36.061,103.834,2005,43.0,satellite only (mostly),37.3,satellite only (mostly),150.6,derived from pm2.5,,,59.2,from monitors,3.72,2312342,3433,2684,3784,580,295,1126
 Lanzhou,China,36.061,103.834,2006,46.7,satellite only (mostly),48.4,satellite only (mostly),181.3,derived from pm2.5,,,50.5,from monitors,4.09,2325289,3809,2984,4194,832,424,1602
 Lanzhou,China,36.061,103.834,2007,45.0,satellite only (mostly),41.1,satellite only (mostly),126.7,derived from pm2.5,,,53.1,from monitors,3.92,2337465,3781,2959,4167,718,365,1389

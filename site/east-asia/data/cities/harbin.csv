@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Harbin,China,45.803,126.535,1998,27.2,satellite only (mostly),,,79.1,derived from pm2.5,,,,,2.18,3094550,3001,2319,3327,,,
-Harbin,China,45.803,126.535,1999,24.2,satellite only (mostly),,,70.6,derived from pm2.5,,,,,1.88,3121461,2631,2027,2921,,,
-Harbin,China,45.803,126.535,2000,27.0,satellite only (mostly),,,78.5,derived from pm2.5,,,,,2.16,3146154,3083,2383,3418,,,
-Harbin,China,45.803,126.535,2001,30.6,satellite only (mostly),,,89.0,derived from pm2.5,,,,,2.51,3169090,3540,2745,3918,,,
-Harbin,China,45.803,126.535,2002,32.2,satellite only (mostly),,,93.7,derived from pm2.5,,,,,2.67,3190394,3749,2911,4146,,,
-Harbin,China,45.803,126.535,2003,38.7,satellite only (mostly),,,112.7,derived from pm2.5,,,32.7,from monitors,3.3,3210328,4530,3537,4997,,,
-Harbin,China,45.803,126.535,2004,29.7,satellite only (mostly),,,103.1,derived from pm2.5,,,32.0,from monitors,2.42,3229452,3484,2699,3858,,,
 Harbin,China,45.803,126.535,2005,30.9,satellite only (mostly),47.6,satellite only (mostly),96.2,derived from pm2.5,,,32.3,from monitors,2.54,3248501,3721,2886,4118,1316,673,2519
 Harbin,China,45.803,126.535,2006,37.0,satellite only (mostly),43.6,satellite only (mostly),98.0,derived from pm2.5,,,27.2,from monitors,3.14,3266691,4727,3686,5217,1279,653,2456
 Harbin,China,45.803,126.535,2007,39.4,satellite only (mostly),51.1,satellite only (mostly),96.9,derived from pm2.5,,,36.7,from monitors,3.37,3283796,4984,3891,5498,1548,793,2953

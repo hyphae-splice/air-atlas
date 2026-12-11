@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Beijing,China,39.904,116.407,1998,41.4,satellite only (mostly),,,87.6,derived from pm2.5,,,,,3.57,9400730,13923,10884,15349,,,
-Beijing,China,39.904,116.407,1999,37.3,satellite only (mostly),,,79.0,derived from pm2.5,,,,,3.17,9482479,12448,9694,13747,,,
-Beijing,China,39.904,116.407,2000,50.0,satellite only (mostly),,,105.9,derived from pm2.5,,,,,4.41,9557492,17114,13484,18794,,,
-Beijing,China,39.904,116.407,2001,52.5,satellite only (mostly),,,111.2,derived from pm2.5,,,,,4.66,9627169,18009,14220,19756,,,
-Beijing,China,39.904,116.407,2002,52.7,satellite only (mostly),,,111.6,derived from pm2.5,,,,,4.67,9691888,18197,14374,19960,,,
-Beijing,China,39.904,116.407,2003,65.3,satellite only (mostly),,,138.2,derived from pm2.5,,,51.1,from monitors,5.91,9752442,22113,17651,24134,,,
-Beijing,China,39.904,116.407,2004,59.0,satellite only (mostly),,,140.2,derived from pm2.5,,,46.5,from monitors,5.29,9810538,20431,16225,22352,,,
 Beijing,China,39.904,116.407,2005,61.0,satellite only (mostly),64.9,satellite only (mostly),133.4,derived from pm2.5,,,43.1,from monitors,5.49,9868406,21501,17104,23503,5813,2994,10973
 Beijing,China,39.904,116.407,2006,70.2,satellite only (mostly),64.5,satellite only (mostly),152.7,derived from pm2.5,,,43.8,from monitors,6.39,9923663,25417,20369,27687,6019,3099,11369
 Beijing,China,39.904,116.407,2007,71.7,satellite only (mostly),64.1,satellite only (mostly),139.8,derived from pm2.5,,,40.8,from monitors,6.54,9975627,26358,21142,28699,6280,3234,11851

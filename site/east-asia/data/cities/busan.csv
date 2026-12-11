@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Busan,South Korea,35.18,129.075,1998,17.3,satellite only (mostly),,,54.4,derived from pm2.5,,,10.2,from monitors,1.21,2374338,1079,826,1201,,,
-Busan,South Korea,35.18,129.075,1999,16.0,satellite only (mostly),,,50.3,derived from pm2.5,,,10.0,from monitors,1.08,2391274,984,753,1096,,,
-Busan,South Korea,35.18,129.075,2000,20.1,satellite only (mostly),,,63.5,derived from pm2.5,,,9.7,from monitors,1.48,2411354,1318,1012,1466,,,
-Busan,South Korea,35.18,129.075,2001,17.7,satellite only (mostly),,,55.8,derived from pm2.5,80.4,from monitors,21.4,from monitors,1.24,2429926,1146,878,1276,,,
-Busan,South Korea,35.18,129.075,2002,19.0,satellite only (mostly),,,66.9,derived from pm2.5,79.6,from monitors,16.5,from monitors,1.37,2444010,1220,936,1358,,,
-Busan,South Korea,35.18,129.075,2003,21.7,satellite only (mostly),,,51.8,derived from pm2.5,77.2,from monitors,16.3,from monitors,1.64,2456711,1466,1128,1629,,,
-Busan,South Korea,35.18,129.075,2004,18.7,satellite only (mostly),,,59.4,derived from pm2.5,,,18.3,from monitors,1.34,2466467,1216,933,1353,,,
 Busan,South Korea,35.18,129.075,2005,19.7,satellite only (mostly),57.0,satellite only (mostly),56.9,derived from pm2.5,76.3,from monitors,15.3,from monitors,1.44,2471702,1306,1002,1452,826,423,1576
 Busan,South Korea,35.18,129.075,2006,20.8,satellite only (mostly),56.0,satellite only (mostly),55.7,derived from pm2.5,78.9,from monitors,13.9,from monitors,1.55,2484717,1411,1084,1568,792,406,1513
 Busan,South Korea,35.18,129.075,2007,20.3,satellite only (mostly),52.8,satellite only (mostly),54.2,derived from pm2.5,80.6,from monitors,14.4,from monitors,1.5,2497302,1358,1043,1510,738,377,1413

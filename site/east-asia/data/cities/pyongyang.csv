@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Pyongyang,North Korea,39.039,125.763,1998,25.5,satellite only (mostly),,,162.7,derived from pm2.5,,,,,2.01,2710962,3739,2882,4150,,,
-Pyongyang,North Korea,39.039,125.763,1999,23.6,satellite only (mostly),,,150.4,derived from pm2.5,,,,,1.82,2732597,3629,2794,4030,,,
-Pyongyang,North Korea,39.039,125.763,2000,26.5,satellite only (mostly),,,168.9,derived from pm2.5,,,,,2.11,2752170,4175,3222,4631,,,
-Pyongyang,North Korea,39.039,125.763,2001,31.5,satellite only (mostly),,,200.5,derived from pm2.5,75.9,from monitors,16.1,from monitors,2.6,2769550,5056,3917,5598,,,
-Pyongyang,North Korea,39.039,125.763,2002,25.2,satellite only (mostly),,,163.4,derived from pm2.5,74.1,from monitors,13.5,from monitors,1.98,2784507,4206,3244,4668,,,
-Pyongyang,North Korea,39.039,125.763,2003,32.9,satellite only (mostly),,,154.9,derived from pm2.5,77.5,from monitors,14.4,from monitors,2.73,2801533,4101,3185,4535,,,
-Pyongyang,North Korea,39.039,125.763,2004,28.1,satellite only (mostly),,,138.3,derived from pm2.5,,,14.4,from monitors,2.26,2820670,3600,2784,3989,,,
 Pyongyang,North Korea,39.039,125.763,2005,31.2,satellite only (mostly),25.4,satellite only (mostly),135.2,derived from pm2.5,83.3,from monitors,14.9,from monitors,2.57,2837125,4340,3369,4801,390,197,767
 Pyongyang,North Korea,39.039,125.763,2006,35.7,satellite only (mostly),26.2,satellite only (mostly),137.2,derived from pm2.5,80.8,from monitors,15.3,from monitors,3.01,2852018,4891,3805,5404,565,286,1106
 Pyongyang,North Korea,39.039,125.763,2007,31.1,satellite only (mostly),25.5,satellite only (mostly),113.3,derived from pm2.5,84.7,from monitors,18.0,from monitors,2.56,2866192,4508,3496,4989,511,258,1001

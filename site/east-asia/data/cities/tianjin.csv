@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Tianjin,China,39.125,117.19,1998,39.5,satellite only (mostly),,,78.4,derived from pm2.5,,,,,3.38,6163398,8861,6920,9773,,,
-Tianjin,China,39.125,117.19,1999,36.1,satellite only (mostly),,,71.7,derived from pm2.5,,,,,3.05,6216996,8056,6272,8899,,,
-Tianjin,China,39.125,117.19,2000,49.0,satellite only (mostly),,,97.3,derived from pm2.5,,,,,4.31,6266176,10798,8494,11868,,,
-Tianjin,China,39.125,117.19,2001,51.6,satellite only (mostly),,,102.6,derived from pm2.5,,,,,4.57,6311858,11453,9031,12573,,,
-Tianjin,China,39.125,117.19,2002,57.1,satellite only (mostly),,,113.3,derived from pm2.5,,,,,5.11,6354290,12301,9731,13482,,,
-Tianjin,China,39.125,117.19,2003,66.5,satellite only (mostly),,,132.0,derived from pm2.5,,,55.7,from monitors,6.03,6393992,14575,11637,15904,,,
-Tianjin,China,39.125,117.19,2004,64.0,satellite only (mostly),,,114.1,derived from pm2.5,,,54.1,from monitors,5.78,6432081,13938,11093,15232,,,
 Tianjin,China,39.125,117.19,2005,68.1,satellite only (mostly),47.9,satellite only (mostly),110.1,derived from pm2.5,,,55.4,from monitors,6.18,6470021,15356,12279,16745,2448,1250,4702
 Tianjin,China,39.125,117.19,2006,76.6,satellite only (mostly),48.7,satellite only (mostly),119.1,derived from pm2.5,,,50.1,from monitors,7.02,6506249,17684,14230,19226,2512,1282,4828
 Tianjin,China,39.125,117.19,2007,76.0,satellite only (mostly),44.6,satellite only (mostly),100.3,derived from pm2.5,,,47.7,from monitors,6.96,6540318,17859,14358,19425,2505,1278,4819

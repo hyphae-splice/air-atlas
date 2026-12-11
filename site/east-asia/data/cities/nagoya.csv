@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Nagoya,Japan,35.181,136.906,1998,13.4,satellite only (mostly),,,23.4,derived from pm2.5,,,13.0,from monitors,0.82,3610220,1566,1194,1747,,,
-Nagoya,Japan,35.181,136.906,1999,11.1,satellite only (mostly),,,19.5,derived from pm2.5,,,13.1,from monitors,0.6,3616818,1255,956,1401,,,
-Nagoya,Japan,35.181,136.906,2000,17.9,satellite only (mostly),,,31.3,derived from pm2.5,,,16.3,from monitors,1.26,3622872,2557,1959,2846,,,
-Nagoya,Japan,35.181,136.906,2001,15.7,satellite only (mostly),,,27.5,derived from pm2.5,,,16.4,from monitors,1.05,3631613,2245,1718,2500,,,
-Nagoya,Japan,35.181,136.906,2002,14.8,satellite only (mostly),,,25.9,derived from pm2.5,,,13.0,from monitors,0.96,3640067,2034,1555,2267,,,
-Nagoya,Japan,35.181,136.906,2003,15.9,satellite only (mostly),,,27.9,derived from pm2.5,,,11.4,from monitors,1.07,3647864,2287,1749,2548,,,
-Nagoya,Japan,35.181,136.906,2004,15.0,satellite only (mostly),,,26.2,derived from pm2.5,,,8.9,from monitors,0.98,3649093,2202,1684,2454,,,
 Nagoya,Japan,35.181,136.906,2005,16.4,satellite only (mostly),51.8,satellite only (mostly),28.7,derived from pm2.5,,,8.9,from monitors,1.12,3649435,2679,2051,2983,1939,991,3714
 Nagoya,Japan,35.181,136.906,2006,17.4,satellite only (mostly),50.2,satellite only (mostly),30.5,derived from pm2.5,,,8.2,from monitors,1.22,3651749,2732,2092,3042,1869,955,3583
 Nagoya,Japan,35.181,136.906,2007,15.3,satellite only (mostly),44.9,satellite only (mostly),26.8,derived from pm2.5,,,7.1,from monitors,1.01,3655947,2450,1874,2730,1696,865,3265

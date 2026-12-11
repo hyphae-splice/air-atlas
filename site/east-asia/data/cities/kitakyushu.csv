@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Kitakyushu,Japan,33.883,130.875,1998,14.8,satellite only (mostly),,,241.1,derived from pm2.5,,,11.3,from monitors,0.96,810796,422,322,470,,,
-Kitakyushu,Japan,33.883,130.875,1999,13.2,satellite only (mostly),,,214.6,derived from pm2.5,,,11.1,from monitors,0.8,812278,376,287,420,,,
-Kitakyushu,Japan,33.883,130.875,2000,17.2,satellite only (mostly),,,279.8,derived from pm2.5,,,10.7,from monitors,1.2,813638,538,412,599,,,
-Kitakyushu,Japan,33.883,130.875,2001,16.8,satellite only (mostly),,,273.1,derived from pm2.5,76.8,from monitors,11.3,from monitors,1.16,815600,519,397,578,,,
-Kitakyushu,Japan,33.883,130.875,2002,16.5,satellite only (mostly),,,218.6,derived from pm2.5,74.3,from monitors,9.5,from monitors,1.13,817499,529,405,589,,,
-Kitakyushu,Japan,33.883,130.875,2003,17.9,satellite only (mostly),,,177.2,derived from pm2.5,78.7,from monitors,10.9,from monitors,1.26,819250,592,454,659,,,
-Kitakyushu,Japan,33.883,130.875,2004,16.0,satellite only (mostly),,,165.3,derived from pm2.5,,,10.4,from monitors,1.08,819526,538,412,600,,,
 Kitakyushu,Japan,33.883,130.875,2005,17.1,satellite only (mostly),38.6,satellite only (mostly),135.7,derived from pm2.5,83.1,from monitors,9.6,from monitors,1.19,819603,608,466,677,345,176,665
 Kitakyushu,Japan,33.883,130.875,2006,17.5,satellite only (mostly),40.3,satellite only (mostly),113.5,derived from pm2.5,81.1,from monitors,9.7,from monitors,1.23,820123,615,471,685,361,184,696
 Kitakyushu,Japan,33.883,130.875,2007,18.1,satellite only (mostly),35.8,satellite only (mostly),97.3,derived from pm2.5,84.3,from monitors,8.4,from monitors,1.28,821066,656,503,731,318,162,615

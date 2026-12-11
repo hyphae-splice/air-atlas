@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Shanghai,China,31.23,121.474,1998,25.4,satellite only (mostly),,,60.0,derived from pm2.5,,,,,2.0,13831563,12424,9584,13785,,,
-Shanghai,China,31.23,121.474,1999,25.6,satellite only (mostly),,,60.5,derived from pm2.5,,,,,2.02,13951844,12758,9846,14152,,,
-Shanghai,China,31.23,121.474,2000,28.4,satellite only (mostly),,,67.2,derived from pm2.5,,,,,2.29,14062212,14365,11113,15917,,,
-Shanghai,China,31.23,121.474,2001,31.3,satellite only (mostly),,,74.0,derived from pm2.5,,,,,2.58,14164730,16051,12450,17761,,,
-Shanghai,China,31.23,121.474,2002,37.6,satellite only (mostly),,,88.8,derived from pm2.5,,,,,3.19,14259952,19718,15385,21756,,,
-Shanghai,China,31.23,121.474,2003,39.2,satellite only (mostly),,,92.7,derived from pm2.5,,,31.2,from monitors,3.35,14349048,20554,16058,22665,,,
-Shanghai,China,31.23,121.474,2004,36.4,satellite only (mostly),,,93.1,derived from pm2.5,,,35.3,from monitors,3.08,14434526,19390,15114,21405,,,
 Shanghai,China,31.23,121.474,2005,36.5,satellite only (mostly),60.0,satellite only (mostly),83.9,derived from pm2.5,,,37.9,from monitors,3.09,14519669,20052,15638,22131,7901,4061,14970
 Shanghai,China,31.23,121.474,2006,40.3,satellite only (mostly),56.1,satellite only (mostly),83.3,derived from pm2.5,,,36.4,from monitors,3.46,14600970,23202,18153,25567,7669,3935,14583
 Shanghai,China,31.23,121.474,2007,43.9,satellite only (mostly),55.4,satellite only (mostly),85.1,derived from pm2.5,,,38.6,from monitors,3.81,14677426,25817,20264,28404,8168,4195,15506
@@ -27,13 +20,6 @@ Shanghai,China,31.23,121.474,2022,25.3,satellite-based,28.9,satellite-based,40.0
 Shanghai,China,31.23,121.474,2023,29.3,satellite-based,35.7,satellite-based,50.8,derived from pm2.5,116.3,"from monitors, extended",7.2,from monitors,2.38,15711227,20608,15962,22820,5715,2907,11049
 Shanghai,China,31.23,121.474,2024,29.3,satellite-based,35.5,satellite-based,47.0,derived from pm2.5,115.0,"from monitors, extended",7.4,from monitors,2.38,15691904,20046,15522,22201,5243,2665,10152
 Shanghai,China,31.23,121.474,2025,27.3,satellite-based,32.6,satellite-based,47.9,derived from pm2.5,121.9,"from monitors, extended",7.3,from monitors,2.19,15665287,18588,14369,20603,4664,2368,9054
-Beijing,China,39.904,116.407,1998,41.4,satellite only (mostly),,,87.6,derived from pm2.5,,,,,3.57,9400730,13923,10884,15349,,,
-Beijing,China,39.904,116.407,1999,37.3,satellite only (mostly),,,79.0,derived from pm2.5,,,,,3.17,9482479,12448,9694,13747,,,
-Beijing,China,39.904,116.407,2000,50.0,satellite only (mostly),,,105.9,derived from pm2.5,,,,,4.41,9557492,17114,13484,18794,,,
-Beijing,China,39.904,116.407,2001,52.5,satellite only (mostly),,,111.2,derived from pm2.5,,,,,4.66,9627169,18009,14220,19756,,,
-Beijing,China,39.904,116.407,2002,52.7,satellite only (mostly),,,111.6,derived from pm2.5,,,,,4.67,9691888,18197,14374,19960,,,
-Beijing,China,39.904,116.407,2003,65.3,satellite only (mostly),,,138.2,derived from pm2.5,,,51.1,from monitors,5.91,9752442,22113,17651,24134,,,
-Beijing,China,39.904,116.407,2004,59.0,satellite only (mostly),,,140.2,derived from pm2.5,,,46.5,from monitors,5.29,9810538,20431,16225,22352,,,
 Beijing,China,39.904,116.407,2005,61.0,satellite only (mostly),64.9,satellite only (mostly),133.4,derived from pm2.5,,,43.1,from monitors,5.49,9868406,21501,17104,23503,5813,2994,10973
 Beijing,China,39.904,116.407,2006,70.2,satellite only (mostly),64.5,satellite only (mostly),152.7,derived from pm2.5,,,43.8,from monitors,6.39,9923663,25417,20369,27687,6019,3099,11369
 Beijing,China,39.904,116.407,2007,71.7,satellite only (mostly),64.1,satellite only (mostly),139.8,derived from pm2.5,,,40.8,from monitors,6.54,9975627,26358,21142,28699,6280,3234,11851
@@ -55,13 +41,6 @@ Beijing,China,39.904,116.407,2022,33.9,satellite-based,28.1,satellite-based,62.4
 Beijing,China,39.904,116.407,2023,38.6,satellite-based,32.6,satellite-based,78.6,derived from pm2.5,135.2,"from monitors, extended",3.1,from monitors,3.29,10678258,18075,14103,19944,3326,1689,6452
 Beijing,China,39.904,116.407,2024,34.4,satellite-based,31.5,satellite-based,63.8,derived from pm2.5,135.4,"from monitors, extended",3.2,from monitors,2.88,10665126,16013,12453,17698,3033,1539,5893
 Beijing,China,39.904,116.407,2025,29.9,satellite-based,28.7,satellite-based,55.1,derived from pm2.5,133.7,"from monitors, extended",4.1,from monitors,2.44,10647034,13766,10663,15243,2620,1328,5103
-Chongqing,China,29.563,106.551,1998,40.5,satellite only (mostly),,,109.5,derived from pm2.5,,,,,3.48,5898564,8757,6846,9653,,,
-Chongqing,China,29.563,106.551,1999,39.9,satellite only (mostly),,,107.8,derived from pm2.5,,,,,3.42,5949858,8699,6799,9591,,,
-Chongqing,China,29.563,106.551,2000,43.6,satellite only (mostly),,,117.8,derived from pm2.5,,,,,3.78,5996925,9763,7661,10743,,,
-Chongqing,China,29.563,106.551,2001,43.5,satellite only (mostly),,,117.7,derived from pm2.5,,,,,3.77,6040644,9656,7573,10628,,,
-Chongqing,China,29.563,106.551,2002,49.7,satellite only (mostly),,,134.5,derived from pm2.5,,,,,4.38,6081253,10960,8640,12033,,,
-Chongqing,China,29.563,106.551,2003,51.1,satellite only (mostly),,,138.2,derived from pm2.5,,,93.6,from monitors,4.52,6119248,11298,8917,12396,,,
-Chongqing,China,29.563,106.551,2004,52.4,satellite only (mostly),,,134.2,derived from pm2.5,,,94.1,from monitors,4.65,6155701,11698,9245,12828,,,
 Chongqing,China,29.563,106.551,2005,55.7,satellite only (mostly),48.1,satellite only (mostly),116.3,derived from pm2.5,,,64.5,from monitors,4.97,6192011,12675,10048,13879,2251,1148,4327
 Chongqing,China,29.563,106.551,2006,62.3,satellite only (mostly),47.6,satellite only (mostly),109.8,derived from pm2.5,,,65.3,from monitors,5.62,6226682,14569,11607,15914,2430,1240,4670
 Chongqing,China,29.563,106.551,2007,58.7,satellite only (mostly),45.3,satellite only (mostly),106.4,derived from pm2.5,,,58.1,from monitors,5.26,6259288,14191,11274,15523,2272,1158,4377
@@ -83,13 +62,6 @@ Chongqing,China,29.563,106.551,2022,34.0,satellite-based,42.4,satellite-based,54
 Chongqing,China,29.563,106.551,2023,39.9,satellite-based,44.5,satellite-based,62.2,derived from pm2.5,115.8,"from monitors, extended",8.2,from monitors,3.42,6700159,11384,8883,12561,2825,1440,5440
 Chongqing,China,29.563,106.551,2024,36.2,satellite-based,38.8,satellite-based,55.8,derived from pm2.5,116.6,"from monitors, extended",7.6,from monitors,3.06,6691919,10142,7889,11208,2271,1155,4395
 Chongqing,China,29.563,106.551,2025,35.4,satellite-based,34.4,satellite-based,59.0,derived from pm2.5,121.0,"from monitors, extended",7.5,from monitors,2.98,6680568,9774,7596,10806,1880,954,3652
-Tianjin,China,39.125,117.19,1998,39.5,satellite only (mostly),,,78.4,derived from pm2.5,,,,,3.38,6163398,8861,6920,9773,,,
-Tianjin,China,39.125,117.19,1999,36.1,satellite only (mostly),,,71.7,derived from pm2.5,,,,,3.05,6216996,8056,6272,8899,,,
-Tianjin,China,39.125,117.19,2000,49.0,satellite only (mostly),,,97.3,derived from pm2.5,,,,,4.31,6266176,10798,8494,11868,,,
-Tianjin,China,39.125,117.19,2001,51.6,satellite only (mostly),,,102.6,derived from pm2.5,,,,,4.57,6311858,11453,9031,12573,,,
-Tianjin,China,39.125,117.19,2002,57.1,satellite only (mostly),,,113.3,derived from pm2.5,,,,,5.11,6354290,12301,9731,13482,,,
-Tianjin,China,39.125,117.19,2003,66.5,satellite only (mostly),,,132.0,derived from pm2.5,,,55.7,from monitors,6.03,6393992,14575,11637,15904,,,
-Tianjin,China,39.125,117.19,2004,64.0,satellite only (mostly),,,114.1,derived from pm2.5,,,54.1,from monitors,5.78,6432081,13938,11093,15232,,,
 Tianjin,China,39.125,117.19,2005,68.1,satellite only (mostly),47.9,satellite only (mostly),110.1,derived from pm2.5,,,55.4,from monitors,6.18,6470021,15356,12279,16745,2448,1250,4702
 Tianjin,China,39.125,117.19,2006,76.6,satellite only (mostly),48.7,satellite only (mostly),119.1,derived from pm2.5,,,50.1,from monitors,7.02,6506249,17684,14230,19226,2512,1282,4828
 Tianjin,China,39.125,117.19,2007,76.0,satellite only (mostly),44.6,satellite only (mostly),100.3,derived from pm2.5,,,47.7,from monitors,6.96,6540318,17859,14358,19425,2505,1278,4819
@@ -111,13 +83,6 @@ Tianjin,China,39.125,117.19,2022,38.8,satellite-based,31.4,satellite-based,70.5,
 Tianjin,China,39.125,117.19,2023,46.5,satellite-based,35.9,satellite-based,90.7,derived from pm2.5,146.6,"from monitors, extended",7.4,from monitors,4.07,7000984,13889,10899,15283,2471,1256,4780
 Tianjin,China,39.125,117.19,2024,41.8,satellite-based,35.5,satellite-based,76.0,derived from pm2.5,148.3,"from monitors, extended",6.5,from monitors,3.61,6992374,12174,9512,13423,2296,1167,4449
 Tianjin,China,39.125,117.19,2025,40.1,satellite-based,33.7,satellite-based,71.9,derived from pm2.5,143.6,"from monitors, extended",7.8,from monitors,3.44,6980513,11654,9093,12859,2110,1071,4094
-Guangzhou,China,23.129,113.264,1998,24.2,satellite only (mostly),,,88.2,derived from pm2.5,,,12.6,from monitors,1.88,8615413,7367,5677,8177,,,
-Guangzhou,China,23.129,113.264,1999,21.4,satellite only (mostly),,,66.2,derived from pm2.5,,,16.7,from monitors,1.61,8690334,6369,4896,7079,,,
-Guangzhou,China,23.129,113.264,2000,39.7,satellite only (mostly),,,62.5,derived from pm2.5,,,14.6,from monitors,3.4,8759080,12750,9964,14058,,,
-Guangzhou,China,23.129,113.264,2001,42.6,satellite only (mostly),,,64.9,derived from pm2.5,,,15.0,from monitors,3.68,8822936,13704,10736,15092,,,
-Guangzhou,China,23.129,113.264,2002,43.5,satellite only (mostly),,,69.6,derived from pm2.5,,,15.0,from monitors,3.77,8882248,14086,11045,15505,,,
-Guangzhou,China,23.129,113.264,2003,48.7,satellite only (mostly),,,91.4,derived from pm2.5,,,36.8,from monitors,4.28,8937744,15712,12374,17259,,,
-Guangzhou,China,23.129,113.264,2004,57.4,satellite only (mostly),,,93.3,derived from pm2.5,,,48.3,from monitors,5.14,8990987,18412,14607,20154,,,
 Guangzhou,China,23.129,113.264,2005,54.1,satellite only (mostly),66.2,satellite only (mostly),84.3,derived from pm2.5,,,38.7,from monitors,4.81,9044021,17934,14193,19653,5351,2756,10099
 Guangzhou,China,23.129,113.264,2006,55.5,satellite only (mostly),65.6,satellite only (mostly),77.0,derived from pm2.5,,,39.3,from monitors,4.95,9094662,19223,15228,21056,5615,2892,10599
 Guangzhou,China,23.129,113.264,2007,58.1,satellite only (mostly),65.4,satellite only (mostly),78.8,derived from pm2.5,,,37.4,from monitors,5.2,9142285,20321,16126,22240,5860,3020,11051
@@ -139,13 +104,6 @@ Guangzhou,China,23.129,113.264,2022,23.4,satellite-based,32.9,satellite-based,41
 Guangzhou,China,23.129,113.264,2023,24.6,satellite-based,35.2,satellite-based,43.4,derived from pm2.5,108.1,"from monitors, extended",6.1,from monitors,1.92,9786220,10354,7982,11491,3464,1762,6702
 Guangzhou,China,23.129,113.264,2024,22.6,satellite-based,33.4,satellite-based,39.3,derived from pm2.5,109.2,"from monitors, extended",6.2,from monitors,1.72,9774184,9435,7264,10478,3194,1623,6188
 Guangzhou,China,23.129,113.264,2025,23.2,satellite-based,33.8,satellite-based,42.5,derived from pm2.5,106.6,"from monitors, extended",5.8,from monitors,1.78,9757605,9696,7468,10766,3232,1643,6261
-Shenzhen,China,22.543,114.058,1998,18.7,satellite only (mostly),,,56.3,derived from pm2.5,,,12.9,from monitors,1.34,5395530,3063,2348,3408,,,
-Shenzhen,China,22.543,114.058,1999,17.2,satellite only (mostly),,,60.1,derived from pm2.5,,,19.4,from monitors,1.2,5444230,2687,2057,2992,,,
-Shenzhen,China,22.543,114.058,2000,33.1,satellite only (mostly),,,55.5,derived from pm2.5,,,16.0,from monitors,2.75,5489182,6064,4711,6706,,,
-Shenzhen,China,22.543,114.058,2001,37.9,satellite only (mostly),,,58.8,derived from pm2.5,,,16.1,from monitors,3.22,5529414,6864,5352,7577,,,
-Shenzhen,China,22.543,114.058,2002,35.6,satellite only (mostly),,,54.6,derived from pm2.5,,,16.4,from monitors,3.0,5561953,6551,5098,7237,,,
-Shenzhen,China,22.543,114.058,2003,41.1,satellite only (mostly),,,64.2,derived from pm2.5,,,17.2,from monitors,3.54,5579958,7845,6137,8646,,,
-Shenzhen,China,22.543,114.058,2004,49.5,satellite only (mostly),,,70.6,derived from pm2.5,,,26.1,from monitors,4.36,5617005,9335,7352,10254,,,
 Shenzhen,China,22.543,114.058,2005,47.0,satellite only (mostly),80.6,satellite only (mostly),66.1,derived from pm2.5,,,22.7,from monitors,4.12,5647022,9114,7161,10023,3890,2018,7246
 Shenzhen,China,22.543,114.058,2006,46.4,satellite only (mostly),84.3,satellite only (mostly),67.2,derived from pm2.5,,,22.9,from monitors,4.06,5680379,9265,7277,10190,4153,2157,7714
 Shenzhen,China,22.543,114.058,2007,48.2,satellite only (mostly),85.9,satellite only (mostly),70.9,derived from pm2.5,,,21.4,from monitors,4.23,5717160,9740,7657,10708,4399,2287,8154
@@ -167,13 +125,6 @@ Shenzhen,China,22.543,114.058,2022,18.2,satellite-based,27.8,satellite-based,31.
 Shenzhen,China,22.543,114.058,2023,18.9,satellite-based,31.0,satellite-based,34.6,derived from pm2.5,88.7,"from monitors, extended",4.6,from monitors,1.36,6159919,4539,3481,5050,1671,848,3246
 Shenzhen,China,22.543,114.058,2024,19.1,satellite-based,30.2,satellite-based,33.2,derived from pm2.5,91.9,"from monitors, extended",4.4,from monitors,1.38,6151518,4457,3419,4959,1532,777,2980
 Shenzhen,China,22.543,114.058,2025,18.8,satellite-based,30.4,satellite-based,34.5,derived from pm2.5,92.5,"from monitors, extended",5.1,from monitors,1.35,6137326,4397,3372,4893,1544,783,3003
-Chengdu,China,30.659,104.066,1998,40.2,satellite only (mostly),,,94.7,derived from pm2.5,,,,,3.45,4560434,6415,5006,7078,,,
-Chengdu,China,30.659,104.066,1999,37.6,satellite only (mostly),,,88.4,derived from pm2.5,,,,,3.19,4600092,6064,4723,6696,,,
-Chengdu,China,30.659,104.066,2000,41.6,satellite only (mostly),,,98.1,derived from pm2.5,,,,,3.59,4636482,6720,5251,7409,,,
-Chengdu,China,30.659,104.066,2001,42.1,satellite only (mostly),,,99.2,derived from pm2.5,,,,,3.64,4670283,6822,5333,7521,,,
-Chengdu,China,30.659,104.066,2002,45.9,satellite only (mostly),,,108.1,derived from pm2.5,,,,,4.01,4701679,7483,5869,8237,,,
-Chengdu,China,30.659,104.066,2003,48.3,satellite only (mostly),,,113.8,derived from pm2.5,,,50.9,from monitors,4.24,4731055,7857,6173,8640,,,
-Chengdu,China,30.659,104.066,2004,51.0,satellite only (mostly),,,111.9,derived from pm2.5,,,62.9,from monitors,4.51,4759238,8436,6645,9265,,,
 Chengdu,China,30.659,104.066,2005,55.9,satellite only (mostly),51.7,satellite only (mostly),121.5,derived from pm2.5,,,68.3,from monitors,4.99,4787311,9355,7398,10255,1921,981,3680
 Chengdu,China,30.659,104.066,2006,60.5,satellite only (mostly),49.4,satellite only (mostly),120.7,derived from pm2.5,,,59.5,from monitors,5.44,4814117,10544,8369,11539,1995,1019,3826
 Chengdu,China,30.659,104.066,2007,55.8,satellite only (mostly),49.8,satellite only (mostly),109.2,derived from pm2.5,,,56.7,from monitors,4.98,4839326,10018,7920,10983,2039,1042,3909
@@ -195,13 +146,6 @@ Chengdu,China,30.659,104.066,2022,42.7,satellite-based,34.3,satellite-based,63.7
 Chengdu,China,30.659,104.066,2023,42.3,satellite-based,32.6,satellite-based,64.7,derived from pm2.5,130.2,"from monitors, extended",3.2,from monitors,3.66,5180182,9455,7396,10420,1591,808,3087
 Chengdu,China,30.659,104.066,2024,34.6,satellite-based,29.4,satellite-based,54.6,derived from pm2.5,133.3,"from monitors, extended",3.1,from monitors,2.9,5173811,7625,5926,8429,1298,658,2527
 Chengdu,China,30.659,104.066,2025,36.0,satellite-based,31.1,satellite-based,60.2,derived from pm2.5,127.0,"from monitors, extended",4.5,from monitors,3.04,5165035,7897,6144,8725,1425,723,2771
-Wuhan,China,30.593,114.305,1998,32.6,satellite only (mostly),,,81.4,derived from pm2.5,,,,,2.7,5727006,6701,5201,7413,,,
-Wuhan,China,30.593,114.305,1999,29.5,satellite only (mostly),,,73.6,derived from pm2.5,,,,,2.4,5776808,6128,4745,6787,,,
-Wuhan,China,30.593,114.305,2000,38.3,satellite only (mostly),,,95.6,derived from pm2.5,,,,,3.26,5822507,8049,6279,8882,,,
-Wuhan,China,30.593,114.305,2001,41.3,satellite only (mostly),,,103.2,derived from pm2.5,,,,,3.56,5864954,8713,6814,9602,,,
-Wuhan,China,30.593,114.305,2002,45.4,satellite only (mostly),,,113.4,derived from pm2.5,,,,,3.96,5904382,9640,7567,10605,,,
-Wuhan,China,30.593,114.305,2003,50.4,satellite only (mostly),,,126.0,derived from pm2.5,,,38.6,from monitors,4.45,5941272,10682,8421,11728,,,
-Wuhan,China,30.593,114.305,2004,50.7,satellite only (mostly),,,123.5,derived from pm2.5,,,38.9,from monitors,4.48,5976664,10900,8597,11964,,,
 Wuhan,China,30.593,114.305,2005,52.3,satellite only (mostly),49.1,satellite only (mostly),114.4,derived from pm2.5,,,43.5,from monitors,4.64,6011918,11396,8999,12502,2442,1248,4679
 Wuhan,China,30.593,114.305,2006,51.4,satellite only (mostly),48.2,satellite only (mostly),115.7,derived from pm2.5,,,45.5,from monitors,4.55,6045581,11946,9432,13106,2549,1303,4887
 Wuhan,China,30.593,114.305,2007,55.6,satellite only (mostly),53.0,satellite only (mostly),118.4,derived from pm2.5,,,47.9,from monitors,4.96,6077238,12859,10178,14091,2884,1476,5508
@@ -223,13 +167,6 @@ Wuhan,China,30.593,114.305,2022,36.2,satellite-based,35.1,satellite-based,57.4,d
 Wuhan,China,30.593,114.305,2023,39.0,satellite-based,36.2,satellite-based,63.5,derived from pm2.5,127.6,"from monitors, extended",8.3,from monitors,3.33,6505287,11251,8785,12411,2341,1191,4527
 Wuhan,China,30.593,114.305,2024,37.6,satellite-based,29.8,satellite-based,54.4,derived from pm2.5,130.1,"from monitors, extended",8.4,from monitors,3.19,6497287,10531,8208,11625,1723,874,3353
 Wuhan,China,30.593,114.305,2025,37.3,satellite-based,27.8,satellite-based,60.3,derived from pm2.5,114.5,"from monitors, extended",7.5,from monitors,3.17,6486266,10476,8165,11565,1542,781,3005
-Hangzhou,China,30.274,120.155,1998,34.6,satellite only (mostly),,,78.6,derived from pm2.5,,,,,2.9,3033046,3804,2958,4204,,,
-Hangzhou,China,30.274,120.155,1999,34.6,satellite only (mostly),,,78.5,derived from pm2.5,,,,,2.9,3059421,3683,2861,4073,,,
-Hangzhou,China,30.274,120.155,2000,38.8,satellite only (mostly),,,88.1,derived from pm2.5,,,,,3.31,3083624,4205,3279,4641,,,
-Hangzhou,China,30.274,120.155,2001,43.0,satellite only (mostly),,,97.7,derived from pm2.5,,,,,3.72,3106104,4680,3662,5157,,,
-Hangzhou,China,30.274,120.155,2002,47.3,satellite only (mostly),,,107.5,derived from pm2.5,,,,,4.15,3126984,5101,4004,5612,,,
-Hangzhou,China,30.274,120.155,2003,50.7,satellite only (mostly),,,115.3,derived from pm2.5,,,33.1,from monitors,4.48,3146522,5533,4358,6078,,,
-Hangzhou,China,30.274,120.155,2004,49.3,satellite only (mostly),,,107.8,derived from pm2.5,,,35.2,from monitors,4.34,3165266,5421,4264,5958,,,
 Hangzhou,China,30.274,120.155,2005,52.7,satellite only (mostly),54.8,satellite only (mostly),109.8,derived from pm2.5,,,41.5,from monitors,4.67,3183936,5856,4618,6429,1403,718,2680
 Hangzhou,China,30.274,120.155,2006,54.7,satellite only (mostly),54.6,satellite only (mostly),109.0,derived from pm2.5,,,40.0,from monitors,4.87,3201764,6400,5056,7020,1483,759,2834
 Hangzhou,China,30.274,120.155,2007,64.5,satellite only (mostly),54.6,satellite only (mostly),107.8,derived from pm2.5,,,41.6,from monitors,5.83,3218530,7531,5994,8231,1583,811,3020
@@ -251,13 +188,6 @@ Hangzhou,China,30.274,120.155,2022,29.9,satellite-based,32.8,satellite-based,51.
 Hangzhou,China,30.274,120.155,2023,31.0,satellite-based,31.6,satellite-based,54.0,derived from pm2.5,124.8,"from monitors, extended",6.6,from monitors,2.55,3445227,4529,3508,5014,1002,508,1946
 Hangzhou,China,30.274,120.155,2024,30.5,satellite-based,29.9,satellite-based,48.8,derived from pm2.5,123.8,"from monitors, extended",6.5,from monitors,2.5,3440990,4311,3337,4776,890,451,1732
 Hangzhou,China,30.274,120.155,2025,30.2,satellite-based,29.2,satellite-based,52.3,derived from pm2.5,121.0,"from monitors, extended",6.9,from monitors,2.47,3435152,4276,3309,4737,852,432,1659
-Xi'an,China,34.341,108.94,1998,35.0,satellite only (mostly),,,92.4,derived from pm2.5,,,,,2.94,4001950,5055,3932,5587,,,
-Xi'an,China,34.341,108.94,1999,32.7,satellite only (mostly),,,86.4,derived from pm2.5,,,,,2.71,4036752,4712,3657,5212,,,
-Xi'an,China,34.341,108.94,2000,41.9,satellite only (mostly),,,110.7,derived from pm2.5,,,,,3.62,4068685,6211,4862,6842,,,
-Xi'an,China,34.341,108.94,2001,43.0,satellite only (mostly),,,113.5,derived from pm2.5,,,,,3.72,4098347,6394,5010,7041,,,
-Xi'an,China,34.341,108.94,2002,44.0,satellite only (mostly),,,116.2,derived from pm2.5,,,,,3.82,4125898,6647,5216,7315,,,
-Xi'an,China,34.341,108.94,2003,49.6,satellite only (mostly),,,131.0,derived from pm2.5,,,54.0,from monitors,4.37,4151677,7521,5932,8257,,,
-Xi'an,China,34.341,108.94,2004,50.1,satellite only (mostly),,,136.2,derived from pm2.5,,,47.2,from monitors,4.42,4176408,7549,5952,8288,,,
 Xi'an,China,34.341,108.94,2005,65.7,satellite only (mostly),34.8,satellite only (mostly),128.6,derived from pm2.5,,,42.9,from monitors,5.95,4201043,9832,7855,10726,1355,690,2613
 Xi'an,China,34.341,108.94,2006,66.0,satellite only (mostly),43.7,satellite only (mostly),132.3,derived from pm2.5,,,52.0,from monitors,5.98,4224566,10302,8228,11240,1825,933,3494
 Xi'an,China,34.341,108.94,2007,66.7,satellite only (mostly),44.9,satellite only (mostly),134.2,derived from pm2.5,,,49.8,from monitors,6.05,4246688,10557,8433,11517,1814,927,3478
@@ -279,13 +209,6 @@ Xi'an,China,34.341,108.94,2022,55.2,satellite-based,40.9,satellite-based,100.2,d
 Xi'an,China,34.341,108.94,2023,51.0,satellite-based,40.8,satellite-based,100.7,derived from pm2.5,131.7,"from monitors, extended",7.3,from monitors,4.51,4545802,9844,7753,10813,1966,1002,3782
 Xi'an,China,34.341,108.94,2024,46.7,satellite-based,35.1,satellite-based,89.7,derived from pm2.5,141.6,"from monitors, extended",6.3,from monitors,4.09,4540212,8976,7046,9875,1606,817,3106
 Xi'an,China,34.341,108.94,2025,44.6,satellite-based,33.1,satellite-based,91.2,derived from pm2.5,128.7,"from monitors, extended",4.9,from monitors,3.88,4532510,8496,6656,9357,1466,745,2841
-Nanjing,China,32.06,118.797,1998,30.0,satellite only (mostly),,,69.0,derived from pm2.5,,,,,2.45,5253446,5840,4527,6465,,,
-Nanjing,China,32.06,118.797,1999,33.5,satellite only (mostly),,,77.0,derived from pm2.5,,,,,2.79,5299130,6578,5115,7271,,,
-Nanjing,China,32.06,118.797,2000,38.0,satellite only (mostly),,,87.4,derived from pm2.5,,,,,3.23,5341050,7410,5781,8176,,,
-Nanjing,China,32.06,118.797,2001,40.4,satellite only (mostly),,,92.9,derived from pm2.5,,,,,3.47,5379987,7912,6185,8721,,,
-Nanjing,China,32.06,118.797,2002,45.3,satellite only (mostly),,,104.1,derived from pm2.5,,,,,3.95,5416154,8838,6938,9723,,,
-Nanjing,China,32.06,118.797,2003,50.3,satellite only (mostly),,,115.7,derived from pm2.5,,,23.9,from monitors,4.44,5449994,9767,7698,10724,,,
-Nanjing,China,32.06,118.797,2004,51.2,satellite only (mostly),,,117.3,derived from pm2.5,,,33.0,from monitors,4.53,5482460,10116,7983,11101,,,
 Nanjing,China,32.06,118.797,2005,51.4,satellite only (mostly),53.1,satellite only (mostly),107.3,derived from pm2.5,,,37.9,from monitors,4.55,5514799,10174,8023,11168,2442,1250,4666
 Nanjing,China,32.06,118.797,2006,49.4,satellite only (mostly),52.2,satellite only (mostly),106.1,derived from pm2.5,,,44.2,from monitors,4.35,5545678,10394,8186,11417,2410,1232,4614
 Nanjing,China,32.06,118.797,2007,54.5,satellite only (mostly),51.5,satellite only (mostly),106.0,derived from pm2.5,,,41.7,from monitors,4.85,5574718,11535,9120,12647,2542,1300,4862
@@ -307,13 +230,6 @@ Nanjing,China,32.06,118.797,2022,29.7,satellite-based,28.9,satellite-based,54.6,
 Nanjing,China,32.06,118.797,2023,30.6,satellite-based,29.6,satellite-based,60.1,derived from pm2.5,131.5,"from monitors, extended",6.2,from monitors,2.51,5967372,7929,6144,8779,1655,839,3218
 Nanjing,China,32.06,118.797,2024,29.5,satellite-based,26.5,satellite-based,50.7,derived from pm2.5,129.7,"from monitors, extended",6.0,from monitors,2.4,5960033,7500,5805,8307,1363,690,2659
 Nanjing,China,32.06,118.797,2025,28.7,satellite-based,24.5,satellite-based,55.1,derived from pm2.5,124.6,"from monitors, extended",6.1,from monitors,2.32,5949922,7210,5576,7990,1198,606,2341
-Shenyang,China,41.806,123.432,1998,36.2,satellite only (mostly),,,96.9,derived from pm2.5,,,,,3.06,4878946,6431,5008,7103,,,
-Shenyang,China,41.806,123.432,1999,29.9,satellite only (mostly),,,80.2,derived from pm2.5,,,,,2.44,4921374,5206,4031,5766,,,
-Shenyang,China,41.806,123.432,2000,37.1,satellite only (mostly),,,99.4,derived from pm2.5,,,,,3.15,4960305,6572,5120,7257,,,
-Shenyang,China,41.806,123.432,2001,43.6,satellite only (mostly),,,116.9,derived from pm2.5,,,,,3.78,4996467,7918,6208,8717,,,
-Shenyang,China,41.806,123.432,2002,39.1,satellite only (mostly),,,104.8,derived from pm2.5,,,,,3.34,5030056,6962,5432,7681,,,
-Shenyang,China,41.806,123.432,2003,47.9,satellite only (mostly),,,128.3,derived from pm2.5,,,37.4,from monitors,4.2,5061484,8606,6768,9460,,,
-Shenyang,China,41.806,123.432,2004,42.4,satellite only (mostly),,,128.2,derived from pm2.5,,,37.3,from monitors,3.67,5091636,7704,6029,8487,,,
 Shenyang,China,41.806,123.432,2005,43.2,satellite only (mostly),36.7,satellite only (mostly),112.6,derived from pm2.5,,,38.6,from monitors,3.74,5121669,7953,6227,8760,1301,661,2524
 Shenyang,China,41.806,123.432,2006,52.0,satellite only (mostly),42.8,satellite only (mostly),113.9,derived from pm2.5,,,40.8,from monitors,4.61,5150347,10214,8066,11205,1686,858,3254
 Shenyang,China,41.806,123.432,2007,49.8,satellite only (mostly),37.4,satellite only (mostly),115.1,derived from pm2.5,,,39.5,from monitors,4.39,5177316,9888,7789,10861,1477,750,2862
@@ -335,13 +251,6 @@ Shenyang,China,41.806,123.432,2022,34.3,satellite-based,30.6,satellite-based,59.
 Shenyang,China,41.806,123.432,2023,35.5,satellite-based,34.1,satellite-based,68.1,derived from pm2.5,120.4,"from monitors, extended",13.5,from monitors,2.99,5541980,8606,6696,9508,1809,919,3506
 Shenyang,China,41.806,123.432,2024,35.1,satellite-based,35.4,satellite-based,59.9,derived from pm2.5,120.7,"from monitors, extended",12.0,from monitors,2.95,5535164,8574,6674,9472,1777,903,3443
 Shenyang,China,41.806,123.432,2025,35.7,satellite-based,33.0,satellite-based,59.3,derived from pm2.5,117.3,"from monitors, extended",10.8,from monitors,3.01,5525774,8670,6751,9576,1575,799,3060
-Harbin,China,45.803,126.535,1998,27.2,satellite only (mostly),,,79.1,derived from pm2.5,,,,,2.18,3094550,3001,2319,3327,,,
-Harbin,China,45.803,126.535,1999,24.2,satellite only (mostly),,,70.6,derived from pm2.5,,,,,1.88,3121461,2631,2027,2921,,,
-Harbin,China,45.803,126.535,2000,27.0,satellite only (mostly),,,78.5,derived from pm2.5,,,,,2.16,3146154,3083,2383,3418,,,
-Harbin,China,45.803,126.535,2001,30.6,satellite only (mostly),,,89.0,derived from pm2.5,,,,,2.51,3169090,3540,2745,3918,,,
-Harbin,China,45.803,126.535,2002,32.2,satellite only (mostly),,,93.7,derived from pm2.5,,,,,2.67,3190394,3749,2911,4146,,,
-Harbin,China,45.803,126.535,2003,38.7,satellite only (mostly),,,112.7,derived from pm2.5,,,32.7,from monitors,3.3,3210328,4530,3537,4997,,,
-Harbin,China,45.803,126.535,2004,29.7,satellite only (mostly),,,103.1,derived from pm2.5,,,32.0,from monitors,2.42,3229452,3484,2699,3858,,,
 Harbin,China,45.803,126.535,2005,30.9,satellite only (mostly),47.6,satellite only (mostly),96.2,derived from pm2.5,,,32.3,from monitors,2.54,3248501,3721,2886,4118,1316,673,2519
 Harbin,China,45.803,126.535,2006,37.0,satellite only (mostly),43.6,satellite only (mostly),98.0,derived from pm2.5,,,27.2,from monitors,3.14,3266691,4727,3686,5217,1279,653,2456
 Harbin,China,45.803,126.535,2007,39.4,satellite only (mostly),51.1,satellite only (mostly),96.9,derived from pm2.5,,,36.7,from monitors,3.37,3283796,4984,3891,5498,1548,793,2953
@@ -363,13 +272,6 @@ Harbin,China,45.803,126.535,2022,35.9,satellite-based,24.7,satellite-based,56.7,
 Harbin,China,45.803,126.535,2023,35.5,satellite-based,26.7,satellite-based,63.7,derived from pm2.5,102.2,"from monitors, extended",11.1,from monitors,2.99,3515090,5417,4214,5985,863,437,1681
 Harbin,China,45.803,126.535,2024,39.6,satellite-based,26.7,satellite-based,60.4,derived from pm2.5,101.8,"from monitors, extended",10.0,from monitors,3.39,3510767,6088,4756,6714,826,419,1610
 Harbin,China,45.803,126.535,2025,39.8,satellite-based,24.3,satellite-based,60.4,derived from pm2.5,101.5,"from monitors, extended",9.3,from monitors,3.41,3504812,6092,4760,6718,710,360,1387
-Zhengzhou,China,34.747,113.625,1998,37.8,satellite only (mostly),,,61.2,derived from pm2.5,,,,,3.21,4171926,5602,4365,6186,,,
-Zhengzhou,China,34.747,113.625,1999,34.7,satellite only (mostly),,,56.1,derived from pm2.5,,,,,2.91,4208205,5060,3930,5595,,,
-Zhengzhou,China,34.747,113.625,2000,52.4,satellite only (mostly),,,84.7,derived from pm2.5,,,,,4.65,4241495,7810,6161,8571,,,
-Zhengzhou,China,34.747,113.625,2001,51.6,satellite only (mostly),,,83.5,derived from pm2.5,,,,,4.57,4272417,7797,6150,8559,,,
-Zhengzhou,China,34.747,113.625,2002,56.6,satellite only (mostly),,,91.6,derived from pm2.5,,,,,5.06,4301138,8418,6663,9224,,,
-Zhengzhou,China,34.747,113.625,2003,66.8,satellite only (mostly),,,108.1,derived from pm2.5,,,45.2,from monitors,6.06,4328011,9880,7890,10781,,,
-Zhengzhou,China,34.747,113.625,2004,65.0,satellite only (mostly),,,111.4,derived from pm2.5,,,49.6,from monitors,5.88,4353793,9705,7737,10598,,,
 Zhengzhou,China,34.747,113.625,2005,74.6,satellite only (mostly),41.3,satellite only (mostly),111.1,derived from pm2.5,,,51.0,from monitors,6.82,4379475,11209,9010,12193,1376,700,2657
 Zhengzhou,China,34.747,113.625,2006,78.5,satellite only (mostly),45.6,satellite only (mostly),113.6,derived from pm2.5,,,51.6,from monitors,7.2,4403997,12419,10022,13484,1626,829,3128
 Zhengzhou,China,34.747,113.625,2007,82.3,satellite only (mostly),46.4,satellite only (mostly),108.6,derived from pm2.5,,,58.0,from monitors,7.58,4427058,12925,10444,14024,1800,919,3457
@@ -391,13 +293,6 @@ Zhengzhou,China,34.747,113.625,2022,49.6,satellite-based,28.4,satellite-based,88
 Zhengzhou,China,34.747,113.625,2023,47.8,satellite-based,30.4,satellite-based,94.1,derived from pm2.5,144.9,"from monitors, extended",6.9,from monitors,4.19,4738877,9470,7434,10419,1289,654,2507
 Zhengzhou,China,34.747,113.625,2024,49.2,satellite-based,26.6,satellite-based,82.5,derived from pm2.5,150.9,"from monitors, extended",6.0,from monitors,4.33,4733049,9716,7640,10681,1009,510,1969
 Zhengzhou,China,34.747,113.625,2025,45.8,satellite-based,26.2,satellite-based,84.4,derived from pm2.5,143.6,"from monitors, extended",6.4,from monitors,4.0,4725020,9065,7108,9978,979,495,1912
-Suzhou,China,31.299,120.585,1998,27.7,satellite only (mostly),,,68.1,derived from pm2.5,,,,,2.22,4340058,4355,3367,4826,,,
-Suzhou,China,31.299,120.585,1999,29.8,satellite only (mostly),,,73.3,derived from pm2.5,,,,,2.43,4377798,4702,3642,5207,,,
-Suzhou,China,31.299,120.585,2000,34.0,satellite only (mostly),,,83.7,derived from pm2.5,,,,,2.84,4412430,5567,4330,6151,,,
-Suzhou,China,31.299,120.585,2001,37.7,satellite only (mostly),,,93.0,derived from pm2.5,,,,,3.2,4444598,6109,4765,6742,,,
-Suzhou,China,31.299,120.585,2002,43.2,satellite only (mostly),,,106.4,derived from pm2.5,,,,,3.74,4474477,6919,5420,7620,,,
-Suzhou,China,31.299,120.585,2003,45.5,satellite only (mostly),,,112.0,derived from pm2.5,,,19.1,from monitors,3.97,4502434,7357,5776,8094,,,
-Suzhou,China,31.299,120.585,2004,44.0,satellite only (mostly),,,107.7,derived from pm2.5,,,20.8,from monitors,3.82,4529254,7219,5661,7946,,,
 Suzhou,China,31.299,120.585,2005,46.5,satellite only (mostly),58.6,satellite only (mostly),103.7,derived from pm2.5,,,22.8,from monitors,4.07,4555970,7693,6044,8460,2246,1152,4272
 Suzhou,China,31.299,120.585,2006,47.6,satellite only (mostly),61.8,satellite only (mostly),97.3,derived from pm2.5,,,22.5,from monitors,4.17,4581481,8218,6460,9035,2424,1245,4604
 Suzhou,China,31.299,120.585,2007,53.6,satellite only (mostly),62.4,satellite only (mostly),99.0,derived from pm2.5,,,23.3,from monitors,4.76,4605472,9380,7410,10288,2588,1330,4908
@@ -419,13 +314,6 @@ Suzhou,China,31.299,120.585,2022,29.0,satellite-based,25.9,satellite-based,46.4,
 Suzhou,China,31.299,120.585,2023,31.5,satellite-based,29.2,satellite-based,56.5,derived from pm2.5,128.8,"from monitors, extended",7.9,from monitors,2.6,4929857,6635,5143,7345,1225,621,2385
 Suzhou,China,31.299,120.585,2024,30.4,satellite-based,27.3,satellite-based,50.3,derived from pm2.5,126.6,"from monitors, extended",7.7,from monitors,2.49,4923794,6080,4704,6736,1047,530,2043
 Suzhou,China,31.299,120.585,2025,30.2,satellite-based,28.3,satellite-based,54.7,derived from pm2.5,130.7,"from monitors, extended",6.5,from monitors,2.47,4915442,6020,4657,6670,1098,556,2142
-Dongguan,China,23.021,113.752,1998,22.4,satellite only (mostly),,,72.3,derived from pm2.5,,,12.6,from monitors,1.71,2942980,2232,1717,2480,,,
-Dongguan,China,23.021,113.752,1999,19.9,satellite only (mostly),,,63.5,derived from pm2.5,,,16.8,from monitors,1.46,2968572,1933,1483,2150,,,
-Dongguan,China,23.021,113.752,2000,36.7,satellite only (mostly),,,58.4,derived from pm2.5,,,14.6,from monitors,3.11,2992056,3908,3043,4316,,,
-Dongguan,China,23.021,113.752,2001,39.9,satellite only (mostly),,,59.8,derived from pm2.5,,,14.9,from monitors,3.42,3013868,4245,3314,4682,,,
-Dongguan,China,23.021,113.752,2002,40.4,satellite only (mostly),,,59.8,derived from pm2.5,,,15.0,from monitors,3.47,3034129,4325,3378,4769,,,
-Dongguan,China,23.021,113.752,2003,45.3,satellite only (mostly),,,70.3,derived from pm2.5,,,18.0,from monitors,3.95,3053086,4917,3858,5411,,,
-Dongguan,China,23.021,113.752,2004,53.8,satellite only (mostly),,,75.4,derived from pm2.5,,,25.2,from monitors,4.78,3071274,5822,4600,6384,,,
 Dongguan,China,23.021,113.752,2005,51.2,satellite only (mostly),75.8,satellite only (mostly),71.3,derived from pm2.5,,,22.5,from monitors,4.53,3089390,5679,4478,6234,1960,1012,3681
 Dongguan,China,23.021,113.752,2006,52.3,satellite only (mostly),77.9,satellite only (mostly),73.5,derived from pm2.5,,,22.8,from monitors,4.64,3106688,6127,4837,6722,2124,1098,3982
 Dongguan,China,23.021,113.752,2007,54.6,satellite only (mostly),87.2,satellite only (mostly),77.2,derived from pm2.5,,,22.1,from monitors,4.86,3122956,6452,5101,7074,2495,1295,4639
@@ -447,13 +335,6 @@ Dongguan,China,23.021,113.752,2022,21.1,satellite-based,27.3,satellite-based,37.
 Dongguan,China,23.021,113.752,2023,22.1,satellite-based,26.8,satellite-based,39.5,derived from pm2.5,108.6,"from monitors, extended",7.5,from monitors,1.68,3342921,2987,2296,3320,804,407,1567
 Dongguan,China,23.021,113.752,2024,20.8,satellite-based,25.1,satellite-based,36.2,derived from pm2.5,105.4,"from monitors, extended",7.0,from monitors,1.55,3338810,2834,2177,3151,720,365,1405
 Dongguan,China,23.021,113.752,2025,21.5,satellite-based,25.7,satellite-based,39.4,derived from pm2.5,108.0,"from monitors, extended",6.0,from monitors,1.62,3333146,2939,2259,3267,743,376,1449
-Foshan,China,23.022,113.122,1998,24.4,satellite only (mostly),,,89.6,derived from pm2.5,,,12.6,from monitors,1.9,3027716,2574,1984,2858,,,
-Foshan,China,23.022,113.122,1999,21.7,satellite only (mostly),,,66.6,derived from pm2.5,,,16.8,from monitors,1.64,3054046,2234,1717,2483,,,
-Foshan,China,23.022,113.122,2000,40.4,satellite only (mostly),,,63.3,derived from pm2.5,,,14.8,from monitors,3.47,3078205,4448,3475,4905,,,
-Foshan,China,23.022,113.122,2001,43.4,satellite only (mostly),,,65.6,derived from pm2.5,,,15.1,from monitors,3.76,3100646,4821,3777,5309,,,
-Foshan,China,23.022,113.122,2002,44.8,satellite only (mostly),,,70.5,derived from pm2.5,,,15.1,from monitors,3.9,3121490,4993,3917,5496,,,
-Foshan,China,23.022,113.122,2003,49.7,satellite only (mostly),,,89.5,derived from pm2.5,,,31.6,from monitors,4.38,3140994,5537,4361,6082,,,
-Foshan,China,23.022,113.122,2004,58.1,satellite only (mostly),,,91.5,derived from pm2.5,,,42.0,from monitors,5.2,3159704,6443,5110,7053,,,
 Foshan,China,23.022,113.122,2005,55.8,satellite only (mostly),59.3,satellite only (mostly),84.7,derived from pm2.5,,,34.4,from monitors,4.98,3178342,6328,5009,6933,1724,886,3267
 Foshan,China,23.022,113.122,2006,57.3,satellite only (mostly),59.5,satellite only (mostly),79.7,derived from pm2.5,,,35.0,from monitors,5.13,3196139,6865,5443,7517,1841,946,3485
 Foshan,China,23.022,113.122,2007,58.6,satellite only (mostly),60.3,satellite only (mostly),80.2,derived from pm2.5,,,33.3,from monitors,5.25,3212874,7137,5664,7811,1935,995,3660
@@ -475,13 +356,6 @@ Foshan,China,23.022,113.122,2022,23.9,satellite-based,32.4,satellite-based,41.5,
 Foshan,China,23.022,113.122,2023,24.5,satellite-based,33.2,satellite-based,42.4,derived from pm2.5,107.6,"from monitors, extended",6.3,from monitors,1.91,3439173,3586,2764,3981,1131,575,2192
 Foshan,China,23.022,113.122,2024,23.6,satellite-based,33.0,satellite-based,41.2,derived from pm2.5,110.5,"from monitors, extended",6.7,from monitors,1.82,3434944,3416,2631,3792,1083,550,2099
 Foshan,China,23.022,113.122,2025,24.2,satellite-based,33.1,satellite-based,44.9,derived from pm2.5,105.5,"from monitors, extended",6.1,from monitors,1.88,3429117,3532,2722,3920,1088,553,2109
-Qingdao,China,36.067,120.383,1998,32.6,satellite only (mostly),,,57.1,derived from pm2.5,,,,,2.7,1837749,2166,1681,2396,,,
-Qingdao,China,36.067,120.383,1999,25.8,satellite only (mostly),,,45.1,derived from pm2.5,,,,,2.04,1853730,1682,1298,1866,,,
-Qingdao,China,36.067,120.383,2000,29.8,satellite only (mostly),,,52.3,derived from pm2.5,,,,,2.43,1868395,2001,1550,2216,,,
-Qingdao,China,36.067,120.383,2001,29.9,satellite only (mostly),,,52.5,derived from pm2.5,,,,,2.44,1882016,2018,1563,2235,,,
-Qingdao,China,36.067,120.383,2002,30.1,satellite only (mostly),,,52.8,derived from pm2.5,,,,,2.46,1894668,2051,1589,2271,,,
-Qingdao,China,36.067,120.383,2003,37.7,satellite only (mostly),,,66.1,derived from pm2.5,,,,,3.2,1906506,2580,2012,2848,,,
-Qingdao,China,36.067,120.383,2004,34.1,satellite only (mostly),,,59.0,derived from pm2.5,,,,,2.85,1917863,2354,1830,2602,,,
 Qingdao,China,36.067,120.383,2005,35.8,satellite only (mostly),21.2,satellite only (mostly),61.2,derived from pm2.5,,,,,3.02,1929175,2545,1982,2810,165,84,324
 Qingdao,China,36.067,120.383,2006,41.2,satellite only (mostly),22.2,satellite only (mostly),70.1,derived from pm2.5,,,,,3.55,1939977,3070,2401,3383,195,99,382
 Qingdao,China,36.067,120.383,2007,42.2,satellite only (mostly),22.0,satellite only (mostly),71.9,derived from pm2.5,,,,,3.65,1950136,3236,2534,3564,192,97,375
@@ -503,13 +377,6 @@ Qingdao,China,36.067,120.383,2022,26.0,satellite-based,23.2,satellite-based,50.1
 Qingdao,China,36.067,120.383,2023,29.7,satellite-based,25.6,satellite-based,63.8,derived from pm2.5,130.9,"from monitors, extended",8.1,from monitors,2.42,2087493,2687,2081,2976,321,162,627
 Qingdao,China,36.067,120.383,2024,26.1,satellite-based,24.3,satellite-based,52.5,derived from pm2.5,125.0,"from monitors, extended",8.9,from monitors,2.07,2084926,2303,1778,2555,290,147,567
 Qingdao,China,36.067,120.383,2025,23.9,satellite-based,20.0,satellite-based,49.3,derived from pm2.5,125.7,"from monitors, extended",8.2,from monitors,1.85,2081389,2087,1608,2317,192,97,377
-Jinan,China,36.651,117.121,1998,34.1,satellite only (mostly),,,83.3,derived from pm2.5,,,,,2.85,2674493,3451,2686,3813,,,
-Jinan,China,36.651,117.121,1999,29.8,satellite only (mostly),,,72.9,derived from pm2.5,,,,,2.43,2697751,2952,2288,3268,,,
-Jinan,China,36.651,117.121,2000,38.5,satellite only (mostly),,,93.9,derived from pm2.5,,,,,3.28,2719092,3906,3051,4307,,,
-Jinan,China,36.651,117.121,2001,40.7,satellite only (mostly),,,99.4,derived from pm2.5,,,,,3.5,2738915,4155,3252,4578,,,
-Jinan,China,36.651,117.121,2002,49.3,satellite only (mostly),,,120.4,derived from pm2.5,,,,,4.34,2757327,4931,3886,5414,,,
-Jinan,China,36.651,117.121,2003,59.0,satellite only (mostly),,,144.2,derived from pm2.5,,,48.3,from monitors,5.29,2774555,5795,4603,6339,,,
-Jinan,China,36.651,117.121,2004,58.1,satellite only (mostly),,,143.6,derived from pm2.5,,,36.2,from monitors,5.2,2791083,5744,4558,6287,,,
 Jinan,China,36.651,117.121,2005,58.2,satellite only (mostly),27.1,satellite only (mostly),125.4,derived from pm2.5,,,45.4,from monitors,5.21,2807546,5963,4737,6523,620,315,1207
 Jinan,China,36.651,117.121,2006,67.4,satellite only (mostly),24.5,satellite only (mostly),114.9,derived from pm2.5,,,32.8,from monitors,6.12,2823267,7157,5732,7800,560,284,1092
 Jinan,China,36.651,117.121,2007,67.6,satellite only (mostly),26.4,satellite only (mostly),118.4,derived from pm2.5,,,43.4,from monitors,6.13,2838050,7281,5828,7935,633,321,1234
@@ -531,13 +398,6 @@ Jinan,China,36.651,117.121,2022,37.3,satellite-based,30.7,satellite-based,73.2,d
 Jinan,China,36.651,117.121,2023,39.5,satellite-based,30.8,satellite-based,86.3,derived from pm2.5,157.5,"from monitors, extended",9.0,from monitors,3.38,3037948,5192,4052,5728,889,451,1726
 Jinan,China,36.651,117.121,2024,35.9,satellite-based,30.0,satellite-based,73.0,derived from pm2.5,157.0,"from monitors, extended",8.9,from monitors,3.03,3034212,4664,3630,5153,819,415,1592
 Jinan,China,36.651,117.121,2025,31.8,satellite-based,25.4,satellite-based,65.9,derived from pm2.5,142.4,"from monitors, extended",8.2,from monitors,2.63,3029065,4103,3182,4541,642,325,1252
-Changsha,China,28.228,112.939,1998,34.4,satellite only (mostly),,,91.3,derived from pm2.5,,,,,2.88,3022980,3740,2907,4134,,,
-Changsha,China,28.228,112.939,1999,33.4,satellite only (mostly),,,88.5,derived from pm2.5,,,,,2.78,3049268,3674,2854,4062,,,
-Changsha,China,28.228,112.939,2000,40.0,satellite only (mostly),,,106.1,derived from pm2.5,,,,,3.43,3073390,4417,3450,4871,,,
-Changsha,China,28.228,112.939,2001,40.8,satellite only (mostly),,,108.2,derived from pm2.5,,,,,3.51,3095796,4502,3518,4963,,,
-Changsha,China,28.228,112.939,2002,44.5,satellite only (mostly),,,118.0,derived from pm2.5,,,,,3.87,3116608,4930,3865,5427,,,
-Changsha,China,28.228,112.939,2003,48.0,satellite only (mostly),,,127.4,derived from pm2.5,,,53.3,from monitors,4.21,3136080,5372,4226,5904,,,
-Changsha,China,28.228,112.939,2004,51.9,satellite only (mostly),,,132.6,derived from pm2.5,,,59.2,from monitors,4.6,3154762,5798,4574,6363,,,
 Changsha,China,28.228,112.939,2005,56.2,satellite only (mostly),34.6,satellite only (mostly),118.3,derived from pm2.5,,,58.5,from monitors,5.02,3173370,6307,4992,6911,873,444,1691
 Changsha,China,28.228,112.939,2006,59.0,satellite only (mostly),37.6,satellite only (mostly),109.4,derived from pm2.5,,,58.9,from monitors,5.29,3191139,6965,5527,7623,997,507,1926
 Changsha,China,28.228,112.939,2007,58.5,satellite only (mostly),39.0,satellite only (mostly),103.1,derived from pm2.5,,,48.9,from monitors,5.24,3207850,7034,5578,7701,1077,548,2079
@@ -559,13 +419,6 @@ Changsha,China,28.228,112.939,2022,39.3,satellite-based,24.0,satellite-based,52.
 Changsha,China,28.228,112.939,2023,39.2,satellite-based,22.7,satellite-based,60.5,derived from pm2.5,109.8,"from monitors, extended",5.7,from monitors,3.35,3433794,5892,4599,6500,602,305,1179
 Changsha,China,28.228,112.939,2024,40.6,satellite-based,21.2,satellite-based,60.9,derived from pm2.5,114.7,"from monitors, extended",5.5,from monitors,3.49,3429570,6075,4749,6697,533,269,1044
 Changsha,China,28.228,112.939,2025,38.5,satellite-based,21.8,satellite-based,62.7,derived from pm2.5,109.0,"from monitors, extended",5.4,from monitors,3.28,3423753,5728,4469,6320,540,273,1058
-Dalian,China,38.914,121.615,1998,30.7,satellite only (mostly),,,82.6,derived from pm2.5,,,,,2.52,2457336,2785,2160,3083,,,
-Dalian,China,38.914,121.615,1999,22.8,satellite only (mostly),,,61.4,derived from pm2.5,,,,,1.74,2478706,2001,1540,2222,,,
-Dalian,China,38.914,121.615,2000,24.8,satellite only (mostly),,,66.9,derived from pm2.5,,,,,1.94,2498314,2226,1717,2470,,,
-Dalian,China,38.914,121.615,2001,28.5,satellite only (mostly),,,76.7,derived from pm2.5,,,,,2.3,2516527,2546,1969,2821,,,
-Dalian,China,38.914,121.615,2002,26.4,satellite only (mostly),,,71.1,derived from pm2.5,,,,,2.1,2533444,2326,1795,2580,,,
-Dalian,China,38.914,121.615,2003,34.5,satellite only (mostly),,,93.0,derived from pm2.5,,,11.8,from monitors,2.89,2549273,3102,2411,3429,,,
-Dalian,China,38.914,121.615,2004,31.5,satellite only (mostly),,,81.1,derived from pm2.5,,,12.5,from monitors,2.6,2564459,2930,2274,3242,,,
 Dalian,China,38.914,121.615,2005,31.6,satellite only (mostly),37.6,satellite only (mostly),76.5,derived from pm2.5,,,,,2.61,2579586,2979,2311,3296,487,247,949
 Dalian,China,38.914,121.615,2006,39.4,satellite only (mostly),41.8,satellite only (mostly),95.2,derived from pm2.5,,,,,3.37,2594030,3885,3033,4286,624,317,1211
 Dalian,China,38.914,121.615,2007,39.1,satellite only (mostly),41.1,satellite only (mostly),94.5,derived from pm2.5,,,,,3.34,2607613,3973,3102,4382,608,308,1181
@@ -587,13 +440,6 @@ Dalian,China,38.914,121.615,2022,24.7,satellite-based,28.5,satellite-based,42.7,
 Dalian,China,38.914,121.615,2023,29.9,satellite-based,27.6,satellite-based,56.8,derived from pm2.5,127.0,"from monitors, extended",8.8,from monitors,2.44,2791280,3466,2681,3840,353,178,693
 Dalian,China,38.914,121.615,2024,26.7,satellite-based,24.5,satellite-based,46.7,derived from pm2.5,121.4,"from monitors, extended",9.6,from monitors,2.13,2787847,2890,2228,3208,250,126,490
 Dalian,China,38.914,121.615,2025,26.3,satellite-based,23.1,satellite-based,45.5,derived from pm2.5,119.9,"from monitors, extended",8.5,from monitors,2.09,2783118,2860,2205,3175,204,103,401
-Kunming,China,25.038,102.718,1998,16.2,satellite only (mostly),,,57.5,derived from pm2.5,,,,,1.1,2914407,1472,1126,1640,,,
-Kunming,China,25.038,102.718,1999,19.4,satellite only (mostly),,,68.6,derived from pm2.5,,,,,1.41,2939751,1889,1449,2102,,,
-Kunming,China,25.038,102.718,2000,20.7,satellite only (mostly),,,73.2,derived from pm2.5,,,,,1.54,2963006,2041,1568,2270,,,
-Kunming,China,25.038,102.718,2001,21.6,satellite only (mostly),,,76.3,derived from pm2.5,,,,,1.63,2984607,2165,1664,2407,,,
-Kunming,China,25.038,102.718,2002,21.8,satellite only (mostly),,,77.2,derived from pm2.5,,,,,1.65,3004671,2261,1739,2513,,,
-Kunming,China,25.038,102.718,2003,22.5,satellite only (mostly),,,79.7,derived from pm2.5,,,43.1,from monitors,1.72,3023444,2304,1773,2560,,,
-Kunming,China,25.038,102.718,2004,24.4,satellite only (mostly),,,79.6,derived from pm2.5,,,63.3,from monitors,1.9,3041455,2549,1964,2830,,,
 Kunming,China,25.038,102.718,2005,24.4,satellite only (mostly),37.4,satellite only (mostly),77.1,derived from pm2.5,,,50.8,from monitors,1.9,3059396,2633,2030,2923,795,404,1541
 Kunming,China,25.038,102.718,2006,26.8,satellite only (mostly),41.8,satellite only (mostly),85.5,derived from pm2.5,,,56.2,from monitors,2.14,3076526,3034,2343,3365,970,494,1874
 Kunming,China,25.038,102.718,2007,27.5,satellite only (mostly),40.9,satellite only (mostly),72.1,derived from pm2.5,,,60.0,from monitors,2.21,3092636,3215,2484,3564,981,499,1895
@@ -615,13 +461,6 @@ Kunming,China,25.038,102.718,2022,20.4,satellite-based,22.4,satellite-based,33.2
 Kunming,China,25.038,102.718,2023,22.7,satellite-based,22.2,satellite-based,35.4,derived from pm2.5,116.5,"from monitors, extended",8.3,from monitors,1.73,3310465,3154,2427,3504,438,221,860
 Kunming,China,25.038,102.718,2024,19.7,satellite-based,20.0,satellite-based,32.3,derived from pm2.5,107.3,"from monitors, extended",7.4,from monitors,1.44,3306394,2640,2027,2937,358,181,704
 Kunming,China,25.038,102.718,2025,20.6,satellite-based,20.7,satellite-based,33.5,derived from pm2.5,101.6,"from monitors, extended",5.5,from monitors,1.53,3300786,2780,2136,3091,387,195,760
-Hefei,China,31.821,117.227,1998,32.0,satellite only (mostly),,,61.2,derived from pm2.5,,,,,2.65,4309568,5044,3915,5581,,,
-Hefei,China,31.821,117.227,1999,34.9,satellite only (mostly),,,66.6,derived from pm2.5,,,,,2.93,4347044,5466,4251,6040,,,
-Hefei,China,31.821,117.227,2000,40.7,satellite only (mostly),,,77.8,derived from pm2.5,,,,,3.5,4381432,6427,5023,7085,,,
-Hefei,China,31.821,117.227,2001,41.0,satellite only (mostly),,,78.4,derived from pm2.5,,,,,3.53,4413374,6509,5090,7175,,,
-Hefei,China,31.821,117.227,2002,47.8,satellite only (mostly),,,91.5,derived from pm2.5,,,,,4.19,4443043,7531,5922,8280,,,
-Hefei,China,31.821,117.227,2003,52.0,satellite only (mostly),,,99.4,derived from pm2.5,,,12.5,from monitors,4.61,4470803,8176,6450,8973,,,
-Hefei,China,31.821,117.227,2004,52.8,satellite only (mostly),,,108.0,derived from pm2.5,,,13.6,from monitors,4.68,4497436,8381,6617,9194,,,
 Hefei,China,31.821,117.227,2005,52.8,satellite only (mostly),27.5,satellite only (mostly),94.7,derived from pm2.5,,,18.0,from monitors,4.68,4523964,8539,6742,9369,851,431,1659
 Hefei,China,31.821,117.227,2006,51.2,satellite only (mostly),33.6,satellite only (mostly),97.9,derived from pm2.5,,,22.6,from monitors,4.53,4549296,8807,6947,9667,1192,605,2311
 Hefei,China,31.821,117.227,2007,58.5,satellite only (mostly),28.7,satellite only (mostly),113.5,derived from pm2.5,,,21.8,from monitors,5.24,4573117,10046,7968,10998,982,498,1913
@@ -643,13 +482,6 @@ Hefei,China,31.821,117.227,2022,33.9,satellite-based,31.3,satellite-based,67.7,d
 Hefei,China,31.821,117.227,2023,36.2,satellite-based,31.9,satellite-based,72.4,derived from pm2.5,118.3,"from monitors, extended",6.4,from monitors,3.06,4895224,7610,5921,8407,1447,735,2810
 Hefei,China,31.821,117.227,2024,35.2,satellite-based,28.2,satellite-based,62.0,derived from pm2.5,124.6,"from monitors, extended",6.1,from monitors,2.96,4889204,7300,5676,8068,1187,602,2313
 Hefei,China,31.821,117.227,2025,35.0,satellite-based,27.2,satellite-based,64.0,derived from pm2.5,118.3,"from monitors, extended",6.6,from monitors,2.94,4880910,7245,5633,8008,1116,565,2177
-Shijiazhuang,China,38.042,114.515,1998,47.4,satellite only (mostly),,,107.7,derived from pm2.5,,,,,4.16,2921396,4413,3453,4863,,,
-Shijiazhuang,China,38.042,114.515,1999,42.7,satellite only (mostly),,,96.9,derived from pm2.5,,,,,3.69,2946802,3964,3090,4376,,,
-Shijiazhuang,China,38.042,114.515,2000,63.3,satellite only (mostly),,,143.8,derived from pm2.5,,,,,5.71,2970112,6016,4769,6587,,,
-Shijiazhuang,China,38.042,114.515,2001,62.2,satellite only (mostly),,,141.1,derived from pm2.5,,,,,5.61,2991766,5834,4617,6394,,,
-Shijiazhuang,China,38.042,114.515,2002,69.3,satellite only (mostly),,,157.3,derived from pm2.5,,,,,6.3,3011878,6644,5294,7257,,,
-Shijiazhuang,China,38.042,114.515,2003,76.4,satellite only (mostly),,,173.4,derived from pm2.5,,,109.7,from monitors,7.0,3030696,7262,5818,7912,,,
-Shijiazhuang,China,38.042,114.515,2004,75.9,satellite only (mostly),,,128.5,derived from pm2.5,,,69.5,from monitors,6.95,3048750,7231,5789,7882,,,
 Shijiazhuang,China,38.042,114.515,2005,82.2,satellite only (mostly),43.7,satellite only (mostly),136.2,derived from pm2.5,,,47.5,from monitors,7.57,3066733,7975,6418,8669,976,497,1883
 Shijiazhuang,China,38.042,114.515,2006,89.3,satellite only (mostly),41.4,satellite only (mostly),145.8,derived from pm2.5,,,40.2,from monitors,8.26,3083905,8921,7215,9676,928,472,1794
 Shijiazhuang,China,38.042,114.515,2007,95.5,satellite only (mostly),38.1,satellite only (mostly),134.0,derived from pm2.5,,,39.7,from monitors,8.87,3100054,9514,7721,10302,892,453,1728
@@ -671,13 +503,6 @@ Shijiazhuang,China,38.042,114.515,2022,53.4,satellite-based,33.2,satellite-based
 Shijiazhuang,China,38.042,114.515,2023,52.0,satellite-based,33.1,satellite-based,102.2,derived from pm2.5,149.8,"from monitors, extended",6.5,from monitors,4.61,3318405,6503,5102,7156,957,485,1858
 Shijiazhuang,China,38.042,114.515,2024,53.2,satellite-based,28.5,satellite-based,93.8,derived from pm2.5,148.7,"from monitors, extended",4.8,from monitors,4.72,3314324,6360,4989,6999,734,372,1432
 Shijiazhuang,China,38.042,114.515,2025,44.1,satellite-based,24.7,satellite-based,85.4,derived from pm2.5,144.7,"from monitors, extended",4.6,from monitors,3.83,3308702,5233,4078,5778,590,298,1155
-Changchun,China,43.817,125.324,1998,30.0,satellite only (mostly),,,97.9,derived from pm2.5,,,,,2.45,3128652,3281,2540,3635,,,
-Changchun,China,43.817,125.324,1999,25.3,satellite only (mostly),,,82.6,derived from pm2.5,,,,,1.99,3155860,2718,2095,3016,,,
-Changchun,China,43.817,125.324,2000,30.6,satellite only (mostly),,,99.8,derived from pm2.5,,,,,2.51,3180824,3375,2613,3737,,,
-Changchun,China,43.817,125.324,2001,32.7,satellite only (mostly),,,106.7,derived from pm2.5,,,,,2.71,3204014,3663,2842,4053,,,
-Changchun,China,43.817,125.324,2002,33.3,satellite only (mostly),,,108.6,derived from pm2.5,,,,,2.77,3225553,3740,2903,4137,,,
-Changchun,China,43.817,125.324,2003,41.2,satellite only (mostly),,,134.4,derived from pm2.5,,,14.7,from monitors,3.55,3245706,4747,3711,5232,,,
-Changchun,China,43.817,125.324,2004,31.4,satellite only (mostly),,,97.2,derived from pm2.5,,,14.5,from monitors,2.59,3265041,3512,2720,3888,,,
 Changchun,China,43.817,125.324,2005,32.8,satellite only (mostly),33.4,satellite only (mostly),93.3,derived from pm2.5,,,21.9,from monitors,2.72,3284300,3824,2967,4231,713,362,1387
 Changchun,China,43.817,125.324,2006,38.9,satellite only (mostly),37.2,satellite only (mostly),94.9,derived from pm2.5,,,21.8,from monitors,3.32,3302690,4827,3766,5326,876,445,1699
 Changchun,China,43.817,125.324,2007,41.7,satellite only (mostly),36.6,satellite only (mostly),95.6,derived from pm2.5,,,25.1,from monitors,3.6,3319984,5266,4117,5804,885,449,1717
@@ -699,13 +524,6 @@ Changchun,China,43.817,125.324,2022,28.8,satellite-based,26.5,satellite-based,50
 Changchun,China,43.817,125.324,2023,33.1,satellite-based,29.2,satellite-based,63.5,derived from pm2.5,108.4,"from monitors, extended",8.7,from monitors,2.75,3553827,4938,3830,5464,870,441,1695
 Changchun,China,43.817,125.324,2024,33.3,satellite-based,28.0,satellite-based,52.0,derived from pm2.5,108.4,"from monitors, extended",8.5,from monitors,2.77,3549456,5035,3909,5569,773,391,1509
 Changchun,China,43.817,125.324,2025,34.9,satellite-based,25.4,satellite-based,50.8,derived from pm2.5,106.8,"from monitors, extended",7.6,from monitors,2.93,3543435,5281,4106,5837,664,336,1298
-Taiyuan,China,37.87,112.549,1998,35.5,satellite only (mostly),,,105.4,derived from pm2.5,,,,,2.99,3481380,4316,3356,4771,,,
-Taiyuan,China,37.87,112.549,1999,34.8,satellite only (mostly),,,103.4,derived from pm2.5,,,,,2.92,3511654,4338,3372,4795,,,
-Taiyuan,China,37.87,112.549,2000,47.7,satellite only (mostly),,,141.6,derived from pm2.5,,,,,4.18,3539433,6078,4780,6680,,,
-Taiyuan,China,37.87,112.549,2001,46.1,satellite only (mostly),,,137.1,derived from pm2.5,,,,,4.03,3565236,5990,4708,6587,,,
-Taiyuan,China,37.87,112.549,2002,49.5,satellite only (mostly),,,147.0,derived from pm2.5,,,,,4.36,3589204,6347,4999,6971,,,
-Taiyuan,China,37.87,112.549,2003,54.4,satellite only (mostly),,,161.8,derived from pm2.5,,,84.3,from monitors,4.84,3611629,6962,5507,7631,,,
-Taiyuan,China,37.87,112.549,2004,50.2,satellite only (mostly),,,160.1,derived from pm2.5,,,73.7,from monitors,4.43,3633144,6538,5154,7178,,,
 Taiyuan,China,37.87,112.549,2005,54.5,satellite only (mostly),24.9,satellite only (mostly),132.5,derived from pm2.5,,,65.8,from monitors,4.85,3654574,7372,5840,8075,464,234,909
 Taiyuan,China,37.87,112.549,2006,62.5,satellite only (mostly),29.6,satellite only (mostly),137.4,derived from pm2.5,,,67.0,from monitors,5.63,3675038,8578,6833,9371,632,320,1235
 Taiyuan,China,37.87,112.549,2007,60.0,satellite only (mostly),31.2,satellite only (mostly),120.6,derived from pm2.5,,,64.8,from monitors,5.39,3694282,8730,6952,9538,782,396,1525
@@ -727,13 +545,6 @@ Taiyuan,China,37.87,112.549,2022,49.9,satellite-based,40.7,satellite-based,94.6,
 Taiyuan,China,37.87,112.549,2023,48.5,satellite-based,43.2,satellite-based,106.9,derived from pm2.5,145.7,"from monitors, extended",11.4,from monitors,4.26,3954488,7679,6023,8453,1662,847,3200
 Taiyuan,China,37.87,112.549,2024,43.7,satellite-based,39.5,satellite-based,85.6,derived from pm2.5,153.1,"from monitors, extended",10.9,from monitors,3.79,3949624,6865,5365,7570,1376,700,2662
 Taiyuan,China,37.87,112.549,2025,39.8,satellite-based,34.1,satellite-based,88.3,derived from pm2.5,136.3,"from monitors, extended",11.0,from monitors,3.41,3942924,6222,4847,6871,1118,567,2172
-Xiamen,China,24.48,118.089,1998,36.2,satellite only (mostly),,,33.3,derived from pm2.5,84.3,from monitors,10.8,from monitors,3.06,1568032,2081,1621,2299,,,
-Xiamen,China,24.48,118.089,1999,28.4,satellite only (mostly),,,30.6,derived from pm2.5,89.4,from monitors,10.3,from monitors,2.29,1581668,1617,1251,1792,,,
-Xiamen,China,24.48,118.089,2000,34.3,satellite only (mostly),,,35.4,derived from pm2.5,90.7,from monitors,9.3,from monitors,2.87,1594180,1969,1530,2176,,,
-Xiamen,China,24.48,118.089,2001,37.8,satellite only (mostly),,,42.4,derived from pm2.5,93.4,from monitors,9.2,from monitors,3.21,1605802,2188,1706,2415,,,
-Xiamen,China,24.48,118.089,2002,41.1,satellite only (mostly),,,49.1,derived from pm2.5,89.9,from monitors,8.6,from monitors,3.54,1616597,2381,1862,2625,,,
-Xiamen,China,24.48,118.089,2003,47.1,satellite only (mostly),,,64.5,derived from pm2.5,99.2,from monitors,8.7,from monitors,4.13,1626698,2730,2145,3001,,,
-Xiamen,China,24.48,118.089,2004,48.3,satellite only (mostly),,,77.9,derived from pm2.5,102.2,from monitors,13.9,from monitors,4.24,1636388,2848,2242,3129,,,
 Xiamen,China,24.48,118.089,2005,47.1,satellite only (mostly),23.3,satellite only (mostly),82.8,derived from pm2.5,117.9,from monitors,16.8,from monitors,4.13,1646040,2896,2280,3182,226,114,442
 Xiamen,China,24.48,118.089,2006,50.2,satellite only (mostly),24.2,satellite only (mostly),91.2,derived from pm2.5,101.5,from monitors,16.5,from monitors,4.43,1655257,3202,2526,3515,251,127,490
 Xiamen,China,24.48,118.089,2007,51.5,satellite only (mostly),27.0,satellite only (mostly),89.1,derived from pm2.5,101.0,from monitors,17.5,from monitors,4.56,1663925,3360,2653,3686,307,156,599
@@ -755,13 +566,6 @@ Xiamen,China,24.48,118.089,2022,17.9,satellite-based,17.9,satellite-based,33.0,d
 Xiamen,China,24.48,118.089,2023,21.1,satellite-based,17.2,satellite-based,38.1,derived from pm2.5,91.0,"from monitors, extended",3.4,from monitors,1.58,1781123,1578,1212,1753,196,99,384
 Xiamen,China,24.48,118.089,2024,19.6,satellite-based,14.9,satellite-based,33.4,derived from pm2.5,80.6,"from monitors, extended",2.9,from monitors,1.43,1778932,1428,1096,1588,131,66,257
 Xiamen,China,24.48,118.089,2025,19.0,satellite-based,16.1,satellite-based,34.8,derived from pm2.5,103.3,"from monitors, extended",2.9,from monitors,1.37,1775915,1375,1055,1530,161,81,315
-Fuzhou,China,26.074,119.296,1998,37.6,satellite only (mostly),,,38.2,derived from pm2.5,83.0,from monitors,10.5,from monitors,3.19,1469654,2024,1579,2234,,,
-Fuzhou,China,26.074,119.296,1999,28.0,satellite only (mostly),,,37.9,derived from pm2.5,88.6,from monitors,9.8,from monitors,2.25,1482434,1501,1161,1663,,,
-Fuzhou,China,26.074,119.296,2000,30.9,satellite only (mostly),,,42.7,derived from pm2.5,90.0,from monitors,9.1,from monitors,2.54,1494161,1660,1287,1838,,,
-Fuzhou,China,26.074,119.296,2001,32.4,satellite only (mostly),,,47.7,derived from pm2.5,98.0,from monitors,8.7,from monitors,2.69,1505054,1770,1374,1958,,,
-Fuzhou,China,26.074,119.296,2002,34.4,satellite only (mostly),,,46.9,derived from pm2.5,101.7,from monitors,7.2,from monitors,2.88,1515172,1892,1472,2091,,,
-Fuzhou,China,26.074,119.296,2003,42.7,satellite only (mostly),,,73.0,derived from pm2.5,107.8,from monitors,7.6,from monitors,3.69,1524638,2345,1837,2583,,,
-Fuzhou,China,26.074,119.296,2004,42.0,satellite only (mostly),,,70.5,derived from pm2.5,109.9,from monitors,9.5,from monitors,3.63,1533721,2332,1826,2570,,,
 Fuzhou,China,26.074,119.296,2005,41.4,satellite only (mostly),36.8,satellite only (mostly),70.7,derived from pm2.5,102.2,from monitors,14.4,from monitors,3.57,1542768,2366,1852,2607,418,212,809
 Fuzhou,China,26.074,119.296,2006,42.2,satellite only (mostly),42.9,satellite only (mostly),71.7,derived from pm2.5,107.5,from monitors,16.5,from monitors,3.65,1551406,2497,1955,2751,536,273,1033
 Fuzhou,China,26.074,119.296,2007,44.2,satellite only (mostly),47.3,satellite only (mostly),67.0,derived from pm2.5,108.0,from monitors,20.7,from monitors,3.84,1559530,2683,2104,2953,617,315,1184
@@ -783,13 +587,6 @@ Fuzhou,China,26.074,119.296,2022,18.6,satellite-based,17.7,satellite-based,33.7,
 Fuzhou,China,26.074,119.296,2023,20.8,satellite-based,17.6,satellite-based,37.9,derived from pm2.5,101.9,"from monitors, extended",4.2,from monitors,1.55,1669375,1400,1075,1557,143,72,282
 Fuzhou,China,26.074,119.296,2024,20.5,satellite-based,16.4,satellite-based,32.9,derived from pm2.5,102.7,"from monitors, extended",3.8,from monitors,1.52,1667322,1361,1045,1513,125,63,247
 Fuzhou,China,26.074,119.296,2025,18.9,satellite-based,16.5,satellite-based,35.7,derived from pm2.5,106.0,"from monitors, extended",4.5,from monitors,1.36,1664494,1229,942,1367,126,63,247
-Nanning,China,22.817,108.367,1998,23.3,satellite only (mostly),,,50.6,derived from pm2.5,,,,,1.79,3172648,2677,2062,2972,,,
-Nanning,China,22.817,108.367,1999,22.0,satellite only (mostly),,,47.8,derived from pm2.5,,,,,1.67,3200238,2498,1922,2775,,,
-Nanning,China,22.817,108.367,2000,25.8,satellite only (mostly),,,56.0,derived from pm2.5,,,,,2.04,3225554,3007,2321,3335,,,
-Nanning,China,22.817,108.367,2001,31.8,satellite only (mostly),,,68.9,derived from pm2.5,,,,,2.63,3249069,3737,2900,4135,,,
-Nanning,China,22.817,108.367,2002,28.7,satellite only (mostly),,,62.3,derived from pm2.5,,,,,2.32,3270912,3367,2606,3730,,,
-Nanning,China,22.817,108.367,2003,32.1,satellite only (mostly),,,69.5,derived from pm2.5,,,37.5,from monitors,2.66,3291348,3808,2956,4212,,,
-Nanning,China,22.817,108.367,2004,39.7,satellite only (mostly),,,76.4,derived from pm2.5,,,48.4,from monitors,3.4,3310954,4762,3721,5251,,,
 Nanning,China,22.817,108.367,2005,38.9,satellite only (mostly),33.3,satellite only (mostly),66.6,derived from pm2.5,,,45.9,from monitors,3.32,3330484,4818,3763,5314,821,417,1593
 Nanning,China,22.817,108.367,2006,44.4,satellite only (mostly),31.7,satellite only (mostly),66.7,derived from pm2.5,,,46.5,from monitors,3.86,3349133,5783,4539,6362,808,410,1571
 Nanning,China,22.817,108.367,2007,46.6,satellite only (mostly),40.1,satellite only (mostly),65.2,derived from pm2.5,,,46.1,from monitors,4.08,3366670,6194,4871,6809,1137,579,2194
@@ -811,13 +608,6 @@ Nanning,China,22.817,108.367,2022,26.2,satellite-based,23.6,satellite-based,42.5
 Nanning,China,22.817,108.367,2023,25.3,satellite-based,21.4,satellite-based,41.9,derived from pm2.5,89.3,"from monitors, extended",7.7,from monitors,1.99,3603801,4021,3103,4460,604,305,1182
 Nanning,China,22.817,108.367,2024,25.7,satellite-based,20.9,satellite-based,41.7,derived from pm2.5,96.7,"from monitors, extended",7.1,from monitors,2.03,3599369,3948,3047,4379,559,283,1096
 Nanning,China,22.817,108.367,2025,26.0,satellite-based,18.8,satellite-based,44.1,derived from pm2.5,92.2,"from monitors, extended",6.5,from monitors,2.06,3593264,4000,3088,4437,439,221,862
-Ürümqi,China,43.825,87.617,1998,30.5,satellite only (mostly),,,98.4,derived from pm2.5,,,,,2.5,3175896,2982,2304,3306,,,
-Ürümqi,China,43.825,87.617,1999,31.8,satellite only (mostly),,,102.7,derived from pm2.5,,,,,2.63,3203514,3326,2574,3684,,,
-Ürümqi,China,43.825,87.617,2000,36.8,satellite only (mostly),,,118.8,derived from pm2.5,,,,,3.12,3228856,3826,2972,4231,,,
-Ürümqi,China,43.825,87.617,2001,35.8,satellite only (mostly),,,115.4,derived from pm2.5,,,,,3.02,3252396,3571,2769,3953,,,
-Ürümqi,China,43.825,87.617,2002,37.5,satellite only (mostly),,,120.9,derived from pm2.5,,,,,3.19,3274260,3699,2870,4092,,,
-Ürümqi,China,43.825,87.617,2003,36.8,satellite only (mostly),,,118.8,derived from pm2.5,,,90.4,from monitors,3.12,3294718,3757,2917,4156,,,
-Ürümqi,China,43.825,87.617,2004,38.4,satellite only (mostly),,,108.3,derived from pm2.5,,,95.0,from monitors,3.27,3314344,3799,2950,4202,,,
 Ürümqi,China,43.825,87.617,2005,37.0,satellite only (mostly),53.4,satellite only (mostly),107.9,derived from pm2.5,,,108.1,from monitors,3.14,3333894,3721,2887,4118,1370,700,2623
 Ürümqi,China,43.825,87.617,2006,41.1,satellite only (mostly),59.3,satellite only (mostly),141.1,derived from pm2.5,,,105.3,from monitors,3.54,3352562,4457,3468,4924,1641,841,3127
 Ürümqi,China,43.825,87.617,2007,39.1,satellite only (mostly),61.5,satellite only (mostly),127.1,derived from pm2.5,,,82.0,from monitors,3.34,3370117,4490,3493,4962,1759,902,3345
@@ -839,13 +629,6 @@ Nanning,China,22.817,108.367,2025,26.0,satellite-based,18.8,satellite-based,44.1
 Ürümqi,China,43.825,87.617,2023,44.5,satellite-based,42.2,satellite-based,86.3,derived from pm2.5,116.2,"from monitors, extended",6.1,from monitors,3.87,3607491,5992,4677,6610,1377,701,2656
 Ürümqi,China,43.825,87.617,2024,39.4,satellite-based,38.3,satellite-based,71.9,derived from pm2.5,117.8,"from monitors, extended",5.7,from monitors,3.37,3603054,5351,4163,5912,1142,580,2211
 Ürümqi,China,43.825,87.617,2025,40.6,satellite-based,36.1,satellite-based,73.5,derived from pm2.5,115.3,"from monitors, extended",5.3,from monitors,3.49,3596942,5484,4270,6057,1040,528,2018
-Nanchang,China,28.683,115.858,1998,28.7,satellite only (mostly),,,63.5,derived from pm2.5,,,,,2.32,2972532,3052,2361,3382,,,
-Nanchang,China,28.683,115.858,1999,27.8,satellite only (mostly),,,61.4,derived from pm2.5,,,,,2.23,2998381,2970,2296,3292,,,
-Nanchang,China,28.683,115.858,2000,33.1,satellite only (mostly),,,73.1,derived from pm2.5,,,,,2.75,3022100,3609,2803,3991,,,
-Nanchang,China,28.683,115.858,2001,33.3,satellite only (mostly),,,73.6,derived from pm2.5,,,,,2.77,3044132,3651,2836,4037,,,
-Nanchang,China,28.683,115.858,2002,39.4,satellite only (mostly),,,87.1,derived from pm2.5,,,,,3.37,3064596,4325,3377,4770,,,
-Nanchang,China,28.683,115.858,2003,44.1,satellite only (mostly),,,97.4,derived from pm2.5,,,35.6,from monitors,3.83,3083744,4892,3837,5385,,,
-Nanchang,China,28.683,115.858,2004,45.6,satellite only (mostly),,,96.9,derived from pm2.5,,,40.3,from monitors,3.98,3102114,5083,3991,5592,,,
 Nanchang,China,28.683,115.858,2005,49.6,satellite only (mostly),30.2,satellite only (mostly),88.9,derived from pm2.5,,,37.8,from monitors,4.37,3120412,5602,4412,6153,665,337,1294
 Nanchang,China,28.683,115.858,2006,52.4,satellite only (mostly),31.3,satellite only (mostly),86.8,derived from pm2.5,,,41.0,from monitors,4.65,3137884,6200,4895,6802,731,371,1422
 Nanchang,China,28.683,115.858,2007,54.5,satellite only (mostly),32.6,satellite only (mostly),84.5,derived from pm2.5,,,39.9,from monitors,4.85,3154316,6586,5209,7219,798,405,1549
@@ -867,13 +650,6 @@ Nanchang,China,28.683,115.858,2022,31.0,satellite-based,24.4,satellite-based,55.
 Nanchang,China,28.683,115.858,2023,33.8,satellite-based,26.3,satellite-based,59.9,derived from pm2.5,113.3,"from monitors, extended",8.1,from monitors,2.82,3376489,4917,3820,5438,728,369,1422
 Nanchang,China,28.683,115.858,2024,32.8,satellite-based,24.0,satellite-based,55.8,derived from pm2.5,111.2,"from monitors, extended",8.0,from monitors,2.72,3372336,4663,3618,5159,622,315,1217
 Nanchang,China,28.683,115.858,2025,33.9,satellite-based,25.1,satellite-based,59.4,derived from pm2.5,105.8,"from monitors, extended",7.7,from monitors,2.83,3366616,4829,3751,5340,668,338,1304
-Wuxi,China,31.491,120.312,1998,29.0,satellite only (mostly),,,78.9,derived from pm2.5,,,,,2.35,1951906,2026,1567,2244,,,
-Wuxi,China,31.491,120.312,1999,30.5,satellite only (mostly),,,83.1,derived from pm2.5,,,,,2.5,1968880,2178,1688,2411,,,
-Wuxi,China,31.491,120.312,2000,36.0,satellite only (mostly),,,98.1,derived from pm2.5,,,,,3.04,1984456,2578,2007,2848,,,
-Wuxi,China,31.491,120.312,2001,38.0,satellite only (mostly),,,103.4,derived from pm2.5,,,,,3.23,1998923,2739,2136,3023,,,
-Wuxi,China,31.491,120.312,2002,44.1,satellite only (mostly),,,120.2,derived from pm2.5,,,,,3.83,2012360,3197,2507,3519,,,
-Wuxi,China,31.491,120.312,2003,47.0,satellite only (mostly),,,127.8,derived from pm2.5,,,18.5,from monitors,4.12,2024934,3410,2680,3749,,,
-Wuxi,China,31.491,120.312,2004,46.1,satellite only (mostly),,,121.1,derived from pm2.5,,,20.3,from monitors,4.03,2036996,3391,2664,3729,,,
 Wuxi,China,31.491,120.312,2005,46.9,satellite only (mostly),53.8,satellite only (mostly),110.2,derived from pm2.5,,,22.3,from monitors,4.11,2049012,3507,2757,3856,1045,536,1984
 Wuxi,China,31.491,120.312,2006,47.3,satellite only (mostly),53.1,satellite only (mostly),101.3,derived from pm2.5,,,22.2,from monitors,4.15,2060485,3726,2930,4096,1099,564,2085
 Wuxi,China,31.491,120.312,2007,51.6,satellite only (mostly),59.2,satellite only (mostly),99.0,derived from pm2.5,,,23.0,from monitors,4.57,2071274,4134,3262,4536,1255,646,2372
@@ -895,13 +671,6 @@ Wuxi,China,31.491,120.312,2022,28.0,satellite-based,24.9,satellite-based,47.9,de
 Wuxi,China,31.491,120.312,2023,29.9,satellite-based,29.0,satellite-based,55.2,derived from pm2.5,129.8,"from monitors, extended",7.9,from monitors,2.44,2217164,2852,2208,3158,602,305,1170
 Wuxi,China,31.491,120.312,2024,26.9,satellite-based,27.0,satellite-based,45.6,derived from pm2.5,129.1,"from monitors, extended",6.6,from monitors,2.15,2214438,2517,1944,2791,524,266,1022
 Wuxi,China,31.491,120.312,2025,26.7,satellite-based,26.7,satellite-based,50.6,derived from pm2.5,132.4,"from monitors, extended",6.9,from monitors,2.13,2210681,2493,1925,2765,513,260,999
-Ningbo,China,29.868,121.544,1998,27.4,satellite only (mostly),,,76.3,derived from pm2.5,,,,,2.2,2509144,2432,1879,2696,,,
-Ningbo,China,29.868,121.544,1999,25.6,satellite only (mostly),,,71.5,derived from pm2.5,,,,,2.02,2530964,2196,1693,2437,,,
-Ningbo,China,29.868,121.544,2000,30.0,satellite only (mostly),,,83.5,derived from pm2.5,,,,,2.45,2550986,2664,2062,2951,,,
-Ningbo,China,29.868,121.544,2001,31.9,satellite only (mostly),,,89.1,derived from pm2.5,,,,,2.64,2569583,2830,2194,3133,,,
-Ningbo,China,29.868,121.544,2002,36.5,satellite only (mostly),,,101.8,derived from pm2.5,,,,,3.09,2586857,3315,2580,3662,,,
-Ningbo,China,29.868,121.544,2003,38.5,satellite only (mostly),,,107.5,derived from pm2.5,,,14.3,from monitors,3.28,2603020,3551,2770,3919,,,
-Ningbo,China,29.868,121.544,2004,36.7,satellite only (mostly),,,96.1,derived from pm2.5,,,15.5,from monitors,3.11,2618526,3418,2662,3775,,,
 Ningbo,China,29.868,121.544,2005,39.3,satellite only (mostly),54.8,satellite only (mostly),91.4,derived from pm2.5,,,17.5,from monitors,3.36,2633972,3704,2891,4087,1044,533,2000
 Ningbo,China,29.868,121.544,2006,45.9,satellite only (mostly),62.0,satellite only (mostly),95.3,derived from pm2.5,,,16.9,from monitors,4.01,2648720,4437,3478,4884,1251,641,2385
 Ningbo,China,29.868,121.544,2007,51.4,satellite only (mostly),60.5,satellite only (mostly),96.3,derived from pm2.5,,,17.5,from monitors,4.55,2662590,5062,3986,5561,1317,675,2510
@@ -923,13 +692,6 @@ Ningbo,China,29.868,121.544,2022,24.6,satellite-based,27.1,satellite-based,41.5,
 Ningbo,China,29.868,121.544,2023,24.7,satellite-based,28.9,satellite-based,46.2,derived from pm2.5,113.8,"from monitors, extended",6.6,from monitors,1.93,2850128,2652,2040,2946,609,309,1190
 Ningbo,China,29.868,121.544,2024,25.7,satellite-based,28.7,satellite-based,45.5,derived from pm2.5,116.6,"from monitors, extended",7.4,from monitors,2.03,2846624,2701,2079,3001,599,303,1170
 Ningbo,China,29.868,121.544,2025,25.2,satellite-based,24.7,satellite-based,47.5,derived from pm2.5,110.8,"from monitors, extended",6.5,from monitors,1.98,2841794,2645,2035,2938,466,235,912
-Guiyang,China,26.647,106.63,1998,23.9,satellite only (mostly),,,75.0,derived from pm2.5,,,,,1.85,2134246,1787,1377,1985,,,
-Guiyang,China,26.647,106.63,1999,24.6,satellite only (mostly),,,77.2,derived from pm2.5,,,,,1.92,2152806,1852,1428,2056,,,
-Guiyang,China,26.647,106.63,2000,26.2,satellite only (mostly),,,82.4,derived from pm2.5,,,,,2.08,2169836,2013,1554,2233,,,
-Guiyang,China,26.647,106.63,2001,26.0,satellite only (mostly),,,81.5,derived from pm2.5,,,,,2.06,2185654,2000,1544,2218,,,
-Guiyang,China,26.647,106.63,2002,28.0,satellite only (mostly),,,87.8,derived from pm2.5,,,,,2.25,2200348,2212,1710,2451,,,
-Guiyang,China,26.647,106.63,2003,30.7,satellite only (mostly),,,96.5,derived from pm2.5,,,71.9,from monitors,2.52,2214095,2428,1882,2688,,,
-Guiyang,China,26.647,106.63,2004,34.6,satellite only (mostly),,,79.9,derived from pm2.5,,,77.9,from monitors,2.9,2227285,2774,2157,3066,,,
 Guiyang,China,26.647,106.63,2005,35.5,satellite only (mostly),14.7,satellite only (mostly),74.0,derived from pm2.5,,,54.8,from monitors,2.99,2240422,2892,2251,3195,83,42,164
 Guiyang,China,26.647,106.63,2006,37.4,satellite only (mostly),18.4,satellite only (mostly),80.5,derived from pm2.5,,,56.4,from monitors,3.18,2252967,3221,2511,3556,181,91,357
 Guiyang,China,26.647,106.63,2007,37.5,satellite only (mostly),23.1,satellite only (mostly),82.3,derived from pm2.5,,,48.7,from monitors,3.19,2264765,3308,2580,3652,314,159,615
@@ -951,13 +713,6 @@ Guiyang,China,26.647,106.63,2022,22.0,satellite-based,17.0,satellite-based,34.2,
 Guiyang,China,26.647,106.63,2023,23.6,satellite-based,18.4,satellite-based,36.6,derived from pm2.5,94.0,"from monitors, extended",6.7,from monitors,1.82,2424283,2452,1889,2722,236,119,464
 Guiyang,China,26.647,106.63,2024,19.6,satellite-based,15.1,satellite-based,30.6,derived from pm2.5,86.4,"from monitors, extended",6.8,from monitors,1.43,2421302,1903,1460,2116,133,67,263
 Guiyang,China,26.647,106.63,2025,20.0,satellite-based,15.5,satellite-based,35.4,derived from pm2.5,87.8,"from monitors, extended",7.3,from monitors,1.47,2417194,1961,1505,2180,136,69,269
-Lanzhou,China,36.061,103.834,1998,25.1,satellite only (mostly),,,112.2,derived from pm2.5,,,,,1.97,2202756,1697,1305,1885,,,
-Lanzhou,China,36.061,103.834,1999,26.0,satellite only (mostly),,,116.2,derived from pm2.5,,,,,2.06,2221912,1814,1397,2014,,,
-Lanzhou,China,36.061,103.834,2000,33.5,satellite only (mostly),,,149.9,derived from pm2.5,,,,,2.79,2239489,2514,1950,2782,,,
-Lanzhou,China,36.061,103.834,2001,36.2,satellite only (mostly),,,161.9,derived from pm2.5,,,,,3.06,2255815,2789,2168,3082,,,
-Lanzhou,China,36.061,103.834,2002,34.9,satellite only (mostly),,,156.1,derived from pm2.5,,,,,2.93,2270980,2661,2067,2944,,,
-Lanzhou,China,36.061,103.834,2003,36.2,satellite only (mostly),,,161.7,derived from pm2.5,,,73.1,from monitors,3.06,2285169,2761,2146,3053,,,
-Lanzhou,China,36.061,103.834,2004,35.9,satellite only (mostly),,,159.4,derived from pm2.5,,,61.0,from monitors,3.03,2298782,2736,2125,3026,,,
 Lanzhou,China,36.061,103.834,2005,43.0,satellite only (mostly),37.3,satellite only (mostly),150.6,derived from pm2.5,,,59.2,from monitors,3.72,2312342,3433,2684,3784,580,295,1126
 Lanzhou,China,36.061,103.834,2006,46.7,satellite only (mostly),48.4,satellite only (mostly),181.3,derived from pm2.5,,,50.5,from monitors,4.09,2325289,3809,2984,4194,832,424,1602
 Lanzhou,China,36.061,103.834,2007,45.0,satellite only (mostly),41.1,satellite only (mostly),126.7,derived from pm2.5,,,53.1,from monitors,3.92,2337465,3781,2959,4167,718,365,1389
@@ -979,13 +734,6 @@ Lanzhou,China,36.061,103.834,2022,37.5,satellite-based,41.7,satellite-based,88.7
 Lanzhou,China,36.061,103.834,2023,44.2,satellite-based,45.4,satellite-based,102.7,derived from pm2.5,129.4,"from monitors, extended",13.3,from monitors,3.84,2502104,4523,3537,4985,1067,544,2053
 Lanzhou,China,36.061,103.834,2024,42.8,satellite-based,42.4,satellite-based,87.6,derived from pm2.5,129.5,"from monitors, extended",12.9,from monitors,3.7,2499027,4306,3364,4749,912,464,1761
 Lanzhou,China,36.061,103.834,2025,40.9,satellite-based,34.5,satellite-based,91.6,derived from pm2.5,118.5,"from monitors, extended",11.0,from monitors,3.52,2494788,4060,3166,4482,683,347,1328
-Hohhot,China,40.842,111.749,1998,22.3,satellite only (mostly),,,79.9,derived from pm2.5,,,,,1.7,1814922,1318,1013,1465,,,
-Hohhot,China,40.842,111.749,1999,20.6,satellite only (mostly),,,73.9,derived from pm2.5,,,,,1.53,1830704,1311,1007,1457,,,
-Hohhot,China,40.842,111.749,2000,24.0,satellite only (mostly),,,85.9,derived from pm2.5,,,,,1.86,1845186,1577,1215,1750,,,
-Hohhot,China,40.842,111.749,2001,26.3,satellite only (mostly),,,94.1,derived from pm2.5,,,,,2.09,1858638,1745,1348,1935,,,
-Hohhot,China,40.842,111.749,2002,27.7,satellite only (mostly),,,99.3,derived from pm2.5,,,,,2.22,1871133,1873,1448,2075,,,
-Hohhot,China,40.842,111.749,2003,30.7,satellite only (mostly),,,109.9,derived from pm2.5,,,39.9,from monitors,2.52,1882824,2062,1598,2282,,,
-Hohhot,China,40.842,111.749,2004,28.7,satellite only (mostly),,,78.2,derived from pm2.5,,,43.8,from monitors,2.32,1894040,1958,1516,2169,,,
 Hohhot,China,40.842,111.749,2005,29.6,satellite only (mostly),39.8,satellite only (mostly),93.3,derived from pm2.5,,,47.3,from monitors,2.41,1905212,2061,1596,2282,563,287,1089
 Hohhot,China,40.842,111.749,2006,34.1,satellite only (mostly),45.3,satellite only (mostly),98.9,derived from pm2.5,,,49.9,from monitors,2.85,1915880,2478,1926,2740,693,353,1334
 Hohhot,China,40.842,111.749,2007,34.2,satellite only (mostly),46.0,satellite only (mostly),83.1,derived from pm2.5,,,59.1,from monitors,2.86,1925912,2600,2022,2873,714,364,1374
@@ -1007,13 +755,6 @@ Hohhot,China,40.842,111.749,2022,24.6,satellite-based,29.2,satellite-based,55.3,
 Hohhot,China,40.842,111.749,2023,32.8,satellite-based,33.4,satellite-based,80.7,derived from pm2.5,125.5,"from monitors, extended",11.0,from monitors,2.72,2061564,2964,2301,3279,655,332,1269
 Hohhot,China,40.842,111.749,2024,28.8,satellite-based,31.7,satellite-based,64.6,derived from pm2.5,126.7,"from monitors, extended",8.6,from monitors,2.33,2059028,2571,1990,2849,559,284,1087
 Hohhot,China,40.842,111.749,2025,24.3,satellite-based,27.4,satellite-based,55.1,derived from pm2.5,119.1,"from monitors, extended",7.8,from monitors,1.89,2055536,2086,1607,2315,445,225,869
-Baotou,China,40.657,109.84,1998,23.9,satellite only (mostly),,,79.1,derived from pm2.5,,,,,1.85,1586112,1276,982,1417,,,
-Baotou,China,40.657,109.84,1999,23.3,satellite only (mostly),,,77.2,derived from pm2.5,,,,,1.79,1599905,1216,935,1351,,,
-Baotou,China,40.657,109.84,2000,27.4,satellite only (mostly),,,90.7,derived from pm2.5,,,,,2.2,1612561,1459,1126,1619,,,
-Baotou,China,40.657,109.84,2001,29.0,satellite only (mostly),,,95.9,derived from pm2.5,,,,,2.35,1624317,1609,1244,1784,,,
-Baotou,China,40.657,109.84,2002,27.9,satellite only (mostly),,,92.2,derived from pm2.5,,,,,2.24,1635237,1590,1229,1763,,,
-Baotou,China,40.657,109.84,2003,30.7,satellite only (mostly),,,101.5,derived from pm2.5,,,56.3,from monitors,2.52,1645454,1726,1337,1912,,,
-Baotou,China,40.657,109.84,2004,30.1,satellite only (mostly),,,88.5,derived from pm2.5,,,52.2,from monitors,2.46,1655256,1752,1357,1940,,,
 Baotou,China,40.657,109.84,2005,30.1,satellite only (mostly),53.1,satellite only (mostly),86.8,derived from pm2.5,,,51.2,from monitors,2.46,1665019,1747,1352,1936,530,270,1023
 Baotou,China,40.657,109.84,2006,35.2,satellite only (mostly),56.1,satellite only (mostly),91.9,derived from pm2.5,,,50.3,from monitors,2.96,1674342,2207,1716,2439,578,295,1114
 Baotou,China,40.657,109.84,2007,35.4,satellite only (mostly),57.9,satellite only (mostly),84.1,derived from pm2.5,,,53.7,from monitors,2.98,1683110,2318,1804,2560,649,331,1248
@@ -1035,13 +776,6 @@ Baotou,China,40.657,109.84,2022,28.8,satellite-based,32.9,satellite-based,65.8,d
 Baotou,China,40.657,109.84,2023,33.2,satellite-based,37.1,satellite-based,84.3,derived from pm2.5,130.6,"from monitors, extended",16.9,from monitors,2.76,1801660,2596,2016,2872,571,290,1107
 Baotou,China,40.657,109.84,2024,31.5,satellite-based,37.8,satellite-based,72.1,derived from pm2.5,130.3,"from monitors, extended",15.6,from monitors,2.6,1799444,2397,1858,2653,516,262,1002
 Baotou,China,40.657,109.84,2025,26.1,satellite-based,33.8,satellite-based,64.3,derived from pm2.5,120.7,"from monitors, extended",12.9,from monitors,2.07,1796391,1944,1500,2157,433,220,844
-Tangshan,China,39.631,118.18,1998,38.1,satellite only (mostly),,,78.6,derived from pm2.5,,,,,3.24,2072459,2776,2163,3065,,,
-Tangshan,China,39.631,118.18,1999,32.4,satellite only (mostly),,,66.9,derived from pm2.5,,,,,2.69,2090481,2245,1739,2486,,,
-Tangshan,China,39.631,118.18,2000,40.9,satellite only (mostly),,,84.5,derived from pm2.5,,,,,3.52,2107018,2958,2309,3263,,,
-Tangshan,China,39.631,118.18,2001,47.3,satellite only (mostly),,,97.6,derived from pm2.5,,,,,4.15,2122379,3377,2648,3717,,,
-Tangshan,China,39.631,118.18,2002,45.6,satellite only (mostly),,,94.1,derived from pm2.5,,,,,3.98,2136647,3404,2670,3747,,,
-Tangshan,China,39.631,118.18,2003,60.8,satellite only (mostly),,,125.6,derived from pm2.5,,,26.3,from monitors,5.47,2149997,4451,3534,4871,,,
-Tangshan,China,39.631,118.18,2004,54.9,satellite only (mostly),,,106.1,derived from pm2.5,,,25.4,from monitors,4.89,2162804,4085,3227,4480,,,
 Tangshan,China,39.631,118.18,2005,58.2,satellite only (mostly),60.2,satellite only (mostly),102.0,derived from pm2.5,,,25.4,from monitors,5.21,2175562,4443,3522,4865,1046,536,1992
 Tangshan,China,39.631,118.18,2006,69.2,satellite only (mostly),59.7,satellite only (mostly),112.7,derived from pm2.5,,,24.5,from monitors,6.29,2187744,5434,4346,5926,1043,534,1990
 Tangshan,China,39.631,118.18,2007,68.9,satellite only (mostly),63.1,satellite only (mostly),98.7,derived from pm2.5,,,25.5,from monitors,6.26,2199199,5471,4371,5969,1214,623,2304
@@ -1063,13 +797,6 @@ Tangshan,China,39.631,118.18,2022,39.2,satellite-based,33.0,satellite-based,72.3
 Tangshan,China,39.631,118.18,2023,44.4,satellite-based,34.6,satellite-based,90.3,derived from pm2.5,141.7,"from monitors, extended",7.3,from monitors,3.86,2354100,4236,3313,4670,789,401,1529
 Tangshan,China,39.631,118.18,2024,38.9,satellite-based,28.8,satellite-based,76.4,derived from pm2.5,137.4,"from monitors, extended",6.4,from monitors,3.32,2351204,3589,2793,3965,569,288,1108
 Tangshan,China,39.631,118.18,2025,36.1,satellite-based,27.8,satellite-based,69.1,derived from pm2.5,143.0,"from monitors, extended",7.5,from monitors,3.05,2347216,3314,2573,3665,541,274,1054
-Xuzhou,China,34.262,117.185,1998,38.6,satellite only (mostly),,,72.3,derived from pm2.5,,,,,3.29,1533338,2137,1667,2358,,,
-Xuzhou,China,34.262,117.185,1999,35.7,satellite only (mostly),,,66.9,derived from pm2.5,,,,,3.01,1546672,2004,1560,2213,,,
-Xuzhou,China,34.262,117.185,2000,44.0,satellite only (mostly),,,82.4,derived from pm2.5,,,,,3.82,1558907,2484,1948,2734,,,
-Xuzhou,China,34.262,117.185,2001,46.2,satellite only (mostly),,,86.5,derived from pm2.5,,,,,4.04,1570272,2622,2060,2884,,,
-Xuzhou,China,34.262,117.185,2002,50.8,satellite only (mostly),,,95.0,derived from pm2.5,,,,,4.49,1580828,2910,2297,3194,,,
-Xuzhou,China,34.262,117.185,2003,57.7,satellite only (mostly),,,108.0,derived from pm2.5,,,19.8,from monitors,5.16,1590705,3207,2543,3512,,,
-Xuzhou,China,34.262,117.185,2004,54.1,satellite only (mostly),,,97.9,derived from pm2.5,,,19.8,from monitors,4.81,1600181,3096,2449,3394,,,
 Xuzhou,China,34.262,117.185,2005,59.6,satellite only (mostly),50.9,satellite only (mostly),103.8,derived from pm2.5,,,20.6,from monitors,5.35,1609620,3456,2747,3779,627,320,1202
 Xuzhou,China,34.262,117.185,2006,62.7,satellite only (mostly),52.5,satellite only (mostly),106.8,derived from pm2.5,,,20.3,from monitors,5.65,1618632,3891,3105,4247,640,327,1229
 Xuzhou,China,34.262,117.185,2007,66.6,satellite only (mostly),53.7,satellite only (mostly),112.2,derived from pm2.5,,,21.4,from monitors,6.04,1627108,4117,3292,4489,702,359,1345
@@ -1091,13 +818,6 @@ Xuzhou,China,34.262,117.185,2022,41.7,satellite-based,28.3,satellite-based,79.0,
 Xuzhou,China,34.262,117.185,2023,45.1,satellite-based,29.2,satellite-based,88.7,derived from pm2.5,141.1,"from monitors, extended",9.3,from monitors,3.93,1741713,3297,2582,3631,412,209,804
 Xuzhou,China,34.262,117.185,2024,44.8,satellite-based,29.3,satellite-based,78.2,derived from pm2.5,141.8,"from monitors, extended",8.2,from monitors,3.9,1739571,3198,2503,3523,385,195,750
 Xuzhou,China,34.262,117.185,2025,42.0,satellite-based,28.5,satellite-based,78.2,derived from pm2.5,133.7,"from monitors, extended",8.2,from monitors,3.63,1736620,3001,2344,3309,371,188,724
-Linyi,China,35.105,118.356,1998,33.7,satellite only (mostly),,,69.9,derived from pm2.5,,,,,2.81,1239157,1536,1194,1698,,,
-Linyi,China,35.105,118.356,1999,30.1,satellite only (mostly),,,62.5,derived from pm2.5,,,,,2.46,1249933,1379,1068,1526,,,
-Linyi,China,35.105,118.356,2000,36.2,satellite only (mostly),,,75.1,derived from pm2.5,,,,,3.06,1259820,1697,1323,1874,,,
-Linyi,China,35.105,118.356,2001,38.9,satellite only (mostly),,,80.8,derived from pm2.5,,,,,3.32,1269005,1806,1410,1992,,,
-Linyi,China,35.105,118.356,2002,44.0,satellite only (mostly),,,91.3,derived from pm2.5,,,,,3.82,1277536,2047,1606,2253,,,
-Linyi,China,35.105,118.356,2003,51.8,satellite only (mostly),,,107.4,derived from pm2.5,,,17.6,from monitors,4.59,1285518,2392,1889,2624,,,
-Linyi,China,35.105,118.356,2004,49.5,satellite only (mostly),,,96.9,derived from pm2.5,,,17.1,from monitors,4.36,1293176,2298,1810,2523,,,
 Linyi,China,35.105,118.356,2005,54.4,satellite only (mostly),49.8,satellite only (mostly),99.4,derived from pm2.5,,,17.8,from monitors,4.84,1300804,2612,2068,2861,548,280,1048
 Linyi,China,35.105,118.356,2006,58.5,satellite only (mostly),51.4,satellite only (mostly),102.3,derived from pm2.5,,,17.1,from monitors,5.24,1308087,2880,2287,3151,582,298,1114
 Linyi,China,35.105,118.356,2007,61.9,satellite only (mostly),51.9,satellite only (mostly),109.2,derived from pm2.5,,,18.6,from monitors,5.58,1314937,3074,2447,3360,608,311,1163
@@ -1119,13 +839,6 @@ Linyi,China,35.105,118.356,2022,38.9,satellite-based,30.5,satellite-based,68.6,d
 Linyi,China,35.105,118.356,2023,41.7,satellite-based,31.0,satellite-based,80.7,derived from pm2.5,144.0,"from monitors, extended",11.4,from monitors,3.6,1407554,2606,2040,2871,414,210,805
 Linyi,China,35.105,118.356,2024,37.9,satellite-based,28.5,satellite-based,69.1,derived from pm2.5,147.3,"from monitors, extended",9.5,from monitors,3.22,1405823,2394,1869,2640,364,184,708
 Linyi,China,35.105,118.356,2025,37.6,satellite-based,29.3,satellite-based,69.3,derived from pm2.5,137.3,"from monitors, extended",11.4,from monitors,3.19,1403438,2382,1859,2627,375,190,729
-Wenzhou,China,27.994,120.699,1998,35.7,satellite only (mostly),,,36.6,derived from pm2.5,,,,,3.01,2299716,2944,2291,3253,,,
-Wenzhou,China,27.994,120.699,1999,27.6,satellite only (mostly),,,30.1,derived from pm2.5,,,,,2.21,2319715,2225,1719,2467,,,
-Wenzhou,China,27.994,120.699,2000,32.1,satellite only (mostly),,,35.5,derived from pm2.5,,,,,2.66,2338066,2619,2031,2899,,,
-Wenzhou,China,27.994,120.699,2001,34.6,satellite only (mostly),,,40.3,derived from pm2.5,89.5,from monitors,,,2.9,2355111,2829,2198,3128,,,
-Wenzhou,China,27.994,120.699,2002,38.7,satellite only (mostly),,,46.2,derived from pm2.5,91.8,from monitors,7.9,from monitors,3.3,2370943,3196,2492,3528,,,
-Wenzhou,China,27.994,120.699,2003,45.8,satellite only (mostly),,,59.8,derived from pm2.5,95.5,from monitors,8.9,from monitors,4.0,2385757,3754,2943,4132,,,
-Wenzhou,China,27.994,120.699,2004,44.1,satellite only (mostly),,,61.3,derived from pm2.5,101.0,from monitors,10.6,from monitors,3.83,2399968,3686,2886,4059,,,
 Wenzhou,China,27.994,120.699,2005,45.8,satellite only (mostly),29.1,satellite only (mostly),65.6,derived from pm2.5,94.6,from monitors,13.0,from monitors,4.0,2414125,3924,3078,4318,524,266,1019
 Wenzhou,China,27.994,120.699,2006,47.0,satellite only (mostly),31.6,satellite only (mostly),67.4,derived from pm2.5,97.3,from monitors,12.5,from monitors,4.12,2427642,4153,3259,4570,646,328,1252
 Wenzhou,China,27.994,120.699,2007,52.4,satellite only (mostly),31.5,satellite only (mostly),75.1,derived from pm2.5,98.8,from monitors,12.8,from monitors,4.65,2440355,4686,3692,5146,642,326,1245
@@ -1147,13 +860,6 @@ Wenzhou,China,27.994,120.699,2022,23.4,satellite-based,26.8,satellite-based,44.9
 Wenzhou,China,27.994,120.699,2023,25.2,satellite-based,27.6,satellite-based,46.8,derived from pm2.5,101.9,"from monitors, extended",6.1,from monitors,1.98,2612240,2591,1995,2877,659,334,1283
 Wenzhou,China,27.994,120.699,2024,24.6,satellite-based,24.8,satellite-based,41.6,derived from pm2.5,103.9,"from monitors, extended",5.8,from monitors,1.92,2609028,2516,1938,2795,576,292,1124
 Wenzhou,China,27.994,120.699,2025,23.6,satellite-based,23.2,satellite-based,42.3,derived from pm2.5,106.6,"from monitors, extended",5.0,from monitors,1.82,2604602,2400,1846,2666,519,263,1014
-Shantou,China,23.354,116.682,1998,26.8,satellite only (mostly),,,48.9,derived from pm2.5,,,11.0,from monitors,2.14,1909507,1836,1418,2035,,,
-Shantou,China,23.354,116.682,1999,22.4,satellite only (mostly),,,36.6,derived from pm2.5,,,11.3,from monitors,1.71,1926112,1473,1133,1637,,,
-Shantou,China,23.354,116.682,2000,30.1,satellite only (mostly),,,39.7,derived from pm2.5,,,10.3,from monitors,2.46,1941349,2089,1618,2313,,,
-Shantou,China,23.354,116.682,2001,35.0,satellite only (mostly),,,46.0,derived from pm2.5,,,10.3,from monitors,2.94,1955502,2410,1873,2663,,,
-Shantou,China,23.354,116.682,2002,35.7,satellite only (mostly),,,47.6,derived from pm2.5,96.5,from monitors,9.7,from monitors,3.01,1968648,2511,1955,2774,,,
-Shantou,China,23.354,116.682,2003,39.1,satellite only (mostly),,,53.4,derived from pm2.5,,,10.0,from monitors,3.34,1980948,2776,2167,3062,,,
-Shantou,China,23.354,116.682,2004,44.8,satellite only (mostly),,,62.3,derived from pm2.5,103.8,from monitors,12.7,from monitors,3.9,1992749,3206,2516,3528,,,
 Shantou,China,23.354,116.682,2005,43.7,satellite only (mostly),18.8,satellite only (mostly),63.8,derived from pm2.5,99.2,from monitors,15.1,from monitors,3.79,2004503,3279,2573,3609,222,112,436
 Shantou,China,23.354,116.682,2006,44.5,satellite only (mostly),21.0,satellite only (mostly),66.9,derived from pm2.5,103.3,from monitors,14.3,from monitors,3.87,2015727,3517,2761,3868,286,145,560
 Shantou,China,23.354,116.682,2007,47.4,satellite only (mostly),21.6,satellite only (mostly),72.6,derived from pm2.5,103.5,from monitors,14.3,from monitors,4.16,2026282,3766,2963,4139,318,161,622
@@ -1175,13 +881,6 @@ Shantou,China,23.354,116.682,2022,17.5,satellite-based,13.0,satellite-based,33.0
 Shantou,China,23.354,116.682,2023,19.6,satellite-based,13.5,satellite-based,34.0,derived from pm2.5,101.2,"from monitors, extended",8.1,from monitors,1.43,2169003,1776,1364,1976,129,65,255
 Shantou,China,23.354,116.682,2024,19.6,satellite-based,12.0,satellite-based,33.4,derived from pm2.5,97.1,"from monitors, extended",6.7,from monitors,1.43,2166335,1727,1326,1921,89,45,175
 Shantou,China,23.354,116.682,2025,19.2,satellite-based,11.7,satellite-based,35.2,derived from pm2.5,101.1,"from monitors, extended",6.0,from monitors,1.39,2162660,1673,1284,1862,78,39,154
-Handan,China,36.625,114.539,1998,41.9,satellite only (mostly),,,77.4,derived from pm2.5,,,,,3.62,2009085,3011,2355,3319,,,
-Handan,China,36.625,114.539,1999,37.2,satellite only (mostly),,,68.8,derived from pm2.5,,,,,3.16,2026556,2712,2114,2995,,,
-Handan,China,36.625,114.539,2000,55.9,satellite only (mostly),,,103.2,derived from pm2.5,,,,,4.99,2042588,4056,3211,4443,,,
-Handan,China,36.625,114.539,2001,57.3,satellite only (mostly),,,105.8,derived from pm2.5,,,,,5.13,2057478,4172,3308,4568,,,
-Handan,China,36.625,114.539,2002,62.5,satellite only (mostly),,,115.5,derived from pm2.5,,,,,5.63,2071310,4596,3663,5019,,,
-Handan,China,36.625,114.539,2003,71.9,satellite only (mostly),,,132.8,derived from pm2.5,,,46.2,from monitors,6.56,2084252,5121,4109,5575,,,
-Handan,China,36.625,114.539,2004,71.2,satellite only (mostly),,,111.8,derived from pm2.5,,,40.4,from monitors,6.49,2096668,5108,4095,5563,,,
 Handan,China,36.625,114.539,2005,79.7,satellite only (mostly),56.9,satellite only (mostly),111.8,derived from pm2.5,,,37.9,from monitors,7.32,2109035,5678,4581,6165,1094,562,2077
 Handan,China,36.625,114.539,2006,86.8,satellite only (mostly),54.6,satellite only (mostly),111.7,derived from pm2.5,,,35.7,from monitors,8.02,2120844,6385,5180,6915,1121,575,2131
 Handan,China,36.625,114.539,2007,90.5,satellite only (mostly),58.7,satellite only (mostly),108.0,derived from pm2.5,,,37.3,from monitors,8.38,2131950,6681,5431,7229,1288,663,2437
@@ -1203,13 +902,6 @@ Handan,China,36.625,114.539,2022,54.7,satellite-based,28.5,satellite-based,89.6,
 Handan,China,36.625,114.539,2023,53.8,satellite-based,30.2,satellite-based,94.7,derived from pm2.5,143.7,"from monitors, extended",8.9,from monitors,4.78,2282113,4959,3907,5447,599,304,1166
 Handan,China,36.625,114.539,2024,49.6,satellite-based,25.5,satellite-based,85.9,derived from pm2.5,143.9,"from monitors, extended",6.0,from monitors,4.37,2279306,4651,3656,5114,433,219,846
 Handan,China,36.625,114.539,2025,42.3,satellite-based,25.6,satellite-based,79.1,derived from pm2.5,142.4,"from monitors, extended",6.9,from monitors,3.66,2275440,4040,3159,4453,427,216,834
-Baoding,China,38.874,115.465,1998,49.3,satellite only (mostly),,,100.4,derived from pm2.5,,,,,4.34,1165332,1952,1534,2147,,,
-Baoding,China,38.874,115.465,1999,46.5,satellite only (mostly),,,94.7,derived from pm2.5,,,,,4.07,1175466,1848,1448,2034,,,
-Baoding,China,38.874,115.465,2000,59.7,satellite only (mostly),,,121.6,derived from pm2.5,,,,,5.36,1184765,2356,1866,2581,,,
-Baoding,China,38.874,115.465,2001,63.0,satellite only (mostly),,,128.3,derived from pm2.5,,,,,5.68,1193402,2471,1962,2704,,,
-Baoding,China,38.874,115.465,2002,63.6,satellite only (mostly),,,129.4,derived from pm2.5,,,,,5.74,1201425,2559,2035,2798,,,
-Baoding,China,38.874,115.465,2003,72.4,satellite only (mostly),,,147.5,derived from pm2.5,,,49.7,from monitors,6.61,1208931,2897,2320,3156,,,
-Baoding,China,38.874,115.465,2004,69.1,satellite only (mostly),,,122.3,derived from pm2.5,,,42.6,from monitors,6.28,1216133,2811,2246,3066,,,
 Baoding,China,38.874,115.465,2005,75.0,satellite only (mostly),47.4,satellite only (mostly),119.8,derived from pm2.5,,,38.8,from monitors,6.86,1223306,3084,2476,3356,480,245,921
 Baoding,China,38.874,115.465,2006,82.9,satellite only (mostly),47.5,satellite only (mostly),119.9,derived from pm2.5,,,36.3,from monitors,7.63,1230156,3511,2836,3810,498,254,955
 Baoding,China,38.874,115.465,2007,84.7,satellite only (mostly),46.6,satellite only (mostly),104.7,derived from pm2.5,,,36.6,from monitors,7.81,1236598,3660,2961,3969,503,257,966
@@ -1231,13 +923,6 @@ Baoding,China,38.874,115.465,2022,46.6,satellite-based,37.2,satellite-based,88.9
 Baoding,China,38.874,115.465,2023,49.8,satellite-based,34.2,satellite-based,98.3,derived from pm2.5,144.1,"from monitors, extended",8.1,from monitors,4.39,1323697,2721,2138,2991,428,217,829
 Baoding,China,38.874,115.465,2024,48.2,satellite-based,28.8,satellite-based,88.3,derived from pm2.5,144.0,"from monitors, extended",4.5,from monitors,4.23,1322069,2535,1988,2790,318,161,620
 Baoding,China,38.874,115.465,2025,43.2,satellite-based,28.6,satellite-based,78.9,derived from pm2.5,143.4,"from monitors, extended",5.1,from monitors,3.74,1319826,2264,1768,2497,313,159,610
-Luoyang,China,34.62,112.454,1998,36.8,satellite only (mostly),,,58.9,derived from pm2.5,,,,,3.12,1660554,2151,1674,2376,,,
-Luoyang,China,34.62,112.454,1999,32.6,satellite only (mostly),,,52.2,derived from pm2.5,,,,,2.7,1674994,1910,1482,2114,,,
-Luoyang,China,34.62,112.454,2000,51.8,satellite only (mostly),,,83.0,derived from pm2.5,,,,,4.59,1688245,3103,2448,3406,,,
-Luoyang,China,34.62,112.454,2001,49.9,satellite only (mostly),,,79.9,derived from pm2.5,,,,,4.4,1700553,2980,2346,3274,,,
-Luoyang,China,34.62,112.454,2002,54.7,satellite only (mostly),,,87.6,derived from pm2.5,,,,,4.87,1711985,3287,2599,3604,,,
-Luoyang,China,34.62,112.454,2003,61.9,satellite only (mostly),,,99.2,derived from pm2.5,,,48.1,from monitors,5.58,1722681,3680,2927,4023,,,
-Luoyang,China,34.62,112.454,2004,60.8,satellite only (mostly),,,96.5,derived from pm2.5,,,47.3,from monitors,5.47,1732943,3597,2855,3935,,,
 Luoyang,China,34.62,112.454,2005,74.2,satellite only (mostly),52.8,satellite only (mostly),106.8,derived from pm2.5,,,47.3,from monitors,6.78,1743165,4429,3559,4819,737,377,1409
 Luoyang,China,34.62,112.454,2006,76.8,satellite only (mostly),55.1,satellite only (mostly),107.0,derived from pm2.5,,,47.6,from monitors,7.04,1752926,4827,3888,5246,799,409,1526
 Luoyang,China,34.62,112.454,2007,76.7,satellite only (mostly),56.6,satellite only (mostly),103.4,derived from pm2.5,,,49.9,from monitors,7.03,1762105,4938,3978,5366,839,430,1602
@@ -1259,13 +944,6 @@ Luoyang,China,34.62,112.454,2022,49.3,satellite-based,27.2,satellite-based,88.6,
 Luoyang,China,34.62,112.454,2023,49.5,satellite-based,26.8,satellite-based,91.0,derived from pm2.5,137.5,"from monitors, extended",6.2,from monitors,4.36,1886218,3771,2960,4149,380,192,742
 Luoyang,China,34.62,112.454,2024,50.7,satellite-based,24.9,satellite-based,86.0,derived from pm2.5,146.3,"from monitors, extended",6.4,from monitors,4.48,1883898,3890,3059,4276,325,164,636
 Luoyang,China,34.62,112.454,2025,44.0,satellite-based,24.7,satellite-based,85.1,derived from pm2.5,136.5,"from monitors, extended",8.0,from monitors,3.82,1880703,3368,2634,3712,319,161,625
-Yinchuan,China,38.487,106.231,1998,28.1,satellite only (mostly),,,95.9,derived from pm2.5,,,,,2.26,1684876,1668,1289,1849,,,
-Yinchuan,China,38.487,106.231,1999,27.2,satellite only (mostly),,,92.9,derived from pm2.5,,,,,2.18,1699528,1597,1233,1771,,,
-Yinchuan,China,38.487,106.231,2000,33.2,satellite only (mostly),,,113.3,derived from pm2.5,,,,,2.76,1712972,2007,1558,2220,,,
-Yinchuan,China,38.487,106.231,2001,35.8,satellite only (mostly),,,122.2,derived from pm2.5,,,,,3.02,1725460,2187,1702,2416,,,
-Yinchuan,China,38.487,106.231,2002,34.1,satellite only (mostly),,,116.7,derived from pm2.5,,,,,2.85,1737060,2080,1616,2300,,,
-Yinchuan,China,38.487,106.231,2003,36.8,satellite only (mostly),,,125.7,derived from pm2.5,,,58.4,from monitors,3.12,1747913,2233,1738,2467,,,
-Yinchuan,China,38.487,106.231,2004,35.7,satellite only (mostly),,,116.7,derived from pm2.5,,,50.2,from monitors,3.01,1758325,2179,1694,2408,,,
 Yinchuan,China,38.487,106.231,2005,37.8,satellite only (mostly),25.4,satellite only (mostly),89.5,derived from pm2.5,,,50.1,from monitors,3.21,1768697,2346,1827,2591,275,139,538
 Yinchuan,China,38.487,106.231,2006,44.1,satellite only (mostly),26.8,satellite only (mostly),97.4,derived from pm2.5,,,45.0,from monitors,3.83,1778600,2901,2272,3195,320,162,625
 Yinchuan,China,38.487,106.231,2007,43.3,satellite only (mostly),26.1,satellite only (mostly),92.7,derived from pm2.5,,,46.2,from monitors,3.75,1787914,2890,2261,3184,313,158,612
@@ -1287,13 +965,6 @@ Yinchuan,China,38.487,106.231,2022,35.6,satellite-based,32.8,satellite-based,81.
 Yinchuan,China,38.487,106.231,2023,37.0,satellite-based,35.5,satellite-based,90.3,derived from pm2.5,137.1,"from monitors, extended",13.7,from monitors,3.14,1913845,3012,2344,3327,640,325,1240
 Yinchuan,China,38.487,106.231,2024,41.4,satellite-based,32.0,satellite-based,90.3,derived from pm2.5,131.9,"from monitors, extended",12.8,from monitors,3.57,1911491,3300,2578,3639,546,277,1060
 Yinchuan,China,38.487,106.231,2025,37.4,satellite-based,31.2,satellite-based,93.7,derived from pm2.5,121.9,"from monitors, extended",10.9,from monitors,3.18,1908249,2995,2332,3308,525,266,1021
-Xining,China,36.617,101.778,1998,23.0,satellite only (mostly),,,82.8,derived from pm2.5,,,,,1.76,1294425,950,730,1056,,,
-Xining,China,36.617,101.778,1999,23.8,satellite only (mostly),,,85.6,derived from pm2.5,,,,,1.84,1305682,1030,792,1144,,,
-Xining,China,36.617,101.778,2000,32.7,satellite only (mostly),,,117.7,derived from pm2.5,,,,,2.71,1316010,1513,1174,1674,,,
-Xining,China,36.617,101.778,2001,36.4,satellite only (mostly),,,131.0,derived from pm2.5,,,,,3.08,1325605,1679,1306,1855,,,
-Xining,China,36.617,101.778,2002,36.5,satellite only (mostly),,,131.2,derived from pm2.5,,,,,3.09,1334516,1665,1295,1840,,,
-Xining,China,36.617,101.778,2003,36.9,satellite only (mostly),,,132.8,derived from pm2.5,,,32.8,from monitors,3.13,1342854,1739,1354,1920,,,
-Xining,China,36.617,101.778,2004,37.1,satellite only (mostly),,,122.7,derived from pm2.5,,,26.0,from monitors,3.15,1350854,1707,1328,1886,,,
 Xining,China,36.617,101.778,2005,39.1,satellite only (mostly),25.9,satellite only (mostly),111.6,derived from pm2.5,,,30.3,from monitors,3.34,1358822,1854,1445,2047,192,97,376
 Xining,China,36.617,101.778,2006,39.4,satellite only (mostly),28.7,satellite only (mostly),129.9,derived from pm2.5,,,25.5,from monitors,3.37,1366430,2009,1567,2216,256,129,499
 Xining,China,36.617,101.778,2007,41.4,satellite only (mostly),33.2,satellite only (mostly),112.4,derived from pm2.5,,,29.1,from monitors,3.57,1373585,2109,1647,2326,307,156,598
@@ -1315,13 +986,6 @@ Xining,China,36.617,101.778,2022,33.0,satellite-based,27.8,satellite-based,66.6,
 Xining,China,36.617,101.778,2023,34.4,satellite-based,32.3,satellite-based,73.4,derived from pm2.5,116.5,"from monitors, extended",16.1,from monitors,2.88,1470334,2095,1626,2317,397,201,771
 Xining,China,36.617,101.778,2024,35.8,satellite-based,30.1,satellite-based,66.9,derived from pm2.5,124.0,"from monitors, extended",14.9,from monitors,3.02,1468525,2146,1668,2373,350,177,682
 Xining,China,36.617,101.778,2025,33.7,satellite-based,24.4,satellite-based,65.9,derived from pm2.5,119.7,"from monitors, extended",15.1,from monitors,2.81,1466034,2012,1561,2226,245,124,480
-Lhasa,China,29.652,91.172,1998,8.2,satellite only (mostly),,,44.7,derived from pm2.5,,,,,0.31,289000,40,30,44,,,
-Lhasa,China,29.652,91.172,1999,8.3,satellite only (mostly),,,45.2,derived from pm2.5,,,,,0.32,291513,44,33,49,,,
-Lhasa,China,29.652,91.172,2000,10.8,satellite only (mostly),,,58.7,derived from pm2.5,,,,,0.57,293819,75,57,84,,,
-Lhasa,China,29.652,91.172,2001,10.8,satellite only (mostly),,,58.8,derived from pm2.5,,,,,0.57,295961,77,59,87,,,
-Lhasa,China,29.652,91.172,2002,11.4,satellite only (mostly),,,62.0,derived from pm2.5,,,,,0.63,297951,84,64,94,,,
-Lhasa,China,29.652,91.172,2003,10.9,satellite only (mostly),,,59.6,derived from pm2.5,,,2.0,from monitors,0.58,299812,76,58,85,,,
-Lhasa,China,29.652,91.172,2004,11.5,satellite only (mostly),,,49.1,derived from pm2.5,,,2.9,from monitors,0.64,301598,85,65,95,,,
 Lhasa,China,29.652,91.172,2005,12.8,satellite only (mostly),22.4,satellite only (mostly),64.8,derived from pm2.5,,,9.4,from monitors,0.76,303377,106,80,118,40,20,78
 Lhasa,China,29.652,91.172,2006,11.9,satellite only (mostly),23.4,satellite only (mostly),57.7,derived from pm2.5,,,8.5,from monitors,0.68,305076,94,72,105,44,22,87
 Lhasa,China,29.652,91.172,2007,12.1,satellite only (mostly),22.7,satellite only (mostly),53.6,derived from pm2.5,,,6.6,from monitors,0.7,306674,100,76,111,43,22,84
@@ -1343,13 +1007,6 @@ Lhasa,China,29.652,91.172,2022,8.5,satellite-based,12.1,satellite-based,17.9,der
 Lhasa,China,29.652,91.172,2023,9.9,satellite-based,15.3,satellite-based,21.5,derived from pm2.5,126.2,"from monitors, extended",7.7,from monitors,0.48,328274,87,66,97,24,12,47
 Lhasa,China,29.652,91.172,2024,10.2,satellite-based,15.1,satellite-based,20.2,derived from pm2.5,126.2,"from monitors, extended",6.9,from monitors,0.51,327870,91,69,102,22,11,43
 Lhasa,China,29.652,91.172,2025,9.8,satellite-based,15.7,satellite-based,19.7,derived from pm2.5,123.4,"from monitors, extended",6.5,from monitors,0.47,327314,85,64,95,25,12,49
-Haikou,China,20.044,110.199,1998,17.5,satellite only (mostly),,,25.5,derived from pm2.5,,,,,1.23,879617,478,366,532,,,
-Haikou,China,20.044,110.199,1999,15.0,satellite only (mostly),,,21.9,derived from pm2.5,,,,,0.98,887266,381,291,425,,,
-Haikou,China,20.044,110.199,2000,18.4,satellite only (mostly),,,26.8,derived from pm2.5,,,,,1.31,894285,516,396,575,,,
-Haikou,China,20.044,110.199,2001,21.4,satellite only (mostly),,,31.2,derived from pm2.5,,,,,1.61,900804,630,484,700,,,
-Haikou,China,20.044,110.199,2002,19.0,satellite only (mostly),,,27.6,derived from pm2.5,,,,,1.37,906860,545,418,607,,,
-Haikou,China,20.044,110.199,2003,21.0,satellite only (mostly),,,30.7,derived from pm2.5,,,9.7,from monitors,1.57,912526,617,474,686,,,
-Haikou,China,20.044,110.199,2004,26.7,satellite only (mostly),,,34.3,derived from pm2.5,,,8.4,from monitors,2.13,917962,835,645,927,,,
 Haikou,China,20.044,110.199,2005,24.9,satellite only (mostly),12.0,satellite only (mostly),40.4,derived from pm2.5,,,12.8,from monitors,1.95,923377,805,621,894,83,42,163
 Haikou,China,20.044,110.199,2006,24.4,satellite only (mostly),10.0,satellite only (mostly),41.2,derived from pm2.5,,,11.1,from monitors,1.9,928547,848,654,942,64,32,125
 Haikou,China,20.044,110.199,2007,28.2,satellite only (mostly),10.0,satellite only (mostly),43.6,derived from pm2.5,,,10.1,from monitors,2.27,933409,992,767,1100,67,34,131
@@ -1371,13 +1028,6 @@ Haikou,China,20.044,110.199,2022,14.7,satellite-based,6.2,satellite-based,28.1,d
 Haikou,China,20.044,110.199,2023,17.4,satellite-based,7.6,satellite-based,32.3,derived from pm2.5,89.6,"from monitors, extended",6.0,from monitors,1.22,999154,609,465,678,36,18,71
 Haikou,China,20.044,110.199,2024,16.5,satellite-based,6.9,satellite-based,29.7,derived from pm2.5,97.7,"from monitors, extended",6.6,from monitors,1.13,997925,600,459,668,14,7,29
 Haikou,China,20.044,110.199,2025,16.3,satellite-based,6.3,satellite-based,32.3,derived from pm2.5,95.4,"from monitors, extended",5.1,from monitors,1.11,996232,587,449,654,7,3,13
-Kashgar,China,39.47,75.99,1998,57.8,satellite only (mostly),,,141.6,derived from pm2.5,,,,,5.17,636499,1326,1053,1451,,,
-Kashgar,China,39.47,75.99,1999,55.9,satellite only (mostly),,,137.0,derived from pm2.5,,,,,4.99,642034,1295,1026,1418,,,
-Kashgar,China,39.47,75.99,2000,65.2,satellite only (mostly),,,159.9,derived from pm2.5,,,,,5.9,647113,1466,1170,1600,,,
-Kashgar,China,39.47,75.99,2001,71.9,satellite only (mostly),,,176.4,derived from pm2.5,,,,,6.56,651831,1575,1262,1716,,,
-Kashgar,China,39.47,75.99,2002,73.0,satellite only (mostly),,,178.9,derived from pm2.5,,,,,6.66,656212,1603,1286,1746,,,
-Kashgar,China,39.47,75.99,2003,61.9,satellite only (mostly),,,151.8,derived from pm2.5,,,,,5.58,660312,1403,1115,1534,,,
-Kashgar,China,39.47,75.99,2004,64.7,satellite only (mostly),,,158.7,derived from pm2.5,,,,,5.85,664246,1482,1182,1619,,,
 Kashgar,China,39.47,75.99,2005,63.7,satellite only (mostly),26.3,satellite only (mostly),156.1,derived from pm2.5,,,,,5.75,668164,1481,1179,1618,106,54,207
 Kashgar,China,39.47,75.99,2006,81.5,satellite only (mostly),28.8,satellite only (mostly),199.9,derived from pm2.5,,,,,7.5,671905,1931,1561,2095,136,69,265
 Kashgar,China,39.47,75.99,2007,70.9,satellite only (mostly),27.8,satellite only (mostly),173.9,derived from pm2.5,,,,,6.46,675424,1732,1386,1888,121,61,236
@@ -1399,13 +1049,6 @@ Kashgar,China,39.47,75.99,2022,75.9,satellite-based,31.0,satellite-based,225.4,d
 Kashgar,China,39.47,75.99,2023,75.5,satellite-based,32.0,satellite-based,234.0,derived from pm2.5,124.1,"from monitors, extended",5.8,from monitors,6.91,722997,2199,1766,2394,188,96,367
 Kashgar,China,39.47,75.99,2024,55.8,satellite-based,30.4,satellite-based,181.7,derived from pm2.5,120.6,"from monitors, extended",4.8,from monitors,4.98,722108,1695,1341,1858,169,86,329
 Kashgar,China,39.47,75.99,2025,89.7,satellite-based,33.2,satellite-based,258.4,derived from pm2.5,116.8,"from monitors, extended",6.6,from monitors,8.3,720883,2511,2040,2717,192,98,374
-Hong Kong,Hong Kong,22.32,114.17,1998,17.5,satellite only (mostly),,,50.9,derived from pm2.5,,,13.0,from monitors,1.23,3057970,1337,1024,1489,,,
-Hong Kong,Hong Kong,22.32,114.17,1999,15.8,satellite only (mostly),,,53.0,derived from pm2.5,,,18.7,from monitors,1.06,3087317,1174,897,1308,,,
-Hong Kong,Hong Kong,22.32,114.17,2000,29.9,satellite only (mostly),,,49.0,derived from pm2.5,,,16.2,from monitors,2.44,3114655,2673,2071,2959,,,
-Hong Kong,Hong Kong,22.32,114.17,2001,33.6,satellite only (mostly),,,51.8,derived from pm2.5,,,16.3,from monitors,2.8,3137694,2979,2315,3293,,,
-Hong Kong,Hong Kong,22.32,114.17,2002,31.0,satellite only (mostly),,,46.1,derived from pm2.5,,,16.8,from monitors,2.55,3151620,2805,2175,3105,,,
-Hong Kong,Hong Kong,22.32,114.17,2003,34.8,satellite only (mostly),,,53.4,derived from pm2.5,,,17.0,from monitors,2.92,3145404,3421,2662,3779,,,
-Hong Kong,Hong Kong,22.32,114.17,2004,43.6,satellite only (mostly),,,60.1,derived from pm2.5,,,24.2,from monitors,3.78,3170032,4223,3311,4649,,,
 Hong Kong,Hong Kong,22.32,114.17,2005,39.6,satellite only (mostly),57.2,satellite only (mostly),54.8,derived from pm2.5,,,21.2,from monitors,3.39,3183911,4057,3169,4473,1361,699,2584
 Hong Kong,Hong Kong,22.32,114.17,2006,37.4,satellite only (mostly),57.3,satellite only (mostly),53.7,derived from pm2.5,,,21.5,from monitors,3.18,3204426,3760,2933,4149,1337,687,2537
 Hong Kong,Hong Kong,22.32,114.17,2007,37.8,satellite only (mostly),57.7,satellite only (mostly),54.5,derived from pm2.5,,,21.0,from monitors,3.21,3232092,3947,3079,4356,1412,725,2678
@@ -1427,13 +1070,6 @@ Hong Kong,Hong Kong,22.32,114.17,2022,13.0,satellite-based,32.8,satellite-based,
 Hong Kong,Hong Kong,22.32,114.17,2023,13.8,satellite-based,33.1,satellite-based,24.3,derived from pm2.5,88.3,"from monitors, extended",3.9,from monitors,0.86,3521734,1628,1243,1816,940,477,1825
 Hong Kong,Hong Kong,22.32,114.17,2024,14.3,satellite-based,33.4,satellite-based,24.4,derived from pm2.5,91.3,"from monitors, extended",3.4,from monitors,0.91,3516126,1615,1233,1800,896,455,1739
 Hong Kong,Hong Kong,22.32,114.17,2025,13.8,satellite-based,33.3,satellite-based,24.6,derived from pm2.5,91.6,"from monitors, extended",3.8,from monitors,0.86,3504350,1529,1167,1705,891,452,1729
-Macau,Macau,22.199,113.544,1998,19.5,satellite only (mostly),,,60.5,derived from pm2.5,,,12.9,from monitors,1.42,786186,482,370,536,,,
-Macau,Macau,22.199,113.544,1999,18.0,satellite only (mostly),,,57.6,derived from pm2.5,,,17.6,from monitors,1.27,793330,443,339,493,,,
-Macau,Macau,22.199,113.544,2000,34.7,satellite only (mostly),,,54.8,derived from pm2.5,,,15.3,from monitors,2.91,799567,935,727,1033,,,
-Macau,Macau,22.199,113.544,2001,37.0,satellite only (mostly),,,55.3,derived from pm2.5,,,15.8,from monitors,3.14,805431,1035,807,1142,,,
-Macau,Macau,22.199,113.544,2002,34.8,satellite only (mostly),,,51.1,derived from pm2.5,,,16.1,from monitors,2.92,811186,999,778,1104,,,
-Macau,Macau,22.199,113.544,2003,40.4,satellite only (mostly),,,61.1,derived from pm2.5,,,17.6,from monitors,3.47,816785,1127,881,1242,,,
-Macau,Macau,22.199,113.544,2004,49.7,satellite only (mostly),,,68.4,derived from pm2.5,,,25.2,from monitors,4.38,823473,1403,1106,1541,,,
 Macau,Macau,22.199,113.544,2005,45.6,satellite only (mostly),40.1,satellite only (mostly),63.0,derived from pm2.5,,,22.1,from monitors,3.98,831803,1343,1056,1477,402,206,763
 Macau,Macau,22.199,113.544,2006,45.7,satellite only (mostly),41.3,satellite only (mostly),64.3,derived from pm2.5,,,22.8,from monitors,3.99,841363,1436,1130,1578,441,227,835
 Macau,Macau,22.199,113.544,2007,44.0,satellite only (mostly),40.2,satellite only (mostly),62.2,derived from pm2.5,,,21.9,from monitors,3.82,849946,1427,1122,1570,464,239,878
@@ -1455,13 +1091,6 @@ Macau,Macau,22.199,113.544,2022,17.1,satellite-based,20.6,satellite-based,30.3,d
 Macau,Macau,22.199,113.544,2023,18.2,satellite-based,20.9,satellite-based,33.9,derived from pm2.5,96.4,"from monitors, extended",5.7,from monitors,1.29,935931,624,478,694,238,120,462
 Macau,Macau,22.199,113.544,2024,18.1,satellite-based,20.2,satellite-based,34.0,derived from pm2.5,100.3,"from monitors, extended",6.0,from monitors,1.28,936727,637,489,709,219,111,425
 Macau,Macau,22.199,113.544,2025,18.3,satellite-based,20.0,satellite-based,35.5,derived from pm2.5,96.4,"from monitors, extended",6.0,from monitors,1.3,935152,646,495,718,208,105,405
-Tokyo,Japan,35.69,139.692,1998,15.6,satellite only (mostly),,,27.3,derived from pm2.5,,,13.6,from monitors,1.04,9614002,5299,4051,5906,,,
-Tokyo,Japan,35.69,139.692,1999,12.7,satellite only (mostly),,,22.1,derived from pm2.5,,,11.7,from monitors,0.75,9631572,4057,3093,4527,,,
-Tokyo,Japan,35.69,139.692,2000,19.2,satellite only (mostly),,,33.7,derived from pm2.5,,,12.8,from monitors,1.39,9647696,7251,5562,8068,,,
-Tokyo,Japan,35.69,139.692,2001,16.7,satellite only (mostly),,,29.2,derived from pm2.5,,,12.2,from monitors,1.15,9670971,5948,4551,6626,,,
-Tokyo,Japan,35.69,139.692,2002,15.6,satellite only (mostly),,,27.4,derived from pm2.5,,,9.3,from monitors,1.04,9693484,5505,4208,6136,,,
-Tokyo,Japan,35.69,139.692,2003,16.6,satellite only (mostly),,,29.1,derived from pm2.5,,,8.6,from monitors,1.14,9714249,6288,4812,7005,,,
-Tokyo,Japan,35.69,139.692,2004,16.3,satellite only (mostly),,,28.5,derived from pm2.5,,,8.6,from monitors,1.11,9717520,6082,4651,6776,,,
 Tokyo,Japan,35.69,139.692,2005,17.5,satellite only (mostly),57.7,satellite only (mostly),30.6,derived from pm2.5,,,7.9,from monitors,1.23,9718432,7011,5368,7808,6586,3381,12510
 Tokyo,Japan,35.69,139.692,2006,18.1,satellite only (mostly),56.6,satellite only (mostly),31.8,derived from pm2.5,,,6.5,from monitors,1.28,9724594,7478,5729,8325,6443,3306,12250
 Tokyo,Japan,35.69,139.692,2007,17.1,satellite only (mostly),53.4,satellite only (mostly),29.8,derived from pm2.5,,,5.4,from monitors,1.19,9735774,6938,5310,7729,5986,3065,11423
@@ -1483,13 +1112,6 @@ Tokyo,Japan,35.69,139.692,2022,9.6,satellite-based,26.7,satellite-based,16.9,der
 Tokyo,Japan,35.69,139.692,2023,9.2,satellite-based,26.4,satellite-based,17.4,derived from pm2.5,106.5,"from monitors, extended",3.0,from monitors,0.41,9470754,3371,2561,3768,3125,1581,6105
 Tokyo,Japan,35.69,139.692,2024,9.2,satellite-based,27.5,satellite-based,16.4,derived from pm2.5,108.6,"from monitors, extended",3.1,from monitors,0.41,9429584,3503,2662,3916,3100,1569,6056
 Tokyo,Japan,35.69,139.692,2025,10.2,satellite-based,29.2,satellite-based,18.6,derived from pm2.5,108.8,"from monitors, extended",,,0.51,9383291,4283,3257,4785,3345,1694,6526
-Osaka,Japan,34.694,135.502,1998,12.4,satellite only (mostly),,,21.7,derived from pm2.5,,,12.1,from monitors,0.73,5928361,2479,1890,2765,,,
-Osaka,Japan,34.694,135.502,1999,10.6,satellite only (mostly),,,18.5,derived from pm2.5,,,11.8,from monitors,0.55,5939195,1907,1452,2130,,,
-Osaka,Japan,34.694,135.502,2000,18.1,satellite only (mostly),,,31.7,derived from pm2.5,,,14.4,from monitors,1.28,5949138,4197,3217,4672,,,
-Osaka,Japan,34.694,135.502,2001,15.5,satellite only (mostly),,,27.2,derived from pm2.5,,,14.9,from monitors,1.03,5963490,3554,2718,3959,,,
-Osaka,Japan,34.694,135.502,2002,15.5,satellite only (mostly),,,27.2,derived from pm2.5,,,11.8,from monitors,1.03,5977373,3623,2772,4037,,,
-Osaka,Japan,34.694,135.502,2003,15.7,satellite only (mostly),,,27.5,derived from pm2.5,,,11.6,from monitors,1.05,5990177,3719,2845,4144,,,
-Osaka,Japan,34.694,135.502,2004,15.2,satellite only (mostly),,,26.6,derived from pm2.5,,,11.5,from monitors,1.0,5992194,3706,2834,4129,,,
 Osaka,Japan,34.694,135.502,2005,16.9,satellite only (mostly),52.5,satellite only (mostly),29.6,derived from pm2.5,,,11.6,from monitors,1.17,5992757,4446,3405,4950,2790,1427,5343
 Osaka,Japan,34.694,135.502,2006,18.1,satellite only (mostly),53.3,satellite only (mostly),31.7,derived from pm2.5,,,11.5,from monitors,1.28,5996556,4742,3634,5278,2850,1458,5454
 Osaka,Japan,34.694,135.502,2007,16.2,satellite only (mostly),46.8,satellite only (mostly),28.3,derived from pm2.5,,,10.0,from monitors,1.1,6003450,4398,3367,4898,2476,1263,4762
@@ -1511,13 +1133,6 @@ Osaka,Japan,34.694,135.502,2022,9.6,satellite-based,25.1,satellite-based,16.9,de
 Osaka,Japan,34.694,135.502,2023,9.4,satellite-based,26.4,satellite-based,17.8,derived from pm2.5,107.2,"from monitors, extended",3.6,from monitors,0.43,5840029,2429,1847,2714,1462,740,2858
 Osaka,Japan,34.694,135.502,2024,9.3,satellite-based,24.6,satellite-based,16.5,derived from pm2.5,109.1,"from monitors, extended",3.7,from monitors,0.42,5814642,2422,1841,2707,1283,649,2512
 Osaka,Japan,34.694,135.502,2025,10.7,satellite-based,27.5,satellite-based,19.6,derived from pm2.5,108.9,"from monitors, extended",,,0.56,5786096,3197,2434,3571,1549,784,3026
-Nagoya,Japan,35.181,136.906,1998,13.4,satellite only (mostly),,,23.4,derived from pm2.5,,,13.0,from monitors,0.82,3610220,1566,1194,1747,,,
-Nagoya,Japan,35.181,136.906,1999,11.1,satellite only (mostly),,,19.5,derived from pm2.5,,,13.1,from monitors,0.6,3616818,1255,956,1401,,,
-Nagoya,Japan,35.181,136.906,2000,17.9,satellite only (mostly),,,31.3,derived from pm2.5,,,16.3,from monitors,1.26,3622872,2557,1959,2846,,,
-Nagoya,Japan,35.181,136.906,2001,15.7,satellite only (mostly),,,27.5,derived from pm2.5,,,16.4,from monitors,1.05,3631613,2245,1718,2500,,,
-Nagoya,Japan,35.181,136.906,2002,14.8,satellite only (mostly),,,25.9,derived from pm2.5,,,13.0,from monitors,0.96,3640067,2034,1555,2267,,,
-Nagoya,Japan,35.181,136.906,2003,15.9,satellite only (mostly),,,27.9,derived from pm2.5,,,11.4,from monitors,1.07,3647864,2287,1749,2548,,,
-Nagoya,Japan,35.181,136.906,2004,15.0,satellite only (mostly),,,26.2,derived from pm2.5,,,8.9,from monitors,0.98,3649093,2202,1684,2454,,,
 Nagoya,Japan,35.181,136.906,2005,16.4,satellite only (mostly),51.8,satellite only (mostly),28.7,derived from pm2.5,,,8.9,from monitors,1.12,3649435,2679,2051,2983,1939,991,3714
 Nagoya,Japan,35.181,136.906,2006,17.4,satellite only (mostly),50.2,satellite only (mostly),30.5,derived from pm2.5,,,8.2,from monitors,1.22,3651749,2732,2092,3042,1869,955,3583
 Nagoya,Japan,35.181,136.906,2007,15.3,satellite only (mostly),44.9,satellite only (mostly),26.8,derived from pm2.5,,,7.1,from monitors,1.01,3655947,2450,1874,2730,1696,865,3265
@@ -1539,13 +1154,6 @@ Nagoya,Japan,35.181,136.906,2022,8.7,satellite-based,20.4,satellite-based,15.3,d
 Nagoya,Japan,35.181,136.906,2023,8.3,satellite-based,20.4,satellite-based,15.6,derived from pm2.5,107.0,"from monitors, extended",2.8,from monitors,0.32,3556428,1116,848,1248,728,367,1429
 Nagoya,Japan,35.181,136.906,2024,8.4,satellite-based,18.8,satellite-based,15.0,derived from pm2.5,109.0,"from monitors, extended",2.8,from monitors,0.33,3540968,1245,946,1392,622,313,1222
 Nagoya,Japan,35.181,136.906,2025,9.9,satellite-based,19.7,satellite-based,18.1,derived from pm2.5,108.9,"from monitors, extended",,,0.48,3523584,1740,1324,1944,703,355,1381
-Yokohama,Japan,35.444,139.638,1998,15.0,satellite only (mostly),,,26.2,derived from pm2.5,,,14.9,from monitors,0.98,4551153,2395,1830,2669,,,
-Yokohama,Japan,35.444,139.638,1999,12.3,satellite only (mostly),,,21.5,derived from pm2.5,,,13.3,from monitors,0.72,4559470,1814,1383,2025,,,
-Yokohama,Japan,35.444,139.638,2000,18.9,satellite only (mostly),,,33.0,derived from pm2.5,,,15.2,from monitors,1.36,4567104,3262,2500,3631,,,
-Yokohama,Japan,35.444,139.638,2001,16.1,satellite only (mostly),,,28.2,derived from pm2.5,,,15.4,from monitors,1.09,4578122,2686,2054,2992,,,
-Yokohama,Japan,35.444,139.638,2002,15.6,satellite only (mostly),,,27.3,derived from pm2.5,,,12.6,from monitors,1.04,4588779,2539,1941,2831,,,
-Yokohama,Japan,35.444,139.638,2003,16.8,satellite only (mostly),,,29.3,derived from pm2.5,,,12.1,from monitors,1.16,4598609,2876,2200,3204,,,
-Yokohama,Japan,35.444,139.638,2004,15.4,satellite only (mostly),,,27.0,derived from pm2.5,,,12.1,from monitors,1.02,4600157,2691,2057,3000,,,
 Yokohama,Japan,35.444,139.638,2005,16.7,satellite only (mostly),48.7,satellite only (mostly),29.3,derived from pm2.5,,,11.2,from monitors,1.15,4600589,3155,2414,3515,2723,1395,5193
 Yokohama,Japan,35.444,139.638,2006,16.9,satellite only (mostly),46.6,satellite only (mostly),29.5,derived from pm2.5,,,10.3,from monitors,1.17,4603506,3334,2553,3713,2618,1340,5000
 Yokohama,Japan,35.444,139.638,2007,16.6,satellite only (mostly),42.1,satellite only (mostly),29.1,derived from pm2.5,,,8.8,from monitors,1.14,4608798,3044,2327,3392,2393,1223,4589
@@ -1567,13 +1175,6 @@ Yokohama,Japan,35.444,139.638,2022,8.3,satellite-based,24.9,satellite-based,14.6
 Yokohama,Japan,35.444,139.638,2023,8.0,satellite-based,22.0,satellite-based,15.2,derived from pm2.5,106.5,"from monitors, extended",3.6,from monitors,0.29,4483342,1289,979,1442,1134,573,2222
 Yokohama,Japan,35.444,139.638,2024,8.4,satellite-based,22.4,satellite-based,15.0,derived from pm2.5,108.6,"from monitors, extended",3.8,from monitors,0.33,4463852,1387,1053,1551,1093,552,2142
 Yokohama,Japan,35.444,139.638,2025,9.3,satellite-based,22.4,satellite-based,16.9,derived from pm2.5,108.7,"from monitors, extended",,,0.42,4441938,1749,1330,1955,1095,553,2146
-Fukuoka,Japan,33.59,130.402,1998,14.5,satellite only (mostly),,,215.0,derived from pm2.5,,,10.9,from monitors,0.93,2010601,1002,765,1117,,,
-Fukuoka,Japan,33.59,130.402,1999,12.8,satellite only (mostly),,,190.4,derived from pm2.5,,,10.8,from monitors,0.76,2014276,876,668,977,,,
-Fukuoka,Japan,33.59,130.402,2000,17.1,satellite only (mostly),,,254.9,derived from pm2.5,,,10.3,from monitors,1.19,2017648,1307,1000,1455,,,
-Fukuoka,Japan,33.59,130.402,2001,17.0,satellite only (mostly),,,251.9,derived from pm2.5,76.8,from monitors,11.1,from monitors,1.18,2022516,1316,1008,1466,,,
-Fukuoka,Japan,33.59,130.402,2002,16.9,satellite only (mostly),,,208.0,derived from pm2.5,74.3,from monitors,11.1,from monitors,1.17,2027224,1309,1002,1458,,,
-Fukuoka,Japan,33.59,130.402,2003,18.0,satellite only (mostly),,,167.0,derived from pm2.5,78.7,from monitors,11.2,from monitors,1.27,2031566,1474,1130,1641,,,
-Fukuoka,Japan,33.59,130.402,2004,16.4,satellite only (mostly),,,161.0,derived from pm2.5,,,11.5,from monitors,1.12,2032250,1318,1008,1468,,,
 Fukuoka,Japan,33.59,130.402,2005,17.3,satellite only (mostly),30.7,satellite only (mostly),131.3,derived from pm2.5,83.0,from monitors,11.4,from monitors,1.21,2032441,1504,1152,1675,506,257,986
 Fukuoka,Japan,33.59,130.402,2006,18.2,satellite only (mostly),29.9,satellite only (mostly),113.5,derived from pm2.5,81.1,from monitors,10.3,from monitors,1.29,2033730,1534,1175,1708,519,263,1010
 Fukuoka,Japan,33.59,130.402,2007,18.1,satellite only (mostly),26.4,satellite only (mostly),95.0,derived from pm2.5,84.3,from monitors,10.0,from monitors,1.28,2036068,1575,1206,1753,435,220,849
@@ -1595,13 +1196,6 @@ Fukuoka,Japan,33.59,130.402,2022,11.3,satellite-based,13.6,satellite-based,20.1,
 Fukuoka,Japan,33.59,130.402,2023,10.7,satellite-based,12.6,satellite-based,20.9,derived from pm2.5,108.3,"from monitors, extended",2.8,from monitors,0.56,1980643,926,704,1034,46,23,90
 Fukuoka,Japan,33.59,130.402,2024,10.0,satellite-based,12.7,satellite-based,18.9,derived from pm2.5,109.8,"from monitors, extended",2.8,from monitors,0.49,1972033,873,664,975,50,25,99
 Fukuoka,Japan,33.59,130.402,2025,10.4,satellite-based,13.9,satellite-based,18.8,derived from pm2.5,109.3,"from monitors, extended",7.4,from monitors,0.53,1962352,922,701,1030,93,47,183
-Sapporo,Japan,43.062,141.354,1998,10.1,satellite only (mostly),,,17.6,derived from pm2.5,,,10.7,from monitors,0.5,2055524,650,495,726,,,
-Sapporo,Japan,43.062,141.354,1999,7.3,satellite only (mostly),,,12.7,derived from pm2.5,,,11.9,from monitors,0.23,2059280,223,169,250,,,
-Sapporo,Japan,43.062,141.354,2000,9.4,satellite only (mostly),,,16.4,derived from pm2.5,,,10.0,from monitors,0.43,2062728,390,296,436,,,
-Sapporo,Japan,43.062,141.354,2001,11.1,satellite only (mostly),,,19.4,derived from pm2.5,,,9.9,from monitors,0.6,2067704,621,472,693,,,
-Sapporo,Japan,43.062,141.354,2002,10.1,satellite only (mostly),,,17.8,derived from pm2.5,,,9.4,from monitors,0.5,2072518,556,423,622,,,
-Sapporo,Japan,43.062,141.354,2003,13.7,satellite only (mostly),,,24.0,derived from pm2.5,,,10.7,from monitors,0.85,2076957,943,719,1052,,,
-Sapporo,Japan,43.062,141.354,2004,9.5,satellite only (mostly),,,16.6,derived from pm2.5,,,10.1,from monitors,0.44,2077656,577,439,645,,,
 Sapporo,Japan,43.062,141.354,2005,9.7,satellite only (mostly),41.8,satellite only (mostly),17.0,derived from pm2.5,,,9.2,from monitors,0.46,2077852,574,437,642,558,283,1085
 Sapporo,Japan,43.062,141.354,2006,10.0,satellite only (mostly),39.2,satellite only (mostly),17.4,derived from pm2.5,,,8.7,from monitors,0.49,2079169,501,381,560,534,270,1040
 Sapporo,Japan,43.062,141.354,2007,9.0,satellite only (mostly),38.7,satellite only (mostly),15.8,derived from pm2.5,,,8.7,from monitors,0.39,2081559,495,376,553,500,253,975
@@ -1623,13 +1217,6 @@ Sapporo,Japan,43.062,141.354,2022,6.5,satellite-based,23.4,satellite-based,11.5,
 Sapporo,Japan,43.062,141.354,2023,6.2,satellite-based,19.8,satellite-based,11.7,derived from pm2.5,100.3,"from monitors, extended",2.9,from monitors,0.12,2024897,134,102,150,164,83,323
 Sapporo,Japan,43.062,141.354,2024,5.9,satellite-based,21.7,satellite-based,10.5,derived from pm2.5,99.7,"from monitors, extended",2.9,from monitors,0.09,2016094,105,80,118,168,85,331
 Sapporo,Japan,43.062,141.354,2025,6.2,satellite-based,21.6,satellite-based,11.3,derived from pm2.5,102.3,"from monitors, extended",,,0.12,2006197,155,118,174,144,73,285
-Kobe,Japan,34.69,135.196,1998,12.5,satellite only (mostly),,,21.8,derived from pm2.5,,,11.8,from monitors,0.73,1367449,552,421,616,,,
-Kobe,Japan,34.69,135.196,1999,10.7,satellite only (mostly),,,18.8,derived from pm2.5,,,10.6,from monitors,0.56,1369948,431,328,481,,,
-Kobe,Japan,34.69,135.196,2000,16.3,satellite only (mostly),,,28.6,derived from pm2.5,,,12.7,from monitors,1.11,1372242,839,642,935,,,
-Kobe,Japan,34.69,135.196,2001,15.4,satellite only (mostly),,,26.9,derived from pm2.5,,,12.9,from monitors,1.02,1375552,777,594,866,,,
-Kobe,Japan,34.69,135.196,2002,15.2,satellite only (mostly),,,26.6,derived from pm2.5,,,9.9,from monitors,1.0,1378754,759,580,846,,,
-Kobe,Japan,34.69,135.196,2003,15.5,satellite only (mostly),,,27.1,derived from pm2.5,,,9.2,from monitors,1.03,1381708,791,604,881,,,
-Kobe,Japan,34.69,135.196,2004,14.7,satellite only (mostly),,,25.7,derived from pm2.5,,,8.8,from monitors,0.95,1382173,764,584,852,,,
 Kobe,Japan,34.69,135.196,2005,16.2,satellite only (mostly),25.3,satellite only (mostly),28.4,derived from pm2.5,,,9.4,from monitors,1.1,1382302,935,715,1041,328,166,640
 Kobe,Japan,34.69,135.196,2006,16.5,satellite only (mostly),25.6,satellite only (mostly),28.9,derived from pm2.5,,,8.6,from monitors,1.13,1383179,962,736,1071,342,173,666
 Kobe,Japan,34.69,135.196,2007,16.3,satellite only (mostly),23.5,satellite only (mostly),28.6,derived from pm2.5,,,7.6,from monitors,1.11,1384769,966,739,1076,301,152,588
@@ -1651,13 +1238,6 @@ Kobe,Japan,34.69,135.196,2022,8.7,satellite-based,15.1,satellite-based,15.2,deri
 Kobe,Japan,34.69,135.196,2023,8.4,satellite-based,12.8,satellite-based,16.0,derived from pm2.5,107.2,"from monitors, extended",3.1,from monitors,0.33,1347074,464,353,519,79,40,156
 Kobe,Japan,34.69,135.196,2024,8.8,satellite-based,11.6,satellite-based,15.6,derived from pm2.5,109.2,"from monitors, extended",3.1,from monitors,0.37,1341218,511,388,571,60,30,119
 Kobe,Japan,34.69,135.196,2025,10.4,satellite-based,12.3,satellite-based,18.9,derived from pm2.5,108.9,"from monitors, extended",,,0.53,1334634,721,548,805,74,37,147
-Kyoto,Japan,35.012,135.768,1998,11.6,satellite only (mostly),,,20.3,derived from pm2.5,,,10.1,from monitors,0.65,1897917,708,539,790,,,
-Kyoto,Japan,35.012,135.768,1999,10.5,satellite only (mostly),,,18.3,derived from pm2.5,,,10.3,from monitors,0.54,1901385,596,454,666,,,
-Kyoto,Japan,35.012,135.768,2000,16.4,satellite only (mostly),,,28.6,derived from pm2.5,,,12.6,from monitors,1.12,1904568,1196,915,1332,,,
-Kyoto,Japan,35.012,135.768,2001,14.5,satellite only (mostly),,,25.4,derived from pm2.5,,,13.3,from monitors,0.93,1909163,1005,768,1120,,,
-Kyoto,Japan,35.012,135.768,2002,14.5,satellite only (mostly),,,25.4,derived from pm2.5,,,10.5,from monitors,0.93,1913608,1047,800,1167,,,
-Kyoto,Japan,35.012,135.768,2003,15.1,satellite only (mostly),,,26.4,derived from pm2.5,,,10.0,from monitors,0.99,1917707,1099,840,1225,,,
-Kyoto,Japan,35.012,135.768,2004,13.6,satellite only (mostly),,,23.8,derived from pm2.5,,,9.8,from monitors,0.84,1918352,994,759,1109,,,
 Kyoto,Japan,35.012,135.768,2005,15.2,satellite only (mostly),33.4,satellite only (mostly),26.6,derived from pm2.5,,,10.3,from monitors,1.0,1918532,1227,938,1368,663,337,1285
 Kyoto,Japan,35.012,135.768,2006,15.5,satellite only (mostly),32.1,satellite only (mostly),27.2,derived from pm2.5,,,10.4,from monitors,1.03,1919749,1265,967,1409,641,326,1243
 Kyoto,Japan,35.012,135.768,2007,14.2,satellite only (mostly),28.8,satellite only (mostly),24.9,derived from pm2.5,,,9.7,from monitors,0.9,1921956,1146,876,1278,562,285,1094
@@ -1679,13 +1259,6 @@ Kyoto,Japan,35.012,135.768,2022,8.9,satellite-based,14.5,satellite-based,15.7,de
 Kyoto,Japan,35.012,135.768,2023,8.8,satellite-based,14.4,satellite-based,16.6,derived from pm2.5,107.2,"from monitors, extended",3.0,from monitors,0.37,1869638,619,470,692,198,100,390
 Kyoto,Japan,35.012,135.768,2024,8.3,satellite-based,12.6,satellite-based,14.8,derived from pm2.5,109.1,"from monitors, extended",3.4,from monitors,0.32,1861510,594,451,664,121,61,239
 Kyoto,Japan,35.012,135.768,2025,9.8,satellite-based,14.5,satellite-based,18.0,derived from pm2.5,108.9,"from monitors, extended",,,0.47,1852372,854,649,954,203,102,401
-Sendai,Japan,38.268,140.87,1998,10.1,satellite only (mostly),,,17.8,derived from pm2.5,,,7.3,from monitors,0.5,1389726,444,338,496,,,
-Sendai,Japan,38.268,140.87,1999,8.4,satellite only (mostly),,,14.7,derived from pm2.5,,,6.8,from monitors,0.33,1392266,274,208,306,,,
-Sendai,Japan,38.268,140.87,2000,13.0,satellite only (mostly),,,22.8,derived from pm2.5,,,5.9,from monitors,0.78,1394597,655,500,731,,,
-Sendai,Japan,38.268,140.87,2001,10.7,satellite only (mostly),,,18.8,derived from pm2.5,,,4.4,from monitors,0.56,1397961,496,377,553,,,
-Sendai,Japan,38.268,140.87,2002,12.0,satellite only (mostly),,,20.9,derived from pm2.5,,,4.6,from monitors,0.69,1401216,596,454,665,,,
-Sendai,Japan,38.268,140.87,2003,13.5,satellite only (mostly),,,23.7,derived from pm2.5,,,4.2,from monitors,0.83,1404217,734,561,819,,,
-Sendai,Japan,38.268,140.87,2004,11.4,satellite only (mostly),,,20.0,derived from pm2.5,,,3.0,from monitors,0.63,1404690,543,414,606,,,
 Sendai,Japan,38.268,140.87,2005,12.3,satellite only (mostly),30.3,satellite only (mostly),21.5,derived from pm2.5,,,2.9,from monitors,0.72,1404822,631,481,705,312,158,608
 Sendai,Japan,38.268,140.87,2006,11.8,satellite only (mostly),29.7,satellite only (mostly),20.7,derived from pm2.5,,,2.9,from monitors,0.67,1405712,606,462,677,329,166,641
 Sendai,Japan,38.268,140.87,2007,11.1,satellite only (mostly),29.5,satellite only (mostly),19.4,derived from pm2.5,,,2.9,from monitors,0.6,1407329,599,456,668,318,161,621
@@ -1707,13 +1280,6 @@ Sendai,Japan,38.268,140.87,2022,7.5,satellite-based,12.7,satellite-based,13.3,de
 Sendai,Japan,38.268,140.87,2023,7.7,satellite-based,11.5,satellite-based,14.5,derived from pm2.5,106.8,"from monitors, extended",2.7,from monitors,0.26,1369020,301,228,337,9,5,18
 Sendai,Japan,38.268,140.87,2024,6.8,satellite-based,11.1,satellite-based,12.1,derived from pm2.5,108.6,"from monitors, extended",2.8,from monitors,0.18,1363068,292,222,327,6,3,12
 Sendai,Japan,38.268,140.87,2025,7.5,satellite-based,13.3,satellite-based,13.7,derived from pm2.5,108.7,"from monitors, extended",,,0.24,1356376,383,291,429,33,17,65
-Hiroshima,Japan,34.385,132.455,1998,12.9,satellite only (mostly),,,73.7,derived from pm2.5,,,15.2,from monitors,0.77,1219416,506,386,565,,,
-Hiroshima,Japan,34.385,132.455,1999,11.5,satellite only (mostly),,,66.1,derived from pm2.5,,,14.5,from monitors,0.64,1221645,444,338,496,,,
-Hiroshima,Japan,34.385,132.455,2000,16.1,satellite only (mostly),,,92.1,derived from pm2.5,,,15.2,from monitors,1.09,1223690,716,548,798,,,
-Hiroshima,Japan,34.385,132.455,2001,15.4,satellite only (mostly),,,88.1,derived from pm2.5,,,13.1,from monitors,1.02,1226642,685,523,763,,,
-Hiroshima,Japan,34.385,132.455,2002,15.4,satellite only (mostly),,,79.0,derived from pm2.5,,,9.8,from monitors,1.02,1229498,678,518,756,,,
-Hiroshima,Japan,34.385,132.455,2003,15.6,satellite only (mostly),,,70.4,derived from pm2.5,,,9.3,from monitors,1.04,1232132,717,548,799,,,
-Hiroshima,Japan,34.385,132.455,2004,15.1,satellite only (mostly),,,65.9,derived from pm2.5,,,8.0,from monitors,0.99,1232546,699,534,780,,,
 Hiroshima,Japan,34.385,132.455,2005,16.3,satellite only (mostly),36.5,satellite only (mostly),62.2,derived from pm2.5,,,8.1,from monitors,1.11,1232662,800,612,892,403,205,782
 Hiroshima,Japan,34.385,132.455,2006,17.3,satellite only (mostly),35.0,satellite only (mostly),59.2,derived from pm2.5,,,7.5,from monitors,1.21,1233444,871,666,970,398,202,771
 Hiroshima,Japan,34.385,132.455,2007,17.0,satellite only (mostly),32.4,satellite only (mostly),52.1,derived from pm2.5,,,7.3,from monitors,1.18,1234862,876,671,976,353,179,687
@@ -1735,13 +1301,6 @@ Hiroshima,Japan,34.385,132.455,2022,9.6,satellite-based,14.9,satellite-based,17.
 Hiroshima,Japan,34.385,132.455,2023,9.0,satellite-based,14.6,satellite-based,17.4,derived from pm2.5,107.9,"from monitors, extended",2.7,from monitors,0.39,1201247,393,299,440,75,38,148
 Hiroshima,Japan,34.385,132.455,2024,8.9,satellite-based,13.7,satellite-based,16.6,derived from pm2.5,109.6,"from monitors, extended",2.7,from monitors,0.38,1196025,428,325,479,55,28,109
 Hiroshima,Japan,34.385,132.455,2025,10.9,satellite-based,13.9,satellite-based,20.0,derived from pm2.5,109.2,"from monitors, extended",,,0.58,1190154,629,478,702,58,29,115
-Kitakyushu,Japan,33.883,130.875,1998,14.8,satellite only (mostly),,,241.1,derived from pm2.5,,,11.3,from monitors,0.96,810796,422,322,470,,,
-Kitakyushu,Japan,33.883,130.875,1999,13.2,satellite only (mostly),,,214.6,derived from pm2.5,,,11.1,from monitors,0.8,812278,376,287,420,,,
-Kitakyushu,Japan,33.883,130.875,2000,17.2,satellite only (mostly),,,279.8,derived from pm2.5,,,10.7,from monitors,1.2,813638,538,412,599,,,
-Kitakyushu,Japan,33.883,130.875,2001,16.8,satellite only (mostly),,,273.1,derived from pm2.5,76.8,from monitors,11.3,from monitors,1.16,815600,519,397,578,,,
-Kitakyushu,Japan,33.883,130.875,2002,16.5,satellite only (mostly),,,218.6,derived from pm2.5,74.3,from monitors,9.5,from monitors,1.13,817499,529,405,589,,,
-Kitakyushu,Japan,33.883,130.875,2003,17.9,satellite only (mostly),,,177.2,derived from pm2.5,78.7,from monitors,10.9,from monitors,1.26,819250,592,454,659,,,
-Kitakyushu,Japan,33.883,130.875,2004,16.0,satellite only (mostly),,,165.3,derived from pm2.5,,,10.4,from monitors,1.08,819526,538,412,600,,,
 Kitakyushu,Japan,33.883,130.875,2005,17.1,satellite only (mostly),38.6,satellite only (mostly),135.7,derived from pm2.5,83.1,from monitors,9.6,from monitors,1.19,819603,608,466,677,345,176,665
 Kitakyushu,Japan,33.883,130.875,2006,17.5,satellite only (mostly),40.3,satellite only (mostly),113.5,derived from pm2.5,81.1,from monitors,9.7,from monitors,1.23,820123,615,471,685,361,184,696
 Kitakyushu,Japan,33.883,130.875,2007,18.1,satellite only (mostly),35.8,satellite only (mostly),97.3,derived from pm2.5,84.3,from monitors,8.4,from monitors,1.28,821066,656,503,731,318,162,615
@@ -1763,13 +1322,6 @@ Kitakyushu,Japan,33.883,130.875,2022,10.8,satellite-based,21.2,satellite-based,1
 Kitakyushu,Japan,33.883,130.875,2023,10.3,satellite-based,20.1,satellite-based,20.0,derived from pm2.5,108.2,"from monitors, extended",2.9,from monitors,0.52,798715,387,294,432,165,84,324
 Kitakyushu,Japan,33.883,130.875,2024,9.7,satellite-based,18.3,satellite-based,18.4,derived from pm2.5,109.8,"from monitors, extended",2.8,from monitors,0.46,795243,349,266,390,156,79,306
 Kitakyushu,Japan,33.883,130.875,2025,10.3,satellite-based,17.7,satellite-based,18.7,derived from pm2.5,109.3,"from monitors, extended",7.4,from monitors,0.52,791339,390,297,436,135,68,265
-Niigata,Japan,37.916,139.036,1998,12.3,satellite only (mostly),,,21.6,derived from pm2.5,,,8.7,from monitors,0.72,495762,187,142,209,,,
-Niigata,Japan,37.916,139.036,1999,9.5,satellite only (mostly),,,16.6,derived from pm2.5,,,6.9,from monitors,0.44,496668,116,88,129,,,
-Niigata,Japan,37.916,139.036,2000,13.8,satellite only (mostly),,,24.2,derived from pm2.5,,,7.8,from monitors,0.86,497499,234,178,261,,,
-Niigata,Japan,37.916,139.036,2001,14.2,satellite only (mostly),,,24.9,derived from pm2.5,,,7.3,from monitors,0.9,498700,228,174,254,,,
-Niigata,Japan,37.916,139.036,2002,14.3,satellite only (mostly),,,25.1,derived from pm2.5,,,6.6,from monitors,0.91,499861,224,171,250,,,
-Niigata,Japan,37.916,139.036,2003,16.5,satellite only (mostly),,,28.9,derived from pm2.5,,,7.5,from monitors,1.13,500931,318,243,354,,,
-Niigata,Japan,37.916,139.036,2004,13.2,satellite only (mostly),,,23.1,derived from pm2.5,,,6.6,from monitors,0.8,501100,219,167,244,,,
 Niigata,Japan,37.916,139.036,2005,14.9,satellite only (mostly),15.0,satellite only (mostly),26.2,derived from pm2.5,,,5.8,from monitors,0.97,501147,287,219,320,68,35,134
 Niigata,Japan,37.916,139.036,2006,17.4,satellite only (mostly),13.9,satellite only (mostly),30.5,derived from pm2.5,,,4.2,from monitors,1.22,501465,306,234,341,65,33,128
 Niigata,Japan,37.916,139.036,2007,13.6,satellite only (mostly),13.2,satellite only (mostly),23.9,derived from pm2.5,,,3.9,from monitors,0.84,502041,260,198,290,55,28,109
@@ -1791,13 +1343,6 @@ Niigata,Japan,37.916,139.036,2022,7.4,satellite-based,7.7,satellite-based,13.1,d
 Niigata,Japan,37.916,139.036,2023,7.5,satellite-based,6.8,satellite-based,14.1,derived from pm2.5,107.2,"from monitors, extended",2.7,from monitors,0.24,488375,90,68,100,1,0,2
 Niigata,Japan,37.916,139.036,2024,7.3,satellite-based,8.2,satellite-based,12.9,derived from pm2.5,109.0,"from monitors, extended",2.8,from monitors,0.23,486252,94,71,105,10,5,20
 Niigata,Japan,37.916,139.036,2025,7.9,satellite-based,8.1,satellite-based,14.3,derived from pm2.5,108.9,"from monitors, extended",,,0.28,483865,121,92,135,12,6,24
-Kumamoto,Japan,32.803,130.708,1998,14.6,satellite only (mostly),,,112.0,derived from pm2.5,,,10.8,from monitors,0.94,895964,470,359,524,,,
-Kumamoto,Japan,32.803,130.708,1999,13.6,satellite only (mostly),,,104.8,derived from pm2.5,,,11.1,from monitors,0.84,897601,425,325,475,,,
-Kumamoto,Japan,32.803,130.708,2000,17.4,satellite only (mostly),,,133.5,derived from pm2.5,,,10.6,from monitors,1.22,899104,624,478,694,,,
-Kumamoto,Japan,32.803,130.708,2001,17.4,satellite only (mostly),,,133.6,derived from pm2.5,,,11.6,from monitors,1.22,901273,636,487,708,,,
-Kumamoto,Japan,32.803,130.708,2002,17.9,satellite only (mostly),,,120.9,derived from pm2.5,,,10.9,from monitors,1.26,903371,655,502,729,,,
-Kumamoto,Japan,32.803,130.708,2003,18.2,satellite only (mostly),,,103.7,derived from pm2.5,,,10.9,from monitors,1.29,905306,692,530,770,,,
-Kumamoto,Japan,32.803,130.708,2004,16.4,satellite only (mostly),,,88.5,derived from pm2.5,,,10.2,from monitors,1.12,905611,626,479,697,,,
 Kumamoto,Japan,32.803,130.708,2005,17.7,satellite only (mostly),33.8,satellite only (mostly),80.6,derived from pm2.5,,,9.5,from monitors,1.24,905696,717,550,798,231,117,450
 Kumamoto,Japan,32.803,130.708,2006,17.8,satellite only (mostly),30.1,satellite only (mostly),70.9,derived from pm2.5,,,8.1,from monitors,1.25,906270,732,561,815,199,101,388
 Kumamoto,Japan,32.803,130.708,2007,18.4,satellite only (mostly),28.6,satellite only (mostly),64.1,derived from pm2.5,,,8.6,from monitors,1.31,907312,782,600,870,182,92,356
@@ -1819,13 +1364,6 @@ Kumamoto,Japan,32.803,130.708,2022,11.2,satellite-based,11.8,satellite-based,19.
 Kumamoto,Japan,32.803,130.708,2023,10.7,satellite-based,10.8,satellite-based,20.7,derived from pm2.5,108.1,"from monitors, extended",3.4,from monitors,0.56,882614,476,362,532,4,2,7
 Kumamoto,Japan,32.803,130.708,2024,10.4,satellite-based,10.7,satellite-based,19.2,derived from pm2.5,109.7,"from monitors, extended",3.7,from monitors,0.53,878777,465,354,520,4,2,8
 Kumamoto,Japan,32.803,130.708,2025,11.3,satellite-based,11.6,satellite-based,20.4,derived from pm2.5,109.3,"from monitors, extended",,,0.62,874463,531,404,592,12,6,23
-Naha,Japan,26.212,127.681,1998,13.4,satellite only (mostly),,,23.4,derived from pm2.5,,,5.9,from monitors,0.82,824233,351,268,392,,,
-Naha,Japan,26.212,127.681,1999,11.8,satellite only (mostly),,,20.6,derived from pm2.5,,,4.4,from monitors,0.67,825739,290,221,324,,,
-Naha,Japan,26.212,127.681,2000,16.3,satellite only (mostly),,,28.5,derived from pm2.5,,,5.4,from monitors,1.11,827122,514,394,573,,,
-Naha,Japan,26.212,127.681,2001,15.5,satellite only (mostly),,,27.2,derived from pm2.5,,,4.9,from monitors,1.03,829117,469,358,522,,,
-Naha,Japan,26.212,127.681,2002,14.4,satellite only (mostly),,,25.2,derived from pm2.5,,,5.5,from monitors,0.92,831047,409,312,456,,,
-Naha,Japan,26.212,127.681,2003,16.9,satellite only (mostly),,,29.5,derived from pm2.5,,,6.1,from monitors,1.17,832827,565,433,629,,,
-Naha,Japan,26.212,127.681,2004,13.8,satellite only (mostly),,,24.2,derived from pm2.5,,,5.1,from monitors,0.86,833108,411,314,459,,,
 Naha,Japan,26.212,127.681,2005,14.0,satellite only (mostly),16.7,satellite only (mostly),24.5,derived from pm2.5,,,4.6,from monitors,0.88,833186,435,332,486,71,36,140
 Naha,Japan,26.212,127.681,2006,17.5,satellite only (mostly),16.3,satellite only (mostly),30.7,derived from pm2.5,,,5.9,from monitors,1.23,833714,627,480,698,65,33,128
 Naha,Japan,26.212,127.681,2007,17.9,satellite only (mostly),16.9,satellite only (mostly),31.4,derived from pm2.5,,,6.2,from monitors,1.26,834673,661,507,736,75,38,147
@@ -1847,13 +1385,6 @@ Naha,Japan,26.212,127.681,2022,6.3,satellite-based,5.2,satellite-based,11.0,deri
 Naha,Japan,26.212,127.681,2023,8.4,satellite-based,5.5,satellite-based,15.8,derived from pm2.5,104.8,"from monitors, extended",3.9,from monitors,0.33,811952,230,174,257,0,0,0
 Naha,Japan,26.212,127.681,2024,6.9,satellite-based,5.7,satellite-based,12.4,derived from pm2.5,105.1,"from monitors, extended",3.9,from monitors,0.19,808422,125,95,140,0,0,0
 Naha,Japan,26.212,127.681,2025,6.8,satellite-based,5.7,satellite-based,12.4,derived from pm2.5,106.2,"from monitors, extended",,,0.18,804454,119,90,133,0,0,0
-Seoul,South Korea,37.567,126.978,1998,17.9,satellite only (mostly),,,52.8,derived from pm2.5,,,,,1.26,9021424,4428,3395,4928,,,
-Seoul,South Korea,37.567,126.978,1999,18.4,satellite only (mostly),,,54.2,derived from pm2.5,,,,,1.31,9085776,4574,3507,5090,,,
-Seoul,South Korea,37.567,126.978,2000,22.1,satellite only (mostly),,,65.0,derived from pm2.5,,,,,1.68,9162068,5699,4384,6331,,,
-Seoul,South Korea,37.567,126.978,2001,23.2,satellite only (mostly),,,68.2,derived from pm2.5,69.4,from monitors,15.1,from monitors,1.78,9232634,5876,4524,6526,,,
-Seoul,South Korea,37.567,126.978,2002,19.0,satellite only (mostly),,,71.9,derived from pm2.5,67.0,from monitors,13.1,from monitors,1.37,9286148,4731,3630,5264,,,
-Seoul,South Korea,37.567,126.978,2003,25.6,satellite only (mostly),,,66.3,derived from pm2.5,69.6,from monitors,13.9,from monitors,2.02,9334405,6875,5308,7625,,,
-Seoul,South Korea,37.567,126.978,2004,21.2,satellite only (mostly),,,61.7,derived from pm2.5,,,14.0,from monitors,1.59,9371474,5542,4261,6158,,,
 Seoul,South Korea,37.567,126.978,2005,21.8,satellite only (mostly),68.4,satellite only (mostly),59.2,derived from pm2.5,78.2,from monitors,14.8,from monitors,1.65,9391363,5623,4325,6248,4803,2480,9019
 Seoul,South Korea,37.567,126.978,2006,24.5,satellite only (mostly),71.6,satellite only (mostly),60.9,derived from pm2.5,77.5,from monitors,15.4,from monitors,1.91,9440816,6456,4979,7164,5010,2592,9378
 Seoul,South Korea,37.567,126.978,2007,24.0,satellite only (mostly),72.7,satellite only (mostly),62.6,derived from pm2.5,81.3,from monitors,17.5,from monitors,1.86,9488634,6294,4852,6987,5189,2687,9696
@@ -1875,13 +1406,6 @@ Seoul,South Korea,37.567,126.978,2022,19.0,satellite-based,40.3,satellite-based,
 Seoul,South Korea,37.567,126.978,2023,20.1,satellite-based,40.7,satellite-based,39.2,derived from pm2.5,114.0,"from monitors, extended",6.7,from monitors,1.48,10078995,7353,5646,8176,4025,2054,7732
 Seoul,South Korea,37.567,126.978,2024,17.6,satellite-based,38.6,satellite-based,32.4,derived from pm2.5,119.7,"from monitors, extended",6.5,from monitors,1.23,10086489,6332,4851,7049,3655,1862,7045
 Seoul,South Korea,37.567,126.978,2025,18.1,satellite-based,36.0,satellite-based,32.4,derived from pm2.5,114.3,"from monitors, extended",6.8,from monitors,1.28,10073527,6502,4984,7237,3304,1681,6386
-Busan,South Korea,35.18,129.075,1998,17.3,satellite only (mostly),,,54.4,derived from pm2.5,,,10.2,from monitors,1.21,2374338,1079,826,1201,,,
-Busan,South Korea,35.18,129.075,1999,16.0,satellite only (mostly),,,50.3,derived from pm2.5,,,10.0,from monitors,1.08,2391274,984,753,1096,,,
-Busan,South Korea,35.18,129.075,2000,20.1,satellite only (mostly),,,63.5,derived from pm2.5,,,9.7,from monitors,1.48,2411354,1318,1012,1466,,,
-Busan,South Korea,35.18,129.075,2001,17.7,satellite only (mostly),,,55.8,derived from pm2.5,80.4,from monitors,21.4,from monitors,1.24,2429926,1146,878,1276,,,
-Busan,South Korea,35.18,129.075,2002,19.0,satellite only (mostly),,,66.9,derived from pm2.5,79.6,from monitors,16.5,from monitors,1.37,2444010,1220,936,1358,,,
-Busan,South Korea,35.18,129.075,2003,21.7,satellite only (mostly),,,51.8,derived from pm2.5,77.2,from monitors,16.3,from monitors,1.64,2456711,1466,1128,1629,,,
-Busan,South Korea,35.18,129.075,2004,18.7,satellite only (mostly),,,59.4,derived from pm2.5,,,18.3,from monitors,1.34,2466467,1216,933,1353,,,
 Busan,South Korea,35.18,129.075,2005,19.7,satellite only (mostly),57.0,satellite only (mostly),56.9,derived from pm2.5,76.3,from monitors,15.3,from monitors,1.44,2471702,1306,1002,1452,826,423,1576
 Busan,South Korea,35.18,129.075,2006,20.8,satellite only (mostly),56.0,satellite only (mostly),55.7,derived from pm2.5,78.9,from monitors,13.9,from monitors,1.55,2484717,1411,1084,1568,792,406,1513
 Busan,South Korea,35.18,129.075,2007,20.3,satellite only (mostly),52.8,satellite only (mostly),54.2,derived from pm2.5,80.6,from monitors,14.4,from monitors,1.5,2497302,1358,1043,1510,738,377,1413
@@ -1903,13 +1427,6 @@ Busan,South Korea,35.18,129.075,2022,15.1,satellite-based,33.7,satellite-based,2
 Busan,South Korea,35.18,129.075,2023,16.3,satellite-based,35.4,satellite-based,31.7,derived from pm2.5,98.1,"from monitors, extended",7.3,from monitors,1.11,2652678,1487,1138,1656,705,358,1366
 Busan,South Korea,35.18,129.075,2024,13.8,satellite-based,32.0,satellite-based,26.3,derived from pm2.5,100.5,"from monitors, extended",7.7,from monitors,0.86,2654650,1169,892,1304,627,318,1217
 Busan,South Korea,35.18,129.075,2025,14.7,satellite-based,30.2,satellite-based,26.6,derived from pm2.5,102.2,"from monitors, extended",7.6,from monitors,0.95,2651240,1284,981,1431,574,291,1116
-Incheon,South Korea,37.456,126.705,1998,19.9,satellite only (mostly),,,54.8,derived from pm2.5,,,,,1.46,3466184,1880,1443,2091,,,
-Incheon,South Korea,37.456,126.705,1999,19.3,satellite only (mostly),,,53.1,derived from pm2.5,,,,,1.4,3490910,1851,1421,2060,,,
-Incheon,South Korea,37.456,126.705,2000,22.8,satellite only (mostly),,,62.8,derived from pm2.5,,,,,1.74,3520223,2239,1723,2487,,,
-Incheon,South Korea,37.456,126.705,2001,23.0,satellite only (mostly),,,63.4,derived from pm2.5,70.3,from monitors,17.0,from monitors,1.76,3547335,2235,1721,2483,,,
-Incheon,South Korea,37.456,126.705,2002,19.1,satellite only (mostly),,,68.1,derived from pm2.5,68.5,from monitors,14.7,from monitors,1.38,3567896,1777,1363,1977,,,
-Incheon,South Korea,37.456,126.705,2003,26.5,satellite only (mostly),,,66.4,derived from pm2.5,71.4,from monitors,16.5,from monitors,2.11,3586438,2638,2037,2926,,,
-Incheon,South Korea,37.456,126.705,2004,22.0,satellite only (mostly),,,63.9,derived from pm2.5,,,16.7,from monitors,1.67,3600680,2138,1644,2376,,,
 Incheon,South Korea,37.456,126.705,2005,22.3,satellite only (mostly),61.5,satellite only (mostly),62.0,derived from pm2.5,78.2,from monitors,16.8,from monitors,1.7,3608322,2191,1686,2434,1241,637,2356
 Incheon,South Korea,37.456,126.705,2006,25.7,satellite only (mostly),67.0,satellite only (mostly),65.9,derived from pm2.5,73.1,from monitors,17.0,from monitors,2.03,3627322,2540,1960,2818,1364,702,2579
 Incheon,South Korea,37.456,126.705,2007,24.7,satellite only (mostly),69.2,satellite only (mostly),64.3,derived from pm2.5,80.2,from monitors,18.7,from monitors,1.93,3645695,2450,1889,2719,1419,731,2677
@@ -1931,13 +1448,6 @@ Incheon,South Korea,37.456,126.705,2022,19.8,satellite-based,44.2,satellite-base
 Incheon,South Korea,37.456,126.705,2023,21.3,satellite-based,45.4,satellite-based,41.9,derived from pm2.5,112.4,"from monitors, extended",7.3,from monitors,1.6,3872522,2964,2277,3294,1244,634,2393
 Incheon,South Korea,37.456,126.705,2024,18.5,satellite-based,41.9,satellite-based,34.0,derived from pm2.5,115.0,"from monitors, extended",7.4,from monitors,1.32,3875401,2550,1955,2838,1126,573,2172
 Incheon,South Korea,37.456,126.705,2025,18.7,satellite-based,38.9,satellite-based,33.7,derived from pm2.5,112.3,"from monitors, extended",7.5,from monitors,1.34,3870420,2570,1971,2861,1009,513,1951
-Daegu,South Korea,35.871,128.602,1998,17.6,satellite only (mostly),,,58.6,derived from pm2.5,,,,,1.23,2179049,1007,771,1121,,,
-Daegu,South Korea,35.871,128.602,1999,16.4,satellite only (mostly),,,54.8,derived from pm2.5,,,,,1.12,2194593,951,728,1059,,,
-Daegu,South Korea,35.871,128.602,2000,21.0,satellite only (mostly),,,69.9,derived from pm2.5,,,,,1.57,2213020,1267,974,1409,,,
-Daegu,South Korea,35.871,128.602,2001,19.1,satellite only (mostly),,,63.5,derived from pm2.5,82.2,from monitors,19.2,from monitors,1.38,2230065,1129,866,1256,,,
-Daegu,South Korea,35.871,128.602,2002,19.5,satellite only (mostly),,,65.2,derived from pm2.5,70.5,from monitors,15.0,from monitors,1.42,2242991,1162,892,1292,,,
-Daegu,South Korea,35.871,128.602,2003,25.3,satellite only (mostly),,,61.6,derived from pm2.5,82.4,from monitors,15.7,from monitors,1.99,2254647,1577,1217,1750,,,
-Daegu,South Korea,35.871,128.602,2004,20.3,satellite only (mostly),,,57.0,derived from pm2.5,,,16.4,from monitors,1.5,2263601,1223,939,1360,,,
 Daegu,South Korea,35.871,128.602,2005,22.3,satellite only (mostly),48.5,satellite only (mostly),50.3,derived from pm2.5,86.6,from monitors,14.3,from monitors,1.7,2268404,1404,1080,1560,652,333,1253
 Daegu,South Korea,35.871,128.602,2006,22.9,satellite only (mostly),48.0,satellite only (mostly),54.0,derived from pm2.5,81.5,from monitors,15.4,from monitors,1.75,2280350,1400,1078,1555,634,323,1219
 Daegu,South Korea,35.871,128.602,2007,22.0,satellite only (mostly),49.2,satellite only (mostly),51.6,derived from pm2.5,86.1,from monitors,16.2,from monitors,1.67,2291900,1359,1045,1510,657,335,1262
@@ -1959,13 +1469,6 @@ Daegu,South Korea,35.871,128.602,2022,16.9,satellite-based,29.1,satellite-based,
 Daegu,South Korea,35.871,128.602,2023,18.4,satellite-based,30.8,satellite-based,36.0,derived from pm2.5,106.9,"from monitors, extended",5.6,from monitors,1.31,2434496,1520,1165,1692,477,242,930
 Daegu,South Korea,35.871,128.602,2024,15.0,satellite-based,27.5,satellite-based,27.9,derived from pm2.5,112.4,"from monitors, extended",6.0,from monitors,0.98,2436306,1163,888,1296,407,206,796
 Daegu,South Korea,35.871,128.602,2025,16.1,satellite-based,28.4,satellite-based,28.3,derived from pm2.5,114.3,"from monitors, extended",6.8,from monitors,1.09,2433176,1269,970,1414,419,212,820
-Daejeon,South Korea,36.351,127.385,1998,17.2,satellite only (mostly),,,39.4,derived from pm2.5,,,,,1.2,1445450,687,526,765,,,
-Daejeon,South Korea,36.351,127.385,1999,17.2,satellite only (mostly),,,39.6,derived from pm2.5,,,,,1.2,1455761,690,528,768,,,
-Daejeon,South Korea,36.351,127.385,2000,21.7,satellite only (mostly),,,49.8,derived from pm2.5,,,,,1.64,1467985,909,699,1010,,,
-Daejeon,South Korea,36.351,127.385,2001,21.4,satellite only (mostly),,,49.2,derived from pm2.5,84.2,from monitors,15.1,from monitors,1.61,1479292,873,671,970,,,
-Daejeon,South Korea,36.351,127.385,2002,19.3,satellite only (mostly),,,53.0,derived from pm2.5,74.4,from monitors,11.8,from monitors,1.4,1487866,789,606,878,,,
-Daejeon,South Korea,36.351,127.385,2003,26.3,satellite only (mostly),,,43.2,derived from pm2.5,78.0,from monitors,11.4,from monitors,2.09,1495598,1120,865,1242,,,
-Daejeon,South Korea,36.351,127.385,2004,21.7,satellite only (mostly),,,49.6,derived from pm2.5,,,12.8,from monitors,1.64,1501537,917,705,1019,,,
 Daejeon,South Korea,36.351,127.385,2005,22.7,satellite only (mostly),40.7,satellite only (mostly),48.4,derived from pm2.5,91.6,from monitors,12.1,from monitors,1.73,1504724,971,747,1078,314,160,609
 Daejeon,South Korea,36.351,127.385,2006,24.2,satellite only (mostly),40.3,satellite only (mostly),50.0,derived from pm2.5,74.3,from monitors,11.4,from monitors,1.88,1512647,1009,778,1120,307,156,595
 Daejeon,South Korea,36.351,127.385,2007,24.4,satellite only (mostly),39.5,satellite only (mostly),50.2,derived from pm2.5,67.9,from monitors,13.7,from monitors,1.9,1520309,1032,795,1145,296,150,575
@@ -1987,13 +1490,6 @@ Daejeon,South Korea,36.351,127.385,2022,18.1,satellite-based,34.1,satellite-base
 Daejeon,South Korea,36.351,127.385,2023,19.2,satellite-based,33.6,satellite-based,37.0,derived from pm2.5,110.1,"from monitors, extended",6.6,from monitors,1.39,1614899,1027,787,1143,334,169,652
 Daejeon,South Korea,36.351,127.385,2024,15.5,satellite-based,30.2,satellite-based,28.1,derived from pm2.5,106.0,"from monitors, extended",6.7,from monitors,1.03,1616100,787,602,878,278,141,544
 Daejeon,South Korea,36.351,127.385,2025,16.4,satellite-based,29.4,satellite-based,28.8,derived from pm2.5,106.6,"from monitors, extended",7.1,from monitors,1.12,1614023,837,640,933,265,134,519
-Gwangju,South Korea,35.16,126.852,1998,18.3,satellite only (mostly),,,51.3,derived from pm2.5,,,,,1.3,1404391,663,508,738,,,
-Gwangju,South Korea,35.16,126.852,1999,16.6,satellite only (mostly),,,46.7,derived from pm2.5,,,,,1.14,1414409,602,461,671,,,
-Gwangju,South Korea,35.16,126.852,2000,21.8,satellite only (mostly),,,61.2,derived from pm2.5,,,,,1.65,1426286,860,661,955,,,
-Gwangju,South Korea,35.16,126.852,2001,20.2,satellite only (mostly),,,56.7,derived from pm2.5,70.1,from monitors,10.4,from monitors,1.49,1437271,761,584,847,,,
-Gwangju,South Korea,35.16,126.852,2002,18.7,satellite only (mostly),,,51.8,derived from pm2.5,63.9,from monitors,10.4,from monitors,1.34,1445602,718,550,799,,,
-Gwangju,South Korea,35.16,126.852,2003,24.6,satellite only (mostly),,,37.5,derived from pm2.5,67.4,from monitors,11.7,from monitors,1.92,1453114,971,749,1078,,,
-Gwangju,South Korea,35.16,126.852,2004,20.8,satellite only (mostly),,,43.9,derived from pm2.5,,,11.5,from monitors,1.55,1458884,817,628,908,,,
 Gwangju,South Korea,35.16,126.852,2005,21.5,satellite only (mostly),45.5,satellite only (mostly),49.2,derived from pm2.5,88.6,from monitors,10.9,from monitors,1.62,1461981,850,653,944,357,182,689
 Gwangju,South Korea,35.16,126.852,2006,23.7,satellite only (mostly),50.4,satellite only (mostly),55.9,derived from pm2.5,83.2,from monitors,10.8,from monitors,1.83,1469679,930,716,1033,416,212,799
 Gwangju,South Korea,35.16,126.852,2007,22.6,satellite only (mostly),49.4,satellite only (mostly),53.0,derived from pm2.5,86.5,from monitors,11.5,from monitors,1.72,1477123,894,688,993,406,207,781
@@ -2015,13 +1511,6 @@ Gwangju,South Korea,35.16,126.852,2022,17.5,satellite-based,27.3,satellite-based
 Gwangju,South Korea,35.16,126.852,2023,17.6,satellite-based,28.2,satellite-based,35.0,derived from pm2.5,106.2,"from monitors, extended",6.7,from monitors,1.23,1569026,917,702,1021,256,129,500
 Gwangju,South Korea,35.16,126.852,2024,14.7,satellite-based,25.2,satellite-based,26.9,derived from pm2.5,105.1,"from monitors, extended",6.9,from monitors,0.95,1570193,723,553,807,224,113,439
 Gwangju,South Korea,35.16,126.852,2025,15.1,satellite-based,23.5,satellite-based,27.1,derived from pm2.5,107.5,"from monitors, extended",7.4,from monitors,0.99,1568175,755,577,842,197,100,387
-Ulsan,South Korea,35.539,129.311,1998,17.8,satellite only (mostly),,,51.6,derived from pm2.5,,,10.5,from monitors,1.25,838279,369,283,411,,,
-Ulsan,South Korea,35.539,129.311,1999,16.4,satellite only (mostly),,,47.4,derived from pm2.5,,,10.3,from monitors,1.12,844259,336,257,374,,,
-Ulsan,South Korea,35.539,129.311,2000,20.8,satellite only (mostly),,,60.3,derived from pm2.5,,,10.1,from monitors,1.55,851348,458,352,510,,,
-Ulsan,South Korea,35.539,129.311,2001,18.5,satellite only (mostly),,,53.7,derived from pm2.5,66.3,from monitors,28.1,from monitors,1.32,857905,394,302,439,,,
-Ulsan,South Korea,35.539,129.311,2002,19.8,satellite only (mostly),,,55.2,derived from pm2.5,65.1,from monitors,20.5,from monitors,1.45,862878,433,332,482,,,
-Ulsan,South Korea,35.539,129.311,2003,23.4,satellite only (mostly),,,41.3,derived from pm2.5,70.8,from monitors,23.0,from monitors,1.8,867362,541,416,601,,,
-Ulsan,South Korea,35.539,129.311,2004,19.8,satellite only (mostly),,,52.4,derived from pm2.5,,,20.6,from monitors,1.45,870806,433,332,482,,,
 Ulsan,South Korea,35.539,129.311,2005,21.1,satellite only (mostly),51.4,satellite only (mostly),50.4,derived from pm2.5,79.6,from monitors,17.7,from monitors,1.58,872654,481,369,534,272,139,522
 Ulsan,South Korea,35.539,129.311,2006,22.3,satellite only (mostly),47.8,satellite only (mostly),52.5,derived from pm2.5,73.7,from monitors,16.4,from monitors,1.7,877250,502,386,558,234,120,451
 Ulsan,South Korea,35.539,129.311,2007,21.4,satellite only (mostly),49.7,satellite only (mostly),53.0,derived from pm2.5,73.8,from monitors,17.3,from monitors,1.61,881693,471,362,524,252,129,485
@@ -2043,13 +1532,6 @@ Ulsan,South Korea,35.539,129.311,2022,16.7,satellite-based,35.8,satellite-based,
 Ulsan,South Korea,35.539,129.311,2023,18.6,satellite-based,36.1,satellite-based,36.1,derived from pm2.5,100.2,"from monitors, extended",8.6,from monitors,1.33,936550,554,424,617,232,118,451
 Ulsan,South Korea,35.539,129.311,2024,15.1,satellite-based,33.0,satellite-based,30.0,derived from pm2.5,103.2,"from monitors, extended",8.2,from monitors,0.99,937246,440,336,490,212,107,412
 Ulsan,South Korea,35.539,129.311,2025,16.6,satellite-based,33.1,satellite-based,30.7,derived from pm2.5,108.3,"from monitors, extended",8.2,from monitors,1.14,936042,497,380,554,209,106,408
-Pyongyang,North Korea,39.039,125.763,1998,25.5,satellite only (mostly),,,162.7,derived from pm2.5,,,,,2.01,2710962,3739,2882,4150,,,
-Pyongyang,North Korea,39.039,125.763,1999,23.6,satellite only (mostly),,,150.4,derived from pm2.5,,,,,1.82,2732597,3629,2794,4030,,,
-Pyongyang,North Korea,39.039,125.763,2000,26.5,satellite only (mostly),,,168.9,derived from pm2.5,,,,,2.11,2752170,4175,3222,4631,,,
-Pyongyang,North Korea,39.039,125.763,2001,31.5,satellite only (mostly),,,200.5,derived from pm2.5,75.9,from monitors,16.1,from monitors,2.6,2769550,5056,3917,5598,,,
-Pyongyang,North Korea,39.039,125.763,2002,25.2,satellite only (mostly),,,163.4,derived from pm2.5,74.1,from monitors,13.5,from monitors,1.98,2784507,4206,3244,4668,,,
-Pyongyang,North Korea,39.039,125.763,2003,32.9,satellite only (mostly),,,154.9,derived from pm2.5,77.5,from monitors,14.4,from monitors,2.73,2801533,4101,3185,4535,,,
-Pyongyang,North Korea,39.039,125.763,2004,28.1,satellite only (mostly),,,138.3,derived from pm2.5,,,14.4,from monitors,2.26,2820670,3600,2784,3989,,,
 Pyongyang,North Korea,39.039,125.763,2005,31.2,satellite only (mostly),25.4,satellite only (mostly),135.2,derived from pm2.5,83.3,from monitors,14.9,from monitors,2.57,2837125,4340,3369,4801,390,197,767
 Pyongyang,North Korea,39.039,125.763,2006,35.7,satellite only (mostly),26.2,satellite only (mostly),137.2,derived from pm2.5,80.8,from monitors,15.3,from monitors,3.01,2852018,4891,3805,5404,565,286,1106
 Pyongyang,North Korea,39.039,125.763,2007,31.1,satellite only (mostly),25.5,satellite only (mostly),113.3,derived from pm2.5,84.7,from monitors,18.0,from monitors,2.56,2866192,4508,3496,4989,511,258,1001
@@ -2071,13 +1553,6 @@ Pyongyang,North Korea,39.039,125.763,2022,25.3,satellite-based,17.8,satellite-ba
 Pyongyang,North Korea,39.039,125.763,2023,27.6,satellite-based,17.9,satellite-based,54.4,derived from pm2.5,112.9,"from monitors, extended",7.0,from monitors,2.21,3072242,4444,3433,4926,268,135,527
 Pyongyang,North Korea,39.039,125.763,2024,24.0,satellite-based,19.2,satellite-based,44.5,derived from pm2.5,114.4,"from monitors, extended",6.8,from monitors,1.86,3081617,3919,3019,4351,315,158,619
 Pyongyang,North Korea,39.039,125.763,2025,24.4,satellite-based,18.7,satellite-based,44.1,derived from pm2.5,112.1,"from monitors, extended",6.7,from monitors,1.9,3090015,4020,3098,4462,291,147,573
-Taipei,Taiwan,25.033,121.565,1998,30.9,satellite only (mostly),,,43.3,derived from pm2.5,78.8,from monitors,10.9,from monitors,2.54,5689346,5845,4537,6466,,,
-Taipei,Taiwan,25.033,121.565,1999,19.9,satellite only (mostly),,,41.0,derived from pm2.5,84.5,from monitors,9.7,from monitors,1.46,5689346,3686,2834,4097,,,
-Taipei,Taiwan,25.033,121.565,2000,23.8,satellite only (mostly),,,43.2,derived from pm2.5,86.2,from monitors,9.2,from monitors,1.84,5689346,4588,3541,5090,,,
-Taipei,Taiwan,25.033,121.565,2001,22.4,satellite only (mostly),,,42.2,derived from pm2.5,83.7,from monitors,8.3,from monitors,1.71,5714527,4403,3394,4887,,,
-Taipei,Taiwan,25.033,121.565,2002,23.9,satellite only (mostly),,,42.3,derived from pm2.5,87.2,from monitors,8.1,from monitors,1.85,5739709,4798,3704,5322,,,
-Taipei,Taiwan,25.033,121.565,2003,29.5,satellite only (mostly),,,42.2,derived from pm2.5,92.5,from monitors,7.3,from monitors,2.4,5764890,6037,4682,6680,,,
-Taipei,Taiwan,25.033,121.565,2004,28.6,satellite only (mostly),,,47.5,derived from pm2.5,96.1,from monitors,9.2,from monitors,2.31,5790072,6102,4732,6753,,,
 Taipei,Taiwan,25.033,121.565,2005,27.8,satellite only (mostly),47.7,satellite only (mostly),47.9,derived from pm2.5,89.7,from monitors,13.0,from monitors,2.23,5815254,5963,4620,6602,2194,1121,4204
 Taipei,Taiwan,25.033,121.565,2006,25.0,satellite only (mostly),46.1,satellite only (mostly),45.1,derived from pm2.5,90.6,from monitors,11.9,from monitors,1.96,5835276,5318,4108,5896,2132,1089,4090
 Taipei,Taiwan,25.033,121.565,2007,26.7,satellite only (mostly),45.9,satellite only (mostly),47.2,derived from pm2.5,96.6,from monitors,11.6,from monitors,2.13,5855299,5645,4366,6255,2163,1105,4149
@@ -2099,13 +1574,6 @@ Taipei,Taiwan,25.033,121.565,2022,9.3,satellite-based,23.6,satellite-based,18.7,
 Taipei,Taiwan,25.033,121.565,2023,11.5,satellite-based,23.8,satellite-based,23.1,derived from pm2.5,87.0,"from monitors, extended",2.5,from monitors,0.64,5981257,2627,2002,2932,1307,661,2554
 Taipei,Taiwan,25.033,121.565,2024,11.5,satellite-based,23.9,satellite-based,22.2,derived from pm2.5,89.3,"from monitors, extended",2.6,from monitors,0.64,5981257,2585,1970,2886,1257,636,2458
 Taipei,Taiwan,25.033,121.565,2025,10.6,satellite-based,22.3,satellite-based,22.6,derived from pm2.5,94.6,"from monitors, extended",2.5,from monitors,0.55,5981257,2275,1732,2540,1114,563,2182
-Kaohsiung,Taiwan,22.627,120.301,1998,49.6,satellite only (mostly),,,75.9,derived from pm2.5,108.6,from monitors,21.5,from monitors,4.37,2102187,3170,2493,3484,,,
-Kaohsiung,Taiwan,22.627,120.301,1999,43.0,satellite only (mostly),,,76.2,derived from pm2.5,106.3,from monitors,20.8,from monitors,3.72,2102187,2666,2083,2940,,,
-Kaohsiung,Taiwan,22.627,120.301,2000,45.9,satellite only (mostly),,,83.3,derived from pm2.5,104.5,from monitors,17.4,from monitors,4.01,2102187,2982,2339,3282,,,
-Kaohsiung,Taiwan,22.627,120.301,2001,42.3,satellite only (mostly),,,74.5,derived from pm2.5,114.7,from monitors,18.3,from monitors,3.66,2111492,2826,2210,3115,,,
-Kaohsiung,Taiwan,22.627,120.301,2002,43.5,satellite only (mostly),,,63.3,derived from pm2.5,108.5,from monitors,16.0,from monitors,3.77,2120796,2924,2289,3222,,,
-Kaohsiung,Taiwan,22.627,120.301,2003,42.3,satellite only (mostly),,,70.4,derived from pm2.5,107.3,from monitors,15.7,from monitors,3.66,2130100,2993,2343,3298,,,
-Kaohsiung,Taiwan,22.627,120.301,2004,53.4,satellite only (mostly),,,81.3,derived from pm2.5,112.6,from monitors,18.1,from monitors,4.74,2139405,3689,2911,4048,,,
 Kaohsiung,Taiwan,22.627,120.301,2005,48.7,satellite only (mostly),38.7,satellite only (mostly),83.9,derived from pm2.5,107.3,from monitors,22.7,from monitors,4.28,2148710,3417,2685,3757,367,186,711
 Kaohsiung,Taiwan,22.627,120.301,2006,44.4,satellite only (mostly),36.3,satellite only (mostly),77.2,derived from pm2.5,113.4,from monitors,19.0,from monitors,3.86,2156108,3116,2439,3433,339,172,659
 Kaohsiung,Taiwan,22.627,120.301,2007,46.2,satellite only (mostly),37.0,satellite only (mostly),76.3,derived from pm2.5,117.5,from monitors,18.8,from monitors,4.04,2163506,3307,2594,3641,348,177,676
@@ -2127,13 +1595,6 @@ Kaohsiung,Taiwan,22.627,120.301,2022,18.3,satellite-based,20.1,satellite-based,3
 Kaohsiung,Taiwan,22.627,120.301,2023,18.1,satellite-based,19.9,satellite-based,38.0,derived from pm2.5,99.4,"from monitors, extended",4.2,from monitors,1.28,2210047,1513,1158,1686,143,72,280
 Kaohsiung,Taiwan,22.627,120.301,2024,17.9,satellite-based,20.1,satellite-based,36.4,derived from pm2.5,96.5,"from monitors, extended",4.0,from monitors,1.26,2210047,1568,1200,1746,141,71,277
 Kaohsiung,Taiwan,22.627,120.301,2025,17.1,satellite-based,19.2,satellite-based,37.6,derived from pm2.5,91.6,"from monitors, extended",3.6,from monitors,1.19,2210047,1469,1123,1637,124,62,243
-Taichung,Taiwan,24.148,120.674,1998,37.7,satellite only (mostly),,,57.3,derived from pm2.5,78.1,from monitors,9.6,from monitors,3.2,2446529,2975,2321,3283,,,
-Taichung,Taiwan,24.148,120.674,1999,29.3,satellite only (mostly),,,63.0,derived from pm2.5,84.2,from monitors,9.2,from monitors,2.38,2446529,2266,1754,2510,,,
-Taichung,Taiwan,24.148,120.674,2000,36.2,satellite only (mostly),,,63.1,derived from pm2.5,86.0,from monitors,8.3,from monitors,3.06,2446529,2782,2165,3073,,,
-Taichung,Taiwan,24.148,120.674,2001,31.8,satellite only (mostly),,,57.4,derived from pm2.5,90.9,from monitors,8.0,from monitors,2.63,2457358,2613,2029,2890,,,
-Taichung,Taiwan,24.148,120.674,2002,35.0,satellite only (mostly),,,58.0,derived from pm2.5,98.0,from monitors,7.6,from monitors,2.94,2468186,2894,2253,3197,,,
-Taichung,Taiwan,24.148,120.674,2003,40.5,satellite only (mostly),,,59.1,derived from pm2.5,104.9,from monitors,8.1,from monitors,3.48,2479015,3408,2665,3755,,,
-Taichung,Taiwan,24.148,120.674,2004,43.0,satellite only (mostly),,,64.7,derived from pm2.5,103.3,from monitors,9.4,from monitors,3.72,2489844,3756,2947,4134,,,
 Taichung,Taiwan,24.148,120.674,2005,39.1,satellite only (mostly),42.2,satellite only (mostly),65.9,derived from pm2.5,104.8,from monitors,10.9,from monitors,3.34,2500672,3326,2596,3670,772,394,1489
 Taichung,Taiwan,24.148,120.674,2006,34.6,satellite only (mostly),43.4,satellite only (mostly),59.7,derived from pm2.5,108.4,from monitors,9.9,from monitors,2.9,2509282,3102,2415,3426,783,399,1509
 Taichung,Taiwan,24.148,120.674,2007,34.7,satellite only (mostly),42.7,satellite only (mostly),58.4,derived from pm2.5,105.2,from monitors,10.0,from monitors,2.91,2517892,3234,2521,3571,783,399,1509
@@ -2155,13 +1616,6 @@ Taichung,Taiwan,24.148,120.674,2022,13.3,satellite-based,21.4,satellite-based,26
 Taichung,Taiwan,24.148,120.674,2023,15.8,satellite-based,22.1,satellite-based,31.1,derived from pm2.5,95.0,"from monitors, extended",3.7,from monitors,1.06,2572057,1773,1356,1975,426,215,835
 Taichung,Taiwan,24.148,120.674,2024,14.3,satellite-based,20.2,satellite-based,27.4,derived from pm2.5,94.0,"from monitors, extended",3.3,from monitors,0.91,2572057,1484,1133,1654,359,181,706
 Taichung,Taiwan,24.148,120.674,2025,13.9,satellite-based,20.0,satellite-based,27.3,derived from pm2.5,92.0,"from monitors, extended",3.3,from monitors,0.87,2572057,1409,1076,1572,349,176,685
-Tainan,Taiwan,22.999,120.227,1998,43.1,satellite only (mostly),,,63.9,derived from pm2.5,99.5,from monitors,15.3,from monitors,3.73,1213742,1634,1279,1801,,,
-Tainan,Taiwan,22.999,120.227,1999,35.5,satellite only (mostly),,,68.6,derived from pm2.5,96.5,from monitors,14.9,from monitors,2.99,1213742,1343,1045,1484,,,
-Tainan,Taiwan,22.999,120.227,2000,40.2,satellite only (mostly),,,70.2,derived from pm2.5,99.1,from monitors,12.3,from monitors,3.45,1213742,1587,1241,1749,,,
-Tainan,Taiwan,22.999,120.227,2001,38.4,satellite only (mostly),,,66.1,derived from pm2.5,112.4,from monitors,12.6,from monitors,3.27,1219114,1530,1194,1688,,,
-Tainan,Taiwan,22.999,120.227,2002,38.9,satellite only (mostly),,,58.9,derived from pm2.5,110.6,from monitors,11.5,from monitors,3.32,1224486,1587,1239,1750,,,
-Tainan,Taiwan,22.999,120.227,2003,41.4,satellite only (mostly),,,62.1,derived from pm2.5,107.0,from monitors,9.8,from monitors,3.57,1229858,1703,1333,1877,,,
-Tainan,Taiwan,22.999,120.227,2004,48.5,satellite only (mostly),,,75.0,derived from pm2.5,116.3,from monitors,11.7,from monitors,4.26,1235230,1969,1549,2165,,,
 Tainan,Taiwan,22.999,120.227,2005,44.1,satellite only (mostly),35.2,satellite only (mostly),77.7,derived from pm2.5,105.6,from monitors,16.5,from monitors,3.83,1240602,1913,1501,2105,164,83,319
 Tainan,Taiwan,22.999,120.227,2006,41.9,satellite only (mostly),35.7,satellite only (mostly),75.2,derived from pm2.5,120.1,from monitors,13.2,from monitors,3.62,1244874,1732,1354,1910,169,86,329
 Tainan,Taiwan,22.999,120.227,2007,42.4,satellite only (mostly),35.9,satellite only (mostly),71.7,derived from pm2.5,110.9,from monitors,13.0,from monitors,3.67,1249146,1784,1396,1966,167,85,325
@@ -2183,13 +1637,6 @@ Tainan,Taiwan,22.999,120.227,2022,17.7,satellite-based,19.7,satellite-based,33.8
 Tainan,Taiwan,22.999,120.227,2023,18.8,satellite-based,19.4,satellite-based,38.4,derived from pm2.5,97.7,"from monitors, extended",3.4,from monitors,1.35,1276017,933,715,1039,66,33,130
 Tainan,Taiwan,22.999,120.227,2024,18.3,satellite-based,19.1,satellite-based,36.6,derived from pm2.5,97.1,"from monitors, extended",3.3,from monitors,1.3,1276017,966,740,1075,66,33,129
 Tainan,Taiwan,22.999,120.227,2025,17.0,satellite-based,18.0,satellite-based,36.4,derived from pm2.5,92.6,"from monitors, extended",3.0,from monitors,1.18,1276017,872,667,971,55,28,108
-Ulaanbaatar,Mongolia,47.919,106.918,1998,40.2,satellite only (mostly),,,70.3,derived from pm2.5,,,,,3.45,1064971,1276,988,1413,,,
-Ulaanbaatar,Mongolia,47.919,106.918,1999,35.7,satellite only (mostly),,,62.5,derived from pm2.5,,,,,3.01,1080096,1034,797,1147,,,
-Ulaanbaatar,Mongolia,47.919,106.918,2000,36.3,satellite only (mostly),,,63.6,derived from pm2.5,,,,,3.07,1094526,1019,786,1130,,,
-Ulaanbaatar,Mongolia,47.919,106.918,2001,36.9,satellite only (mostly),,,64.5,derived from pm2.5,,,,,3.13,1108024,1120,865,1241,,,
-Ulaanbaatar,Mongolia,47.919,106.918,2002,42.4,satellite only (mostly),,,74.2,derived from pm2.5,,,,,3.67,1122357,1321,1024,1461,,,
-Ulaanbaatar,Mongolia,47.919,106.918,2003,46.4,satellite only (mostly),,,81.2,derived from pm2.5,,,,,4.06,1136723,1657,1292,1829,,,
-Ulaanbaatar,Mongolia,47.919,106.918,2004,38.9,satellite only (mostly),,,68.1,derived from pm2.5,,,,,3.32,1149572,1247,965,1381,,,
 Ulaanbaatar,Mongolia,47.919,106.918,2005,40.7,satellite only (mostly),20.9,satellite only (mostly),71.2,derived from pm2.5,,,,,3.5,1162402,1389,1077,1537,54,27,107
 Ulaanbaatar,Mongolia,47.919,106.918,2006,44.7,satellite only (mostly),21.1,satellite only (mostly),78.3,derived from pm2.5,,,,,3.89,1176500,1427,1108,1578,60,30,117
 Ulaanbaatar,Mongolia,47.919,106.918,2007,51.8,satellite only (mostly),23.6,satellite only (mostly),90.7,derived from pm2.5,,,,,4.59,1192394,1669,1303,1841,80,41,158

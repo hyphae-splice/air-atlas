@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Tokyo,Japan,35.69,139.692,1998,15.6,satellite only (mostly),,,27.3,derived from pm2.5,,,13.6,from monitors,1.04,9614002,5299,4051,5906,,,
-Tokyo,Japan,35.69,139.692,1999,12.7,satellite only (mostly),,,22.1,derived from pm2.5,,,11.7,from monitors,0.75,9631572,4057,3093,4527,,,
-Tokyo,Japan,35.69,139.692,2000,19.2,satellite only (mostly),,,33.7,derived from pm2.5,,,12.8,from monitors,1.39,9647696,7251,5562,8068,,,
-Tokyo,Japan,35.69,139.692,2001,16.7,satellite only (mostly),,,29.2,derived from pm2.5,,,12.2,from monitors,1.15,9670971,5948,4551,6626,,,
-Tokyo,Japan,35.69,139.692,2002,15.6,satellite only (mostly),,,27.4,derived from pm2.5,,,9.3,from monitors,1.04,9693484,5505,4208,6136,,,
-Tokyo,Japan,35.69,139.692,2003,16.6,satellite only (mostly),,,29.1,derived from pm2.5,,,8.6,from monitors,1.14,9714249,6288,4812,7005,,,
-Tokyo,Japan,35.69,139.692,2004,16.3,satellite only (mostly),,,28.5,derived from pm2.5,,,8.6,from monitors,1.11,9717520,6082,4651,6776,,,
 Tokyo,Japan,35.69,139.692,2005,17.5,satellite only (mostly),57.7,satellite only (mostly),30.6,derived from pm2.5,,,7.9,from monitors,1.23,9718432,7011,5368,7808,6586,3381,12510
 Tokyo,Japan,35.69,139.692,2006,18.1,satellite only (mostly),56.6,satellite only (mostly),31.8,derived from pm2.5,,,6.5,from monitors,1.28,9724594,7478,5729,8325,6443,3306,12250
 Tokyo,Japan,35.69,139.692,2007,17.1,satellite only (mostly),53.4,satellite only (mostly),29.8,derived from pm2.5,,,5.4,from monitors,1.19,9735774,6938,5310,7729,5986,3065,11423

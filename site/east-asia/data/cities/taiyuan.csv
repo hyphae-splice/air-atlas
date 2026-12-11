@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Taiyuan,China,37.87,112.549,1998,35.5,satellite only (mostly),,,105.4,derived from pm2.5,,,,,2.99,3481380,4316,3356,4771,,,
-Taiyuan,China,37.87,112.549,1999,34.8,satellite only (mostly),,,103.4,derived from pm2.5,,,,,2.92,3511654,4338,3372,4795,,,
-Taiyuan,China,37.87,112.549,2000,47.7,satellite only (mostly),,,141.6,derived from pm2.5,,,,,4.18,3539433,6078,4780,6680,,,
-Taiyuan,China,37.87,112.549,2001,46.1,satellite only (mostly),,,137.1,derived from pm2.5,,,,,4.03,3565236,5990,4708,6587,,,
-Taiyuan,China,37.87,112.549,2002,49.5,satellite only (mostly),,,147.0,derived from pm2.5,,,,,4.36,3589204,6347,4999,6971,,,
-Taiyuan,China,37.87,112.549,2003,54.4,satellite only (mostly),,,161.8,derived from pm2.5,,,84.3,from monitors,4.84,3611629,6962,5507,7631,,,
-Taiyuan,China,37.87,112.549,2004,50.2,satellite only (mostly),,,160.1,derived from pm2.5,,,73.7,from monitors,4.43,3633144,6538,5154,7178,,,
 Taiyuan,China,37.87,112.549,2005,54.5,satellite only (mostly),24.9,satellite only (mostly),132.5,derived from pm2.5,,,65.8,from monitors,4.85,3654574,7372,5840,8075,464,234,909
 Taiyuan,China,37.87,112.549,2006,62.5,satellite only (mostly),29.6,satellite only (mostly),137.4,derived from pm2.5,,,67.0,from monitors,5.63,3675038,8578,6833,9371,632,320,1235
 Taiyuan,China,37.87,112.549,2007,60.0,satellite only (mostly),31.2,satellite only (mostly),120.6,derived from pm2.5,,,64.8,from monitors,5.39,3694282,8730,6952,9538,782,396,1525

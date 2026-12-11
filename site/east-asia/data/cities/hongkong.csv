@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Hong Kong,Hong Kong,22.32,114.17,1998,17.5,satellite only (mostly),,,50.9,derived from pm2.5,,,13.0,from monitors,1.23,3057970,1337,1024,1489,,,
-Hong Kong,Hong Kong,22.32,114.17,1999,15.8,satellite only (mostly),,,53.0,derived from pm2.5,,,18.7,from monitors,1.06,3087317,1174,897,1308,,,
-Hong Kong,Hong Kong,22.32,114.17,2000,29.9,satellite only (mostly),,,49.0,derived from pm2.5,,,16.2,from monitors,2.44,3114655,2673,2071,2959,,,
-Hong Kong,Hong Kong,22.32,114.17,2001,33.6,satellite only (mostly),,,51.8,derived from pm2.5,,,16.3,from monitors,2.8,3137694,2979,2315,3293,,,
-Hong Kong,Hong Kong,22.32,114.17,2002,31.0,satellite only (mostly),,,46.1,derived from pm2.5,,,16.8,from monitors,2.55,3151620,2805,2175,3105,,,
-Hong Kong,Hong Kong,22.32,114.17,2003,34.8,satellite only (mostly),,,53.4,derived from pm2.5,,,17.0,from monitors,2.92,3145404,3421,2662,3779,,,
-Hong Kong,Hong Kong,22.32,114.17,2004,43.6,satellite only (mostly),,,60.1,derived from pm2.5,,,24.2,from monitors,3.78,3170032,4223,3311,4649,,,
 Hong Kong,Hong Kong,22.32,114.17,2005,39.6,satellite only (mostly),57.2,satellite only (mostly),54.8,derived from pm2.5,,,21.2,from monitors,3.39,3183911,4057,3169,4473,1361,699,2584
 Hong Kong,Hong Kong,22.32,114.17,2006,37.4,satellite only (mostly),57.3,satellite only (mostly),53.7,derived from pm2.5,,,21.5,from monitors,3.18,3204426,3760,2933,4149,1337,687,2537
 Hong Kong,Hong Kong,22.32,114.17,2007,37.8,satellite only (mostly),57.7,satellite only (mostly),54.5,derived from pm2.5,,,21.0,from monitors,3.21,3232092,3947,3079,4356,1412,725,2678

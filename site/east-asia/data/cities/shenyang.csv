@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Shenyang,China,41.806,123.432,1998,36.2,satellite only (mostly),,,96.9,derived from pm2.5,,,,,3.06,4878946,6431,5008,7103,,,
-Shenyang,China,41.806,123.432,1999,29.9,satellite only (mostly),,,80.2,derived from pm2.5,,,,,2.44,4921374,5206,4031,5766,,,
-Shenyang,China,41.806,123.432,2000,37.1,satellite only (mostly),,,99.4,derived from pm2.5,,,,,3.15,4960305,6572,5120,7257,,,
-Shenyang,China,41.806,123.432,2001,43.6,satellite only (mostly),,,116.9,derived from pm2.5,,,,,3.78,4996467,7918,6208,8717,,,
-Shenyang,China,41.806,123.432,2002,39.1,satellite only (mostly),,,104.8,derived from pm2.5,,,,,3.34,5030056,6962,5432,7681,,,
-Shenyang,China,41.806,123.432,2003,47.9,satellite only (mostly),,,128.3,derived from pm2.5,,,37.4,from monitors,4.2,5061484,8606,6768,9460,,,
-Shenyang,China,41.806,123.432,2004,42.4,satellite only (mostly),,,128.2,derived from pm2.5,,,37.3,from monitors,3.67,5091636,7704,6029,8487,,,
 Shenyang,China,41.806,123.432,2005,43.2,satellite only (mostly),36.7,satellite only (mostly),112.6,derived from pm2.5,,,38.6,from monitors,3.74,5121669,7953,6227,8760,1301,661,2524
 Shenyang,China,41.806,123.432,2006,52.0,satellite only (mostly),42.8,satellite only (mostly),113.9,derived from pm2.5,,,40.8,from monitors,4.61,5150347,10214,8066,11205,1686,858,3254
 Shenyang,China,41.806,123.432,2007,49.8,satellite only (mostly),37.4,satellite only (mostly),115.1,derived from pm2.5,,,39.5,from monitors,4.39,5177316,9888,7789,10861,1477,750,2862

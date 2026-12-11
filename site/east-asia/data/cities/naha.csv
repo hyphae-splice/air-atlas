@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Naha,Japan,26.212,127.681,1998,13.4,satellite only (mostly),,,23.4,derived from pm2.5,,,5.9,from monitors,0.82,824233,351,268,392,,,
-Naha,Japan,26.212,127.681,1999,11.8,satellite only (mostly),,,20.6,derived from pm2.5,,,4.4,from monitors,0.67,825739,290,221,324,,,
-Naha,Japan,26.212,127.681,2000,16.3,satellite only (mostly),,,28.5,derived from pm2.5,,,5.4,from monitors,1.11,827122,514,394,573,,,
-Naha,Japan,26.212,127.681,2001,15.5,satellite only (mostly),,,27.2,derived from pm2.5,,,4.9,from monitors,1.03,829117,469,358,522,,,
-Naha,Japan,26.212,127.681,2002,14.4,satellite only (mostly),,,25.2,derived from pm2.5,,,5.5,from monitors,0.92,831047,409,312,456,,,
-Naha,Japan,26.212,127.681,2003,16.9,satellite only (mostly),,,29.5,derived from pm2.5,,,6.1,from monitors,1.17,832827,565,433,629,,,
-Naha,Japan,26.212,127.681,2004,13.8,satellite only (mostly),,,24.2,derived from pm2.5,,,5.1,from monitors,0.86,833108,411,314,459,,,
 Naha,Japan,26.212,127.681,2005,14.0,satellite only (mostly),16.7,satellite only (mostly),24.5,derived from pm2.5,,,4.6,from monitors,0.88,833186,435,332,486,71,36,140
 Naha,Japan,26.212,127.681,2006,17.5,satellite only (mostly),16.3,satellite only (mostly),30.7,derived from pm2.5,,,5.9,from monitors,1.23,833714,627,480,698,65,33,128
 Naha,Japan,26.212,127.681,2007,17.9,satellite only (mostly),16.9,satellite only (mostly),31.4,derived from pm2.5,,,6.2,from monitors,1.26,834673,661,507,736,75,38,147

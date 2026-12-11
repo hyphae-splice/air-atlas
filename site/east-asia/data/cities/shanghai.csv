@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Shanghai,China,31.23,121.474,1998,25.4,satellite only (mostly),,,60.0,derived from pm2.5,,,,,2.0,13831563,12424,9584,13785,,,
-Shanghai,China,31.23,121.474,1999,25.6,satellite only (mostly),,,60.5,derived from pm2.5,,,,,2.02,13951844,12758,9846,14152,,,
-Shanghai,China,31.23,121.474,2000,28.4,satellite only (mostly),,,67.2,derived from pm2.5,,,,,2.29,14062212,14365,11113,15917,,,
-Shanghai,China,31.23,121.474,2001,31.3,satellite only (mostly),,,74.0,derived from pm2.5,,,,,2.58,14164730,16051,12450,17761,,,
-Shanghai,China,31.23,121.474,2002,37.6,satellite only (mostly),,,88.8,derived from pm2.5,,,,,3.19,14259952,19718,15385,21756,,,
-Shanghai,China,31.23,121.474,2003,39.2,satellite only (mostly),,,92.7,derived from pm2.5,,,31.2,from monitors,3.35,14349048,20554,16058,22665,,,
-Shanghai,China,31.23,121.474,2004,36.4,satellite only (mostly),,,93.1,derived from pm2.5,,,35.3,from monitors,3.08,14434526,19390,15114,21405,,,
 Shanghai,China,31.23,121.474,2005,36.5,satellite only (mostly),60.0,satellite only (mostly),83.9,derived from pm2.5,,,37.9,from monitors,3.09,14519669,20052,15638,22131,7901,4061,14970
 Shanghai,China,31.23,121.474,2006,40.3,satellite only (mostly),56.1,satellite only (mostly),83.3,derived from pm2.5,,,36.4,from monitors,3.46,14600970,23202,18153,25567,7669,3935,14583
 Shanghai,China,31.23,121.474,2007,43.9,satellite only (mostly),55.4,satellite only (mostly),85.1,derived from pm2.5,,,38.6,from monitors,3.81,14677426,25817,20264,28404,8168,4195,15506

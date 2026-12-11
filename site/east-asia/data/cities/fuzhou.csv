@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Fuzhou,China,26.074,119.296,1998,37.6,satellite only (mostly),,,38.2,derived from pm2.5,83.0,from monitors,10.5,from monitors,3.19,1469654,2024,1579,2234,,,
-Fuzhou,China,26.074,119.296,1999,28.0,satellite only (mostly),,,37.9,derived from pm2.5,88.6,from monitors,9.8,from monitors,2.25,1482434,1501,1161,1663,,,
-Fuzhou,China,26.074,119.296,2000,30.9,satellite only (mostly),,,42.7,derived from pm2.5,90.0,from monitors,9.1,from monitors,2.54,1494161,1660,1287,1838,,,
-Fuzhou,China,26.074,119.296,2001,32.4,satellite only (mostly),,,47.7,derived from pm2.5,98.0,from monitors,8.7,from monitors,2.69,1505054,1770,1374,1958,,,
-Fuzhou,China,26.074,119.296,2002,34.4,satellite only (mostly),,,46.9,derived from pm2.5,101.7,from monitors,7.2,from monitors,2.88,1515172,1892,1472,2091,,,
-Fuzhou,China,26.074,119.296,2003,42.7,satellite only (mostly),,,73.0,derived from pm2.5,107.8,from monitors,7.6,from monitors,3.69,1524638,2345,1837,2583,,,
-Fuzhou,China,26.074,119.296,2004,42.0,satellite only (mostly),,,70.5,derived from pm2.5,109.9,from monitors,9.5,from monitors,3.63,1533721,2332,1826,2570,,,
 Fuzhou,China,26.074,119.296,2005,41.4,satellite only (mostly),36.8,satellite only (mostly),70.7,derived from pm2.5,102.2,from monitors,14.4,from monitors,3.57,1542768,2366,1852,2607,418,212,809
 Fuzhou,China,26.074,119.296,2006,42.2,satellite only (mostly),42.9,satellite only (mostly),71.7,derived from pm2.5,107.5,from monitors,16.5,from monitors,3.65,1551406,2497,1955,2751,536,273,1033
 Fuzhou,China,26.074,119.296,2007,44.2,satellite only (mostly),47.3,satellite only (mostly),67.0,derived from pm2.5,108.0,from monitors,20.7,from monitors,3.84,1559530,2683,2104,2953,617,315,1184

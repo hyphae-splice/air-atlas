@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Daejeon,South Korea,36.351,127.385,1998,17.2,satellite only (mostly),,,39.4,derived from pm2.5,,,,,1.2,1445450,687,526,765,,,
-Daejeon,South Korea,36.351,127.385,1999,17.2,satellite only (mostly),,,39.6,derived from pm2.5,,,,,1.2,1455761,690,528,768,,,
-Daejeon,South Korea,36.351,127.385,2000,21.7,satellite only (mostly),,,49.8,derived from pm2.5,,,,,1.64,1467985,909,699,1010,,,
-Daejeon,South Korea,36.351,127.385,2001,21.4,satellite only (mostly),,,49.2,derived from pm2.5,84.2,from monitors,15.1,from monitors,1.61,1479292,873,671,970,,,
-Daejeon,South Korea,36.351,127.385,2002,19.3,satellite only (mostly),,,53.0,derived from pm2.5,74.4,from monitors,11.8,from monitors,1.4,1487866,789,606,878,,,
-Daejeon,South Korea,36.351,127.385,2003,26.3,satellite only (mostly),,,43.2,derived from pm2.5,78.0,from monitors,11.4,from monitors,2.09,1495598,1120,865,1242,,,
-Daejeon,South Korea,36.351,127.385,2004,21.7,satellite only (mostly),,,49.6,derived from pm2.5,,,12.8,from monitors,1.64,1501537,917,705,1019,,,
 Daejeon,South Korea,36.351,127.385,2005,22.7,satellite only (mostly),40.7,satellite only (mostly),48.4,derived from pm2.5,91.6,from monitors,12.1,from monitors,1.73,1504724,971,747,1078,314,160,609
 Daejeon,South Korea,36.351,127.385,2006,24.2,satellite only (mostly),40.3,satellite only (mostly),50.0,derived from pm2.5,74.3,from monitors,11.4,from monitors,1.88,1512647,1009,778,1120,307,156,595
 Daejeon,South Korea,36.351,127.385,2007,24.4,satellite only (mostly),39.5,satellite only (mostly),50.2,derived from pm2.5,67.9,from monitors,13.7,from monitors,1.9,1520309,1032,795,1145,296,150,575

@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Wuxi,China,31.491,120.312,1998,29.0,satellite only (mostly),,,78.9,derived from pm2.5,,,,,2.35,1951906,2026,1567,2244,,,
-Wuxi,China,31.491,120.312,1999,30.5,satellite only (mostly),,,83.1,derived from pm2.5,,,,,2.5,1968880,2178,1688,2411,,,
-Wuxi,China,31.491,120.312,2000,36.0,satellite only (mostly),,,98.1,derived from pm2.5,,,,,3.04,1984456,2578,2007,2848,,,
-Wuxi,China,31.491,120.312,2001,38.0,satellite only (mostly),,,103.4,derived from pm2.5,,,,,3.23,1998923,2739,2136,3023,,,
-Wuxi,China,31.491,120.312,2002,44.1,satellite only (mostly),,,120.2,derived from pm2.5,,,,,3.83,2012360,3197,2507,3519,,,
-Wuxi,China,31.491,120.312,2003,47.0,satellite only (mostly),,,127.8,derived from pm2.5,,,18.5,from monitors,4.12,2024934,3410,2680,3749,,,
-Wuxi,China,31.491,120.312,2004,46.1,satellite only (mostly),,,121.1,derived from pm2.5,,,20.3,from monitors,4.03,2036996,3391,2664,3729,,,
 Wuxi,China,31.491,120.312,2005,46.9,satellite only (mostly),53.8,satellite only (mostly),110.2,derived from pm2.5,,,22.3,from monitors,4.11,2049012,3507,2757,3856,1045,536,1984
 Wuxi,China,31.491,120.312,2006,47.3,satellite only (mostly),53.1,satellite only (mostly),101.3,derived from pm2.5,,,22.2,from monitors,4.15,2060485,3726,2930,4096,1099,564,2085
 Wuxi,China,31.491,120.312,2007,51.6,satellite only (mostly),59.2,satellite only (mostly),99.0,derived from pm2.5,,,23.0,from monitors,4.57,2071274,4134,3262,4536,1255,646,2372

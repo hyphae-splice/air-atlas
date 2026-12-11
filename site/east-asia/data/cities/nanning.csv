@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Nanning,China,22.817,108.367,1998,23.3,satellite only (mostly),,,50.6,derived from pm2.5,,,,,1.79,3172648,2677,2062,2972,,,
-Nanning,China,22.817,108.367,1999,22.0,satellite only (mostly),,,47.8,derived from pm2.5,,,,,1.67,3200238,2498,1922,2775,,,
-Nanning,China,22.817,108.367,2000,25.8,satellite only (mostly),,,56.0,derived from pm2.5,,,,,2.04,3225554,3007,2321,3335,,,
-Nanning,China,22.817,108.367,2001,31.8,satellite only (mostly),,,68.9,derived from pm2.5,,,,,2.63,3249069,3737,2900,4135,,,
-Nanning,China,22.817,108.367,2002,28.7,satellite only (mostly),,,62.3,derived from pm2.5,,,,,2.32,3270912,3367,2606,3730,,,
-Nanning,China,22.817,108.367,2003,32.1,satellite only (mostly),,,69.5,derived from pm2.5,,,37.5,from monitors,2.66,3291348,3808,2956,4212,,,
-Nanning,China,22.817,108.367,2004,39.7,satellite only (mostly),,,76.4,derived from pm2.5,,,48.4,from monitors,3.4,3310954,4762,3721,5251,,,
 Nanning,China,22.817,108.367,2005,38.9,satellite only (mostly),33.3,satellite only (mostly),66.6,derived from pm2.5,,,45.9,from monitors,3.32,3330484,4818,3763,5314,821,417,1593
 Nanning,China,22.817,108.367,2006,44.4,satellite only (mostly),31.7,satellite only (mostly),66.7,derived from pm2.5,,,46.5,from monitors,3.86,3349133,5783,4539,6362,808,410,1571
 Nanning,China,22.817,108.367,2007,46.6,satellite only (mostly),40.1,satellite only (mostly),65.2,derived from pm2.5,,,46.1,from monitors,4.08,3366670,6194,4871,6809,1137,579,2194

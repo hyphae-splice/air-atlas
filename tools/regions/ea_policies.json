@@ -1,28 +1,5 @@
 [
  {
-  "id": "tokyolez",
-  "y": 2003,
-  "m": 10,
-  "t": "Greater Tokyo bans dirty diesel trucks and buses",
-  "where": "Tokyo, Saitama, Kanagawa and Chiba",
-  "pol": [
-   "pm10",
-   "no2"
-  ],
-  "at": [
-   35.7,
-   139.6,
-   9
-  ],
-  "what": "Four prefectures around Tokyo, home to about 36 million people, barred diesel trucks and buses that broke their particle limits unless they were fitted with an approved particle filter. Tokyo and Saitama tightened the limits in 2006.",
-  "found": "A study of 2000–2008 found the low-emission zones cut hourly particle concentrations at roadside monitors by about 5% on average, relative to prefectures without them, and reduced the share of low-birthweight babies.",
-  "src": [
-   "Nishitateno S, Burke PJ, Effects of low emission zones on air quality, new vehicle registrations, and birthweights: evidence from Japan, Environmental and Resource Economics, 2024",
-   "https://link.springer.com/article/10.1007/s10640-024-00875-w"
-  ],
-  "note": null
- },
- {
   "id": "seoulact",
   "y": 2005,
   "m": 1,

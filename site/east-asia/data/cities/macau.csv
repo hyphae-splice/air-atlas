@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Macau,Macau,22.199,113.544,1998,19.5,satellite only (mostly),,,60.5,derived from pm2.5,,,12.9,from monitors,1.42,786186,482,370,536,,,
-Macau,Macau,22.199,113.544,1999,18.0,satellite only (mostly),,,57.6,derived from pm2.5,,,17.6,from monitors,1.27,793330,443,339,493,,,
-Macau,Macau,22.199,113.544,2000,34.7,satellite only (mostly),,,54.8,derived from pm2.5,,,15.3,from monitors,2.91,799567,935,727,1033,,,
-Macau,Macau,22.199,113.544,2001,37.0,satellite only (mostly),,,55.3,derived from pm2.5,,,15.8,from monitors,3.14,805431,1035,807,1142,,,
-Macau,Macau,22.199,113.544,2002,34.8,satellite only (mostly),,,51.1,derived from pm2.5,,,16.1,from monitors,2.92,811186,999,778,1104,,,
-Macau,Macau,22.199,113.544,2003,40.4,satellite only (mostly),,,61.1,derived from pm2.5,,,17.6,from monitors,3.47,816785,1127,881,1242,,,
-Macau,Macau,22.199,113.544,2004,49.7,satellite only (mostly),,,68.4,derived from pm2.5,,,25.2,from monitors,4.38,823473,1403,1106,1541,,,
 Macau,Macau,22.199,113.544,2005,45.6,satellite only (mostly),40.1,satellite only (mostly),63.0,derived from pm2.5,,,22.1,from monitors,3.98,831803,1343,1056,1477,402,206,763
 Macau,Macau,22.199,113.544,2006,45.7,satellite only (mostly),41.3,satellite only (mostly),64.3,derived from pm2.5,,,22.8,from monitors,3.99,841363,1436,1130,1578,441,227,835
 Macau,Macau,22.199,113.544,2007,44.0,satellite only (mostly),40.2,satellite only (mostly),62.2,derived from pm2.5,,,21.9,from monitors,3.82,849946,1427,1122,1570,464,239,878

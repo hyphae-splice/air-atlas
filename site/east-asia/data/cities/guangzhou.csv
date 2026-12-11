@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Guangzhou,China,23.129,113.264,1998,24.2,satellite only (mostly),,,88.2,derived from pm2.5,,,12.6,from monitors,1.88,8615413,7367,5677,8177,,,
-Guangzhou,China,23.129,113.264,1999,21.4,satellite only (mostly),,,66.2,derived from pm2.5,,,16.7,from monitors,1.61,8690334,6369,4896,7079,,,
-Guangzhou,China,23.129,113.264,2000,39.7,satellite only (mostly),,,62.5,derived from pm2.5,,,14.6,from monitors,3.4,8759080,12750,9964,14058,,,
-Guangzhou,China,23.129,113.264,2001,42.6,satellite only (mostly),,,64.9,derived from pm2.5,,,15.0,from monitors,3.68,8822936,13704,10736,15092,,,
-Guangzhou,China,23.129,113.264,2002,43.5,satellite only (mostly),,,69.6,derived from pm2.5,,,15.0,from monitors,3.77,8882248,14086,11045,15505,,,
-Guangzhou,China,23.129,113.264,2003,48.7,satellite only (mostly),,,91.4,derived from pm2.5,,,36.8,from monitors,4.28,8937744,15712,12374,17259,,,
-Guangzhou,China,23.129,113.264,2004,57.4,satellite only (mostly),,,93.3,derived from pm2.5,,,48.3,from monitors,5.14,8990987,18412,14607,20154,,,
 Guangzhou,China,23.129,113.264,2005,54.1,satellite only (mostly),66.2,satellite only (mostly),84.3,derived from pm2.5,,,38.7,from monitors,4.81,9044021,17934,14193,19653,5351,2756,10099
 Guangzhou,China,23.129,113.264,2006,55.5,satellite only (mostly),65.6,satellite only (mostly),77.0,derived from pm2.5,,,39.3,from monitors,4.95,9094662,19223,15228,21056,5615,2892,10599
 Guangzhou,China,23.129,113.264,2007,58.1,satellite only (mostly),65.4,satellite only (mostly),78.8,derived from pm2.5,,,37.4,from monitors,5.2,9142285,20321,16126,22240,5860,3020,11051

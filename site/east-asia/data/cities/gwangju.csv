@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Gwangju,South Korea,35.16,126.852,1998,18.3,satellite only (mostly),,,51.3,derived from pm2.5,,,,,1.3,1404391,663,508,738,,,
-Gwangju,South Korea,35.16,126.852,1999,16.6,satellite only (mostly),,,46.7,derived from pm2.5,,,,,1.14,1414409,602,461,671,,,
-Gwangju,South Korea,35.16,126.852,2000,21.8,satellite only (mostly),,,61.2,derived from pm2.5,,,,,1.65,1426286,860,661,955,,,
-Gwangju,South Korea,35.16,126.852,2001,20.2,satellite only (mostly),,,56.7,derived from pm2.5,70.1,from monitors,10.4,from monitors,1.49,1437271,761,584,847,,,
-Gwangju,South Korea,35.16,126.852,2002,18.7,satellite only (mostly),,,51.8,derived from pm2.5,63.9,from monitors,10.4,from monitors,1.34,1445602,718,550,799,,,
-Gwangju,South Korea,35.16,126.852,2003,24.6,satellite only (mostly),,,37.5,derived from pm2.5,67.4,from monitors,11.7,from monitors,1.92,1453114,971,749,1078,,,
-Gwangju,South Korea,35.16,126.852,2004,20.8,satellite only (mostly),,,43.9,derived from pm2.5,,,11.5,from monitors,1.55,1458884,817,628,908,,,
 Gwangju,South Korea,35.16,126.852,2005,21.5,satellite only (mostly),45.5,satellite only (mostly),49.2,derived from pm2.5,88.6,from monitors,10.9,from monitors,1.62,1461981,850,653,944,357,182,689
 Gwangju,South Korea,35.16,126.852,2006,23.7,satellite only (mostly),50.4,satellite only (mostly),55.9,derived from pm2.5,83.2,from monitors,10.8,from monitors,1.83,1469679,930,716,1033,416,212,799
 Gwangju,South Korea,35.16,126.852,2007,22.6,satellite only (mostly),49.4,satellite only (mostly),53.0,derived from pm2.5,86.5,from monitors,11.5,from monitors,1.72,1477123,894,688,993,406,207,781

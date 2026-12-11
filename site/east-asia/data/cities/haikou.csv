@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Haikou,China,20.044,110.199,1998,17.5,satellite only (mostly),,,25.5,derived from pm2.5,,,,,1.23,879617,478,366,532,,,
-Haikou,China,20.044,110.199,1999,15.0,satellite only (mostly),,,21.9,derived from pm2.5,,,,,0.98,887266,381,291,425,,,
-Haikou,China,20.044,110.199,2000,18.4,satellite only (mostly),,,26.8,derived from pm2.5,,,,,1.31,894285,516,396,575,,,
-Haikou,China,20.044,110.199,2001,21.4,satellite only (mostly),,,31.2,derived from pm2.5,,,,,1.61,900804,630,484,700,,,
-Haikou,China,20.044,110.199,2002,19.0,satellite only (mostly),,,27.6,derived from pm2.5,,,,,1.37,906860,545,418,607,,,
-Haikou,China,20.044,110.199,2003,21.0,satellite only (mostly),,,30.7,derived from pm2.5,,,9.7,from monitors,1.57,912526,617,474,686,,,
-Haikou,China,20.044,110.199,2004,26.7,satellite only (mostly),,,34.3,derived from pm2.5,,,8.4,from monitors,2.13,917962,835,645,927,,,
 Haikou,China,20.044,110.199,2005,24.9,satellite only (mostly),12.0,satellite only (mostly),40.4,derived from pm2.5,,,12.8,from monitors,1.95,923377,805,621,894,83,42,163
 Haikou,China,20.044,110.199,2006,24.4,satellite only (mostly),10.0,satellite only (mostly),41.2,derived from pm2.5,,,11.1,from monitors,1.9,928547,848,654,942,64,32,125
 Haikou,China,20.044,110.199,2007,28.2,satellite only (mostly),10.0,satellite only (mostly),43.6,derived from pm2.5,,,10.1,from monitors,2.27,933409,992,767,1100,67,34,131

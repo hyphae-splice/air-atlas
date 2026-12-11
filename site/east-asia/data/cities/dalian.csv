@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Dalian,China,38.914,121.615,1998,30.7,satellite only (mostly),,,82.6,derived from pm2.5,,,,,2.52,2457336,2785,2160,3083,,,
-Dalian,China,38.914,121.615,1999,22.8,satellite only (mostly),,,61.4,derived from pm2.5,,,,,1.74,2478706,2001,1540,2222,,,
-Dalian,China,38.914,121.615,2000,24.8,satellite only (mostly),,,66.9,derived from pm2.5,,,,,1.94,2498314,2226,1717,2470,,,
-Dalian,China,38.914,121.615,2001,28.5,satellite only (mostly),,,76.7,derived from pm2.5,,,,,2.3,2516527,2546,1969,2821,,,
-Dalian,China,38.914,121.615,2002,26.4,satellite only (mostly),,,71.1,derived from pm2.5,,,,,2.1,2533444,2326,1795,2580,,,
-Dalian,China,38.914,121.615,2003,34.5,satellite only (mostly),,,93.0,derived from pm2.5,,,11.8,from monitors,2.89,2549273,3102,2411,3429,,,
-Dalian,China,38.914,121.615,2004,31.5,satellite only (mostly),,,81.1,derived from pm2.5,,,12.5,from monitors,2.6,2564459,2930,2274,3242,,,
 Dalian,China,38.914,121.615,2005,31.6,satellite only (mostly),37.6,satellite only (mostly),76.5,derived from pm2.5,,,,,2.61,2579586,2979,2311,3296,487,247,949
 Dalian,China,38.914,121.615,2006,39.4,satellite only (mostly),41.8,satellite only (mostly),95.2,derived from pm2.5,,,,,3.37,2594030,3885,3033,4286,624,317,1211
 Dalian,China,38.914,121.615,2007,39.1,satellite only (mostly),41.1,satellite only (mostly),94.5,derived from pm2.5,,,,,3.34,2607613,3973,3102,4382,608,308,1181

@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Wuhan,China,30.593,114.305,1998,32.6,satellite only (mostly),,,81.4,derived from pm2.5,,,,,2.7,5727006,6701,5201,7413,,,
-Wuhan,China,30.593,114.305,1999,29.5,satellite only (mostly),,,73.6,derived from pm2.5,,,,,2.4,5776808,6128,4745,6787,,,
-Wuhan,China,30.593,114.305,2000,38.3,satellite only (mostly),,,95.6,derived from pm2.5,,,,,3.26,5822507,8049,6279,8882,,,
-Wuhan,China,30.593,114.305,2001,41.3,satellite only (mostly),,,103.2,derived from pm2.5,,,,,3.56,5864954,8713,6814,9602,,,
-Wuhan,China,30.593,114.305,2002,45.4,satellite only (mostly),,,113.4,derived from pm2.5,,,,,3.96,5904382,9640,7567,10605,,,
-Wuhan,China,30.593,114.305,2003,50.4,satellite only (mostly),,,126.0,derived from pm2.5,,,38.6,from monitors,4.45,5941272,10682,8421,11728,,,
-Wuhan,China,30.593,114.305,2004,50.7,satellite only (mostly),,,123.5,derived from pm2.5,,,38.9,from monitors,4.48,5976664,10900,8597,11964,,,
 Wuhan,China,30.593,114.305,2005,52.3,satellite only (mostly),49.1,satellite only (mostly),114.4,derived from pm2.5,,,43.5,from monitors,4.64,6011918,11396,8999,12502,2442,1248,4679
 Wuhan,China,30.593,114.305,2006,51.4,satellite only (mostly),48.2,satellite only (mostly),115.7,derived from pm2.5,,,45.5,from monitors,4.55,6045581,11946,9432,13106,2549,1303,4887
 Wuhan,China,30.593,114.305,2007,55.6,satellite only (mostly),53.0,satellite only (mostly),118.4,derived from pm2.5,,,47.9,from monitors,4.96,6077238,12859,10178,14091,2884,1476,5508

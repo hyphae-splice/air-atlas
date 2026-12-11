@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Kobe,Japan,34.69,135.196,1998,12.5,satellite only (mostly),,,21.8,derived from pm2.5,,,11.8,from monitors,0.73,1367449,552,421,616,,,
-Kobe,Japan,34.69,135.196,1999,10.7,satellite only (mostly),,,18.8,derived from pm2.5,,,10.6,from monitors,0.56,1369948,431,328,481,,,
-Kobe,Japan,34.69,135.196,2000,16.3,satellite only (mostly),,,28.6,derived from pm2.5,,,12.7,from monitors,1.11,1372242,839,642,935,,,
-Kobe,Japan,34.69,135.196,2001,15.4,satellite only (mostly),,,26.9,derived from pm2.5,,,12.9,from monitors,1.02,1375552,777,594,866,,,
-Kobe,Japan,34.69,135.196,2002,15.2,satellite only (mostly),,,26.6,derived from pm2.5,,,9.9,from monitors,1.0,1378754,759,580,846,,,
-Kobe,Japan,34.69,135.196,2003,15.5,satellite only (mostly),,,27.1,derived from pm2.5,,,9.2,from monitors,1.03,1381708,791,604,881,,,
-Kobe,Japan,34.69,135.196,2004,14.7,satellite only (mostly),,,25.7,derived from pm2.5,,,8.8,from monitors,0.95,1382173,764,584,852,,,
 Kobe,Japan,34.69,135.196,2005,16.2,satellite only (mostly),25.3,satellite only (mostly),28.4,derived from pm2.5,,,9.4,from monitors,1.1,1382302,935,715,1041,328,166,640
 Kobe,Japan,34.69,135.196,2006,16.5,satellite only (mostly),25.6,satellite only (mostly),28.9,derived from pm2.5,,,8.6,from monitors,1.13,1383179,962,736,1071,342,173,666
 Kobe,Japan,34.69,135.196,2007,16.3,satellite only (mostly),23.5,satellite only (mostly),28.6,derived from pm2.5,,,7.6,from monitors,1.11,1384769,966,739,1076,301,152,588

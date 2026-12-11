@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Kunming,China,25.038,102.718,1998,16.2,satellite only (mostly),,,57.5,derived from pm2.5,,,,,1.1,2914407,1472,1126,1640,,,
-Kunming,China,25.038,102.718,1999,19.4,satellite only (mostly),,,68.6,derived from pm2.5,,,,,1.41,2939751,1889,1449,2102,,,
-Kunming,China,25.038,102.718,2000,20.7,satellite only (mostly),,,73.2,derived from pm2.5,,,,,1.54,2963006,2041,1568,2270,,,
-Kunming,China,25.038,102.718,2001,21.6,satellite only (mostly),,,76.3,derived from pm2.5,,,,,1.63,2984607,2165,1664,2407,,,
-Kunming,China,25.038,102.718,2002,21.8,satellite only (mostly),,,77.2,derived from pm2.5,,,,,1.65,3004671,2261,1739,2513,,,
-Kunming,China,25.038,102.718,2003,22.5,satellite only (mostly),,,79.7,derived from pm2.5,,,43.1,from monitors,1.72,3023444,2304,1773,2560,,,
-Kunming,China,25.038,102.718,2004,24.4,satellite only (mostly),,,79.6,derived from pm2.5,,,63.3,from monitors,1.9,3041455,2549,1964,2830,,,
 Kunming,China,25.038,102.718,2005,24.4,satellite only (mostly),37.4,satellite only (mostly),77.1,derived from pm2.5,,,50.8,from monitors,1.9,3059396,2633,2030,2923,795,404,1541
 Kunming,China,25.038,102.718,2006,26.8,satellite only (mostly),41.8,satellite only (mostly),85.5,derived from pm2.5,,,56.2,from monitors,2.14,3076526,3034,2343,3365,970,494,1874
 Kunming,China,25.038,102.718,2007,27.5,satellite only (mostly),40.9,satellite only (mostly),72.1,derived from pm2.5,,,60.0,from monitors,2.21,3092636,3215,2484,3564,981,499,1895

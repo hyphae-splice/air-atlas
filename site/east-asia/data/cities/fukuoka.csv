@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Fukuoka,Japan,33.59,130.402,1998,14.5,satellite only (mostly),,,215.0,derived from pm2.5,,,10.9,from monitors,0.93,2010601,1002,765,1117,,,
-Fukuoka,Japan,33.59,130.402,1999,12.8,satellite only (mostly),,,190.4,derived from pm2.5,,,10.8,from monitors,0.76,2014276,876,668,977,,,
-Fukuoka,Japan,33.59,130.402,2000,17.1,satellite only (mostly),,,254.9,derived from pm2.5,,,10.3,from monitors,1.19,2017648,1307,1000,1455,,,
-Fukuoka,Japan,33.59,130.402,2001,17.0,satellite only (mostly),,,251.9,derived from pm2.5,76.8,from monitors,11.1,from monitors,1.18,2022516,1316,1008,1466,,,
-Fukuoka,Japan,33.59,130.402,2002,16.9,satellite only (mostly),,,208.0,derived from pm2.5,74.3,from monitors,11.1,from monitors,1.17,2027224,1309,1002,1458,,,
-Fukuoka,Japan,33.59,130.402,2003,18.0,satellite only (mostly),,,167.0,derived from pm2.5,78.7,from monitors,11.2,from monitors,1.27,2031566,1474,1130,1641,,,
-Fukuoka,Japan,33.59,130.402,2004,16.4,satellite only (mostly),,,161.0,derived from pm2.5,,,11.5,from monitors,1.12,2032250,1318,1008,1468,,,
 Fukuoka,Japan,33.59,130.402,2005,17.3,satellite only (mostly),30.7,satellite only (mostly),131.3,derived from pm2.5,83.0,from monitors,11.4,from monitors,1.21,2032441,1504,1152,1675,506,257,986
 Fukuoka,Japan,33.59,130.402,2006,18.2,satellite only (mostly),29.9,satellite only (mostly),113.5,derived from pm2.5,81.1,from monitors,10.3,from monitors,1.29,2033730,1534,1175,1708,519,263,1010
 Fukuoka,Japan,33.59,130.402,2007,18.1,satellite only (mostly),26.4,satellite only (mostly),95.0,derived from pm2.5,84.3,from monitors,10.0,from monitors,1.28,2036068,1575,1206,1753,435,220,849

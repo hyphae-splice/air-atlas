@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Hangzhou,China,30.274,120.155,1998,34.6,satellite only (mostly),,,78.6,derived from pm2.5,,,,,2.9,3033046,3804,2958,4204,,,
-Hangzhou,China,30.274,120.155,1999,34.6,satellite only (mostly),,,78.5,derived from pm2.5,,,,,2.9,3059421,3683,2861,4073,,,
-Hangzhou,China,30.274,120.155,2000,38.8,satellite only (mostly),,,88.1,derived from pm2.5,,,,,3.31,3083624,4205,3279,4641,,,
-Hangzhou,China,30.274,120.155,2001,43.0,satellite only (mostly),,,97.7,derived from pm2.5,,,,,3.72,3106104,4680,3662,5157,,,
-Hangzhou,China,30.274,120.155,2002,47.3,satellite only (mostly),,,107.5,derived from pm2.5,,,,,4.15,3126984,5101,4004,5612,,,
-Hangzhou,China,30.274,120.155,2003,50.7,satellite only (mostly),,,115.3,derived from pm2.5,,,33.1,from monitors,4.48,3146522,5533,4358,6078,,,
-Hangzhou,China,30.274,120.155,2004,49.3,satellite only (mostly),,,107.8,derived from pm2.5,,,35.2,from monitors,4.34,3165266,5421,4264,5958,,,
 Hangzhou,China,30.274,120.155,2005,52.7,satellite only (mostly),54.8,satellite only (mostly),109.8,derived from pm2.5,,,41.5,from monitors,4.67,3183936,5856,4618,6429,1403,718,2680
 Hangzhou,China,30.274,120.155,2006,54.7,satellite only (mostly),54.6,satellite only (mostly),109.0,derived from pm2.5,,,40.0,from monitors,4.87,3201764,6400,5056,7020,1483,759,2834
 Hangzhou,China,30.274,120.155,2007,64.5,satellite only (mostly),54.6,satellite only (mostly),107.8,derived from pm2.5,,,41.6,from monitors,5.83,3218530,7531,5994,8231,1583,811,3020

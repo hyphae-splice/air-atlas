@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Chongqing,China,29.563,106.551,1998,40.5,satellite only (mostly),,,109.5,derived from pm2.5,,,,,3.48,5898564,8757,6846,9653,,,
-Chongqing,China,29.563,106.551,1999,39.9,satellite only (mostly),,,107.8,derived from pm2.5,,,,,3.42,5949858,8699,6799,9591,,,
-Chongqing,China,29.563,106.551,2000,43.6,satellite only (mostly),,,117.8,derived from pm2.5,,,,,3.78,5996925,9763,7661,10743,,,
-Chongqing,China,29.563,106.551,2001,43.5,satellite only (mostly),,,117.7,derived from pm2.5,,,,,3.77,6040644,9656,7573,10628,,,
-Chongqing,China,29.563,106.551,2002,49.7,satellite only (mostly),,,134.5,derived from pm2.5,,,,,4.38,6081253,10960,8640,12033,,,
-Chongqing,China,29.563,106.551,2003,51.1,satellite only (mostly),,,138.2,derived from pm2.5,,,93.6,from monitors,4.52,6119248,11298,8917,12396,,,
-Chongqing,China,29.563,106.551,2004,52.4,satellite only (mostly),,,134.2,derived from pm2.5,,,94.1,from monitors,4.65,6155701,11698,9245,12828,,,
 Chongqing,China,29.563,106.551,2005,55.7,satellite only (mostly),48.1,satellite only (mostly),116.3,derived from pm2.5,,,64.5,from monitors,4.97,6192011,12675,10048,13879,2251,1148,4327
 Chongqing,China,29.563,106.551,2006,62.3,satellite only (mostly),47.6,satellite only (mostly),109.8,derived from pm2.5,,,65.3,from monitors,5.62,6226682,14569,11607,15914,2430,1240,4670
 Chongqing,China,29.563,106.551,2007,58.7,satellite only (mostly),45.3,satellite only (mostly),106.4,derived from pm2.5,,,58.1,from monitors,5.26,6259288,14191,11274,15523,2272,1158,4377

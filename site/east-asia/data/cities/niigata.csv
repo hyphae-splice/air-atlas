@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Niigata,Japan,37.916,139.036,1998,12.3,satellite only (mostly),,,21.6,derived from pm2.5,,,8.7,from monitors,0.72,495762,187,142,209,,,
-Niigata,Japan,37.916,139.036,1999,9.5,satellite only (mostly),,,16.6,derived from pm2.5,,,6.9,from monitors,0.44,496668,116,88,129,,,
-Niigata,Japan,37.916,139.036,2000,13.8,satellite only (mostly),,,24.2,derived from pm2.5,,,7.8,from monitors,0.86,497499,234,178,261,,,
-Niigata,Japan,37.916,139.036,2001,14.2,satellite only (mostly),,,24.9,derived from pm2.5,,,7.3,from monitors,0.9,498700,228,174,254,,,
-Niigata,Japan,37.916,139.036,2002,14.3,satellite only (mostly),,,25.1,derived from pm2.5,,,6.6,from monitors,0.91,499861,224,171,250,,,
-Niigata,Japan,37.916,139.036,2003,16.5,satellite only (mostly),,,28.9,derived from pm2.5,,,7.5,from monitors,1.13,500931,318,243,354,,,
-Niigata,Japan,37.916,139.036,2004,13.2,satellite only (mostly),,,23.1,derived from pm2.5,,,6.6,from monitors,0.8,501100,219,167,244,,,
 Niigata,Japan,37.916,139.036,2005,14.9,satellite only (mostly),15.0,satellite only (mostly),26.2,derived from pm2.5,,,5.8,from monitors,0.97,501147,287,219,320,68,35,134
 Niigata,Japan,37.916,139.036,2006,17.4,satellite only (mostly),13.9,satellite only (mostly),30.5,derived from pm2.5,,,4.2,from monitors,1.22,501465,306,234,341,65,33,128
 Niigata,Japan,37.916,139.036,2007,13.6,satellite only (mostly),13.2,satellite only (mostly),23.9,derived from pm2.5,,,3.9,from monitors,0.84,502041,260,198,290,55,28,109

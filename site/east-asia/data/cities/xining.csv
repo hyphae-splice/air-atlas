@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Xining,China,36.617,101.778,1998,23.0,satellite only (mostly),,,82.8,derived from pm2.5,,,,,1.76,1294425,950,730,1056,,,
-Xining,China,36.617,101.778,1999,23.8,satellite only (mostly),,,85.6,derived from pm2.5,,,,,1.84,1305682,1030,792,1144,,,
-Xining,China,36.617,101.778,2000,32.7,satellite only (mostly),,,117.7,derived from pm2.5,,,,,2.71,1316010,1513,1174,1674,,,
-Xining,China,36.617,101.778,2001,36.4,satellite only (mostly),,,131.0,derived from pm2.5,,,,,3.08,1325605,1679,1306,1855,,,
-Xining,China,36.617,101.778,2002,36.5,satellite only (mostly),,,131.2,derived from pm2.5,,,,,3.09,1334516,1665,1295,1840,,,
-Xining,China,36.617,101.778,2003,36.9,satellite only (mostly),,,132.8,derived from pm2.5,,,32.8,from monitors,3.13,1342854,1739,1354,1920,,,
-Xining,China,36.617,101.778,2004,37.1,satellite only (mostly),,,122.7,derived from pm2.5,,,26.0,from monitors,3.15,1350854,1707,1328,1886,,,
 Xining,China,36.617,101.778,2005,39.1,satellite only (mostly),25.9,satellite only (mostly),111.6,derived from pm2.5,,,30.3,from monitors,3.34,1358822,1854,1445,2047,192,97,376
 Xining,China,36.617,101.778,2006,39.4,satellite only (mostly),28.7,satellite only (mostly),129.9,derived from pm2.5,,,25.5,from monitors,3.37,1366430,2009,1567,2216,256,129,499
 Xining,China,36.617,101.778,2007,41.4,satellite only (mostly),33.2,satellite only (mostly),112.4,derived from pm2.5,,,29.1,from monitors,3.57,1373585,2109,1647,2326,307,156,598

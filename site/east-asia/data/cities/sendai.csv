@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Sendai,Japan,38.268,140.87,1998,10.1,satellite only (mostly),,,17.8,derived from pm2.5,,,7.3,from monitors,0.5,1389726,444,338,496,,,
-Sendai,Japan,38.268,140.87,1999,8.4,satellite only (mostly),,,14.7,derived from pm2.5,,,6.8,from monitors,0.33,1392266,274,208,306,,,
-Sendai,Japan,38.268,140.87,2000,13.0,satellite only (mostly),,,22.8,derived from pm2.5,,,5.9,from monitors,0.78,1394597,655,500,731,,,
-Sendai,Japan,38.268,140.87,2001,10.7,satellite only (mostly),,,18.8,derived from pm2.5,,,4.4,from monitors,0.56,1397961,496,377,553,,,
-Sendai,Japan,38.268,140.87,2002,12.0,satellite only (mostly),,,20.9,derived from pm2.5,,,4.6,from monitors,0.69,1401216,596,454,665,,,
-Sendai,Japan,38.268,140.87,2003,13.5,satellite only (mostly),,,23.7,derived from pm2.5,,,4.2,from monitors,0.83,1404217,734,561,819,,,
-Sendai,Japan,38.268,140.87,2004,11.4,satellite only (mostly),,,20.0,derived from pm2.5,,,3.0,from monitors,0.63,1404690,543,414,606,,,
 Sendai,Japan,38.268,140.87,2005,12.3,satellite only (mostly),30.3,satellite only (mostly),21.5,derived from pm2.5,,,2.9,from monitors,0.72,1404822,631,481,705,312,158,608
 Sendai,Japan,38.268,140.87,2006,11.8,satellite only (mostly),29.7,satellite only (mostly),20.7,derived from pm2.5,,,2.9,from monitors,0.67,1405712,606,462,677,329,166,641
 Sendai,Japan,38.268,140.87,2007,11.1,satellite only (mostly),29.5,satellite only (mostly),19.4,derived from pm2.5,,,2.9,from monitors,0.6,1407329,599,456,668,318,161,621

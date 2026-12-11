@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Baoding,China,38.874,115.465,1998,49.3,satellite only (mostly),,,100.4,derived from pm2.5,,,,,4.34,1165332,1952,1534,2147,,,
-Baoding,China,38.874,115.465,1999,46.5,satellite only (mostly),,,94.7,derived from pm2.5,,,,,4.07,1175466,1848,1448,2034,,,
-Baoding,China,38.874,115.465,2000,59.7,satellite only (mostly),,,121.6,derived from pm2.5,,,,,5.36,1184765,2356,1866,2581,,,
-Baoding,China,38.874,115.465,2001,63.0,satellite only (mostly),,,128.3,derived from pm2.5,,,,,5.68,1193402,2471,1962,2704,,,
-Baoding,China,38.874,115.465,2002,63.6,satellite only (mostly),,,129.4,derived from pm2.5,,,,,5.74,1201425,2559,2035,2798,,,
-Baoding,China,38.874,115.465,2003,72.4,satellite only (mostly),,,147.5,derived from pm2.5,,,49.7,from monitors,6.61,1208931,2897,2320,3156,,,
-Baoding,China,38.874,115.465,2004,69.1,satellite only (mostly),,,122.3,derived from pm2.5,,,42.6,from monitors,6.28,1216133,2811,2246,3066,,,
 Baoding,China,38.874,115.465,2005,75.0,satellite only (mostly),47.4,satellite only (mostly),119.8,derived from pm2.5,,,38.8,from monitors,6.86,1223306,3084,2476,3356,480,245,921
 Baoding,China,38.874,115.465,2006,82.9,satellite only (mostly),47.5,satellite only (mostly),119.9,derived from pm2.5,,,36.3,from monitors,7.63,1230156,3511,2836,3810,498,254,955
 Baoding,China,38.874,115.465,2007,84.7,satellite only (mostly),46.6,satellite only (mostly),104.7,derived from pm2.5,,,36.6,from monitors,7.81,1236598,3660,2961,3969,503,257,966

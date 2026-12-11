@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Lhasa,China,29.652,91.172,1998,8.2,satellite only (mostly),,,44.7,derived from pm2.5,,,,,0.31,289000,40,30,44,,,
-Lhasa,China,29.652,91.172,1999,8.3,satellite only (mostly),,,45.2,derived from pm2.5,,,,,0.32,291513,44,33,49,,,
-Lhasa,China,29.652,91.172,2000,10.8,satellite only (mostly),,,58.7,derived from pm2.5,,,,,0.57,293819,75,57,84,,,
-Lhasa,China,29.652,91.172,2001,10.8,satellite only (mostly),,,58.8,derived from pm2.5,,,,,0.57,295961,77,59,87,,,
-Lhasa,China,29.652,91.172,2002,11.4,satellite only (mostly),,,62.0,derived from pm2.5,,,,,0.63,297951,84,64,94,,,
-Lhasa,China,29.652,91.172,2003,10.9,satellite only (mostly),,,59.6,derived from pm2.5,,,2.0,from monitors,0.58,299812,76,58,85,,,
-Lhasa,China,29.652,91.172,2004,11.5,satellite only (mostly),,,49.1,derived from pm2.5,,,2.9,from monitors,0.64,301598,85,65,95,,,
 Lhasa,China,29.652,91.172,2005,12.8,satellite only (mostly),22.4,satellite only (mostly),64.8,derived from pm2.5,,,9.4,from monitors,0.76,303377,106,80,118,40,20,78
 Lhasa,China,29.652,91.172,2006,11.9,satellite only (mostly),23.4,satellite only (mostly),57.7,derived from pm2.5,,,8.5,from monitors,0.68,305076,94,72,105,44,22,87
 Lhasa,China,29.652,91.172,2007,12.1,satellite only (mostly),22.7,satellite only (mostly),53.6,derived from pm2.5,,,6.6,from monitors,0.7,306674,100,76,111,43,22,84

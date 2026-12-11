@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Handan,China,36.625,114.539,1998,41.9,satellite only (mostly),,,77.4,derived from pm2.5,,,,,3.62,2009085,3011,2355,3319,,,
-Handan,China,36.625,114.539,1999,37.2,satellite only (mostly),,,68.8,derived from pm2.5,,,,,3.16,2026556,2712,2114,2995,,,
-Handan,China,36.625,114.539,2000,55.9,satellite only (mostly),,,103.2,derived from pm2.5,,,,,4.99,2042588,4056,3211,4443,,,
-Handan,China,36.625,114.539,2001,57.3,satellite only (mostly),,,105.8,derived from pm2.5,,,,,5.13,2057478,4172,3308,4568,,,
-Handan,China,36.625,114.539,2002,62.5,satellite only (mostly),,,115.5,derived from pm2.5,,,,,5.63,2071310,4596,3663,5019,,,
-Handan,China,36.625,114.539,2003,71.9,satellite only (mostly),,,132.8,derived from pm2.5,,,46.2,from monitors,6.56,2084252,5121,4109,5575,,,
-Handan,China,36.625,114.539,2004,71.2,satellite only (mostly),,,111.8,derived from pm2.5,,,40.4,from monitors,6.49,2096668,5108,4095,5563,,,
 Handan,China,36.625,114.539,2005,79.7,satellite only (mostly),56.9,satellite only (mostly),111.8,derived from pm2.5,,,37.9,from monitors,7.32,2109035,5678,4581,6165,1094,562,2077
 Handan,China,36.625,114.539,2006,86.8,satellite only (mostly),54.6,satellite only (mostly),111.7,derived from pm2.5,,,35.7,from monitors,8.02,2120844,6385,5180,6915,1121,575,2131
 Handan,China,36.625,114.539,2007,90.5,satellite only (mostly),58.7,satellite only (mostly),108.0,derived from pm2.5,,,37.3,from monitors,8.38,2131950,6681,5431,7229,1288,663,2437

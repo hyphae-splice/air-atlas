@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Osaka,Japan,34.694,135.502,1998,12.4,satellite only (mostly),,,21.7,derived from pm2.5,,,12.1,from monitors,0.73,5928361,2479,1890,2765,,,
-Osaka,Japan,34.694,135.502,1999,10.6,satellite only (mostly),,,18.5,derived from pm2.5,,,11.8,from monitors,0.55,5939195,1907,1452,2130,,,
-Osaka,Japan,34.694,135.502,2000,18.1,satellite only (mostly),,,31.7,derived from pm2.5,,,14.4,from monitors,1.28,5949138,4197,3217,4672,,,
-Osaka,Japan,34.694,135.502,2001,15.5,satellite only (mostly),,,27.2,derived from pm2.5,,,14.9,from monitors,1.03,5963490,3554,2718,3959,,,
-Osaka,Japan,34.694,135.502,2002,15.5,satellite only (mostly),,,27.2,derived from pm2.5,,,11.8,from monitors,1.03,5977373,3623,2772,4037,,,
-Osaka,Japan,34.694,135.502,2003,15.7,satellite only (mostly),,,27.5,derived from pm2.5,,,11.6,from monitors,1.05,5990177,3719,2845,4144,,,
-Osaka,Japan,34.694,135.502,2004,15.2,satellite only (mostly),,,26.6,derived from pm2.5,,,11.5,from monitors,1.0,5992194,3706,2834,4129,,,
 Osaka,Japan,34.694,135.502,2005,16.9,satellite only (mostly),52.5,satellite only (mostly),29.6,derived from pm2.5,,,11.6,from monitors,1.17,5992757,4446,3405,4950,2790,1427,5343
 Osaka,Japan,34.694,135.502,2006,18.1,satellite only (mostly),53.3,satellite only (mostly),31.7,derived from pm2.5,,,11.5,from monitors,1.28,5996556,4742,3634,5278,2850,1458,5454
 Osaka,Japan,34.694,135.502,2007,16.2,satellite only (mostly),46.8,satellite only (mostly),28.3,derived from pm2.5,,,10.0,from monitors,1.1,6003450,4398,3367,4898,2476,1263,4762

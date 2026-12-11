@@ -280,3 +280,19 @@ China. So CAMS was not adopted (`tools/build/ea_o3_cams.py` kept as a record; `t
 EAC4 for 17–55 N, 72–147 E; data in dl/ea/cams, 2003–2025). Instead the ozone map is no longer blanked from 2015,
 when China's network covers the region (label "From monitors, extended"; the page explains it is a broad estimate
 far from monitors). Before 2015 only Korea and Taiwan have ozone monitors, so the 250 km blanking stays.
+
+## Starting in 2005 (11 Dec 2026)
+
+The page now covers 2005–2025 (`Y` in ea_export.py and ea_health.py; texts; the 1998–2004 year maps removed). 2005 is
+when satellite NO₂ (OMI) starts, and before it China had almost no monitors to check the satellite against (the
+yearbook cities start in 2003, the national network in 2014–15). Researched first, ways to fill 1998–2004:
+- NO₂: Geddes et al. (2016), ground-level NO₂ from GOME/SCIAMACHY/GOME-2, 1996–2012, 0.1°, open (NASA SEDAC,
+  doi:10.7927/H4JW8BTT) — but three-year running means, and GOME's footprint is ~40 × 320 km: broad trends, not yearly
+  maps comparable with OMI.
+- PM2.5, China only: ChinaHighPM2.5 (Wei et al., 1 km, 2000–, CC BY 4.0, ~3 GB a year) and TAP (Tsinghua, 2000–,
+  registration) — machine-learning models trained mostly on post-2013 monitors and run backwards, so their early years
+  are model estimates like our satellite-only years.
+- Chinese monitors before 2005: weekly reports 1998–2000 (TSP and NOx, not comparable), daily API for 42 then 86 cities
+  from 2000–01 (a concentration only for the day's main pollutant), the yearbook from 2003 (already used).
+None gives checked yearly maps for 1998–2004, so they were not added; ChinaHighPM2.5 could serve later as an independent
+comparison for 2005–2013. Greater Tokyo's 2003 diesel ban is no longer a timeline marker (before the first year).

@@ -21,7 +21,7 @@ REGION = {
     "marks": {"so2": [{"v": 20, "l": "Yearly level 20"}]},
     "feat": {"live": True, "fires": True, "health": True, "photos": False, "emis": True, "regions": False},
     "langs": ["en"],
-    "hnote": " Baseline death rates: one national rate per country (World Bank; Taiwan: Ministry of the Interior), so cities with younger people than their country’s average, such as Tokyo or Shenzhen, are probably overestimated. At China’s high levels this method, whose risk keeps rising in a straight line, gives more deaths than the Global Burden of Disease study, whose risk curve flattens: about 2.1 million from PM2.5 in 2019, against GBD’s 1.42 million. NO₂ maps start in 2005.",
+    "hnote": " Baseline death rates: one national rate per country (World Bank; Taiwan: Ministry of the Interior), so cities with younger people than their country’s average, such as Tokyo or Shenzhen, are probably overestimated. At China’s high levels this method, whose risk keeps rising in a straight line, gives more deaths than the Global Burden of Disease study, whose risk curve flattens: about 2.1 million from PM2.5 in 2019, against GBD’s 1.42 million.",
     "aqi": "us",
     "liveSt": False,
     "cn": {"CN": "China", "HK": "Hong Kong", "MO": "Macau", "TW": "Taiwan", "JP": "Japan", "KR": "South Korea",
@@ -41,19 +41,19 @@ REGION = {
     "noteSome": ". Dashed line: years before China's monitoring network (2014), mostly uncorrected satellite estimates.",
 }
 
-HEAD = ('<title>East Asia’s air pollution since 1998 - Air Atlas</title>\n'
-        '<meta name="description" content="Interactive map of air pollution in China, Japan, Korea, Taiwan and Mongolia, 1998–2025: '
+HEAD = ('<title>East Asia’s air pollution since 2005 - Air Atlas</title>\n'
+        '<meta name="description" content="Interactive map of air pollution in China, Japan, Korea, Taiwan and Mongolia, 2005–2025: '
         'PM2.5, NO₂, PM10 and SO₂, from satellites and 6,000+ monitoring stations.">'
         '\n<link rel="canonical" href="https://airatlas.cc/east-asia/">'
         '\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="Air Atlas">'
-        '\n<meta property="og:title" content="East Asia’s air pollution since 1998">'
+        '\n<meta property="og:title" content="East Asia’s air pollution since 2005">'
         '\n<meta property="og:url" content="https://airatlas.cc/east-asia/">'
-        '\n<meta property="og:description" content="Air quality in China, Japan, Korea, Taiwan and Mongolia since 1998, mapped from space and 6,000+ monitoring stations.">'
+        '\n<meta property="og:description" content="Air quality in China, Japan, Korea, Taiwan and Mongolia since 2005, mapped from space and 6,000+ monitoring stations.">'
         '\n<meta name="twitter:card" content="summary">'
         + ('\n<meta name="robots" content="noindex">' if PREVIEW else ''))
 
-MAST = ('<h1 class="brand"><span class="ttl">East Asia’s air pollution since 1998</span></h1>\n'
-        ' <p class="intro" data-i18n="intro">Air quality in China, Japan, Korea, Taiwan and Mongolia since 1998, mapped from space and 6,000+ monitoring stations.'
+MAST = ('<h1 class="brand"><span class="ttl">East Asia’s air pollution since 2005</span></h1>\n'
+        ' <p class="intro" data-i18n="intro">Air quality in China, Japan, Korea, Taiwan and Mongolia since 2005, mapped from space and 6,000+ monitoring stations.'
         + (' <b>Preview</b>: being checked before launch.' if PREVIEW else ''))   # the page closes the </p>
 
 ICON = '<svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px" role="img" aria-label="{l}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">{p}</svg>'
@@ -68,7 +68,7 @@ HOWTO = f"""<details class="howto" id="howto">
   <div class="cols c4" data-i18n="howto">
    <p><b>Colours</b> are yearly averages. Green meets the WHO guideline; yellow, orange, red and purple mean more pollution. <b>Squares</b> are monitoring stations (197 of China's national network for 2015–2019, Japan's from 1990, Korea's from 2001, Taiwan's from 1994, Hong Kong's from 1990, and Mongolia) and <b>dots</b> are 79 large cities. Hover or tap anywhere for the value, and pick a city to see its trend.</p>
    <p><b>Detail</b>: the map is drawn in 10 km squares. SO₂ comes from monitors alone, so it's left blank more than 250 km from a monitor. Before China's network (2015), China's monitors are the yearly city averages published by the National Bureau of Statistics (31 provincial capitals 2003–2012; 73–113 cities in 2013–14, with PM2.5) and the US Embassy and consulate PM2.5 monitors (Beijing from 2009, four more cities from 2012–13); away from those cities, mainland China's SO₂ is blank. PM10 is the PM2.5 map times the PM10/PM2.5 ratio measured at monitors; Japan measures a different particle size (SPM), so its PM10 comes from that ratio alone.</p>
-   <p class="hy"><b>Years</b>: press ▶ to play from 1998, drag along the bars or use the ← → keys. Satellite PM2.5 starts in 1998 and satellite NO₂ in 2005, so the NO₂ map is empty before then. Striped bars are years before China's monitoring network started (2014): over China the map is then the satellite estimate alone, which is less certain and probably too low in the most polluted years. 2025 uses the 2024 satellite pattern, corrected with 2025's monitors.</p>
+   <p class="hy"><b>Years</b>: press ▶ to play from 2005, drag along the bars or use the ← → keys. The maps start in 2005, when satellite NO₂ begins: before that China had almost no monitors to check the satellite against. Striped bars are years before China's monitoring network started (2014): over China the map is then the satellite estimate alone, which is less certain and probably too low in the most polluted years. 2025 uses the 2024 satellite pattern, corrected with 2025's monitors.</p>
    <p><b>Tools</b>: {I_FS} goes full screen. Next to the timeline, {I_CMP} compares two years side by side and {I_SH} shares this view.</p>
   </div>
 </details>"""

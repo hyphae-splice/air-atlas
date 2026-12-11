@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Ulaanbaatar,Mongolia,47.919,106.918,1998,40.2,satellite only (mostly),,,70.3,derived from pm2.5,,,,,3.45,1064971,1276,988,1413,,,
-Ulaanbaatar,Mongolia,47.919,106.918,1999,35.7,satellite only (mostly),,,62.5,derived from pm2.5,,,,,3.01,1080096,1034,797,1147,,,
-Ulaanbaatar,Mongolia,47.919,106.918,2000,36.3,satellite only (mostly),,,63.6,derived from pm2.5,,,,,3.07,1094526,1019,786,1130,,,
-Ulaanbaatar,Mongolia,47.919,106.918,2001,36.9,satellite only (mostly),,,64.5,derived from pm2.5,,,,,3.13,1108024,1120,865,1241,,,
-Ulaanbaatar,Mongolia,47.919,106.918,2002,42.4,satellite only (mostly),,,74.2,derived from pm2.5,,,,,3.67,1122357,1321,1024,1461,,,
-Ulaanbaatar,Mongolia,47.919,106.918,2003,46.4,satellite only (mostly),,,81.2,derived from pm2.5,,,,,4.06,1136723,1657,1292,1829,,,
-Ulaanbaatar,Mongolia,47.919,106.918,2004,38.9,satellite only (mostly),,,68.1,derived from pm2.5,,,,,3.32,1149572,1247,965,1381,,,
 Ulaanbaatar,Mongolia,47.919,106.918,2005,40.7,satellite only (mostly),20.9,satellite only (mostly),71.2,derived from pm2.5,,,,,3.5,1162402,1389,1077,1537,54,27,107
 Ulaanbaatar,Mongolia,47.919,106.918,2006,44.7,satellite only (mostly),21.1,satellite only (mostly),78.3,derived from pm2.5,,,,,3.89,1176500,1427,1108,1578,60,30,117
 Ulaanbaatar,Mongolia,47.919,106.918,2007,51.8,satellite only (mostly),23.6,satellite only (mostly),90.7,derived from pm2.5,,,,,4.59,1192394,1669,1303,1841,80,41,158

@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Wenzhou,China,27.994,120.699,1998,35.7,satellite only (mostly),,,36.6,derived from pm2.5,,,,,3.01,2299716,2944,2291,3253,,,
-Wenzhou,China,27.994,120.699,1999,27.6,satellite only (mostly),,,30.1,derived from pm2.5,,,,,2.21,2319715,2225,1719,2467,,,
-Wenzhou,China,27.994,120.699,2000,32.1,satellite only (mostly),,,35.5,derived from pm2.5,,,,,2.66,2338066,2619,2031,2899,,,
-Wenzhou,China,27.994,120.699,2001,34.6,satellite only (mostly),,,40.3,derived from pm2.5,89.5,from monitors,,,2.9,2355111,2829,2198,3128,,,
-Wenzhou,China,27.994,120.699,2002,38.7,satellite only (mostly),,,46.2,derived from pm2.5,91.8,from monitors,7.9,from monitors,3.3,2370943,3196,2492,3528,,,
-Wenzhou,China,27.994,120.699,2003,45.8,satellite only (mostly),,,59.8,derived from pm2.5,95.5,from monitors,8.9,from monitors,4.0,2385757,3754,2943,4132,,,
-Wenzhou,China,27.994,120.699,2004,44.1,satellite only (mostly),,,61.3,derived from pm2.5,101.0,from monitors,10.6,from monitors,3.83,2399968,3686,2886,4059,,,
 Wenzhou,China,27.994,120.699,2005,45.8,satellite only (mostly),29.1,satellite only (mostly),65.6,derived from pm2.5,94.6,from monitors,13.0,from monitors,4.0,2414125,3924,3078,4318,524,266,1019
 Wenzhou,China,27.994,120.699,2006,47.0,satellite only (mostly),31.6,satellite only (mostly),67.4,derived from pm2.5,97.3,from monitors,12.5,from monitors,4.12,2427642,4153,3259,4570,646,328,1252
 Wenzhou,China,27.994,120.699,2007,52.4,satellite only (mostly),31.5,satellite only (mostly),75.1,derived from pm2.5,98.8,from monitors,12.8,from monitors,4.65,2440355,4686,3692,5146,642,326,1245

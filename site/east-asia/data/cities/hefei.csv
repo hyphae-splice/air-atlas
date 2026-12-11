@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Hefei,China,31.821,117.227,1998,32.0,satellite only (mostly),,,61.2,derived from pm2.5,,,,,2.65,4309568,5044,3915,5581,,,
-Hefei,China,31.821,117.227,1999,34.9,satellite only (mostly),,,66.6,derived from pm2.5,,,,,2.93,4347044,5466,4251,6040,,,
-Hefei,China,31.821,117.227,2000,40.7,satellite only (mostly),,,77.8,derived from pm2.5,,,,,3.5,4381432,6427,5023,7085,,,
-Hefei,China,31.821,117.227,2001,41.0,satellite only (mostly),,,78.4,derived from pm2.5,,,,,3.53,4413374,6509,5090,7175,,,
-Hefei,China,31.821,117.227,2002,47.8,satellite only (mostly),,,91.5,derived from pm2.5,,,,,4.19,4443043,7531,5922,8280,,,
-Hefei,China,31.821,117.227,2003,52.0,satellite only (mostly),,,99.4,derived from pm2.5,,,12.5,from monitors,4.61,4470803,8176,6450,8973,,,
-Hefei,China,31.821,117.227,2004,52.8,satellite only (mostly),,,108.0,derived from pm2.5,,,13.6,from monitors,4.68,4497436,8381,6617,9194,,,
 Hefei,China,31.821,117.227,2005,52.8,satellite only (mostly),27.5,satellite only (mostly),94.7,derived from pm2.5,,,18.0,from monitors,4.68,4523964,8539,6742,9369,851,431,1659
 Hefei,China,31.821,117.227,2006,51.2,satellite only (mostly),33.6,satellite only (mostly),97.9,derived from pm2.5,,,22.6,from monitors,4.53,4549296,8807,6947,9667,1192,605,2311
 Hefei,China,31.821,117.227,2007,58.5,satellite only (mostly),28.7,satellite only (mostly),113.5,derived from pm2.5,,,21.8,from monitors,5.24,4573117,10046,7968,10998,982,498,1913

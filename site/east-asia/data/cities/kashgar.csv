@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Kashgar,China,39.47,75.99,1998,57.8,satellite only (mostly),,,141.6,derived from pm2.5,,,,,5.17,636499,1326,1053,1451,,,
-Kashgar,China,39.47,75.99,1999,55.9,satellite only (mostly),,,137.0,derived from pm2.5,,,,,4.99,642034,1295,1026,1418,,,
-Kashgar,China,39.47,75.99,2000,65.2,satellite only (mostly),,,159.9,derived from pm2.5,,,,,5.9,647113,1466,1170,1600,,,
-Kashgar,China,39.47,75.99,2001,71.9,satellite only (mostly),,,176.4,derived from pm2.5,,,,,6.56,651831,1575,1262,1716,,,
-Kashgar,China,39.47,75.99,2002,73.0,satellite only (mostly),,,178.9,derived from pm2.5,,,,,6.66,656212,1603,1286,1746,,,
-Kashgar,China,39.47,75.99,2003,61.9,satellite only (mostly),,,151.8,derived from pm2.5,,,,,5.58,660312,1403,1115,1534,,,
-Kashgar,China,39.47,75.99,2004,64.7,satellite only (mostly),,,158.7,derived from pm2.5,,,,,5.85,664246,1482,1182,1619,,,
 Kashgar,China,39.47,75.99,2005,63.7,satellite only (mostly),26.3,satellite only (mostly),156.1,derived from pm2.5,,,,,5.75,668164,1481,1179,1618,106,54,207
 Kashgar,China,39.47,75.99,2006,81.5,satellite only (mostly),28.8,satellite only (mostly),199.9,derived from pm2.5,,,,,7.5,671905,1931,1561,2095,136,69,265
 Kashgar,China,39.47,75.99,2007,70.9,satellite only (mostly),27.8,satellite only (mostly),173.9,derived from pm2.5,,,,,6.46,675424,1732,1386,1888,121,61,236

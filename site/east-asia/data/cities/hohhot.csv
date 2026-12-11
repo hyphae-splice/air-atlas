@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Hohhot,China,40.842,111.749,1998,22.3,satellite only (mostly),,,79.9,derived from pm2.5,,,,,1.7,1814922,1318,1013,1465,,,
-Hohhot,China,40.842,111.749,1999,20.6,satellite only (mostly),,,73.9,derived from pm2.5,,,,,1.53,1830704,1311,1007,1457,,,
-Hohhot,China,40.842,111.749,2000,24.0,satellite only (mostly),,,85.9,derived from pm2.5,,,,,1.86,1845186,1577,1215,1750,,,
-Hohhot,China,40.842,111.749,2001,26.3,satellite only (mostly),,,94.1,derived from pm2.5,,,,,2.09,1858638,1745,1348,1935,,,
-Hohhot,China,40.842,111.749,2002,27.7,satellite only (mostly),,,99.3,derived from pm2.5,,,,,2.22,1871133,1873,1448,2075,,,
-Hohhot,China,40.842,111.749,2003,30.7,satellite only (mostly),,,109.9,derived from pm2.5,,,39.9,from monitors,2.52,1882824,2062,1598,2282,,,
-Hohhot,China,40.842,111.749,2004,28.7,satellite only (mostly),,,78.2,derived from pm2.5,,,43.8,from monitors,2.32,1894040,1958,1516,2169,,,
 Hohhot,China,40.842,111.749,2005,29.6,satellite only (mostly),39.8,satellite only (mostly),93.3,derived from pm2.5,,,47.3,from monitors,2.41,1905212,2061,1596,2282,563,287,1089
 Hohhot,China,40.842,111.749,2006,34.1,satellite only (mostly),45.3,satellite only (mostly),98.9,derived from pm2.5,,,49.9,from monitors,2.85,1915880,2478,1926,2740,693,353,1334
 Hohhot,China,40.842,111.749,2007,34.2,satellite only (mostly),46.0,satellite only (mostly),83.1,derived from pm2.5,,,59.1,from monitors,2.86,1925912,2600,2022,2873,714,364,1374

@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Xiamen,China,24.48,118.089,1998,36.2,satellite only (mostly),,,33.3,derived from pm2.5,84.3,from monitors,10.8,from monitors,3.06,1568032,2081,1621,2299,,,
-Xiamen,China,24.48,118.089,1999,28.4,satellite only (mostly),,,30.6,derived from pm2.5,89.4,from monitors,10.3,from monitors,2.29,1581668,1617,1251,1792,,,
-Xiamen,China,24.48,118.089,2000,34.3,satellite only (mostly),,,35.4,derived from pm2.5,90.7,from monitors,9.3,from monitors,2.87,1594180,1969,1530,2176,,,
-Xiamen,China,24.48,118.089,2001,37.8,satellite only (mostly),,,42.4,derived from pm2.5,93.4,from monitors,9.2,from monitors,3.21,1605802,2188,1706,2415,,,
-Xiamen,China,24.48,118.089,2002,41.1,satellite only (mostly),,,49.1,derived from pm2.5,89.9,from monitors,8.6,from monitors,3.54,1616597,2381,1862,2625,,,
-Xiamen,China,24.48,118.089,2003,47.1,satellite only (mostly),,,64.5,derived from pm2.5,99.2,from monitors,8.7,from monitors,4.13,1626698,2730,2145,3001,,,
-Xiamen,China,24.48,118.089,2004,48.3,satellite only (mostly),,,77.9,derived from pm2.5,102.2,from monitors,13.9,from monitors,4.24,1636388,2848,2242,3129,,,
 Xiamen,China,24.48,118.089,2005,47.1,satellite only (mostly),23.3,satellite only (mostly),82.8,derived from pm2.5,117.9,from monitors,16.8,from monitors,4.13,1646040,2896,2280,3182,226,114,442
 Xiamen,China,24.48,118.089,2006,50.2,satellite only (mostly),24.2,satellite only (mostly),91.2,derived from pm2.5,101.5,from monitors,16.5,from monitors,4.43,1655257,3202,2526,3515,251,127,490
 Xiamen,China,24.48,118.089,2007,51.5,satellite only (mostly),27.0,satellite only (mostly),89.1,derived from pm2.5,101.0,from monitors,17.5,from monitors,4.56,1663925,3360,2653,3686,307,156,599

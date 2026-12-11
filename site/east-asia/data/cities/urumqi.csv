@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Ürümqi,China,43.825,87.617,1998,30.5,satellite only (mostly),,,98.4,derived from pm2.5,,,,,2.5,3175896,2982,2304,3306,,,
-Ürümqi,China,43.825,87.617,1999,31.8,satellite only (mostly),,,102.7,derived from pm2.5,,,,,2.63,3203514,3326,2574,3684,,,
-Ürümqi,China,43.825,87.617,2000,36.8,satellite only (mostly),,,118.8,derived from pm2.5,,,,,3.12,3228856,3826,2972,4231,,,
-Ürümqi,China,43.825,87.617,2001,35.8,satellite only (mostly),,,115.4,derived from pm2.5,,,,,3.02,3252396,3571,2769,3953,,,
-Ürümqi,China,43.825,87.617,2002,37.5,satellite only (mostly),,,120.9,derived from pm2.5,,,,,3.19,3274260,3699,2870,4092,,,
-Ürümqi,China,43.825,87.617,2003,36.8,satellite only (mostly),,,118.8,derived from pm2.5,,,90.4,from monitors,3.12,3294718,3757,2917,4156,,,
-Ürümqi,China,43.825,87.617,2004,38.4,satellite only (mostly),,,108.3,derived from pm2.5,,,95.0,from monitors,3.27,3314344,3799,2950,4202,,,
 Ürümqi,China,43.825,87.617,2005,37.0,satellite only (mostly),53.4,satellite only (mostly),107.9,derived from pm2.5,,,108.1,from monitors,3.14,3333894,3721,2887,4118,1370,700,2623
 Ürümqi,China,43.825,87.617,2006,41.1,satellite only (mostly),59.3,satellite only (mostly),141.1,derived from pm2.5,,,105.3,from monitors,3.54,3352562,4457,3468,4924,1641,841,3127
 Ürümqi,China,43.825,87.617,2007,39.1,satellite only (mostly),61.5,satellite only (mostly),127.1,derived from pm2.5,,,82.0,from monitors,3.34,3370117,4490,3493,4962,1759,902,3345

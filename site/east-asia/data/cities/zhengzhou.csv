@@ -1,11 +1,4 @@
 city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
-Zhengzhou,China,34.747,113.625,1998,37.8,satellite only (mostly),,,61.2,derived from pm2.5,,,,,3.21,4171926,5602,4365,6186,,,
-Zhengzhou,China,34.747,113.625,1999,34.7,satellite only (mostly),,,56.1,derived from pm2.5,,,,,2.91,4208205,5060,3930,5595,,,
-Zhengzhou,China,34.747,113.625,2000,52.4,satellite only (mostly),,,84.7,derived from pm2.5,,,,,4.65,4241495,7810,6161,8571,,,
-Zhengzhou,China,34.747,113.625,2001,51.6,satellite only (mostly),,,83.5,derived from pm2.5,,,,,4.57,4272417,7797,6150,8559,,,
-Zhengzhou,China,34.747,113.625,2002,56.6,satellite only (mostly),,,91.6,derived from pm2.5,,,,,5.06,4301138,8418,6663,9224,,,
-Zhengzhou,China,34.747,113.625,2003,66.8,satellite only (mostly),,,108.1,derived from pm2.5,,,45.2,from monitors,6.06,4328011,9880,7890,10781,,,
-Zhengzhou,China,34.747,113.625,2004,65.0,satellite only (mostly),,,111.4,derived from pm2.5,,,49.6,from monitors,5.88,4353793,9705,7737,10598,,,
 Zhengzhou,China,34.747,113.625,2005,74.6,satellite only (mostly),41.3,satellite only (mostly),111.1,derived from pm2.5,,,51.0,from monitors,6.82,4379475,11209,9010,12193,1376,700,2657
 Zhengzhou,China,34.747,113.625,2006,78.5,satellite only (mostly),45.6,satellite only (mostly),113.6,derived from pm2.5,,,51.6,from monitors,7.2,4403997,12419,10022,13484,1626,829,3128
 Zhengzhou,China,34.747,113.625,2007,82.3,satellite only (mostly),46.4,satellite only (mostly),108.6,derived from pm2.5,,,58.0,from monitors,7.58,4427058,12925,10444,14024,1800,919,3457
