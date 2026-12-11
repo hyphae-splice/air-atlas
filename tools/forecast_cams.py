@@ -17,7 +17,8 @@ Index: Europe, the European Air Quality Index on the EEA breakpoints the page us
 means, gases hourly), 0-100 for Good..Very poor and above 100 for Extremely poor; North America, the US AQI (EPA, PM2.5
 breakpoints of 2024; PM as 24-hour running means, ozone as 8-hour running means, NO2 hourly).
 Needs ADS_KEY. Usage: python tools/forecast_cams.py <europe|north-america|east-asia> <out_dir> [work_dir]
-East Asia (10 Dec 2026): as North America, area 17-55 N, 72-147 E, US AQI, no monitor correction yet."""
+East Asia (10 Dec 2026): as North America, area 17-55 N, 72-147 E, US AQI; PM2.5 corrected with China's monitors
+(live_stations_ea.py, 11 Dec 2026; Japan, Korea and Taiwan not yet)."""
 import base64, datetime as dt, glob, json, math, os, shutil, sys, time, urllib.request, zipfile
 import numpy as np, warnings
 warnings.filterwarnings("ignore", category=RuntimeWarning)   # all-NaN cells (sea) in the daily means

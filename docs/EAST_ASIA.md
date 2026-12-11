@@ -296,3 +296,13 @@ yearbook cities start in 2003, the national network in 2014–15). Researched fi
   from 2000–01 (a concentration only for the day's main pollutant), the yearbook from 2003 (already used).
 None gives checked yearly maps for 1998–2004, so they were not added; ChinaHighPM2.5 could serve later as an independent
 comparison for 2005–2013. Greater Tokyo's 2003 diesel ban is no longer a timeline marker (before the first year).
+
+## Forecast correction (11 Dec 2026)
+
+`tools/live_stations_ea.py` reads China's network for the last 24 hours from quotsoft.net's same-day file (the
+rolling 24-hour means the network reports, ozone's highest 8-hour mean, US AQI) and writes `stations_now.json`; the
+forecast then scales PM2.5 near monitors as in North America (`pm_correct`). First run: 1,336 monitors with coordinates
+(the station lists lack some newer codes), median monitor/forecast ratio 0.83; Beijing's daily PM2.5 forecast went
+from ~200 to ~80 µg/m³ against 38–61 at its monitors over the last day. OpenAQ has Japan (~1,480 monitors), Korea
+(~630), Taiwan (~90) and Hong Kong live, but only as latest hours; adding them needs 24-hour means (their national
+feeds or OpenAQ hourly series per sensor). Not yet tested over several days as North America's was.
