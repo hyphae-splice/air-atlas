@@ -1,6 +1,7 @@
 """100 m street-level NO2 for every year: zoomed in on a city window, each year from 2005 shows the 100 m layer,
 earlier years fall back; values change from year to year; the extra windows (no city page) work too.
     python3 tests/test_d3years.py [base]"""
+import os as _o, sys as _s; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); import fixtures
 import asyncio, sys
 from playwright.async_api import async_playwright
 B = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8770'
@@ -11,6 +12,7 @@ async def main():
         b = await p.chromium.launch()
         for reg, city, lat, lon, extra in (('europe', 'london', 51.507, -0.128, ('Leeds', 53.7965, -1.5479)), ('north-america', 'chicago', 41.85, -87.65, None)):
             pg = await b.new_page(viewport={'width': 1200, 'height': 800}); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+            if 'localhost' in B: await fixtures.prepare(pg, '/home/claude/europe-air-map/site')   # street-level tiles kept only on the live site
             async def at(y, la, lo):
                 await pg.goto(f'{B}/{reg}/?debug#no2-{y}-{city}~km=20'); await pg.wait_for_timeout(2500)
                 await pg.evaluate(f'__dbg.zoomTo(30,{lo},{la})'); await pg.wait_for_timeout(3500)

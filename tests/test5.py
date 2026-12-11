@@ -4,13 +4,14 @@ from PIL import Image
 from playwright.async_api import async_playwright
 URL = "http://localhost:8769/index.html"; R = []
 def check(n, ok, info=""): R.append(bool(ok)); print(("PASS " if ok else "FAIL ") + n + (f"  [{info}]" if info else ""), flush=True)
-import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import test_meta
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import test_meta, fixtures
 test_meta.checks(['europe'], check)   # street-level and photo settings survive a rebuild (test_meta.py)
 async def ready(pg): await pg.wait_for_function("document.getElementById('loading').style.display==='none' && document.querySelectorAll('#list li').length>0", timeout=40000)
 async def run():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
         ctx = await b.new_context(viewport={"width": 1440, "height": 1000}, color_scheme="light", permissions=["clipboard-read", "clipboard-write"])
+        await fixtures.prepare(ctx, "/home/claude/site5")   # forecast clock and street-level tiles (tests/fixtures.py)
         pg = await ctx.new_page(); errs, bad, sizes = [], [], {}
         pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None); pg.on("requestfailed", lambda r: errs.append("request failed: " + r.url[:120]))
         pg.on("response", lambda r: bad.append(f"{r.status} {r.url}") if r.status >= 400 else None)
@@ -94,7 +95,7 @@ async def run():
         await pg.evaluate("document.documentElement.dataset.theme='dark';window.scrollTo(0,0)"); await pg.wait_for_timeout(600); await pg.screenshot(path="/home/claude/work/t5_dark.png")
         # phones
         for w in (360, 390):
-            m = await b.new_page(viewport={"width": w, "height": 820}, color_scheme="dark", is_mobile=True, has_touch=True); me = []; m.on("pageerror", lambda e: me.append(str(e)))
+            m = await b.new_page(viewport={"width": w, "height": 820}, color_scheme="dark", is_mobile=True, has_touch=True); await fixtures.prepare(m, "/home/claude/site5"); me = []; m.on("pageerror", lambda e: me.append(str(e)))
             await m.goto(URL); await ready(m); await m.wait_for_timeout(1200)
             sw = await m.evaluate("document.documentElement.scrollWidth"); check(f"{w}px: no sideways scrolling", sw <= w, str(sw))
             ov = await m.evaluate("""()=>{const e=[...document.querySelectorAll('#lbar em')].map(x=>x.getBoundingClientRect());for(let i=1;i<e.length;i++)if(e[i].left<e[i-1].right-1)return true;return false}""")

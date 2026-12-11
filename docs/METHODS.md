@@ -587,3 +587,14 @@ City pages no longer carry the note under the charts or the * in the yearly tabl
   tiles of the compare year that arrive late are drawn (before, the compare picture was cached by view only).
 - Measured (headless, New York at street level, 3 zoom steps): main thread blocked ~1,310 ms → ~1,200 ms with the
   split, against ~850 ms without; the rest is the per-pixel colouring of two full-resolution pictures.
+
+### Drawing at street zoom (11 Dec 2026)
+- Progressive colouring: at street zoom (full screen resolution) a quarter-resolution picture is coloured and shown at
+  once, and the full one is coloured in ~10 ms slices between frames and swapped in; in the split view the visible
+  half of each side first, the hidden halves after. The coordinate grid behind each pixel uses one exact projection
+  point every 8 pixels at street zoom (4 before; the projection is near-linear there). Finished pictures are
+  pixel-identical to before (checked at five views, with and without the split). Main-thread blocking over three
+  zoom steps at street zoom (headless): 950 → 635 ms, split 990 → 742 ms.
+- Year maps: only the two years either side and the default compare year are fetched at first; the rest once the
+  timeline is touched (or all on play). First visit: about 780 kB less (desktop 2.7 → 1.9 MB, phone 1.7 → 1.0 MB).
+- GPU (WebGL) colouring was evaluated and not built in this round; see the notes in docs/BUILD.md.
