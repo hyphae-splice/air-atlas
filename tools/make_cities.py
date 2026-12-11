@@ -176,7 +176,7 @@ def chart(years, vals, src, est, p, std=None, mark=None, w=340, h=150):
     return f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="{esc(p["long"])}, {years[0]}–{years[-1]}">{"".join(g)}</svg>'
 
 
-CSS = (NAV_CSS if NAV_ON else "") + """@font-face{font-family:Geist;src:url(/europe/lib/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+CSS = (NAV_CSS + ".bc{display:block;margin:22px 0 2px;font-size:13.5px}.bc a{color:var(--mute)}" if NAV_ON else "") + """@font-face{font-family:Geist;src:url(/europe/lib/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f6f6f7,#1b1d20);--ink:light-dark(#0d0e10,#ecedef);--mute:light-dark(#5b5f66,#9a9ea6);--rule:light-dark(#cfd1d5,#2c2f34);--ptr:#ff4f00;--who:light-dark(#2f9e44,#51cf66)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif}
 a{color:inherit;text-underline-offset:3px}.sitebar{padding:0 max(3vw,14px);border-bottom:1px solid var(--rule)}
@@ -213,8 +213,8 @@ def page(title, desc, canon, body, robots, crumbs, depth, ld, cur=''):
 <link rel="canonical" href="{canon}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canon}"><meta property="og:type" content="website"><meta property="og:site_name" content="Air Atlas">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Cdefs%3E%3CclipPath%20id='cL'%3E%3Ccircle%20cx='32'%20cy='32'%20r='29.35'/%3E%3C/clipPath%3E%3Cfilter%20id='bL'%20x='-10%25'%20y='-10%25'%20width='120%25'%20height='120%25'%3E%3CfeGaussianBlur%20stdDeviation='3.6'/%3E%3C/filter%3E%3C/defs%3E%3Cg%20clip-path='url(%23cL)'%3E%3Cg%20filter='url(%23bL)'%20transform='rotate(30%2032%2032)'%3E%3Crect%20x='-8'%20y='-8'%20width='80'%20height='80'%20fill='%231f7a55'/%3E%3Ccircle%20cx='32'%20cy='27.20'%20r='25.20'%20fill='%235dbb6c'/%3E%3Ccircle%20cx='32'%20cy='23.00'%20r='21.00'%20fill='%23d4d64a'/%3E%3Ccircle%20cx='32'%20cy='18.80'%20r='16.80'%20fill='%23f6b93b'/%3E%3Ccircle%20cx='32'%20cy='14.60'%20r='12.60'%20fill='%23ec6b33'/%3E%3Ccircle%20cx='32'%20cy='10.40'%20r='8.40'%20fill='%23c92f3f'/%3E%3Ccircle%20cx='32'%20cy='6.20'%20r='4.20'%20fill='%238c2b7c'/%3E%3C/g%3E%3C/g%3E%3Ccircle%20cx='32'%20cy='32'%20r='29.35'%20fill='none'%20stroke='%23111'%20stroke-width='1.3'/%3E%3C/svg%3E"><style>{CSS.replace('../../lib/', up + 'lib/')}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(',', ':'))}</script>
-</head><body><header class="sitebar"><div class="sbw"><a class="logo" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="mk" aria-hidden="true"><defs><clipPath id="ck"><circle cx="32" cy="32" r="29.35"/></clipPath><filter id="bk" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3.6"/></filter></defs><g clip-path="url(#ck)"><g filter="url(#bk)" transform="rotate(30 32 32)"><rect x="-8" y="-8" width="80" height="80" fill="#1f7a55"/><circle cx="32" cy="27.20" r="25.20" fill="#5dbb6c"/><circle cx="32" cy="23.00" r="21.00" fill="#d4d64a"/><circle cx="32" cy="18.80" r="16.80" fill="#f6b93b"/><circle cx="32" cy="14.60" r="12.60" fill="#ec6b33"/><circle cx="32" cy="10.40" r="8.40" fill="#c92f3f"/><circle cx="32" cy="6.20" r="4.20" fill="#8c2b7c"/></g></g><circle cx="32" cy="32" r="29.35" fill="none" stroke="#111" stroke-width="1.3"/></svg>airatlas.cc</a><div class="sbr"><nav class="crumb" aria-label="Breadcrumb">{crumbs}</nav>{nav_html(cur) if NAV_ON else ""}{"" if REGIONS.get(cur.split("/")[0], {}).get("en_only") else LANG_MENU}</div></div></header>
-<main id="main">{body}</main>
+</head><body><header class="sitebar"><div class="sbw"><a class="logo" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="mk" aria-hidden="true"><defs><clipPath id="ck"><circle cx="32" cy="32" r="29.35"/></clipPath><filter id="bk" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3.6"/></filter></defs><g clip-path="url(#ck)"><g filter="url(#bk)" transform="rotate(30 32 32)"><rect x="-8" y="-8" width="80" height="80" fill="#1f7a55"/><circle cx="32" cy="27.20" r="25.20" fill="#5dbb6c"/><circle cx="32" cy="23.00" r="21.00" fill="#d4d64a"/><circle cx="32" cy="18.80" r="16.80" fill="#f6b93b"/><circle cx="32" cy="14.60" r="12.60" fill="#ec6b33"/><circle cx="32" cy="10.40" r="8.40" fill="#c92f3f"/><circle cx="32" cy="6.20" r="4.20" fill="#8c2b7c"/></g></g><circle cx="32" cy="32" r="29.35" fill="none" stroke="#111" stroke-width="1.3"/></svg>airatlas.cc</a><div class="sbr">{"" if NAV_ON else f'<nav class="crumb" aria-label="Breadcrumb">{crumbs}</nav>'}{nav_html(cur) if NAV_ON else ""}{"" if REGIONS.get(cur.split("/")[0], {}).get("en_only") else LANG_MENU}</div></div></header>
+<main id="main">{f'<nav class="crumb bc" aria-label="Breadcrumb">{crumbs}</nav>' if NAV_ON and crumbs else ""}{body}</main>
 {FOOT}<script src="/i18n.js" defer></script><script src="/mapload.js" defer></script>
 </body></html>
 """
@@ -380,6 +380,9 @@ def build(region):
     body += '<script src="sort.js" defer></script>'
     open(os.path.join(base, 'cities', 'index.html'), 'w', encoding='utf8').write(page(f'{R["name"]} cities: air pollution since {years[0]} - Air Atlas', desc, canon, body, R['index'], crumbs, 1, ld, cur=region + '/cities'))
     print(f'{region}: {n} city pages, {n} city CSVs, cities.csv ({os.path.getsize(os.path.join(base, "data/cities.csv")) // 1024} kB)')
+    if R['index']:
+        for i in order:
+            c = cities[i]; ALL.append((c['n'], f'{rel}cities/{slugs[i]}/', CN.get(c['c'], c['c']), c['c'], R['name'], region, c['v']['pm'][j_last], c['v']['no2'][j_last], last))
     return [f'{ORIGIN}{rel}cities/'] + [f'{ORIGIN}{rel}cities/{s}/' for s in slugs] if R['index'] else []
 
 
@@ -588,9 +591,49 @@ def sitemap(urls):
     open(p, 'w', encoding='utf8').write(t)
 
 
+ALL = []   # every city on a listed region's map, for /cities/ (draft menu)
+
+
+def build_all():
+    """/cities/: every city of the listed regions on one sortable page, with a filter box"""
+    rows = sorted(ALL, key=lambda r: (fold(r[0]), r[2]))
+    lasts = sorted({r[8] for r in rows})
+    trs = ''.join(f'<tr><td><a href="{u}">{esc(n)}</a></td><td data-cc="{cc}">{esc(cn)}</td><td>{esc(rn)}</td><td data-v="{dv(pm)}">{num(pm)}</td><td data-v="{dv(no2)}">{num(no2)}</td></tr>'
+                  for n, u, cn, cc, rn, _, pm, no2, _ in rows)
+    regs = sorted({(r[5], r[4]) for r in rows}, key=lambda x: list(REGIONS).index(x[0]))
+    yl = lasts[-1] if len(lasts) == 1 else f'{lasts[0]}–{lasts[-1]}'
+    desc = f'Air quality in {len(rows)} cities across ' + ' and '.join(n for _, n in regs) + ': PM2.5 and NO₂ against the WHO guidelines, with a page and CSV for every city.'
+    body = f"""<h1>All {len(rows)} cities</h1><p class="sub">Every city on the maps, A–Z. Select a city for its air since 1990, or a column heading to sort.</p>
+<div class="filt"><input id="cityq" type="search" placeholder="Filter by city or country" aria-label="Filter cities" autocomplete="off"><span id="cityn" aria-live="polite"></span></div>
+<div class="tw"><table class="ci sortable" id="allc"><caption class="vh">{len(rows)} cities. Select a column heading to sort.</caption><thead><tr><th scope="col" aria-sort="ascending">City</th><th scope="col">Country</th><th scope="col">Region</th><th scope="col" data-type="num">PM2.5 {yl}</th><th scope="col" data-type="num">NO₂ {yl}</th></tr></thead><tbody>{trs}</tbody></table></div>
+<div class="btns">""" + ''.join(f'<a class="btn" href="/{s}/data/cities.csv" download>{esc(n)} cities (CSV)</a>' for s, n in regs) + """</div>
+<p class="note">Annual means, µg/m³, latest year. WHO 2021 guidelines: PM2.5 5, NO₂ 10.</p>
+<script src="sort.js" defer></script><script src="filter.js" defer></script>"""
+    css = '<style>.filt{display:flex;align-items:center;gap:12px;margin:14px 0 6px}.filt input{font:inherit;font-size:16px;flex:0 1 340px;padding:9px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--panel);color:var(--ink)}.filt span{font-size:13.5px;color:var(--mute)}#allc th:nth-child(3),#allc td:nth-child(3){text-align:left}</style>'
+    d = os.path.join(SITE, 'cities'); os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, 'sort.js'), 'w', encoding='utf8').write(SORT_JS)
+    open(os.path.join(d, 'filter.js'), 'w', encoding='utf8').write(FILTER_JS)
+    ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': f'All {len(rows)} cities - Air Atlas', 'url': f'{ORIGIN}/cities/'}
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf8').write(page(f'All {len(rows)} cities: air pollution since 1990 - Air Atlas', desc, f'{ORIGIN}/cities/', css + body, True, '', 1, ld, cur='cities'))
+    print(f'all cities: {len(rows)}')
+    return [f'{ORIGIN}/cities/']
+
+
+FILTER_JS = r"""/* filter the all-cities table by city or country as you type (accents ignored) */
+(function () {
+  var q = document.getElementById('cityq'), n = document.getElementById('cityn'), t = document.getElementById('allc'); if (!q || !t) return;
+  var f = function (s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
+  var rows = [].slice.call(t.tBodies[0].rows).map(function (r) { return [r, f(r.cells[0].textContent + ' ' + r.cells[1].textContent + ' ' + r.cells[2].textContent)]; });
+  function go() { var v = f(q.value.trim()), k = 0; rows.forEach(function (x) { var on = !v || x[1].indexOf(v) >= 0; x[0].hidden = !on; if (on) k++; }); n.textContent = v ? k + (k === 1 ? ' city' : ' cities') : ''; }
+  q.addEventListener('input', go); go();
+})();
+"""
+
+
 if __name__ == '__main__':
     urls = []
     for r in REGIONS:
         u = build(r)
         if u: urls += u
+    if NAV_ON: urls += build_all()
     sitemap(urls)

@@ -8,6 +8,8 @@ def check(name, ok): R.append((name, ok)); print(("PASS " if ok else "FAIL ") + 
 # the committed page must equal a fresh build from the Europe page
 tmp = tempfile.mkdtemp(); shutil.copytree(os.path.join(ROOT, 'site', 'europe'), os.path.join(tmp, 'europe'), ignore=shutil.ignore_patterns('b', 'd1', 'd2', 'd3', 'tl*', 'st', 'fires'))
 subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'make_region.py'), 'north_america', tmp], check=True, capture_output=True)
+if '<nav class="topnav"' in open(os.path.join(ROOT, 'site', 'north-america', 'index.html'), encoding='utf8').read():   # draft build with the site menu
+    subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'nav.py'), tmp], check=True, capture_output=True, env=dict(os.environ, NAV_DRAFT='1'))
 check("page is in step with the Europe page (run tools/make_region.py north_america)",
       open(os.path.join(tmp, 'north-america', 'index.html'), encoding='utf8').read() == open(os.path.join(ROOT, 'site', 'north-america', 'index.html'), encoding='utf8').read())
 shutil.rmtree(tmp)

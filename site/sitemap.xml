@@ -11,6 +11,14 @@
     <changefreq>daily</changefreq>
   </url>
 
+<url><loc>https://airatlas.cc/about/</loc></url>
+<url><loc>https://airatlas.cc/methods/</loc></url>
+<url><loc>https://airatlas.cc/sources/</loc></url>
+<url><loc>https://airatlas.cc/faq/</loc></url>
+<url><loc>https://airatlas.cc/contact/</loc></url>
+<url><loc>https://airatlas.cc/disclaimer/</loc></url>
+<url><loc>https://airatlas.cc/privacy/</loc></url>
+
 <!-- cities -->
 <url><loc>https://airatlas.cc/europe/cities/</loc><lastmod>2026-11-30</lastmod></url>
 <url><loc>https://airatlas.cc/europe/cities/london/</loc><lastmod>2026-11-30</lastmod></url>
@@ -182,5 +190,6 @@
 <url><loc>https://airatlas.cc/north-america/cities/ciudadjuarez/</loc><lastmod>2026-11-30</lastmod></url>
 <url><loc>https://airatlas.cc/north-america/cities/merida/</loc><lastmod>2026-11-30</lastmod></url>
 <url><loc>https://airatlas.cc/north-america/cities/sanjuan/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://airatlas.cc/cities/</loc><lastmod>2026-11-30</lastmod></url>
 <!-- /cities -->
 </urlset>
