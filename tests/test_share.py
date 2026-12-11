@@ -16,7 +16,7 @@ async def main():
             r['divider_at']=round(await pg.evaluate("parseFloat(document.getElementById('cmpbar').style.left)/document.getElementById('mapbox').clientWidth"),2)
             T="(()=>{const t=d3.zoomTransform(document.getElementById('mapbox'));return [t.x,t.y]})()"; r['map_moved_by_divider']=await pg.evaluate(T)
             await (await pg.query_selector('#mapbox')).screenshot(path=f'/home/claude/work/cmp_{name}.png')
-            await pg.select_option('#cmpsel','2005'); await pg.wait_for_timeout(800); r['cmp_after_select']=await pg.evaluate('location.hash')
+            await pg.select_option('#cmpsel','2010'); await pg.wait_for_timeout(800); r['cmp_after_select']=await pg.evaluate('location.hash')
             await pg.click('#sharebtn'); await pg.wait_for_timeout(200); r['menu_open']=await pg.evaluate("!document.getElementById('sharemenu').hidden")
             await pg.click('#sharemenu [data-a=copy]'); await pg.wait_for_timeout(400)
             try: r['copied']=await pg.evaluate('navigator.clipboard.readText()')

@@ -1041,13 +1041,18 @@ function stHead(t,src){const k=src==='openaq'||src==='sinaica'||src==='airnow'?'
 
 
 /* ---------- compare two years (swipe) ---------- */
-let CMP=null,CMPX=.5,CMPK='';const off2=document.createElement('canvas'),o2x=off2.getContext('2d');
+let CMP=null,CMPX=.5,CMPK='',IMG2=null,RK2='';const off2=document.createElement('canvas'),o2x=off2.getContext('2d');
 function cmpUI(){const on=CMP!=null&&ind!=='live',yb=document.querySelector('.yearbig');if(yb)yb.style.visibility=on?'hidden':'';$('cmpbar').hidden=$('cmpl').hidden=$('cmpr').hidden=!on;const b=$('cmpbtn');b.hidden=ind==='live';b.setAttribute('aria-pressed',on);const sb=$('splitbtn');if(sb){sb.hidden=ind==='live';sb.setAttribute('aria-pressed',on)}
  if(!on)return;const x=CMPX*W;$('cmpbar').style.left=x+'px';const sel=$('cmpsel'),fs=framesOf(ind);if(sel._k!==ind){sel.innerHTML=fs.map(f=>`<option value="${f}">${f}</option>`).join('');sel._k=ind}sel.value=CMP;
  const L=$('cmpl'),R=$('cmpr');L.style.left=Math.max(8,x-L.offsetWidth-12)+'px';R.textContent=frameLabel(ind,frame);R.style.left=Math.min(W-R.offsetWidth-58,x+12)+'px'}
 function setCmp(y){CMP=y;CMPK='';cmpUI();draw();writeHash()}
-function cmpLayer(){if(CMP==null||ind==='live'||tween)return null;const key=[ind,CMP,zoomT.k,zoomT.x,zoomT.y,W,H,level()].join();
- if(key!==CMPK){const f0=frame;frame=CMP;raster();off2.width=off.width;off2.height=off.height;o2x.clearRect(0,0,off2.width,off2.height);o2x.drawImage(off,0,0);frame=f0;raster();CMPK=key}return off2}
+/* the compare year has its own buffer and cache (RK2): a view change recolours two pictures, not three, and late
+   street-level tiles of the compare year still get drawn (11 Dec 2026) */
+function cmpLayer(){if(CMP==null||ind==='live'||tween||!img)return null;
+ if(off2.width!==off.width||off2.height!==off.height){off2.width=off.width;off2.height=off.height}
+ if(!IMG2||IMG2.width!==img.width||IMG2.height!==img.height){IMG2=o2x.createImageData(img.width,img.height);RK2=''}
+ const sv=[frame,img,RK,off,octx];frame=CMP;img=IMG2;RK=RK2;off=off2;octx=o2x;
+ try{raster()}finally{RK2=RK;[frame,img,RK,off,octx]=sv}return off2}
 /* ---------- share ---------- */
 function viewLink(){const c=proj?curProj().invert([W/2,H/2]):null,u=new URL(location.href);u.hash=location.hash.slice(1).split('~v=')[0].replace(/~v=[^~]*/,'')+(c?`~v=${c[1].toFixed(3)},${c[0].toFixed(3)},${zoomT.k.toFixed(2)}`:'');return u.toString()}
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('on'),2200)}
@@ -1150,7 +1155,8 @@ async function init(){
  const fsch=()=>{if(!(document.fullscreenElement||document.webkitFullscreenElement)&&fsOn())setFs(false)};document.addEventListener('fullscreenchange',fsch);document.addEventListener('webkitfullscreenchange',fsch);
  addEventListener('keydown',e=>{if(e.key==='Escape'&&fsOn())setFs(false)});fsLabel();
  $('firebtn').addEventListener('click',()=>setFire(!FIRE));$('firebtn').addEventListener('pointerenter',()=>{if(!FIRE)loadFires()},{once:true});if(!FEAT.fires)$('firebtn').hidden=true;if(!FEAT.photos)$('bgsw').hidden=true;
- $('cmpbtn').addEventListener('click',()=>{if(CMP!=null){setCmp(null);return}const fs=framesOf(ind);setCmp(fs[0]!==frame?fs[0]:fs[fs.length-1])});
+ $('cmpbtn').addEventListener('click',()=>{if(CMP!=null){setCmp(null);return}const fs=framesOf(ind),last=fs[fs.length-1],pref=RG.cmp0||2005;   /* 2005 onwards is the best-measured period (satellite NO2, street-level maps); East Asia: cmp0 */
+  setCmp(fs.includes(pref)&&pref!==frame?pref:frame!==last?last:fs[0])});
  $('cmpsel').addEventListener('change',e=>setCmp(+e.target.value));$('splitbtn').addEventListener('click',()=>$('cmpbtn').click());
  {const h=document.querySelector('.cmph');let drag=false;const mv=e=>{if(!drag)return;const r=box.getBoundingClientRect();CMPX=Math.max(.04,Math.min(.96,(e.clientX-r.left)/r.width));cmpUI();if(!mv._r)mv._r=requestAnimationFrame(()=>{mv._r=0;draw()})};
   h.addEventListener('pointerdown',e=>{drag=true;h.setPointerCapture(e.pointerId);e.stopPropagation()});h.addEventListener('pointermove',mv);h.addEventListener('pointerup',()=>drag=false);h.addEventListener('pointercancel',()=>drag=false);
