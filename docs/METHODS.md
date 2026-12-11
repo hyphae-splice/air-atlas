@@ -599,4 +599,11 @@ City pages no longer carry the note under the charts or the * in the yearly tabl
   points at or focuses the timeline or the play button, or after ~8 s idle on fast connections (not on data-saver or
   2G/3G), and all on play. Before: everything after the first idle moment; the rest once the
   timeline is touched (or all on play). First visit: about 780 kB less (desktop 2.7 → 1.9 MB, phone 1.7 → 1.0 MB).
-- GPU (WebGL) colouring was evaluated and not built in this round; see the notes in docs/BUILD.md.
+- GPU (WebGL 2) colouring, same pictures, JavaScript fallback: see docs/BUILD.md.
+
+### One value per station per year, again (11 Dec 2026)
+The 8 Dec rebuild (Irish EPA archives) ran add_openaq2.py and build8.py without st_dedupe.py, so the Europe station
+files again held several series for some EMEP and EEA monitors before 2015 (PM2.5 246 station-years, NO₂ 697, PM10 424,
+SO₂ 759), drawn as stacked values in the station history and counted several times in the 1990–2014 map corrections.
+add_openaq2.py now runs st_dedupe.py itself (the station's mean of its sampling points / EMEP series, as before), and the
+maps, health figures and policy numbers were rebuilt (rebuild_ie.sh). tests/test_station.py checks it.

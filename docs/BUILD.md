@@ -48,15 +48,21 @@ Pacific time; when it runs out the project is in restricted mode (few concurrent
 new street-level inputs (`lur_ghsl.py`, `lur_landuse.py`). The population grid for East Asia comes from the JRC server
 instead (`ea_popdens.py`), so it does not need Earth Engine.
 
-## GPU (WebGL) colouring: evaluated, not built yet (11 Dec 2026)
+## GPU (WebGL 2) colouring (11 Dec 2026)
 
-What it would take: the per-pixel colouring (`rasterRows` in the page) blends up to six sources per pixel: the yearly
-map, the 5 km detail (`d1`), 1 km tiles (`d2`, one year), all visible street-level windows (`d3`, often 20-50 at once,
-blended by distance from each window's edge), the year cross-fade while playing, the live-street adjustment in
-Forecast view, the edge fade and the street-zoom transparency. A WebGL 2 version needs each as a texture (the street
-windows packed into one atlas, with their offsets in a uniform array), the same 4-texel sampling with the "skip empty
-cells, need 30% weight" rule as `sampleQ`, and the colour table as a lookup texture. Rounding differs slightly between
-GPU and JavaScript, so a few pixels per view would land on the neighbouring colour step; it must be checked against
-the current pictures (`/tmp/same.py`-style screenshot comparison) before switching on, with the JavaScript path kept as
-the fallback (WebGL 2 missing, context lost). Estimated a few days. The progressive drawing above already removes most
-of the visible freezing, so this is a speed-up rather than a fix.
+`GPU` in the page (after `raster()`): a WebGL 2 fragment shader with the same rules as `rasterRows` — the 4-texel
+sampling with "skip empty cells, need 30 % weight" (`sampleQ`), street-level windows blended by distance from their
+edges (packed into one texture atlas, up to 48 windows), the 1 km tiles (second atlas, up to 32), the year cross-fade,
+the edge fade and the street-zoom transparency; the colour table is a 256×1 texture. The result is read back into the
+same image buffer, so the split view, backdrop, labels and stations are unchanged.
+- Falls back to JavaScript (`rasterRows`, with progressive drawing) when: no WebGL 2; the context is lost; software
+  WebGL (SwiftShader, llvmpipe: Chrome's fallback on blocklisted or old graphics, slower than the JavaScript path);
+  the first four full pictures average over ~60 ms per megapixel; the live-street adjustment (Forecast view); more
+  windows or tiles than the atlases take; `?gpu=0` in the address. `?gpu=1` forces it (tests).
+- Same pictures: `tests/test_gpu.py` draws six views both ways and compares pixels (at most 0.2 % differing, ≤ 20 by
+  more than a faint shade, none by more than 30). Measured: 5–340 pixels of 471,000 differ, by one colour step
+  (32-bit floats on the GPU).
+- Bug found while testing: creating a texture binds it to the active slot, so textures created mid-frame replaced the
+  colour table; texture creation now uses its own slot (TEXTURE15).
+- Speed could only be measured here on software WebGL; on a real graphics chip the shader takes a few ms per frame
+  and the read-back ~5–10 ms, against ~250–300 ms for JavaScript at full street-zoom resolution.

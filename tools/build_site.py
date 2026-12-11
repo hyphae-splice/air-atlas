@@ -5,6 +5,10 @@
   python3 tools/build_site.py --test     ... then run the standard tests (static ones first, browser ones after;
                                          starts the local test servers if they are not running)
   python3 tools/build_site.py --test-only
+  python3 tools/build_site.py --europe-data   ... also copy the Europe map data from the master folder (after a Europe
+                                         data rebuild such as /home/claude/rebuild_ie.sh): meta.json (keys only the repo
+                                         has are kept), health.json, st/, b/, d1/, d2/. Not the files the daily workflow
+                                         keeps (live*, stations_now, fires*) nor photos / street-level files (image host)
 
 Steps, in order (each one reads what the previous wrote):
   1. Europe page: /home/claude/site5/index.html (the master, when present) -> site/europe/index.html
@@ -24,7 +28,7 @@ MASTER = '/home/claude/site5/index.html'
 PY = sys.executable
 # static checks first (fast, no browser), then the browser tests; test5 and test_na need the local servers
 TESTS = [('test_meta.py', []), ('test_csp.py', ['site']), ('test_i18n.py', []), ('test_cities.py', ['site']),
-         ('test_na.py', []), ('test5.py', []), ('test_share.py', []), ('test_d3years.py', [])]
+         ('test_na.py', []), ('test5.py', []), ('test_share.py', []), ('test_d3years.py', []), ('test_gpu.py', [])]
 
 
 def run(args, **kw):
@@ -36,8 +40,36 @@ def run(args, **kw):
     return r
 
 
+EU_DATA_FILES = ['health.json']
+EU_DATA_DIRS = ['st', 'b', 'd1', 'd2']
+
+
+def europe_data():
+    import filecmp, json
+    src, dst = os.path.dirname(MASTER), os.path.join(SITE, 'europe'); n = 0
+    for f in EU_DATA_FILES:
+        a, b = os.path.join(src, f), os.path.join(dst, f)
+        if os.path.exists(a) and not (os.path.exists(b) and filecmp.cmp(a, b, shallow=False)):
+            shutil.copyfile(a, b); n += 1
+    for d in EU_DATA_DIRS:
+        for root, _, files in os.walk(os.path.join(src, d)):
+            for f in files:
+                a = os.path.join(root, f); b = os.path.join(dst, os.path.relpath(a, src))
+                if os.path.exists(b) and filecmp.cmp(a, b, shallow=False):
+                    continue
+                os.makedirs(os.path.dirname(b), exist_ok=True); shutil.copyfile(a, b); n += 1
+    m, r = json.load(open(os.path.join(src, 'meta.json'))), json.load(open(os.path.join(dst, 'meta.json')))
+    for k, v in r.items():
+        m.setdefault(k, v)                      # settings only the repo has (none today) are kept
+    if m != r:
+        json.dump(m, open(os.path.join(dst, 'meta.json'), 'w'), separators=(',', ':')); n += 1
+    print(f'  ok  Europe data: {n} files updated from the master folder')
+
+
 def build():
     print('build')
+    if '--europe-data' in sys.argv and os.path.exists(MASTER):
+        europe_data()
     if os.path.exists(MASTER):
         shutil.copyfile(MASTER, os.path.join(SITE, 'europe', 'index.html')); print('  ok  Europe master copied in')
     for cfg in sorted(glob.glob(os.path.join(ROOT, 'tools', 'regions', '*.py'))):

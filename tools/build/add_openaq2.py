@@ -7,6 +7,7 @@ station sets. Replaces add_openaq.py. Starts from the pre-OpenAQ files each time
 2. Otherwise: added as a new station labelled 'OpenAQ' (type not reported, treated as urban background) only where
    there is no EEA background station within 50 km that year, as before.
 Keeps station-years with >= 75% time coverage, 2015-2025."""
+import os
 import json, shutil, numpy as np, pandas as pd
 S = '/home/claude/site5'; d = pd.read_csv('/home/claude/dl/openaq_yearly.csv')
 d = d[(d.year >= 2015) & (d.year <= 2025) & (pd.to_numeric(d['mean'], errors='coerce') > 0) & (d.coverage >= 75)].copy(); d['mean'] = d['mean'].astype(float)
@@ -44,3 +45,7 @@ for k in ('pm', 'pm10', 'no2', 'so2'):
 for k, (a, b, r, byc) in rep.items():
     print(f'{k}: {a} station-years continue EEA stations, {b} from new OpenAQ stations, {r} rejected by the sanity check |',
           dict(sorted(byc.items(), key=lambda x: -x[1])))
+# one value per station per year (the mean of a station's sampling points / EMEP series): part of this step since
+# 11 Dec 2026, after the 8 Dec rebuild skipped st_dedupe.py and the maps were corrected with repeated station-years
+import subprocess, sys as _sys
+subprocess.run([_sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'st_dedupe.py'), S], check=True)

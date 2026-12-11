@@ -715,14 +715,85 @@ function rasterRows(S,y0,y1,x0,x1){const {w,lo,la,fd,d,L,LS,A,B,t,L2,tiles,cg,ts
   if(q&&LS.length)q=liveStreet(LS,x,y,q);
   if(!q){d[i*4+3]=0;continue}const k=Math.round(q)*4;d[i*4]=L[k];d[i*4+1]=L[k+1];d[i*4+2]=L[k+2];d[i*4+3]=L[k+3]*(ind==='live'?1:fd[i])*AF}
 }
-function raster(){const S=rasterSetup();if(!S||S.rk===RK)return;RK=S.rk;rasterRows(S,0,S.h);octx.putImageData(img,0,0)}
+function raster(){const S=rasterSetup();if(!S||S.rk===RK)return;RK=S.rk;if(!(GPU&&GPU.run(S)))rasterRows(S,0,S.h);octx.putImageData(img,0,0)}
+/* GPU colouring (WebGL 2, 11 Dec 2026): the same rules as rasterRows (same sampling, window blending, 1 km tiles, year
+   cross-fade, edge fade, street-zoom transparency), run on the graphics chip and read back into the same image, so the
+   rest of the drawing is unchanged. JavaScript (rasterRows) stays the fallback: no WebGL 2, a lost context, the live
+   street adjustment (Forecast), more windows or tiles than the atlases take, or ?gpu=0 in the address. */
+var GPU=(()=>{if(/[?&]gpu=0\b/.test(location.search))return null;const FORCE=/[?&]gpu=1\b/.test(location.search);let gl;try{gl=document.createElement('canvas').getContext('webgl2',{antialias:false,depth:false,stencil:false,premultipliedAlpha:false,preserveDrawingBuffer:false,powerPreference:'low-power'})}catch(e){}if(!gl)return null;
+ const MW=48,MT=32,VS=`#version 300 es
+in vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`,FS=`#version 300 es
+precision highp float;precision highp int;precision highp sampler2D;
+uniform sampler2D uLo,uLa,uFd,uA0,uA1,uB,uW,uT,uL;uniform vec4 gA0,gA1,gB;uniform vec2 nA0,nA1,nB;uniform int nA,hasB,nW,nT,L2;uniform float tB,AF,tsz;uniform vec2 rg0;
+uniform vec4 w0[${MW}],w1[${MW}],t0[${MT}],t1[${MT}];uniform ivec2 tk[${MT}];out vec4 o;
+float qf(sampler2D s,ivec2 c){return floor(texelFetch(s,c,0).r*255.+.5);}
+float sq(sampler2D s,ivec2 off,vec4 g,vec2 n,float lon,float lat){float gx=(lon-g.x)/g.z,gy=(lat-g.y)/g.w,c=floor(gx),r=floor(gy);
+ if(c< -1.||r< -1.||c>=n.x||r>=n.y)return 0.;float a=gx-c,b=gy-r,S=0.,W=0.,q,t;ivec2 C=off+ivec2(int(c),int(r));
+ if(r>=0.&&c>=0.){q=qf(s,C);if(q>0.){t=(1.-a)*(1.-b);S+=q*t;W+=t;}}
+ if(r>=0.&&c+1.<n.x){q=qf(s,C+ivec2(1,0));if(q>0.){t=a*(1.-b);S+=q*t;W+=t;}}
+ if(r+1.<n.y&&c>=0.){q=qf(s,C+ivec2(0,1));if(q>0.){t=(1.-a)*b;S+=q*t;W+=t;}}
+ if(r+1.<n.y&&c+1.<n.x){q=qf(s,C+ivec2(1,1));if(q>0.){t=a*b;S+=q*t;W+=t;}}return W>.3?S/W:0.;}
+float base(float x,float y){float q=0.;if(nA>0)q=sq(uA0,ivec2(0),gA0,nA0,x,y);if(q==0.&&nA>1)q=sq(uA1,ivec2(0),gA1,nA1,x,y);
+ if(q>0.&&hasB>0){float qb=sq(uB,ivec2(0),gB,nB,x,y);if(qb>0.)q=q*(1.-tB)+qb*tB;}return q;}
+void main(){ivec2 P=ivec2(gl_FragCoord.xy);float x=texelFetch(uLo,P,0).r;if(isnan(x)){o=vec4(0.);return;}float y=texelFetch(uLa,P,0).r,q=0.,q3=0.,ew=0.;
+ if(nW>0){float S=0.,W=0.;for(int c=0;c<${MW};c++){if(c>=nW)break;vec4 g=w0[c],h=w1[c];float gx=(x-g.x)/g.z,gy=(y-g.y)/g.w;
+   if(gx<0.||gy<0.||gx>h.x-1.||gy>h.y-1.)continue;float qq=sq(uW,ivec2(h.zw),g,h.xy,x,y);if(qq==0.)continue;
+   float e=min(1.,min(min(gx,gy),min(h.x-1.-gx,h.y-1.-gy))/40.);e=e*e*(3.-2.*e);if(e<=0.)continue;S+=qq*e;W+=e;if(e>ew)ew=e;}if(W>0.)q3=S/W;}
+ if(L2>0&&!(q3>0.&&ew>=1.)){ivec2 K=ivec2(int(floor((y-rg0.x)/tsz)),int(floor((x-rg0.y)/tsz)));for(int i=0;i<${MT};i++){if(i>=nT)break;if(tk[i]==K){q=sq(uT,ivec2(t1[i].zw),t0[i],t1[i].xy,x,y);break;}}}
+ if(q3>0.&&ew<1.&&q==0.)q=base(x,y);
+ if(q3>0.)q=q>0.?q3*ew+q*(1.-ew):q3;
+ if(q==0.)q=base(x,y);
+ if(q==0.){o=vec4(0.);return;}vec4 L=texelFetch(uL,ivec2(int(floor(q+.5)),0),0);o=vec4(L.rgb,L.a*texelFetch(uFd,P,0).r*AF);}`;
+ const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};
+ let pr;try{pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.bindAttribLocation(pr,0,'p');gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw gl.getProgramInfoLog(pr)}catch(e){console.warn('GPU colouring off:',e);return null}
+ /* software WebGL (SwiftShader, llvmpipe: blocklisted or old graphics) is slower than the JavaScript path with
+    progressive drawing, so it is left off there; ?gpu=1 forces it (tests) */
+ if(!FORCE){try{const ex=gl.getExtension('WEBGL_debug_renderer_info'),rn=String(gl.getParameter(ex?ex.UNMASKED_RENDERER_WEBGL:gl.RENDERER));if(/swiftshader|llvmpipe|softpipe|software|basic render/i.test(rn))return null}catch(e){}}
+ gl.useProgram(pr);const U={};for(let i=0,n=gl.getProgramParameter(pr,gl.ACTIVE_UNIFORMS);i<n;i++){const u=gl.getActiveUniform(pr,i).name.replace(/\[0\]$/,'');U[u]=gl.getUniformLocation(pr,u)}
+ const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+ gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.pixelStorei(gl.PACK_ALIGNMENT,1);
+ let lost=false;const slow=[];gl.canvas.addEventListener('webglcontextlost',e=>{lost=true;e.preventDefault()});
+ const tex=(w,h,ifmt,fmt,type,data)=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE15);gl.bindTexture(gl.TEXTURE_2D,t);   /* own slot: creating a texture must not replace one bound for drawing */for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_MAG_FILTER,gl.NEAREST],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);gl.texImage2D(gl.TEXTURE_2D,0,ifmt,w,h,0,fmt,type,data);return t};
+ const GT=new WeakMap(),grid=G=>{let t=GT.get(G);if(!t){t=tex(G.nx,G.ny,gl.R8,gl.RED,gl.UNSIGNED_BYTE,G.data);GT.set(G,t)}return t};   /* each grid uploaded once */
+ /* coordinates relative to the view centre (subtracted in 64-bit JavaScript): 32-bit floats near ±74° lose ~4e-6°,
+    enough to flip which grid cells count at window edges; relative values keep ~100x more */
+ const LT=new WeakMap(),lookT=lk=>{let t=LT.get(lk);if(!t){const n=lk.w*lk.h;let i0=(lk.h>>1)*lk.w+(lk.w>>1);while(i0<n&&lk.lo[i0]!==lk.lo[i0])i0++;if(i0>=n)i0=lk.lo.findIndex(v=>v===v);
+  const ox=i0>=0?lk.lo[i0]:0,oy=i0>=0?lk.la[i0]:0,rl=new Float32Array(n),ra=new Float32Array(n);for(let i=0;i<n;i++){rl[i]=lk.lo[i]-ox;ra[i]=lk.la[i]-oy}
+  t=[tex(lk.w,lk.h,gl.R32F,gl.RED,gl.FLOAT,rl),tex(lk.w,lk.h,gl.R32F,gl.RED,gl.FLOAT,ra),tex(lk.w,lk.h,gl.R32F,gl.RED,gl.FLOAT,lk.fd)];t.ox=ox;t.oy=oy;LT.set(lk,t)}return t};
+ const LUT=new WeakMap(),lutT=L=>{let t=LUT.get(L);if(!t){t=tex(256,1,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(L.buffer||L,L.byteOffset||0,1024).slice());LUT.set(L,t)}return t};
+ /* atlas: the street-level windows (or 1 km tiles) of the view packed side by side in rows */
+ const AT={};function atlas(name,gs){const key=gs.map(oid).join('.');let a=AT[name];if(a&&a.key===key)return a;const MX=gl.getParameter(gl.MAX_TEXTURE_SIZE),AW=Math.min(4096,MX);let x=0,y=0,rh=0;const pos=[];
+  for(const G of gs){if(G.nx>AW)return null;if(x+G.nx>AW){x=0;y+=rh;rh=0}pos.push([x,y]);x+=G.nx;rh=Math.max(rh,G.ny)}const AH=y+rh;if(AH>MX)return null;
+  if(a&&a.t)gl.deleteTexture(a.t);const t=tex(AW,Math.max(1,AH),gl.R8,gl.RED,gl.UNSIGNED_BYTE,null);gs.forEach((G,i)=>gl.texSubImage2D(gl.TEXTURE_2D,0,pos[i][0],pos[i][1],G.nx,G.ny,gl.RED,gl.UNSIGNED_BYTE,G.data));
+  return AT[name]={key,t,pos}}
+ const fb=gl.createFramebuffer();let ot=null,ow=0,oh=0;
+ let OX=0,OY=0;const g4=G=>[G.lon0-OX,G.lat0-OY,G.dx||G.d,G.d],empty=tex(1,1,gl.R8,gl.RED,gl.UNSIGNED_BYTE,new Uint8Array(1));
+ function run(S){if(lost||ind==='live'||S.LS.length||S.cg.length>MW)return false;const tl=Object.entries(S.tiles);if(tl.length>MT)return false;
+  try{const {w,h}=look,LK=lookT(look),[tLo,tLa,tFd]=LK;OX=LK.ox;OY=LK.oy;if(w!==ow||h!==oh||!ot){if(ot)gl.deleteTexture(ot);ot=tex(w,h,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,null);ow=w;oh=h;gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,ot,0)}
+   gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,w,h);gl.useProgram(pr);
+   const W=S.cg.length?atlas('w',S.cg):null,T=tl.length?atlas('t',tl.map(e=>e[1])):null;if((S.cg.length&&!W)||(tl.length&&!T))return false;
+   const bind=(u,unit,t)=>{gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1i(U[u],unit)};
+   bind('uLo',0,tLo);bind('uLa',1,tLa);bind('uFd',2,tFd);bind('uL',3,lutT(S.L));
+   const A=S.A;bind('uA0',4,A[0]?grid(A[0]):empty);bind('uA1',5,A[1]?grid(A[1]):empty);bind('uB',6,S.B?grid(S.B):empty);bind('uW',7,W?W.t:empty);bind('uT',8,T?T.t:empty);
+   gl.uniform1i(U.nA,Math.min(2,A.length));if(A[0]){gl.uniform4fv(U.gA0,g4(A[0]));gl.uniform2f(U.nA0,A[0].nx,A[0].ny)}if(A[1]){gl.uniform4fv(U.gA1,g4(A[1]));gl.uniform2f(U.nA1,A[1].nx,A[1].ny)}
+   gl.uniform1i(U.hasB,S.B?1:0);if(S.B){gl.uniform4fv(U.gB,g4(S.B));gl.uniform2f(U.nB,S.B.nx,S.B.ny);gl.uniform1f(U.tB,S.t)}
+   gl.uniform1i(U.nW,S.cg.length);if(W){const a=new Float32Array(MW*4),b=new Float32Array(MW*4);S.cg.forEach((G,i)=>{a.set(g4(G),i*4);b.set([G.nx,G.ny,W.pos[i][0],W.pos[i][1]],i*4)});gl.uniform4fv(U.w0,a);gl.uniform4fv(U.w1,b)}
+   gl.uniform1i(U.L2,S.L2?1:0);gl.uniform1i(U.nT,tl.length);gl.uniform1f(U.tsz,S.tsz||1);gl.uniform2f(U.rg0,RG.lat0-OY,RG.lon0-OX);
+   if(T){const a=new Float32Array(MT*4),b=new Float32Array(MT*4),k=new Int32Array(MT*2);tl.forEach(([id,G],i)=>{a.set(g4(G),i*4);b.set([G.nx,G.ny,T.pos[i][0],T.pos[i][1]],i*4);const [r,c]=id.split('_').map(Number);k[i*2]=r;k[i*2+1]=c});gl.uniform4fv(U.t0,a);gl.uniform4fv(U.t1,b);gl.uniform2iv(U.tk,k)}
+   const t0=performance.now();gl.uniform1f(U.AF,S.AF);gl.drawArrays(gl.TRIANGLES,0,3);
+   gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(S.d.buffer,S.d.byteOffset,w*h*4));
+   /* timing guard: if this device's GPU colours a megapixel slower than ~60 ms (its first 4 full pictures), use JavaScript */
+   const dt=performance.now()-t0;if(!FORCE&&w*h>100000){slow.push(dt/(w*h/1e6));if(slow.length>=4&&slow.slice(-4).reduce((a,b)=>a+b)/4>60){console.info('GPU colouring slow here, using JavaScript');lost=true}}
+   return !gl.isContextLost()}
+  catch(e){console.warn('GPU colouring failed, using JavaScript:',e);lost=true;return false}}
+ return {run,on:()=>!lost}})();
 /* Progressive colouring at street zoom (11 Dec 2026). There the picture is at full screen resolution and colouring it
    takes a few hundred ms, which froze the page after every zoom, year change or split. Now a quarter-resolution picture
    is coloured at once and shown (aligned and readable), and the full one is coloured in ~10 ms slices between frames
    (JOB) and swapped in when done; in the split view the visible half of each side comes first, the hidden halves after,
    so dragging the divider needs no recolouring. Same pixels as before once finished. */
 const PG={c:null,c2:null,use:false,use2:false};let JOB=null,JOBT=0;
-function progressive(){return RS>=1&&!playing&&!tween&&ind!=='live'&&!UNDER}
+function progressive(){return RS>=1&&!playing&&!tween&&ind!=='live'&&!UNDER&&!(GPU&&GPU.on())}   /* the GPU colours a full picture in a few ms */
 function coarseSet(k){let c=PG[k];if(!c){c=PG[k]={off:document.createElement('canvas'),look:null,img:null,src:null,RK:''};c.octx=c.off.getContext('2d')}
  if(c.src!==look){const W0=look.w,H0=look.h,w=Math.ceil(W0/2),h=Math.ceil(H0/2),lo=new Float32Array(w*h),la=new Float32Array(w*h),fd=new Float32Array(w*h);   /* every second pixel of the full picture */
   for(let y=0;y<h;y++){const yy=Math.min(H0-1,y*2+1);for(let x=0;x<w;x++){const o=yy*W0+Math.min(W0-1,x*2+1),i=y*w+x;lo[i]=look.lo[o];la[i]=look.la[o];fd[i]=look.fd[o]}}
