@@ -1,5 +1,3 @@
-<img src="site/icon.svg" alt="Air Atlas logo" width="96" height="96">
-
 # Air Atlas
 
 **Interactive maps of outdoor air pollution since 1990: PM2.5, NO₂, PM10, ozone and SO₂, for Europe and North America. Built from satellites, chemistry models and 11,000+ official monitoring stations. With estimated health toll, city pages and a daily forecast.**
