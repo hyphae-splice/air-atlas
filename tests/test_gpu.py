@@ -29,7 +29,7 @@ async def shot(b, url):
     pg.on('pageerror', lambda e: errs.append(str(e)[:150]))
     await fixtures.prepare(pg, SITE)
     await pg.goto(url); await pg.wait_for_timeout(9000)
-    png = await (await pg.query_selector('#mapbox')).screenshot(); used = await pg.evaluate("typeof GPU!=='undefined'&&!!GPU")
+    png = await (await pg.query_selector('#mapbox')).screenshot(); used = await pg.evaluate("typeof GPUC!=='undefined'&&!!GPUC")
     await pg.close(); return np.asarray(Image.open(io.BytesIO(png)).convert('RGB')).astype(int), errs, used
 
 

@@ -723,12 +723,12 @@ function rasterRows(S,y0,y1,x0,x1){const {w,lo,la,fd,d,L,LS,A,B,t,L2,tiles,cg,ts
   if(q&&LS.length)q=liveStreet(LS,x,y,q);
   if(!q){d[i*4+3]=0;continue}const k=Math.round(q)*4;d[i*4]=L[k];d[i*4+1]=L[k+1];d[i*4+2]=L[k+2];d[i*4+3]=L[k+3]*(ind==='live'?1:fd[i])*AF}
 }
-function raster(){const S=rasterSetup();if(!S||S.rk===RK)return;RK=S.rk;if(!(GPU&&GPU.run(S)))rasterRows(S,0,S.h);octx.putImageData(img,0,0)}
+function raster(){const S=rasterSetup();if(!S||S.rk===RK)return;RK=S.rk;if(!(GPUC&&GPUC.run(S)))rasterRows(S,0,S.h);octx.putImageData(img,0,0)}
 /* GPU colouring (WebGL 2, 11 Dec 2026): the same rules as rasterRows (same sampling, window blending, 1 km tiles, year
    cross-fade, edge fade, street-zoom transparency), run on the graphics chip and read back into the same image, so the
    rest of the drawing is unchanged. JavaScript (rasterRows) stays the fallback: no WebGL 2, a lost context, the live
    street adjustment (Forecast), more windows or tiles than the atlases take, or ?gpu=0 in the address. */
-var GPU=(()=>{if(/[?&]gpu=0\b/.test(location.search))return null;const FORCE=/[?&]gpu=1\b/.test(location.search);let gl;try{gl=document.createElement('canvas').getContext('webgl2',{antialias:false,depth:false,stencil:false,premultipliedAlpha:false,preserveDrawingBuffer:false,powerPreference:'low-power'})}catch(e){}if(!gl)return null;
+var GPUC=(()=>{if(/[?&]gpu=0\b/.test(location.search))return null;const FORCE=/[?&]gpu=1\b/.test(location.search);let gl;try{gl=document.createElement('canvas').getContext('webgl2',{antialias:false,depth:false,stencil:false,premultipliedAlpha:false,preserveDrawingBuffer:false,powerPreference:'low-power'})}catch(e){}if(!gl)return null;
  const MW=48,MT=32,VS=`#version 300 es
 in vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`,FS=`#version 300 es
 precision highp float;precision highp int;precision highp sampler2D;
@@ -801,7 +801,7 @@ void main(){ivec2 P=ivec2(gl_FragCoord.xy);float x=texelFetch(uLo,P,0).r;if(isna
    (JOB) and swapped in when done; in the split view the visible half of each side comes first, the hidden halves after,
    so dragging the divider needs no recolouring. Same pixels as before once finished. */
 const PG={c:null,c2:null,use:false,use2:false};let JOB=null,JOBT=0;
-function progressive(){return RS>=1&&!playing&&!tween&&ind!=='live'&&!UNDER&&!(GPU&&GPU.on())}   /* the GPU colours a full picture in a few ms */
+function progressive(){return RS>=1&&!playing&&!tween&&ind!=='live'&&!UNDER&&!(GPUC&&GPUC.on())}   /* the GPU colours a full picture in a few ms */
 function coarseSet(k){let c=PG[k];if(!c){c=PG[k]={off:document.createElement('canvas'),look:null,img:null,src:null,RK:''};c.octx=c.off.getContext('2d')}
  if(c.src!==look){const W0=look.w,H0=look.h,w=Math.ceil(W0/2),h=Math.ceil(H0/2),lo=new Float32Array(w*h),la=new Float32Array(w*h),fd=new Float32Array(w*h);   /* every second pixel of the full picture */
   for(let y=0;y<h;y++){const yy=Math.min(H0-1,y*2+1);for(let x=0;x<w;x++){const o=yy*W0+Math.min(W0-1,x*2+1),i=y*w+x;lo[i]=look.lo[o];la[i]=look.la[o];fd[i]=look.fd[o]}}

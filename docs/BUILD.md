@@ -50,7 +50,7 @@ instead (`ea_popdens.py`), so it does not need Earth Engine.
 
 ## GPU (WebGL 2) colouring (11 Dec 2026)
 
-`GPU` in the page (after `raster()`): a WebGL 2 fragment shader with the same rules as `rasterRows` — the 4-texel
+`GPUC` in the page (after `raster()`; not `GPU`, which is a browser built-in for WebGPU): a WebGL 2 fragment shader with the same rules as `rasterRows` — the 4-texel
 sampling with "skip empty cells, need 30 % weight" (`sampleQ`), street-level windows blended by distance from their
 edges (packed into one texture atlas, up to 48 windows), the 1 km tiles (second atlas, up to 32), the year cross-fade,
 the edge fade and the street-zoom transparency; the colour table is a 256×1 texture. The result is read back into the
