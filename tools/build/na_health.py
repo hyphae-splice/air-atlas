@@ -20,7 +20,9 @@ from rasterio.transform import from_origin
 
 D = '/home/claude/dl/na'; DL = '/home/claude/dl'
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..', '..', 'site', 'north-america')
-Y = list(range(1990, 2026)); RR = {'pm': (1.08, 1.06, 1.09, 5.0), 'no2': (1.02, 1.01, 1.04, 10.0)}
+Y = list(range(1990, 2026))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from regionlib import RR   # EEA relative risks, shared
 NAC = {'USA': 'US', 'CAN': 'CA', 'MEX': 'MX'}
 NY, NX = 4500, 7000                       # 0.01 deg, 15-60 N, 130-60 W, row 0 = south
 UA = {'User-Agent': 'airatlas.cc build (https://airatlas.cc)'}
@@ -101,7 +103,8 @@ def fine(k, y):
     if bad.any():
         _, (ii, jj) = distance_transform_edt(bad, return_indices=True); a = a[ii, jj]   # coast: nearest land value
     f = zoom(np.pad(a, 1, mode='edge'), 10, order=1); return f[5:5 + NY, 5:5 + NX]
-def af(Cf, rr, c0): return 1 - np.exp(-np.log(rr) / 10 * np.clip(Cf - c0, 0, None))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from regionlib import af   # shared EEA attributable fraction
 
 # ---- cities: cells within 15 km of the centre
 sys.path.insert(0, os.path.dirname(__file__)); from na_cities import CITIES

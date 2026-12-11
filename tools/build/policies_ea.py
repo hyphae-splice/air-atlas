@@ -10,56 +10,12 @@ import json, math, os, sys
 ST = {p: json.load(open(f'/home/claude/dl/ea/st/{p}.json')) for p in ['pm', 'no2', 'pm10', 'so2', 'o3']}
 
 
-def km(a, b, c, d):
-    p = math.pi / 180
-    h = math.sin((c - a) * p / 2) ** 2 + math.cos(a * p) * math.cos(c * p) * math.sin((d - b) * p / 2) ** 2
-    return 12742 * math.asin(math.sqrt(h))
-
-
-def inside(area, la, lo):
-    """area: list of circles (lat, lon, r_km) and boxes (lat0, lat1, lon0, lon1)"""
-    for a in area:
-        if len(a) == 3 and km(la, lo, a[0], a[1]) <= a[2]:
-            return True
-        if len(a) == 4 and a[0] <= la <= a[1] and a[2] <= lo <= a[3]:
-            return True
-    return False
-
-
-def sel(area=None, srcs=None, outside=None):
-    """station filter on (lat, lon, source)"""
-    def f(st):
-        la, lo, src = st[0], st[1], st[2]
-        if srcs and src not in srcs:
-            return False
-        if area and not inside(area, la, lo):
-            return False
-        if outside and inside(outside, la, lo):
-            return False
-        return True
-    return f
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from regionlib import km, inside, sel, yrs, change as _change   # shared with the other regions
 
 
 def change(pol, f, before, after):
-    s = ST[pol]
-    def means(yrs):
-        acc = {}
-        for y in yrs:
-            for i, v in s['v'].get(str(y), []):
-                acc.setdefault(i, []).append(v)
-        return {i: sum(v) / len(v) for i, v in acc.items() if len(v) >= 2}
-    b, a = means(before), means(after)
-    ids = [i for i in b if i in a and f(s['s'][i])]
-    if len(ids) < 2:
-        return None
-    mb = sum(b[i] for i in ids) / len(ids)
-    ma = sum(a[i] for i in ids) / len(ids)
-    return {'n': len(ids), 'b': round(mb, 1), 'a': round(ma, 1), 'pct': round((ma / mb - 1) * 100)}
-
-
-def yrs(a, b):
-    return [y for y in range(a, b + 1) if y != 2020]
-
+    return _change(ST, pol, f, before, after)
 
 
 BTH26 = [(34.2, 40.6, 112.4, 119.0)]          # Beijing, Tianjin and the "2+26" cities (Hebei, Shanxi, Shandong, Henan)

@@ -111,9 +111,7 @@ land = MASK & np.isfinite(F[f'pm_{Y[-1]}'])
 meta = dict(grid=dict(lat0=LA0, lon0=LO0, d=DD, ny=NY, nx=NX, nland=int(land.sum())), years=Y, layers=layers, cities=cities,
             eu=means, val=val, tl=[], base=dict(d=DD, lat0=LA0, lon0=LO0, nx=NX, ny=NY), d1={},
             d2=dict(year=0, d=0.01, tile=5, n=500, tiles={}), popshare={}, bsplit=True)
-if os.path.exists(f'{OUT}/meta.json'):   # keep settings written by later steps (photos)
-    old = json.load(open(f'{OUT}/meta.json'))
-    for k in ('tl', 'tlbox', 'tlx', 'tlw', 'popshare'):
-        if old.get(k) and not meta.get(k): meta[k] = old[k]
-json.dump(meta, open(f'{OUT}/meta.json', 'w'), separators=(',', ':'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from regionlib import write_meta   # keeps every setting later steps wrote (photos, street-level NO2 ...)
+write_meta(OUT, meta)
 print('wrote', OUT, round(os.path.getsize(f'{OUT}/meta.json') / 1024), 'kB meta,', len(cities), 'cities')

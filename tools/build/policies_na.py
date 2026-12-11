@@ -10,55 +10,12 @@ SITE = sys.argv[1] if len(sys.argv) > 1 else 'site'
 ST = {p: json.load(open(f'{SITE}/north-america/st/{p}.json')) for p in ['pm', 'no2', 'pm10', 'so2']}
 
 
-def km(a, b, c, d):
-    p = math.pi / 180
-    h = math.sin((c - a) * p / 2) ** 2 + math.cos(a * p) * math.cos(c * p) * math.sin((d - b) * p / 2) ** 2
-    return 12742 * math.asin(math.sqrt(h))
-
-
-def inside(area, la, lo):
-    """area: list of circles (lat, lon, r_km) and boxes (lat0, lat1, lon0, lon1)"""
-    for a in area:
-        if len(a) == 3 and km(la, lo, a[0], a[1]) <= a[2]:
-            return True
-        if len(a) == 4 and a[0] <= la <= a[1] and a[2] <= lo <= a[3]:
-            return True
-    return False
-
-
-def sel(area=None, srcs=None, outside=None):
-    """station filter on (lat, lon, source)"""
-    def f(st):
-        la, lo, src = st[0], st[1], st[2]
-        if srcs and src not in srcs:
-            return False
-        if area and not inside(area, la, lo):
-            return False
-        if outside and inside(outside, la, lo):
-            return False
-        return True
-    return f
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from regionlib import km, inside, sel, yrs, change as _change   # shared with the other regions
 
 
 def change(pol, f, before, after):
-    s = ST[pol]
-    def means(yrs):
-        acc = {}
-        for y in yrs:
-            for i, v in s['v'].get(str(y), []):
-                acc.setdefault(i, []).append(v)
-        return {i: sum(v) / len(v) for i, v in acc.items() if len(v) >= 2}
-    b, a = means(before), means(after)
-    ids = [i for i in b if i in a and f(s['s'][i])]
-    if len(ids) < 2:
-        return None
-    mb = sum(b[i] for i in ids) / len(ids)
-    ma = sum(a[i] for i in ids) / len(ids)
-    return {'n': len(ids), 'b': round(mb, 1), 'a': round(ma, 1), 'pct': round((ma / mb - 1) * 100)}
-
-
-def yrs(a, b):
-    return [y for y in range(a, b + 1) if y != 2020]
+    return _change(ST, pol, f, before, after)
 
 
 US = ['aqs', 'airnow']
@@ -79,7 +36,7 @@ P = [
       what='The biggest overhaul of US air law since 1970. It created the Acid Rain Program, tightened limits for new cars and their fuels, controlled toxic air pollutants and set new deadlines for cities to meet air quality standards.',
       found='EPA estimates that by 2020 the 1990 amendments were preventing over 230,000 early deaths a year, with benefits more than 30 times the costs.',
       src=['US EPA, Benefits and Costs of the Clean Air Act 1990–2020, 2011', 'https://www.epa.gov/clean-air-act-overview/benefits-and-costs-clean-air-act-1990-2020-second-prospective-study'],
-      meas=None, note=None),
+      meas=None),
  dict(id='usca', y=1991, m=3, t='U.S.–Canada Air Quality Agreement', where='United States and Canada', pol=['so2'], at=[47.0, -85.0, 2.2],
       what='The two countries agreed to cut the sulphur dioxide and nitrogen oxides that cross the border and cause acid rain. Canada capped its national SO₂ emissions at 3.2 million tonnes a year from 2000, and an Ozone Annex added smog-forming pollutants in 2000.',
       found='Canada’s SO₂ emissions in 2020 were 78% lower than in 1990, and both countries have met their commitments under the agreement since 2007.',
