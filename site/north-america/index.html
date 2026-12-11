@@ -460,7 +460,10 @@ const BY={};function baseYear(k,y){const key=k+y;if(BY[key])return BY[key];const
    years was ~0.9 MB of a 1.2 MB first visit); the rest once someone reaches for the timeline (BALL), or all at once on play */
 const BALL={};function baseRest(k,all){if(all)BALL[k]=1;const pref=RG.cmp0||2005,ys=M.years.slice().sort((a,b)=>Math.abs(a-frame)-Math.abs(b-frame)).filter(y=>!(BASE[k]&&BASE[k][y])&&(BALL[k]||Math.abs(y-frame)<=2||y===pref));let i=0;const next=()=>{if(i>=ys.length)return;const y=ys[i++];baseYear(k,y).finally(()=>(window.requestIdleCallback||setTimeout)(next,{timeout:800}))};(window.requestIdleCallback||setTimeout)(next,{timeout:1500})}
 function baseAll(k){return Promise.all(M.years.map(y=>baseYear(k,y)))}
-{const sc=document.getElementById('scale');const go=()=>{if(M&&M.bsplit&&ind!=='live'&&!BALL[ind])baseRest(ind,true)};if(sc){sc.addEventListener('pointerdown',go,{passive:true});sc.addEventListener('keydown',go);sc.addEventListener('pointerenter',go,{passive:true})}}
+{const sc=document.getElementById('scale'),pb=document.getElementById('play'),go=()=>{if(M&&M.bsplit&&ind!=='live'&&!BALL[ind])baseRest(ind,true)};
+ for(const el of [sc,pb])if(el){el.addEventListener('pointerdown',go,{passive:true});el.addEventListener('pointerenter',go,{passive:true});el.addEventListener('focus',go,true);el.addEventListener('keydown',go)}   /* reaching for the timeline or play: fetch the rest */
+ const cn=navigator.connection,fast=!cn||(!cn.saveData&&!/(^|-)2g|3g/.test(cn.effectiveType||''));   /* fast connections: the rest anyway once the page has been idle a while, so the timelapse starts at once */
+ if(fast)setTimeout(()=>(window.requestIdleCallback||setTimeout)(go,{timeout:4000}),8000)}
 async function loadBase(k,y0){if(k==='live')return;if(!M.bsplit){if(BASE[k])return;showLoad(`Loading ${IND[k].name}…`);const p=await pngBytes(`b/${k}.png`),b=M.base,n=b.nx*b.ny;
  BASE[k]={};M.years.forEach((y,j)=>BASE[k][y]=grid(b.lat0,b.lon0,b.d,b.nx,b.ny,p.d.subarray(j*n,(j+1)*n)));buildLut(k);showLoad(null);return}
  const y=M.years.includes(y0)?y0:M.years.includes(frame)?frame:M.years[M.years.length-1];if(!(BASE[k]&&BASE[k][y])){showLoad(`Loading ${IND[k].name}…`);await baseYear(k,y);showLoad(null)}if(!lut[k])buildLut(k);baseRest(k)}

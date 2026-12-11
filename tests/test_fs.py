@@ -14,7 +14,7 @@ async def main():
             await pg.goto(URL); await pg.wait_for_timeout(3500)
             r={'reads':await pg.evaluate("[...document.querySelectorAll('#reads .read')].map(e=>e.innerText.replace(/\\n/g,' | '))")}
             r['map_h_before']=round((await (await pg.query_selector('#mapbox')).bounding_box())['height'])
-            await pg.click('#fsb'); await pg.wait_for_timeout(1200)
+            (await pg.click('#zmore') if not await pg.is_visible('#fsb') and await pg.is_visible('#zmore') else None); await pg.wait_for_timeout(200); await pg.click('#fsb');   # phones: map buttons sit behind ⋯ await pg.wait_for_timeout(1200)
             bb=await (await pg.query_selector('#mapbox')).bounding_box()
             r['fs']=await pg.evaluate("[document.querySelector('.main').classList.contains('fs'),!!document.fullscreenElement]")
             r['map_in_fs']=[round(bb['width']),round(bb['height'])]

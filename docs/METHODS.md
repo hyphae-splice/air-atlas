@@ -595,6 +595,8 @@ City pages no longer carry the note under the charts or the * in the yearly tabl
   point every 8 pixels at street zoom (4 before; the projection is near-linear there). Finished pictures are
   pixel-identical to before (checked at five views, with and without the split). Main-thread blocking over three
   zoom steps at street zoom (headless): 950 → 635 ms, split 990 → 742 ms.
-- Year maps: only the two years either side and the default compare year are fetched at first; the rest once the
+- Year maps: only the two years either side and the default compare year are fetched at first; the rest when someone
+  points at or focuses the timeline or the play button, or after ~8 s idle on fast connections (not on data-saver or
+  2G/3G), and all on play. Before: everything after the first idle moment; the rest once the
   timeline is touched (or all on play). First visit: about 780 kB less (desktop 2.7 → 1.9 MB, phone 1.7 → 1.0 MB).
 - GPU (WebGL) colouring was evaluated and not built in this round; see the notes in docs/BUILD.md.

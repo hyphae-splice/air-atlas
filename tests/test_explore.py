@@ -1,6 +1,7 @@
 """City pages: the region map is embedded (?embed) and shown straight away, framed on the city, at full content width;
 there is no "About this map" text below it; the embedded page shows only the map, on the standard background.
 python3 tests/test_explore.py   (repo site served on :8770)"""
+import os as _o, sys as _s; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); import fixtures
 import asyncio
 from playwright.async_api import async_playwright
 B = 'http://localhost:8770'
@@ -16,6 +17,7 @@ async def main():
         for w, h in ((1440, 900), (390, 844)):
             for u, frag in (('/europe/cities/paris/', 'no2-2025-paris~km=20'), ('/north-america/cities/chicago/', 'no2-2025-chicago~km=20')):
                 pg = await b.new_page(viewport={'width': w, 'height': h}); errs = []; badr = []
+                await fixtures.prepare(pg, '/home/claude/europe-air-map/site')   # street-level tiles from the image host
                 pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('response', lambda r: badr.append(r.url) if r.status >= 400 else None)
                 await pg.goto(B + u); await pg.wait_for_timeout(1000)
                 await (await pg.query_selector('.xpf')).scroll_into_view_if_needed()
