@@ -456,8 +456,11 @@ async function pngBytesMain(url){const b=await fetch(url).then(r=>{if(!r.ok)thro
  const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(bm,0,0);const d=x.getImageData(0,0,bm.width,bm.height).data,o=new Uint8Array(bm.width*bm.height);for(let i=0;i<o.length;i++)o[i]=d[i*4];return {w:bm.width,h:bm.height,d:o}}
 function grid(lat0,lon0,d,nx,ny,data){return {lat0,lon0,d,nx,ny,data}}
 const BY={};function baseYear(k,y){const key=k+y;if(BY[key])return BY[key];const b=M.base;return BY[key]=pngBytes(`b/${k}/${y}.png`).then(p=>{(BASE[k]=BASE[k]||{})[y]=grid(b.lat0,b.lon0,b.d,b.nx,b.ny,p.d);if(k===ind&&(y===frame||(tween&&(y===tween.a||y===tween.b))))draw()}).catch(e=>{delete BY[key];throw e})}
-function baseRest(k){const ys=M.years.slice().sort((a,b)=>Math.abs(a-frame)-Math.abs(b-frame)).filter(y=>!(BASE[k]&&BASE[k][y]));let i=0;const next=()=>{if(i>=ys.length)return;const y=ys[i++];baseYear(k,y).finally(()=>(window.requestIdleCallback||setTimeout)(next,{timeout:800}))};(window.requestIdleCallback||setTimeout)(next,{timeout:1500})}
+/* background years: only the two either side and the default compare year at first (11 Dec 2026: preloading all ~36
+   years was ~0.9 MB of a 1.2 MB first visit); the rest once someone reaches for the timeline (BALL), or all at once on play */
+const BALL={};function baseRest(k,all){if(all)BALL[k]=1;const pref=RG.cmp0||2005,ys=M.years.slice().sort((a,b)=>Math.abs(a-frame)-Math.abs(b-frame)).filter(y=>!(BASE[k]&&BASE[k][y])&&(BALL[k]||Math.abs(y-frame)<=2||y===pref));let i=0;const next=()=>{if(i>=ys.length)return;const y=ys[i++];baseYear(k,y).finally(()=>(window.requestIdleCallback||setTimeout)(next,{timeout:800}))};(window.requestIdleCallback||setTimeout)(next,{timeout:1500})}
 function baseAll(k){return Promise.all(M.years.map(y=>baseYear(k,y)))}
+{const sc=document.getElementById('scale');const go=()=>{if(M&&M.bsplit&&ind!=='live'&&!BALL[ind])baseRest(ind,true)};if(sc){sc.addEventListener('pointerdown',go,{passive:true});sc.addEventListener('keydown',go);sc.addEventListener('pointerenter',go,{passive:true})}}
 async function loadBase(k,y0){if(k==='live')return;if(!M.bsplit){if(BASE[k])return;showLoad(`Loading ${IND[k].name}…`);const p=await pngBytes(`b/${k}.png`),b=M.base,n=b.nx*b.ny;
  BASE[k]={};M.years.forEach((y,j)=>BASE[k][y]=grid(b.lat0,b.lon0,b.d,b.nx,b.ny,p.d.subarray(j*n,(j+1)*n)));buildLut(k);showLoad(null);return}
  const y=M.years.includes(y0)?y0:M.years.includes(frame)?frame:M.years[M.years.length-1];if(!(BASE[k]&&BASE[k][y])){showLoad(`Loading ${IND[k].name}…`);await baseYear(k,y);showLoad(null)}if(!lut[k])buildLut(k);baseRest(k)}
@@ -680,15 +683,16 @@ let TOUCHED=!EMBED;function renderUnder(){if(playing||gesturing||!ready||!look||
 function underT(){if(!UK)return;UC.style.transformOrigin='0 0';UC.style.transform=`translate(${zoomT.x}px,${zoomT.y}px) scale(${zoomT.k})`;UC.style.visibility='visible'}
 function curProj(){return d3.geoAzimuthalEqualArea().rotate(proj.rotate()).scale(proj.scale()*zoomT.k).translate([proj.translate()[0]*zoomT.k+zoomT.x,proj.translate()[1]*zoomT.k+zoomT.y])}
 /* Inverse projection on a coarse grid (every 4th pixel), bilinearly interpolated: ~16x fewer invert() calls. */
-function gridInvert(p,w,h,sc){const G=4,gw=Math.ceil(w/G)+1,gh=Math.ceil(h/G)+1,gx=new Float64Array(gw*gh),gy=new Float64Array(gw*gh),lo=new Float32Array(w*h).fill(NaN),la=new Float32Array(w*h);
+function gridInvert(p,w,h,sc){const G=sc>=1?8:4,   /* street zoom (sc 1): the projection is near-linear across the screen, so a coarser exact grid suffices */gw=Math.ceil(w/G)+1,gh=Math.ceil(h/G)+1,gx=new Float64Array(gw*gh),gy=new Float64Array(gw*gh),lo=new Float32Array(w*h).fill(NaN),la=new Float32Array(w*h);
  for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const ll=p.invert([(i*G+.5)/sc,(j*G+.5)/sc]);gx[j*gw+i]=ll?ll[0]:NaN;gy[j*gw+i]=ll?ll[1]:NaN}
  for(let y=0;y<h;y++){const j=Math.floor(y/G),b=(y-j*G)/G;for(let x=0;x<w;x++){const i=Math.floor(x/G),a=(x-i*G)/G,k=j*gw+i,v00=gx[k],v10=gx[k+1],v01=gx[k+gw],v11=gx[k+gw+1],o=y*w+x;
   if(v00===v00&&v10===v10&&v01===v01&&v11===v11&&Math.abs(v10-v00)<30){lo[o]=(v00*(1-a)+v10*a)*(1-b)+(v01*(1-a)+v11*a)*b;la[o]=(gy[k]*(1-a)+gy[k+1]*a)*(1-b)+(gy[k+gw]*(1-a)+gy[k+gw+1]*a)*b}
   else{const ll=p.invert([(x+.5)/sc,(y+.5)/sc]);if(ll){lo[o]=ll[0];la[o]=ll[1]}}}}return {lo,la}}
-function buildLook(){if(!proj)return;RS=zoomT.k>=10?1:0.5;const w=Math.ceil(W*RS),h=Math.ceil(H*RS),p=curProj();if(!(w>0&&h>0))return;off.width=w;off.height=h;img=octx.createImageData(w,h);
- const {lo,la}=gridInvert(p,w,h,RS),fd=new Float32Array(w*h),cl=v=>v<0?0:v>1?1:v,ss=v=>{v=cl(v);return v*v*(3-2*v)};   /* data edge: a wide, smooth fade, so it doesn't read as a hard line */
+function lookArrays(p,w,h,sc){const {lo,la}=gridInvert(p,w,h,sc),fd=new Float32Array(w*h),cl=v=>v<0?0:v>1?1:v,ss=v=>{v=cl(v);return v*v*(3-2*v)};   /* data edge: a wide, smooth fade, so it doesn't read as a hard line */
  for(let i=0,n=w*h;i<n;i++){const x=lo[i];if(x!==x)continue;const y=la[i];fd[i]=ss((BOX[2]-x)/5)*ss((BOX[3]-y)/2.5)*ss((y-BOX[1])/1)*ss((x-BOX[0])/2)}
- nofade(p,w,h,fd);const gp=d3.geoPath(p);look={w,h,lo,la,fd,borderP:new Path2D(gp(border)||''),landP:new Path2D(gp(land)||'')};buildBack()}
+ nofade(p,w,h,fd);return {w,h,lo,la,fd}}
+function buildLook(){if(!proj)return;RS=zoomT.k>=10?1:0.5;const w=Math.ceil(W*RS),h=Math.ceil(H*RS),p=curProj();if(!(w>0&&h>0))return;off.width=w;off.height=h;img=octx.createImageData(w,h);
+ const gp=d3.geoPath(p);look={...lookArrays(p,w,h,RS),borderP:new Path2D(gp(border)||''),landP:new Path2D(gp(land)||'')};buildBack()}
 /* country/state lines are simplified, so they fade out at street zoom where they would cut through the photo */
 /* deepest zoom: about 5 m per screen pixel on any screen (a fixed factor gave phones only ~37 m) */
 const DOTPV=new URLSearchParams(location.search).get('dots');   /* preview of a dot outline style (?dots=thin), not shown otherwise */
@@ -698,13 +702,15 @@ let ZB=null;function maxK(){if(!proj)return 400;const f=RG.fit,lon=f.reduce((a,p
 function ppdNow(){const b=viewBox();if(!b)return 0;const c=[(b[0]+b[1])/2,(b[2]+b[3])/2],p0=proj(c),p1=proj([c[0]+1,c[1]]);if(!p0||!p1)return 0;return Math.hypot(p1[0]-p0[0],p1[1]-p0[1])*zoomT.k}
 function borderAlpha(){const ppd=ppdNow();if(!ppd)return 1;return Math.max(0,Math.min(1,(900-ppd)/500))}
 const OID=new WeakMap();let OIDN=0,RK='';const oid=o=>{if(!o||typeof o!=='object')return String(o);let v=OID.get(o);if(!v){v=++OIDN;OID.set(o,v)}return v};
-function raster(){const {w,h,lo,la,fd}=look,d=img.data,L=ind==='live'&&LVAR==='no2'?lut.no2f:lut[ind];if(!L)return;const LS=liveStreetWins();
+function rasterSetup(){const {w,h,lo,la,fd}=look,d=img.data,L=ind==='live'&&LVAR==='no2'?lut.no2f:lut[ind];if(!L)return null;const LS=liveStreetWins();
  let A,B=null,t=0;if(tween&&ind!=='live'&&BASE[ind][tween.a]&&BASE[ind][tween.b]){A=[BASE[ind][tween.a]];B=BASE[ind][tween.b];t=tween.t}else A=sourcesFor(tween?(tween.t<.5?tween.a:tween.b):frame);
  const LV=level(),L2=LV>=2&&!!M.d2.tiles[ind]&&frame===M.d2.year,tiles={},cg=[];   /* 1 km tiles exist for one year only */if(LV===3){for(const [i,g] of d3Visible()){const G=D3[frame+':'+i];if(G)cg.push(G);else needD3(g.a,frame)}}if(L2){for(const tid of visibleTiles()){const g=D2[ind+'_'+tid];if(g)tiles[tid]=g;else needD2(ind,tid)}}
  const tsz=M.d2.tile,AF=zoomT.k<=3?1:Math.max(.62,1-(zoomT.k-3)*.042);  /* let streets show through when zoomed in */
  /* same inputs as last time (look, layer, frame, loaded grids): the canvas already holds this picture */
- const rk=[oid(look),oid(img),ind,frame,tween?`${tween.a}-${tween.b}-${tween.t}`:'',LV,Object.keys(tiles).map(k=>k+':'+oid(tiles[k])).join('.'),cg.map(oid).join('.'),A.map(oid).join('.'),oid(B),AF.toFixed(3),oid(L),LS.map(o=>oid(o.R)).join('.')].join('|');if(rk===RK)return;RK=rk;
- for(let i=0,n=w*h;i<n;i++){const x=lo[i];if(x!==x){d[i*4+3]=0;continue}const y=la[i];let q=0;
+ const rk=[oid(look),oid(img),ind,frame,tween?`${tween.a}-${tween.b}-${tween.t}`:'',LV,Object.keys(tiles).map(k=>k+':'+oid(tiles[k])).join('.'),cg.map(oid).join('.'),A.map(oid).join('.'),oid(B),AF.toFixed(3),oid(L),LS.map(o=>oid(o.R)).join('.')].join('|');return {w,h,lo,la,fd,d,L,LS,A,B,t,L2,tiles,cg,tsz,AF,rk}}
+/* colour rows y0..y1 (and columns x0..x1) of the picture described by S (rasterSetup) */
+function rasterRows(S,y0,y1,x0,x1){const {w,lo,la,fd,d,L,LS,A,B,t,L2,tiles,cg,tsz,AF}=S;x0=x0||0;x1=x1==null?w:x1;
+ for(let yy=y0;yy<y1;yy++)for(let i=yy*w+x0,ie=yy*w+x1;i<ie;i++){const x=lo[i];if(x!==x){d[i*4+3]=0;continue}const y=la[i];let q=0;
   let q3=0,ew=0;if(cg.length){let sq=0,sw=0;for(let c=0;c<cg.length;c++){const G=cg[c],gx=(x-G.lon0)/G.dx,gy=(y-G.lat0)/G.d;if(gx<0||gy<0||gx>G.nx-1||gy>G.ny-1)continue;const qq=sampleQ(G,x,y);if(!qq)continue;let e=Math.min(1,Math.min(gx,gy,G.nx-1-gx,G.ny-1-gy)/40);e=e*e*(3-2*e);if(e<=0)continue;sq+=qq*e;sw+=e;if(e>ew)ew=e}if(sw>0)q3=sq/sw}   /* overlapping windows: blended by how far inside each the point is */
   if(L2&&!(q3&&ew>=1)){const g=tiles[Math.floor((y-RG.lat0)/tsz)+'_'+Math.floor((x-RG.lon0)/tsz)];if(g)q=sampleQ(g,x,y)}
   if(q3&&ew<1&&!q){for(let s=0;s<A.length&&!q;s++)q=sampleQ(A[s],x,y);if(q&&B){const qb=sampleQ(B,x,y);if(qb)q=q*(1-t)+qb*t}}
@@ -712,7 +718,41 @@ function raster(){const {w,h,lo,la,fd}=look,d=img.data,L=ind==='live'&&LVAR==='n
   if(!q){for(let s=0;s<A.length&&!q;s++)q=sampleQ(A[s],x,y);if(q&&B){const qb=sampleQ(B,x,y);if(qb)q=q*(1-t)+qb*t}}
   if(q&&LS.length)q=liveStreet(LS,x,y,q);
   if(!q){d[i*4+3]=0;continue}const k=Math.round(q)*4;d[i*4]=L[k];d[i*4+1]=L[k+1];d[i*4+2]=L[k+2];d[i*4+3]=L[k+3]*(ind==='live'?1:fd[i])*AF}
- octx.putImageData(img,0,0)}
+}
+function raster(){const S=rasterSetup();if(!S||S.rk===RK)return;RK=S.rk;rasterRows(S,0,S.h);octx.putImageData(img,0,0)}
+/* Progressive colouring at street zoom (11 Dec 2026). There the picture is at full screen resolution and colouring it
+   takes a few hundred ms, which froze the page after every zoom, year change or split. Now a quarter-resolution picture
+   is coloured at once and shown (aligned and readable), and the full one is coloured in ~10 ms slices between frames
+   (JOB) and swapped in when done; in the split view the visible half of each side comes first, the hidden halves after,
+   so dragging the divider needs no recolouring. Same pixels as before once finished. */
+const PG={c:null,c2:null,use:false,use2:false};let JOB=null,JOBT=0;
+function progressive(){return RS>=1&&!playing&&!tween&&ind!=='live'&&!UNDER}
+function coarseSet(k){let c=PG[k];if(!c){c=PG[k]={off:document.createElement('canvas'),look:null,img:null,src:null,RK:''};c.octx=c.off.getContext('2d')}
+ if(c.src!==look){const W0=look.w,H0=look.h,w=Math.ceil(W0/2),h=Math.ceil(H0/2),lo=new Float32Array(w*h),la=new Float32Array(w*h),fd=new Float32Array(w*h);   /* every second pixel of the full picture */
+  for(let y=0;y<h;y++){const yy=Math.min(H0-1,y*2+1);for(let x=0;x<w;x++){const o=yy*W0+Math.min(W0-1,x*2+1),i=y*w+x;lo[i]=look.lo[o];la[i]=look.la[o];fd[i]=look.fd[o]}}
+  c.look={w,h,lo,la,fd};c.off.width=w;c.off.height=h;c.img=c.octx.createImageData(w,h);c.src=look;c.RK=''}return c}
+function withSet(st,f){const sv=[look,img,RK,off,octx,frame];look=st.look;img=st.img;RK=st.RK;off=st.off;octx=st.octx;if(st.frame!=null)frame=st.frame;
+ try{return f()}finally{st.RK=RK;[look,img,RK,off,octx,frame]=sv}}
+function rasterP(){if(!progressive()){PG.use=false;raster();return}const S=rasterSetup();if(!S)return;
+ if(S.rk===RK){PG.use=false;return}PG.use=true;withSet(coarseSet('c'),raster);startJob()}
+function jobKey(){return [ind,frame,CMP,zoomT.k,zoomT.x,zoomT.y,W,H,RS,oid(look)].join()}
+function jobTarget(){const S=rasterSetup();let t=jobKey()+'|'+(S?S.rk:'');if(CMP!=null&&IMG2){const S2=withSet({look,img:IMG2,RK:RK2,off:off2,octx:o2x,frame:CMP},rasterSetup);t+='|'+(S2?S2.rk:'')}return t}
+let JOBK='';function startJob(){const k=jobTarget();if(k===JOBK&&(JOB||JOBT))return;   /* already on its way: redraws (photo tiles arriving...) do not restart it */
+ JOBK=k;clearTimeout(JOBT);if(JOB)JOB.dead=true;JOB=null;JOBT=setTimeout(()=>{JOBT=0;runJob()},90)}   /* short wait: street-level tiles still arriving change the target and restart it */
+function runJob(){if(!progressive()||!look){JOBK='';return}const J=JOB={dead:false,key:jobKey()};
+ const w=look.w,cx=CMP!=null?Math.max(0,Math.min(w,Math.round(CMPX*w))):0,S=rasterSetup(),doMain=S&&S.rk!==RK;
+ let S2=null,st2=null;if(CMP!=null){if(!IMG2||IMG2.width!==img.width||IMG2.height!==img.height){IMG2=o2x.createImageData(img.width,img.height);RK2='';off2.width=off.width;off2.height=off.height}
+  st2={look,img:IMG2,RK:RK2,off:off2,octx:o2x,frame:CMP};S2=withSet(st2,rasterSetup);if(S2&&S2.rk===RK2)S2=null}
+ if(!doMain&&!S2){PG.use=PG.use2=false;JOB=null;JOBK='';return}
+ /* work list: [picture, rows done, x0, x1]; visible parts first */
+ const parts=[];if(doMain)parts.push([S,cx,w]);if(S2)parts.push([S2,0,cx]);const vis=parts.length;if(doMain&&cx>0)parts.push([S,0,cx]);if(S2&&cx<w)parts.push([S2,cx,w]);
+ for(const [SS,x0,x1] of parts.slice(vis))if(x1>x0){const d=SS.d,ww=SS.w;for(let yy=0;yy<SS.h;yy++)for(let i=yy*ww+x0,ie=yy*ww+x1;i<ie;i++)d[i*4+3]=0}   /* hidden halves: empty, not the last view's pixels, until coloured */
+ let pi=0,y=0;const nxt=()=>setTimeout(slice,0);
+ const commit=()=>{if(doMain){octx.putImageData(img,0,0);RK=S.rk;PG.use=false}if(S2){o2x.putImageData(IMG2,0,0);RK2=S2.rk;PG.use2=false}draw()};
+ function slice(){if(J.dead||JOB!==J||jobKey()!==J.key||gesturing)return;const t0=performance.now();
+  while(pi<parts.length&&performance.now()-t0<10){const [SS,x0,x1]=parts[pi],y1=Math.min(SS.h,y+8);if(x1>x0)rasterRows(SS,y,y1,x0,x1);y=y1;if(y>=SS.h){pi++;y=0;if(pi===vis)commit()}}
+  if(pi<parts.length)nxt();else{if(doMain)octx.putImageData(img,0,0);if(S2)o2x.putImageData(IMG2,0,0);JOB=null;JOBK=''}}
+ nxt()}
 
 /* ---------- satellite photo backdrop ---------- */
 const TL={img:{},q:{},busy:{},look:null,lid:0,back:new Map(),tile:new Map(),shown:null};
@@ -837,10 +877,10 @@ let PFT=0;function d3Prefetch(){if(!ready||!M.d3||playing||ind!==M.d3.ind||zoomT
   dd=([,g])=>(g.lon0+g.dlon*g.nx/2-cx)**2+(g.lat0+g.dlat*g.ny/2-cy)**2;v.sort((p,q)=>dd(p)-dd(q));
  for(const [i,g] of v)if(!D3[frame+':'+i])needD3(g.a,frame);
  if(zoomT.k>=10&&v.length<=12&&v.every(([i])=>D3[frame+':'+i]))for(const y of [frame-1,frame+1])if(ys.includes(y))for(const [i,g] of v)if(!D3[y+':'+i])needD3(g.a,y)}
-function draw(){if(!proj)return;d3Prefetch();if(!ready||!look||gesturing)return;if(EMBED&&!draw.sent){draw.sent=1;setTimeout(()=>{try{parent.postMessage('airatlas:ready',location.origin)}catch(e){}},50)}if(!UNDER){clearTimeout(UTm);UTm=setTimeout(()=>window.requestIdleCallback?requestIdleCallback(renderUnder,{timeout:2500}):renderUnder(),900)}if(ind!=='live'&&!(BASE[ind]&&(BASE[ind][frame]||M.bsplit)))return;raster();const p=curProj(),pa=d3.geoPath(p,ctx);
+function draw(){if(!proj)return;d3Prefetch();if(!ready||!look||gesturing)return;if(EMBED&&!draw.sent){draw.sent=1;setTimeout(()=>{try{parent.postMessage('airatlas:ready',location.origin)}catch(e){}},50)}if(!UNDER){clearTimeout(UTm);UTm=setTimeout(()=>window.requestIdleCallback?requestIdleCallback(renderUnder,{timeout:2500}):renderUnder(),900)}if(ind!=='live'&&!(BASE[ind]&&(BASE[ind][frame]||M.bsplit)))return;rasterP();const p=curProj(),pa=d3.geoPath(p,ctx);
  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
  paintBack(pa);
- const C2=UNDER?null:cmpLayer();if(C2){const dx=CMPX*W;ctx.save();ctx.beginPath();ctx.rect(0,0,dx,H);ctx.clip();ctx.drawImage(C2,0,0,W,H);ctx.restore();ctx.save();ctx.beginPath();ctx.rect(dx,0,W-dx,H);ctx.clip();ctx.drawImage(off,0,0,W,H);ctx.restore()}else ctx.drawImage(off,0,0,W,H);if(UNDER)return;{const bA=borderAlpha();if(bA>0){ctx.strokeStyle=cssc('--border');ctx.lineWidth=zoomT.k>4?1:.7;ctx.globalAlpha=bA;ctx.stroke(look.borderP);ctx.globalAlpha=1}}
+ const C2=UNDER?null:cmpLayer(),OM=PG.use&&PG.c?PG.c.off:off;if(C2){const dx=CMPX*W;ctx.save();ctx.beginPath();ctx.rect(0,0,dx,H);ctx.clip();ctx.drawImage(C2,0,0,W,H);ctx.restore();ctx.save();ctx.beginPath();ctx.rect(dx,0,W-dx,H);ctx.clip();ctx.drawImage(OM,0,0,W,H);ctx.restore()}else ctx.drawImage(OM,0,0,W,H);if(UNDER)return;{const bA=borderAlpha();if(bA>0){ctx.strokeStyle=cssc('--border');ctx.lineWidth=zoomT.k>4?1:.7;ctx.globalAlpha=bA;ctx.stroke(look.borderP);ctx.globalAlpha=1}}
  const k=zoomT.k,isLive=ind==='live',SM=W<600;drawFires(p,k,isLive);fireNote();cmpUI();
  let si=0;const TC=isLive?0:k<1.8?11:k<3?6:0,TO=TC?new Set():null;   /* zoomed out, monitors are thinned to one per small screen cell so the map colours stay readable */if(!isLive&&!ST[ind]&&!(SM&&k<4))loadStations(ind);if(!(SM&&!isLive&&k<4)&&CMP==null)for(const [la,lo,v,typ] of stationsNow()){si++;if(SM&&isLive&&typ!=='official'&&k<3)continue;const xy=p([lo,la]);if(!xy||xy[0]<-5||xy[1]<-5||xy[0]>W+5||xy[1]>H+5)continue;
   if(isLive&&typ==='official'){const sz=k>6?9:k>2.5?7:k>1.5?5:4;ctx.fillStyle=colorFor('live',v);ctx.fillRect(xy[0]-sz/2,xy[1]-sz/2,sz,sz);ctx.lineWidth=.8;ctx.strokeStyle='rgba(0,0,0,.65)';ctx.strokeRect(xy[0]-sz/2,xy[1]-sz/2,sz,sz)}
@@ -1051,7 +1091,9 @@ function setCmp(y){CMP=y;CMPK='';cmpUI();draw();writeHash()}
 function cmpLayer(){if(CMP==null||ind==='live'||tween||!img)return null;
  if(off2.width!==off.width||off2.height!==off.height){off2.width=off.width;off2.height=off.height}
  if(!IMG2||IMG2.width!==img.width||IMG2.height!==img.height){IMG2=o2x.createImageData(img.width,img.height);RK2=''}
- const sv=[frame,img,RK,off,octx];frame=CMP;img=IMG2;RK=RK2;off=off2;octx=o2x;
+ if(progressive()){const st={look,img:IMG2,RK:RK2,off:off2,octx:o2x,frame:CMP},S2=withSet(st,rasterSetup);if(!S2)return off2;
+  if(S2.rk===RK2){PG.use2=false;return off2}PG.use2=true;const c=coarseSet('c2');withSet({...c,frame:CMP,get RK(){return c.RK},set RK(v){c.RK=v}},raster);startJob();return c.off}
+ PG.use2=false;const sv=[frame,img,RK,off,octx];frame=CMP;img=IMG2;RK=RK2;off=off2;octx=o2x;
  try{raster()}finally{RK2=RK;[frame,img,RK,off,octx]=sv}return off2}
 /* ---------- share ---------- */
 function viewLink(){const c=proj?curProj().invert([W/2,H/2]):null,u=new URL(location.href);u.hash=location.hash.slice(1).split('~v=')[0].replace(/~v=[^~]*/,'')+(c?`~v=${c[1].toFixed(3)},${c[0].toFixed(3)},${zoomT.k.toFixed(2)}`:'');return u.toString()}

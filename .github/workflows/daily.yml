@@ -45,8 +45,13 @@ jobs:
       - name: Active fires in North America, last 7 days (NASA FIRMS)
         if: ${{ !contains(steps.reuse.outputs.reused, 'na_fires') }}
         run: python tools/fires_now.py site/north-america || echo "North America fires refresh failed, keeping previous"
+      - name: Forecast for East Asia (preview; CAMS global, 0.4 deg, US AQI, no monitor correction yet)
+        env: { ADS_KEY: "${{ secrets.ADS_KEY }}" }
+        run: python tools/forecast_cams.py east-asia site/east-asia || echo "East Asia forecast refresh failed, keeping previous"
+      - name: Active fires in East Asia, last 7 days (preview; NASA FIRMS, the page's countries only)
+        run: python tools/fires_now.py site/east-asia || echo "East Asia fires refresh failed, keeping previous"
       - name: Region pages (built from the Europe page)
-        run: python tools/make_region.py north_america site
+        run: python tools/make_region.py north_america site && python tools/make_region.py east_asia site
       - name: City pages and CSV downloads
         run: python tools/make_cities.py site
       - name: Content security policy (hashes of inline scripts)

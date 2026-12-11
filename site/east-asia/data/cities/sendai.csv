@@ -1,0 +1,29 @@
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
+Sendai,Japan,38.268,140.87,1998,10.1,satellite only (mostly),,,17.8,derived from pm2.5,,,7.3,from monitors,0.5,1389726,444,338,496,,,
+Sendai,Japan,38.268,140.87,1999,8.4,satellite only (mostly),,,14.7,derived from pm2.5,,,6.8,from monitors,0.33,1392266,274,208,306,,,
+Sendai,Japan,38.268,140.87,2000,13.0,satellite only (mostly),,,22.8,derived from pm2.5,,,5.9,from monitors,0.78,1394597,655,500,731,,,
+Sendai,Japan,38.268,140.87,2001,10.7,satellite only (mostly),,,18.8,derived from pm2.5,,,4.4,from monitors,0.56,1397961,496,377,553,,,
+Sendai,Japan,38.268,140.87,2002,12.0,satellite only (mostly),,,20.9,derived from pm2.5,,,4.6,from monitors,0.69,1401216,596,454,665,,,
+Sendai,Japan,38.268,140.87,2003,13.5,satellite only (mostly),,,23.7,derived from pm2.5,,,4.2,from monitors,0.83,1404217,734,561,819,,,
+Sendai,Japan,38.268,140.87,2004,11.4,satellite only (mostly),,,20.0,derived from pm2.5,,,3.0,from monitors,0.63,1404690,543,414,606,,,
+Sendai,Japan,38.268,140.87,2005,12.3,satellite only (mostly),30.3,satellite only (mostly),21.5,derived from pm2.5,,,2.9,from monitors,0.72,1404822,631,481,705,312,158,608
+Sendai,Japan,38.268,140.87,2006,11.8,satellite only (mostly),29.7,satellite only (mostly),20.7,derived from pm2.5,,,2.9,from monitors,0.67,1405712,606,462,677,329,166,641
+Sendai,Japan,38.268,140.87,2007,11.1,satellite only (mostly),29.5,satellite only (mostly),19.4,derived from pm2.5,,,2.9,from monitors,0.6,1407329,599,456,668,318,161,621
+Sendai,Japan,38.268,140.87,2008,13.7,satellite only (mostly),26.4,satellite only (mostly),24.0,derived from pm2.5,,,2.9,from monitors,0.85,1408010,805,614,897,260,131,509
+Sendai,Japan,38.268,140.87,2009,11.9,satellite only (mostly),24.5,satellite only (mostly),20.8,derived from pm2.5,,,2.9,from monitors,0.68,1407834,653,498,729,213,108,419
+Sendai,Japan,38.268,140.87,2010,9.9,satellite only (mostly),22.4,satellite only (mostly),17.3,derived from pm2.5,,,3.0,from monitors,0.48,1408087,494,376,552,206,104,404
+Sendai,Japan,38.268,140.87,2011,13.4,satellite only (mostly),22.1,satellite only (mostly),23.5,derived from pm2.5,,,3.2,from monitors,0.82,1405482,813,620,907,221,111,434
+Sendai,Japan,38.268,140.87,2012,11.5,satellite only (mostly),21.2,satellite only (mostly),20.2,derived from pm2.5,,,3.0,from monitors,0.64,1403239,660,503,737,213,107,418
+Sendai,Japan,38.268,140.87,2013,11.2,satellite only (mostly),21.7,satellite only (mostly),19.7,derived from pm2.5,,,2.9,from monitors,0.61,1401216,684,521,764,211,106,414
+Sendai,Japan,38.268,140.87,2014,11.7,satellite-based,20.5,satellite-based,20.5,derived from pm2.5,,,2.8,from monitors,0.66,1399358,690,526,770,176,89,346
+Sendai,Japan,38.268,140.87,2015,10.6,satellite-based,18.8,satellite-based,18.5,derived from pm2.5,102.1,"from monitors, extended",2.8,from monitors,0.55,1397873,598,455,668,166,84,326
+Sendai,Japan,38.268,140.87,2016,8.8,satellite-based,16.5,satellite-based,15.2,derived from pm2.5,102.1,"from monitors, extended",2.7,from monitors,0.37,1397158,431,327,481,103,52,204
+Sendai,Japan,38.268,140.87,2017,8.1,satellite-based,17.7,satellite-based,14.3,derived from pm2.5,105.8,"from monitors, extended",2.7,from monitors,0.3,1396015,393,298,439,129,65,254
+Sendai,Japan,38.268,140.87,2018,8.7,satellite-based,16.6,satellite-based,15.7,derived from pm2.5,100.3,"from monitors, extended",2.7,from monitors,0.36,1394245,422,321,472,107,54,212
+Sendai,Japan,38.268,140.87,2019,7.1,satellite-based,14.9,satellite-based,12.5,derived from pm2.5,106.6,"from monitors, extended",2.8,from monitors,0.21,1392288,250,190,279,61,30,120
+Sendai,Japan,38.268,140.87,2020,7.7,satellite-based,14.7,satellite-based,13.2,derived from pm2.5,99.6,"from monitors, extended",2.8,from monitors,0.26,1388198,266,202,297,61,31,121
+Sendai,Japan,38.268,140.87,2021,6.5,satellite-based,12.5,satellite-based,12.4,derived from pm2.5,103.8,"from monitors, extended",2.9,from monitors,0.15,1381828,150,114,168,30,15,60
+Sendai,Japan,38.268,140.87,2022,7.5,satellite-based,12.7,satellite-based,13.3,derived from pm2.5,106.9,"from monitors, extended",2.7,from monitors,0.24,1375708,277,210,310,34,17,67
+Sendai,Japan,38.268,140.87,2023,7.7,satellite-based,11.5,satellite-based,14.5,derived from pm2.5,106.8,"from monitors, extended",2.7,from monitors,0.26,1369020,301,228,337,9,5,18
+Sendai,Japan,38.268,140.87,2024,6.8,satellite-based,11.1,satellite-based,12.1,derived from pm2.5,108.6,"from monitors, extended",2.8,from monitors,0.18,1363068,292,222,327,6,3,12
+Sendai,Japan,38.268,140.87,2025,7.5,satellite-based,13.3,satellite-based,13.7,derived from pm2.5,108.7,"from monitors, extended",,,0.24,1356376,383,291,429,33,17,65

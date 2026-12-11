@@ -1,0 +1,29 @@
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
+Shenyang,China,41.806,123.432,1998,36.2,satellite only (mostly),,,96.9,derived from pm2.5,,,,,3.06,4878946,6431,5008,7103,,,
+Shenyang,China,41.806,123.432,1999,29.9,satellite only (mostly),,,80.2,derived from pm2.5,,,,,2.44,4921374,5206,4031,5766,,,
+Shenyang,China,41.806,123.432,2000,37.1,satellite only (mostly),,,99.4,derived from pm2.5,,,,,3.15,4960305,6572,5120,7257,,,
+Shenyang,China,41.806,123.432,2001,43.6,satellite only (mostly),,,116.9,derived from pm2.5,,,,,3.78,4996467,7918,6208,8717,,,
+Shenyang,China,41.806,123.432,2002,39.1,satellite only (mostly),,,104.8,derived from pm2.5,,,,,3.34,5030056,6962,5432,7681,,,
+Shenyang,China,41.806,123.432,2003,47.9,satellite only (mostly),,,128.3,derived from pm2.5,,,37.4,from monitors,4.2,5061484,8606,6768,9460,,,
+Shenyang,China,41.806,123.432,2004,42.4,satellite only (mostly),,,128.2,derived from pm2.5,,,37.3,from monitors,3.67,5091636,7704,6029,8487,,,
+Shenyang,China,41.806,123.432,2005,43.2,satellite only (mostly),36.7,satellite only (mostly),112.6,derived from pm2.5,,,38.6,from monitors,3.74,5121669,7953,6227,8760,1301,661,2524
+Shenyang,China,41.806,123.432,2006,52.0,satellite only (mostly),42.8,satellite only (mostly),113.9,derived from pm2.5,,,40.8,from monitors,4.61,5150347,10214,8066,11205,1686,858,3254
+Shenyang,China,41.806,123.432,2007,49.8,satellite only (mostly),37.4,satellite only (mostly),115.1,derived from pm2.5,,,39.5,from monitors,4.39,5177316,9888,7789,10861,1477,750,2862
+Shenyang,China,41.806,123.432,2008,56.3,satellite only (mostly),38.1,satellite only (mostly),115.7,derived from pm2.5,,,41.5,from monitors,5.03,5203912,11524,9135,12620,1539,782,2981
+Shenyang,China,41.806,123.432,2009,51.9,satellite only (mostly),38.6,satellite only (mostly),107.8,derived from pm2.5,,,40.7,from monitors,4.6,5229860,10587,8353,11619,1678,853,3245
+Shenyang,China,41.806,123.432,2010,43.8,satellite only (mostly),36.5,satellite only (mostly),98.0,derived from pm2.5,,,38.1,from monitors,3.8,5255179,9103,7134,10023,1497,761,2904
+Shenyang,China,41.806,123.432,2011,55.2,satellite only (mostly),35.2,satellite only (mostly),96.0,derived from pm2.5,,,38.3,from monitors,4.92,5283975,11442,9054,12540,1458,740,2830
+Shenyang,China,41.806,123.432,2012,46.2,satellite only (mostly),61.0,satellite only (mostly),90.6,derived from pm2.5,,,38.9,from monitors,4.04,5319940,9734,7644,10707,2992,1536,5684
+Shenyang,China,41.806,123.432,2013,75.3,satellite only (mostly),42.6,satellite only (mostly),129.1,derived from pm2.5,,,42.7,from monitors,6.89,5355493,14874,11949,16185,2026,1033,3902
+Shenyang,China,41.806,123.432,2014,76.2,satellite-based,50.3,satellite-based,125.8,derived from pm2.5,110.5,from monitors,48.2,from monitors,6.98,5389357,15240,12260,16571,2477,1266,4741
+Shenyang,China,41.806,123.432,2015,72.9,satellite-based,46.9,satellite-based,117.1,derived from pm2.5,109.2,"from monitors, extended",51.3,from monitors,6.65,5420785,14426,11561,15714,2179,1112,4188
+Shenyang,China,41.806,123.432,2016,57.4,satellite-based,42.4,satellite-based,99.8,derived from pm2.5,111.4,"from monitors, extended",41.7,from monitors,5.14,5451938,11851,9386,12982,1885,960,3639
+Shenyang,China,41.806,123.432,2017,52.2,satellite-based,42.0,satellite-based,90.0,derived from pm2.5,121.3,"from monitors, extended",31.6,from monitors,4.63,5485036,11178,8824,12265,1915,975,3695
+Shenyang,China,41.806,123.432,2018,43.5,satellite-based,39.5,satellite-based,77.5,derived from pm2.5,113.5,"from monitors, extended",24.0,from monitors,3.77,5510748,9578,7508,10545,1905,970,3677
+Shenyang,China,41.806,123.432,2019,45.3,satellite-based,39.7,satellite-based,80.8,derived from pm2.5,119.2,"from monitors, extended",21.6,from monitors,3.95,5530331,9984,7838,10984,1941,988,3746
+Shenyang,China,41.806,123.432,2020,44.0,satellite-based,37.8,satellite-based,76.6,derived from pm2.5,120.5,"from monitors, extended",18.5,from monitors,3.82,5543512,9700,7606,10678,1874,954,3619
+Shenyang,China,41.806,123.432,2021,40.3,satellite-based,35.3,satellite-based,70.2,derived from pm2.5,108.7,"from monitors, extended",15.4,from monitors,3.46,5548461,8934,6980,9851,1759,894,3404
+Shenyang,China,41.806,123.432,2022,34.3,satellite-based,30.6,satellite-based,59.2,derived from pm2.5,113.0,"from monitors, extended",14.2,from monitors,2.87,5547734,7797,6061,8619,1535,779,2981
+Shenyang,China,41.806,123.432,2023,35.5,satellite-based,34.1,satellite-based,68.1,derived from pm2.5,120.4,"from monitors, extended",13.5,from monitors,2.99,5541980,8606,6696,9508,1809,919,3506
+Shenyang,China,41.806,123.432,2024,35.1,satellite-based,35.4,satellite-based,59.9,derived from pm2.5,120.7,"from monitors, extended",12.0,from monitors,2.95,5535164,8574,6674,9472,1777,903,3443
+Shenyang,China,41.806,123.432,2025,35.7,satellite-based,33.0,satellite-based,59.3,derived from pm2.5,117.3,"from monitors, extended",10.8,from monitors,3.01,5525774,8670,6751,9576,1575,799,3060

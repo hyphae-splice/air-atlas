@@ -1,0 +1,29 @@
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
+Fuzhou,China,26.074,119.296,1998,37.6,satellite only (mostly),,,38.2,derived from pm2.5,83.0,from monitors,10.5,from monitors,3.19,1469654,2024,1579,2234,,,
+Fuzhou,China,26.074,119.296,1999,28.0,satellite only (mostly),,,37.9,derived from pm2.5,88.6,from monitors,9.8,from monitors,2.25,1482434,1501,1161,1663,,,
+Fuzhou,China,26.074,119.296,2000,30.9,satellite only (mostly),,,42.7,derived from pm2.5,90.0,from monitors,9.1,from monitors,2.54,1494161,1660,1287,1838,,,
+Fuzhou,China,26.074,119.296,2001,32.4,satellite only (mostly),,,47.7,derived from pm2.5,98.0,from monitors,8.7,from monitors,2.69,1505054,1770,1374,1958,,,
+Fuzhou,China,26.074,119.296,2002,34.4,satellite only (mostly),,,46.9,derived from pm2.5,101.7,from monitors,7.2,from monitors,2.88,1515172,1892,1472,2091,,,
+Fuzhou,China,26.074,119.296,2003,42.7,satellite only (mostly),,,73.0,derived from pm2.5,107.8,from monitors,7.6,from monitors,3.69,1524638,2345,1837,2583,,,
+Fuzhou,China,26.074,119.296,2004,42.0,satellite only (mostly),,,70.5,derived from pm2.5,109.9,from monitors,9.5,from monitors,3.63,1533721,2332,1826,2570,,,
+Fuzhou,China,26.074,119.296,2005,41.4,satellite only (mostly),36.8,satellite only (mostly),70.7,derived from pm2.5,102.2,from monitors,14.4,from monitors,3.57,1542768,2366,1852,2607,418,212,809
+Fuzhou,China,26.074,119.296,2006,42.2,satellite only (mostly),42.9,satellite only (mostly),71.7,derived from pm2.5,107.5,from monitors,16.5,from monitors,3.65,1551406,2497,1955,2751,536,273,1033
+Fuzhou,China,26.074,119.296,2007,44.2,satellite only (mostly),47.3,satellite only (mostly),67.0,derived from pm2.5,108.0,from monitors,20.7,from monitors,3.84,1559530,2683,2104,2953,617,315,1184
+Fuzhou,China,26.074,119.296,2008,44.5,satellite only (mostly),41.4,satellite only (mostly),71.4,derived from pm2.5,105.5,from monitors,18.1,from monitors,3.87,1567541,2752,2158,3029,526,268,1015
+Fuzhou,China,26.074,119.296,2009,41.0,satellite only (mostly),37.3,satellite only (mostly),65.0,derived from pm2.5,107.9,from monitors,12.2,from monitors,3.53,1575357,2589,2026,2853,458,233,887
+Fuzhou,China,26.074,119.296,2010,31.2,satellite only (mostly),31.2,satellite only (mostly),67.6,derived from pm2.5,98.4,from monitors,8.9,from monitors,2.57,1582984,1957,1517,2166,355,180,691
+Fuzhou,China,26.074,119.296,2011,43.3,satellite only (mostly),30.9,satellite only (mostly),68.8,derived from pm2.5,103.0,from monitors,8.9,from monitors,3.75,1591658,2768,2169,3048,356,180,693
+Fuzhou,China,26.074,119.296,2012,36.9,satellite only (mostly),34.2,satellite only (mostly),59.9,derived from pm2.5,105.7,from monitors,7.8,from monitors,3.13,1602492,2391,1864,2639,413,210,802
+Fuzhou,China,26.074,119.296,2013,37.1,satellite only (mostly),38.0,satellite only (mostly),63.1,derived from pm2.5,105.7,from monitors,10.3,from monitors,3.15,1613201,2430,1895,2682,494,251,955
+Fuzhou,China,26.074,119.296,2014,33.8,satellite-based,33.1,satellite-based,64.2,derived from pm2.5,101.4,from monitors,8.1,from monitors,2.82,1623402,2191,1703,2422,409,208,795
+Fuzhou,China,26.074,119.296,2015,28.9,satellite-based,27.7,satellite-based,57.1,derived from pm2.5,88.8,"from monitors, extended",5.7,from monitors,2.34,1632868,1858,1438,2058,321,163,627
+Fuzhou,China,26.074,119.296,2016,27.1,satellite-based,25.6,satellite-based,50.8,derived from pm2.5,84.0,"from monitors, extended",5.6,from monitors,2.17,1642252,1726,1334,1913,292,148,571
+Fuzhou,China,26.074,119.296,2017,26.6,satellite-based,25.9,satellite-based,53.5,derived from pm2.5,102.0,"from monitors, extended",6.0,from monitors,2.12,1652222,1700,1313,1885,292,148,570
+Fuzhou,China,26.074,119.296,2018,24.7,satellite-based,25.0,satellite-based,49.0,derived from pm2.5,105.6,"from monitors, extended",6.7,from monitors,1.93,1659967,1569,1209,1741,273,138,534
+Fuzhou,China,26.074,119.296,2019,24.0,satellite-based,23.0,satellite-based,43.7,derived from pm2.5,103.3,"from monitors, extended",4.9,from monitors,1.86,1665866,1511,1164,1678,242,122,474
+Fuzhou,China,26.074,119.296,2020,20.4,satellite-based,20.6,satellite-based,38.2,derived from pm2.5,102.0,"from monitors, extended",4.9,from monitors,1.51,1669836,1222,938,1359,201,102,395
+Fuzhou,China,26.074,119.296,2021,20.2,satellite-based,19.4,satellite-based,39.0,derived from pm2.5,92.6,"from monitors, extended",4.3,from monitors,1.49,1671327,1263,970,1405,178,90,350
+Fuzhou,China,26.074,119.296,2022,18.6,satellite-based,17.7,satellite-based,33.7,derived from pm2.5,108.0,"from monitors, extended",3.8,from monitors,1.33,1671109,1142,875,1270,148,75,292
+Fuzhou,China,26.074,119.296,2023,20.8,satellite-based,17.6,satellite-based,37.9,derived from pm2.5,101.9,"from monitors, extended",4.2,from monitors,1.55,1669375,1400,1075,1557,143,72,282
+Fuzhou,China,26.074,119.296,2024,20.5,satellite-based,16.4,satellite-based,32.9,derived from pm2.5,102.7,"from monitors, extended",3.8,from monitors,1.52,1667322,1361,1045,1513,125,63,247
+Fuzhou,China,26.074,119.296,2025,18.9,satellite-based,16.5,satellite-based,35.7,derived from pm2.5,106.0,"from monitors, extended",4.5,from monitors,1.36,1664494,1229,942,1367,126,63,247

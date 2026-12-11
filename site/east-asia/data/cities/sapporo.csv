@@ -1,0 +1,29 @@
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
+Sapporo,Japan,43.062,141.354,1998,10.1,satellite only (mostly),,,17.6,derived from pm2.5,,,10.7,from monitors,0.5,2055524,650,495,726,,,
+Sapporo,Japan,43.062,141.354,1999,7.3,satellite only (mostly),,,12.7,derived from pm2.5,,,11.9,from monitors,0.23,2059280,223,169,250,,,
+Sapporo,Japan,43.062,141.354,2000,9.4,satellite only (mostly),,,16.4,derived from pm2.5,,,10.0,from monitors,0.43,2062728,390,296,436,,,
+Sapporo,Japan,43.062,141.354,2001,11.1,satellite only (mostly),,,19.4,derived from pm2.5,,,9.9,from monitors,0.6,2067704,621,472,693,,,
+Sapporo,Japan,43.062,141.354,2002,10.1,satellite only (mostly),,,17.8,derived from pm2.5,,,9.4,from monitors,0.5,2072518,556,423,622,,,
+Sapporo,Japan,43.062,141.354,2003,13.7,satellite only (mostly),,,24.0,derived from pm2.5,,,10.7,from monitors,0.85,2076957,943,719,1052,,,
+Sapporo,Japan,43.062,141.354,2004,9.5,satellite only (mostly),,,16.6,derived from pm2.5,,,10.1,from monitors,0.44,2077656,577,439,645,,,
+Sapporo,Japan,43.062,141.354,2005,9.7,satellite only (mostly),41.8,satellite only (mostly),17.0,derived from pm2.5,,,9.2,from monitors,0.46,2077852,574,437,642,558,283,1085
+Sapporo,Japan,43.062,141.354,2006,10.0,satellite only (mostly),39.2,satellite only (mostly),17.4,derived from pm2.5,,,8.7,from monitors,0.49,2079169,501,381,560,534,270,1040
+Sapporo,Japan,43.062,141.354,2007,9.0,satellite only (mostly),38.7,satellite only (mostly),15.8,derived from pm2.5,,,8.7,from monitors,0.39,2081559,495,376,553,500,253,975
+Sapporo,Japan,43.062,141.354,2008,13.7,satellite only (mostly),31.8,satellite only (mostly),24.0,derived from pm2.5,,,6.9,from monitors,0.85,2082568,1004,765,1120,390,197,763
+Sapporo,Japan,43.062,141.354,2009,12.9,satellite only (mostly),30.6,satellite only (mostly),22.6,derived from pm2.5,,,5.4,from monitors,0.77,2082307,893,680,997,330,167,646
+Sapporo,Japan,43.062,141.354,2010,10.8,satellite only (mostly),32.1,satellite only (mostly),18.9,derived from pm2.5,,,4.6,from monitors,0.57,2082681,624,475,698,384,194,753
+Sapporo,Japan,43.062,141.354,2011,12.9,satellite only (mostly),31.1,satellite only (mostly),22.6,derived from pm2.5,,,4.6,from monitors,0.77,2078827,1180,900,1316,389,196,762
+Sapporo,Japan,43.062,141.354,2012,10.6,satellite only (mostly),29.1,satellite only (mostly),18.6,derived from pm2.5,,,4.1,from monitors,0.55,2075510,829,631,926,351,177,688
+Sapporo,Japan,43.062,141.354,2013,8.5,satellite only (mostly),29.3,satellite only (mostly),14.9,derived from pm2.5,,,3.9,from monitors,0.34,2072518,565,429,632,341,172,670
+Sapporo,Japan,43.062,141.354,2014,10.1,satellite-based,28.3,satellite-based,17.6,derived from pm2.5,,,3.9,from monitors,0.5,2069769,668,508,746,249,125,489
+Sapporo,Japan,43.062,141.354,2015,8.4,satellite-based,25.8,satellite-based,14.7,derived from pm2.5,92.2,"from monitors, extended",3.5,from monitors,0.33,2067574,474,360,530,314,158,616
+Sapporo,Japan,43.062,141.354,2016,7.5,satellite-based,26.1,satellite-based,13.1,derived from pm2.5,88.0,"from monitors, extended",3.8,from monitors,0.24,2066517,354,269,396,265,134,521
+Sapporo,Japan,43.062,141.354,2017,7.2,satellite-based,25.8,satellite-based,12.7,derived from pm2.5,92.3,"from monitors, extended",3.8,from monitors,0.22,2064826,245,186,274,207,104,406
+Sapporo,Japan,43.062,141.354,2018,7.2,satellite-based,24.0,satellite-based,12.9,derived from pm2.5,98.4,"from monitors, extended",3.5,from monitors,0.22,2062208,392,297,438,192,97,378
+Sapporo,Japan,43.062,141.354,2019,6.6,satellite-based,22.8,satellite-based,11.6,derived from pm2.5,97.0,"from monitors, extended",3.6,from monitors,0.16,2059313,190,144,212,168,85,332
+Sapporo,Japan,43.062,141.354,2020,5.6,satellite-based,21.7,satellite-based,9.7,derived from pm2.5,92.0,"from monitors, extended",3.4,from monitors,0.06,2053263,86,65,96,208,105,409
+Sapporo,Japan,43.062,141.354,2021,5.9,satellite-based,21.3,satellite-based,11.3,derived from pm2.5,98.7,"from monitors, extended",3.2,from monitors,0.09,2043841,27,21,31,244,123,481
+Sapporo,Japan,43.062,141.354,2022,6.5,satellite-based,23.4,satellite-based,11.5,derived from pm2.5,97.2,"from monitors, extended",3.1,from monitors,0.15,2034790,162,123,182,383,193,753
+Sapporo,Japan,43.062,141.354,2023,6.2,satellite-based,19.8,satellite-based,11.7,derived from pm2.5,100.3,"from monitors, extended",2.9,from monitors,0.12,2024897,134,102,150,164,83,323
+Sapporo,Japan,43.062,141.354,2024,5.9,satellite-based,21.7,satellite-based,10.5,derived from pm2.5,99.7,"from monitors, extended",2.9,from monitors,0.09,2016094,105,80,118,168,85,331
+Sapporo,Japan,43.062,141.354,2025,6.2,satellite-based,21.6,satellite-based,11.3,derived from pm2.5,102.3,"from monitors, extended",,,0.12,2006197,155,118,174,144,73,285

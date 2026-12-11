@@ -1,0 +1,29 @@
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
+Taiyuan,China,37.87,112.549,1998,35.5,satellite only (mostly),,,105.4,derived from pm2.5,,,,,2.99,3481380,4316,3356,4771,,,
+Taiyuan,China,37.87,112.549,1999,34.8,satellite only (mostly),,,103.4,derived from pm2.5,,,,,2.92,3511654,4338,3372,4795,,,
+Taiyuan,China,37.87,112.549,2000,47.7,satellite only (mostly),,,141.6,derived from pm2.5,,,,,4.18,3539433,6078,4780,6680,,,
+Taiyuan,China,37.87,112.549,2001,46.1,satellite only (mostly),,,137.1,derived from pm2.5,,,,,4.03,3565236,5990,4708,6587,,,
+Taiyuan,China,37.87,112.549,2002,49.5,satellite only (mostly),,,147.0,derived from pm2.5,,,,,4.36,3589204,6347,4999,6971,,,
+Taiyuan,China,37.87,112.549,2003,54.4,satellite only (mostly),,,161.8,derived from pm2.5,,,84.3,from monitors,4.84,3611629,6962,5507,7631,,,
+Taiyuan,China,37.87,112.549,2004,50.2,satellite only (mostly),,,160.1,derived from pm2.5,,,73.7,from monitors,4.43,3633144,6538,5154,7178,,,
+Taiyuan,China,37.87,112.549,2005,54.5,satellite only (mostly),24.9,satellite only (mostly),132.5,derived from pm2.5,,,65.8,from monitors,4.85,3654574,7372,5840,8075,464,234,909
+Taiyuan,China,37.87,112.549,2006,62.5,satellite only (mostly),29.6,satellite only (mostly),137.4,derived from pm2.5,,,67.0,from monitors,5.63,3675038,8578,6833,9371,632,320,1235
+Taiyuan,China,37.87,112.549,2007,60.0,satellite only (mostly),31.2,satellite only (mostly),120.6,derived from pm2.5,,,64.8,from monitors,5.39,3694282,8730,6952,9538,782,396,1525
+Taiyuan,China,37.87,112.549,2008,52.7,satellite only (mostly),25.5,satellite only (mostly),93.6,derived from pm2.5,,,61.8,from monitors,4.67,3713260,7907,6255,8667,527,266,1033
+Taiyuan,China,37.87,112.549,2009,54.8,satellite only (mostly),26.6,satellite only (mostly),103.2,derived from pm2.5,,,62.5,from monitors,4.88,3731774,8068,6387,8841,623,315,1218
+Taiyuan,China,37.87,112.549,2010,59.1,satellite only (mostly),24.1,satellite only (mostly),89.2,derived from pm2.5,,,57.6,from monitors,5.3,3749840,8750,6954,9570,482,244,946
+Taiyuan,China,37.87,112.549,2011,71.9,satellite only (mostly),27.3,satellite only (mostly),87.0,derived from pm2.5,,,54.6,from monitors,6.56,3770388,10514,8448,11439,651,329,1273
+Taiyuan,China,37.87,112.549,2012,61.8,satellite only (mostly),64.3,satellite only (mostly),82.0,derived from pm2.5,,,49.2,from monitors,5.57,3796051,9146,7280,9995,2137,1097,4059
+Taiyuan,China,37.87,112.549,2013,81.6,satellite only (mostly),44.4,satellite only (mostly),156.7,derived from pm2.5,,,71.2,from monitors,7.51,3821420,11750,9514,12737,1438,733,2770
+Taiyuan,China,37.87,112.549,2014,72.5,satellite-based,37.6,satellite-based,137.9,derived from pm2.5,85.0,from monitors,63.7,from monitors,6.62,3845584,10558,8476,11492,1233,627,2384
+Taiyuan,China,37.87,112.549,2015,60.7,satellite-based,35.4,satellite-based,108.8,derived from pm2.5,90.8,"from monitors, extended",59.8,from monitors,5.46,3868009,8916,7083,9754,1098,558,2129
+Taiyuan,China,37.87,112.549,2016,66.2,satellite-based,43.1,satellite-based,121.8,derived from pm2.5,97.9,"from monitors, extended",58.0,from monitors,6.0,3890238,9772,7804,10662,1396,711,2692
+Taiyuan,China,37.87,112.549,2017,68.0,satellite-based,51.8,satellite-based,132.9,derived from pm2.5,130.7,"from monitors, extended",49.2,from monitors,6.17,3913855,9996,7991,10902,1824,933,3489
+Taiyuan,China,37.87,112.549,2018,62.0,satellite-based,50.5,satellite-based,135.7,derived from pm2.5,128.3,"from monitors, extended",26.7,from monitors,5.59,3932202,9464,7536,10341,1808,925,3461
+Taiyuan,China,37.87,112.549,2019,56.1,satellite-based,52.1,satellite-based,108.7,derived from pm2.5,147.3,"from monitors, extended",22.4,from monitors,5.01,3946176,8478,6709,9292,1876,960,3587
+Taiyuan,China,37.87,112.549,2020,53.1,satellite-based,46.1,satellite-based,96.6,derived from pm2.5,145.0,"from monitors, extended",17.4,from monitors,4.71,3955581,8048,6352,8831,1658,847,3184
+Taiyuan,China,37.87,112.549,2021,48.3,satellite-based,39.3,satellite-based,105.3,derived from pm2.5,148.4,"from monitors, extended",14.2,from monitors,4.24,3959112,7499,5896,8243,1380,702,2664
+Taiyuan,China,37.87,112.549,2022,49.9,satellite-based,40.7,satellite-based,94.6,derived from pm2.5,141.8,"from monitors, extended",12.2,from monitors,4.4,3958594,7496,5888,8245,1571,801,3025
+Taiyuan,China,37.87,112.549,2023,48.5,satellite-based,43.2,satellite-based,106.9,derived from pm2.5,145.7,"from monitors, extended",11.4,from monitors,4.26,3954488,7679,6023,8453,1662,847,3200
+Taiyuan,China,37.87,112.549,2024,43.7,satellite-based,39.5,satellite-based,85.6,derived from pm2.5,153.1,"from monitors, extended",10.9,from monitors,3.79,3949624,6865,5365,7570,1376,700,2662
+Taiyuan,China,37.87,112.549,2025,39.8,satellite-based,34.1,satellite-based,88.3,derived from pm2.5,136.3,"from monitors, extended",11.0,from monitors,3.41,3942924,6222,4847,6871,1118,567,2172

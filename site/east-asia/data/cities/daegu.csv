@@ -1,0 +1,29 @@
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
+Daegu,South Korea,35.871,128.602,1998,17.6,satellite only (mostly),,,58.6,derived from pm2.5,,,,,1.23,2179049,1007,771,1121,,,
+Daegu,South Korea,35.871,128.602,1999,16.4,satellite only (mostly),,,54.8,derived from pm2.5,,,,,1.12,2194593,951,728,1059,,,
+Daegu,South Korea,35.871,128.602,2000,21.0,satellite only (mostly),,,69.9,derived from pm2.5,,,,,1.57,2213020,1267,974,1409,,,
+Daegu,South Korea,35.871,128.602,2001,19.1,satellite only (mostly),,,63.5,derived from pm2.5,82.2,from monitors,19.2,from monitors,1.38,2230065,1129,866,1256,,,
+Daegu,South Korea,35.871,128.602,2002,19.5,satellite only (mostly),,,65.2,derived from pm2.5,70.5,from monitors,15.0,from monitors,1.42,2242991,1162,892,1292,,,
+Daegu,South Korea,35.871,128.602,2003,25.3,satellite only (mostly),,,61.6,derived from pm2.5,82.4,from monitors,15.7,from monitors,1.99,2254647,1577,1217,1750,,,
+Daegu,South Korea,35.871,128.602,2004,20.3,satellite only (mostly),,,57.0,derived from pm2.5,,,16.4,from monitors,1.5,2263601,1223,939,1360,,,
+Daegu,South Korea,35.871,128.602,2005,22.3,satellite only (mostly),48.5,satellite only (mostly),50.3,derived from pm2.5,86.6,from monitors,14.3,from monitors,1.7,2268404,1404,1080,1560,652,333,1253
+Daegu,South Korea,35.871,128.602,2006,22.9,satellite only (mostly),48.0,satellite only (mostly),54.0,derived from pm2.5,81.5,from monitors,15.4,from monitors,1.75,2280350,1400,1078,1555,634,323,1219
+Daegu,South Korea,35.871,128.602,2007,22.0,satellite only (mostly),49.2,satellite only (mostly),51.6,derived from pm2.5,86.1,from monitors,16.2,from monitors,1.67,2291900,1359,1045,1510,657,335,1262
+Daegu,South Korea,35.871,128.602,2008,22.1,satellite only (mostly),49.4,satellite only (mostly),55.6,derived from pm2.5,97.3,from monitors,13.9,from monitors,1.68,2309369,1352,1040,1503,633,323,1217
+Daegu,South Korea,35.871,128.602,2009,21.2,satellite only (mostly),48.9,satellite only (mostly),47.4,derived from pm2.5,92.8,from monitors,13.0,from monitors,1.59,2321286,1314,1010,1460,619,316,1191
+Daegu,South Korea,35.871,128.602,2010,24.6,satellite only (mostly),50.9,satellite only (mostly),50.0,derived from pm2.5,91.6,from monitors,13.5,from monitors,1.92,2332880,1602,1235,1778,689,352,1322
+Daegu,South Korea,35.871,128.602,2011,24.0,satellite only (mostly),49.0,satellite only (mostly),46.3,derived from pm2.5,96.4,from monitors,12.2,from monitors,1.86,2350888,1566,1207,1739,655,334,1260
+Daegu,South Korea,35.871,128.602,2012,23.5,satellite only (mostly),41.4,satellite only (mostly),42.3,derived from pm2.5,100.5,from monitors,11.4,from monitors,1.81,2363280,1583,1219,1758,548,278,1059
+Daegu,South Korea,35.871,128.602,2013,26.0,satellite only (mostly),45.9,satellite only (mostly),45.5,derived from pm2.5,105.1,from monitors,11.1,from monitors,2.06,2374062,1781,1375,1976,640,326,1234
+Daegu,South Korea,35.871,128.602,2014,23.9,satellite-based,48.9,satellite-based,46.3,derived from pm2.5,107.4,from monitors,10.5,from monitors,1.85,2389022,1615,1244,1794,715,365,1374
+Daegu,South Korea,35.871,128.602,2015,25.7,satellite-based,43.4,satellite-based,46.4,derived from pm2.5,108.0,"from monitors, extended",9.3,from monitors,2.03,2401652,1769,1364,1963,611,311,1180
+Daegu,South Korea,35.871,128.602,2016,24.5,satellite-based,39.0,satellite-based,42.5,derived from pm2.5,105.0,"from monitors, extended",9.4,from monitors,1.91,2411202,1716,1322,1905,556,283,1077
+Daegu,South Korea,35.871,128.602,2017,23.1,satellite-based,40.6,satellite-based,42.9,derived from pm2.5,112.0,"from monitors, extended",9.0,from monitors,1.77,2417986,1639,1261,1821,614,312,1187
+Daegu,South Korea,35.871,128.602,2018,22.5,satellite-based,37.9,satellite-based,40.3,derived from pm2.5,101.1,"from monitors, extended",7.7,from monitors,1.72,2428491,1597,1228,1775,591,300,1145
+Daegu,South Korea,35.871,128.602,2019,22.4,satellite-based,38.9,satellite-based,39.8,derived from pm2.5,111.4,"from monitors, extended",7.7,from monitors,1.71,2436954,1611,1239,1790,568,289,1101
+Daegu,South Korea,35.871,128.602,2020,19.7,satellite-based,33.7,satellite-based,34.0,derived from pm2.5,99.5,"from monitors, extended",6.9,from monitors,1.44,2440316,1438,1103,1600,500,253,971
+Daegu,South Korea,35.871,128.602,2021,17.9,satellite-based,30.7,satellite-based,35.1,derived from pm2.5,106.7,"from monitors, extended",5.6,from monitors,1.26,2437176,1301,997,1449,452,229,881
+Daegu,South Korea,35.871,128.602,2022,16.9,satellite-based,29.1,satellite-based,30.3,derived from pm2.5,110.2,"from monitors, extended",5.2,from monitors,1.17,2432611,1409,1078,1570,493,249,962
+Daegu,South Korea,35.871,128.602,2023,18.4,satellite-based,30.8,satellite-based,36.0,derived from pm2.5,106.9,"from monitors, extended",5.6,from monitors,1.31,2434496,1520,1165,1692,477,242,930
+Daegu,South Korea,35.871,128.602,2024,15.0,satellite-based,27.5,satellite-based,27.9,derived from pm2.5,112.4,"from monitors, extended",6.0,from monitors,0.98,2436306,1163,888,1296,407,206,796
+Daegu,South Korea,35.871,128.602,2025,16.1,satellite-based,28.4,satellite-based,28.3,derived from pm2.5,114.3,"from monitors, extended",6.8,from monitors,1.09,2433176,1269,970,1414,419,212,820

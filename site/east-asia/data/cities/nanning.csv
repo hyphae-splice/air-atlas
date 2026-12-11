@@ -1,0 +1,29 @@
+city,country,lat,lon,year,pm25_ugm3,pm25_method,no2_ugm3,no2_method,pm10_ugm3,pm10_method,o3_peak_season_ugm3,o3_peak_season_method,so2_ugm3,so2_method,life_expectancy_lost_years,population_within_15km,pm25_early_deaths,pm25_early_deaths_low,pm25_early_deaths_high,no2_early_deaths,no2_early_deaths_low,no2_early_deaths_high
+Nanning,China,22.817,108.367,1998,23.3,satellite only (mostly),,,50.6,derived from pm2.5,,,,,1.79,3172648,2677,2062,2972,,,
+Nanning,China,22.817,108.367,1999,22.0,satellite only (mostly),,,47.8,derived from pm2.5,,,,,1.67,3200238,2498,1922,2775,,,
+Nanning,China,22.817,108.367,2000,25.8,satellite only (mostly),,,56.0,derived from pm2.5,,,,,2.04,3225554,3007,2321,3335,,,
+Nanning,China,22.817,108.367,2001,31.8,satellite only (mostly),,,68.9,derived from pm2.5,,,,,2.63,3249069,3737,2900,4135,,,
+Nanning,China,22.817,108.367,2002,28.7,satellite only (mostly),,,62.3,derived from pm2.5,,,,,2.32,3270912,3367,2606,3730,,,
+Nanning,China,22.817,108.367,2003,32.1,satellite only (mostly),,,69.5,derived from pm2.5,,,37.5,from monitors,2.66,3291348,3808,2956,4212,,,
+Nanning,China,22.817,108.367,2004,39.7,satellite only (mostly),,,76.4,derived from pm2.5,,,48.4,from monitors,3.4,3310954,4762,3721,5251,,,
+Nanning,China,22.817,108.367,2005,38.9,satellite only (mostly),33.3,satellite only (mostly),66.6,derived from pm2.5,,,45.9,from monitors,3.32,3330484,4818,3763,5314,821,417,1593
+Nanning,China,22.817,108.367,2006,44.4,satellite only (mostly),31.7,satellite only (mostly),66.7,derived from pm2.5,,,46.5,from monitors,3.86,3349133,5783,4539,6362,808,410,1571
+Nanning,China,22.817,108.367,2007,46.6,satellite only (mostly),40.1,satellite only (mostly),65.2,derived from pm2.5,,,46.1,from monitors,4.08,3366670,6194,4871,6809,1137,579,2194
+Nanning,China,22.817,108.367,2008,45.7,satellite only (mostly),38.3,satellite only (mostly),57.8,derived from pm2.5,,,33.4,from monitors,3.99,3383965,6189,4862,6807,1060,539,2051
+Nanning,China,22.817,108.367,2009,37.4,satellite only (mostly),26.3,satellite only (mostly),51.2,derived from pm2.5,,,26.4,from monitors,3.18,3400838,5146,4014,5679,605,306,1182
+Nanning,China,22.817,108.367,2010,37.8,satellite only (mostly),28.2,satellite only (mostly),68.2,derived from pm2.5,,,23.2,from monitors,3.21,3417302,5274,4116,5819,677,343,1322
+Nanning,China,22.817,108.367,2011,44.9,satellite only (mostly),30.5,satellite only (mostly),73.0,derived from pm2.5,,,22.0,from monitors,3.91,3436028,6209,4873,6831,774,392,1507
+Nanning,China,22.817,108.367,2012,42.3,satellite only (mostly),31.0,satellite only (mostly),69.0,derived from pm2.5,,,16.5,from monitors,3.66,3459415,5903,4622,6501,807,409,1570
+Nanning,China,22.817,108.367,2013,55.1,satellite only (mostly),34.6,satellite only (mostly),90.0,derived from pm2.5,,,17.1,from monitors,4.91,3482534,7630,6041,8360,966,491,1875
+Nanning,China,22.817,108.367,2014,48.7,satellite-based,34.4,satellite-based,83.7,derived from pm2.5,84.4,from monitors,14.3,from monitors,4.28,3504555,6822,5372,7494,922,468,1790
+Nanning,China,22.817,108.367,2015,40.8,satellite-based,31.4,satellite-based,70.5,derived from pm2.5,79.7,"from monitors, extended",11.9,from monitors,3.51,3524992,5828,4560,6421,864,438,1679
+Nanning,China,22.817,108.367,2016,35.9,satellite-based,29.9,satellite-based,60.6,derived from pm2.5,79.7,"from monitors, extended",11.5,from monitors,3.03,3545250,5156,4018,5693,820,416,1596
+Nanning,China,22.817,108.367,2017,35.1,satellite-based,33.8,satellite-based,56.4,derived from pm2.5,76.5,"from monitors, extended",10.5,from monitors,2.95,3566772,5048,3930,5576,970,492,1882
+Nanning,China,22.817,108.367,2018,33.1,satellite-based,33.7,satellite-based,56.5,derived from pm2.5,81.2,"from monitors, extended",9.9,from monitors,2.75,3583492,4835,3758,5345,1031,524,1999
+Nanning,China,22.817,108.367,2019,30.5,satellite-based,30.6,satellite-based,52.6,derived from pm2.5,94.8,"from monitors, extended",9.2,from monitors,2.5,3596227,4387,3401,4856,896,455,1743
+Nanning,China,22.817,108.367,2020,26.4,satellite-based,24.5,satellite-based,45.5,derived from pm2.5,84.0,"from monitors, extended",8.3,from monitors,2.1,3604798,3709,2864,4113,656,332,1282
+Nanning,China,22.817,108.367,2021,27.8,satellite-based,25.0,satellite-based,47.3,derived from pm2.5,90.1,"from monitors, extended",8.3,from monitors,2.23,3608016,4088,3162,4529,758,384,1478
+Nanning,China,22.817,108.367,2022,26.2,satellite-based,23.6,satellite-based,42.5,derived from pm2.5,94.6,"from monitors, extended",8.3,from monitors,2.08,3607544,3839,2964,4258,687,347,1341
+Nanning,China,22.817,108.367,2023,25.3,satellite-based,21.4,satellite-based,41.9,derived from pm2.5,89.3,"from monitors, extended",7.7,from monitors,1.99,3603801,4021,3103,4460,604,305,1182
+Nanning,China,22.817,108.367,2024,25.7,satellite-based,20.9,satellite-based,41.7,derived from pm2.5,96.7,"from monitors, extended",7.1,from monitors,2.03,3599369,3948,3047,4379,559,283,1096
+Nanning,China,22.817,108.367,2025,26.0,satellite-based,18.8,satellite-based,44.1,derived from pm2.5,92.2,"from monitors, extended",6.5,from monitors,2.06,3593264,4000,3088,4437,439,221,862
