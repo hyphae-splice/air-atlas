@@ -48,6 +48,22 @@ Pacific time; when it runs out the project is in restricted mode (few concurrent
 new street-level inputs (`lur_ghsl.py`, `lur_landuse.py`). The population grid for East Asia comes from the JRC server
 instead (`ea_popdens.py`), so it does not need Earth Engine.
 
+**Street-level inputs without Earth Engine (15 Dec 2026).** `lur_wc.py` and `lur_water.py` now read ESA WorldCover
+straight from ESA's Cloud-Optimised GeoTIFFs on AWS (`tools/build/lur_direct.py`; only the window's part of each tile
+is fetched). Earth Engine's copy sits half a 10 m pixel south of ESA's files and its `toUint8` truncates; with both
+reproduced, 99 % of 20 m cells are within 5 percentage points. The deciding test (`lur_direct_predcheck.py`) rebuilt
+the 100 m NO₂ of 20 windows per region for all 21 years with the new inputs and the same model: 95 % of cells
+identical, 99 % within 0.6 µg/m³, every window's mean the same to 0.01 µg/m³ (`work/lur_direct_pred_*_wc.json`).
+Open water: 98 % of cells identical, 0.04 % change between land and water (`work/lur_direct_water_*.json`).
+`LUR_EE=1` uses Earth Engine as before.
+
+GHSL (`lur_ghsl.py`, Europe only) is not switched yet: `lur_direct.ghsl_many` reads the JRC's 1000 km tile zips in place,
+one at a time (each layer's zip is 8–50 MB, 16 layers per tile), but the JRC server (jeodpp.jrc.ec.europa.eu) kept
+stalling on 15 Dec 2026, so the check couldn't run. To run it (20 windows on tiles R4_C19 and R3_C19, ~1.3 GB of
+downloads): `PICK=1,17,27,63,106,138,174,190,227,235,266,282,0,18,68,115,135,201,219,273 python3
+tools/build/lur_direct_predcheck.py europe 20 ghsl`; switch `lur_ghsl.py` over only if it passes like WorldCover did.
+Until then new European windows need Earth Engine for GHSL (North America and East Asia don't use it).
+
 ## Loading in pieces (15 Dec 2026)
 
 - **Detail maps (5–10 km, Europe):** `tools/build/d1_tiles.py` cuts each layer-year into 10° tiles,

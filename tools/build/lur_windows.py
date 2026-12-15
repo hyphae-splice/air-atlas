@@ -6,7 +6,7 @@ After those, both regions: the windows added on 3 Dec 2026 where the most people
 Inputs and outputs live in /home/claude/dl/lur (Europe) and /home/claude/dl/lur_na (North America)."""
 import json, os
 REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
-DIRS = {'europe': '/home/claude/dl/lur', 'north-america': '/home/claude/dl/lur_na'}
+DIRS = {'europe': os.environ.get('LUR_DIR_EUROPE', '/home/claude/dl/lur'), 'north-america': os.environ.get('LUR_DIR_NA', '/home/claude/dl/lur_na')}   # env: a test copy (lur_direct_check)
 HALF = 0.125   # window half-height in degrees of latitude (about 14 km)
 
 
