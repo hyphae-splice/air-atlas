@@ -331,3 +331,13 @@ PM2.5 median monitor/forecast ratio 0.81, PM10 1.13.
 Japan: AEROS (soramame.env.go.jp) has a key-free API of hourly preliminary values by prefecture and month, but its terms
 say data from stations other than the national ones (most of them) should be cleared with the local governments and
 NIES first, so it isn't used yet. Korea: AirKorea's real-time API needs a key (data.go.kr).
+
+## Street-level NO₂ (100 m), stage 1 (15 Dec 2026)
+
+The street maps no longer need Earth Engine (docs/BUILD.md), so East Asia can have them. Training data: 1,168 monitors
+inside 75 of the 79 city windows, ~13,700 monitor-years 2005–2025, ~4,000 of them roadside (mostly Japan and Korea);
+Foshan, Kashgar, Linyi and Pyongyang have none inside their windows. `.github/workflows/ea-lur.yml` (run by hand)
+reads 1 km ACAG SatNO2 crops around each window (`tools/build/ea_lur_sat.py`; 2025 = 2024 × the window's change in
+the site's 0.1° map), fetches roads (Overture) and land cover (ESA WorldCover, direct), trains the model and tests it
+on whole windows left out (five folds), as for Europe and North America. Nothing is published by stage 1; stage 2
+(predict, pack, upload to R2, page settings) follows only if the held-out test is as good as the other regions'.

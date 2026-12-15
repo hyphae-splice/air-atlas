@@ -110,3 +110,21 @@ same image buffer, so the split view, backdrop, labels and stations are unchange
   colour table; texture creation now uses its own slot (TEXTURE15).
 - Speed could only be measured here on software WebGL; on a real graphics chip the shader takes a few ms per frame
   and the read-back ~5–10 ms, against ~250–300 ms for JavaScript at full street-zoom resolution.
+
+## Accessibility (15 Dec 2026)
+
+axe-core (WCAG 2.0/2.1 A and AA plus best practice) on the Europe, North America and East Asia maps, a city page and a
+city list, desktop and phone: no violations (52 rules pass on the map page). By hand: the map takes the keyboard
+(Tab to it, arrows pan a fifth of the view, + and − zoom, 0 resets; described to screen readers); the ranked cities
+(their `all:unset` had removed the focus ring) and the timeline's policy markers (circles, while the focus style only
+styled paths) now show the orange focus ring. The zoom buttons' names ("Zoom in" on a "+") are fine for a symbol.
+Colour scale under simulated colour blindness (Machado 2009): for protanopia and deuteranopia the cleanest step (dark
+green) and the red step have nearly the same lightness, and yellow and amber run together; a proposed scale with a
+lighter start fixes both. Not changed yet: it changes the look of every page.
+
+## Repository size (15 Dec 2026)
+
+Looked at moving generated files to R2: the daily job's checkout takes 3 s (shallow), the site has 9,153 files (the
+Cloudflare limit is 20,000), and the photo folders in the repo (`tlx`, `tl`, `tlc`, ~230 MB) are served from the site,
+not from img.airatlas.cc, so they would need uploading first. Moving them wouldn't shrink the 1.4 GB history. Worth
+doing when the file count nears the limit; not now.
