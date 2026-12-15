@@ -79,6 +79,8 @@ def build():
     sys.path.insert(0, os.path.join(ROOT, 'tools', 'build')); import st_split   # station files by year (st/<k>/<year>.json)
     for rd in sorted(glob.glob(os.path.join(SITE, '*', 'st'))):
         print(f'  ok  stations by year: {os.path.basename(os.path.dirname(rd))}, {st_split.split(os.path.dirname(rd))} files written')
+    import meta_split   # Europe's light meta (the other regions get theirs from make_region.py)
+    print(f"  ok  light meta: europe, {meta_split.split(os.path.join(SITE, 'europe'))} files written")
     for cfg in sorted(glob.glob(os.path.join(ROOT, 'tools', 'regions', '*.py'))):
         name = os.path.basename(cfg)[:-3]
         if os.path.isdir(os.path.join(SITE, name.replace('_', '-'))):

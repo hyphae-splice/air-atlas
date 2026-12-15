@@ -78,7 +78,19 @@ Until then new European windows need Earth Engine for GHSL (North America and Ea
   list and the year on screen (Europe NO₂: 233 → 44 kB gzipped on a first visit), other years as they're shown, and
   every year when someone reaches for the timeline or opens a station's history.
 - Base maps (`b/<k>/<year>.png`, 20–70 kB), 1 km tiles (`d2/`) and 100 m windows (`d3/`) were already loaded this way.
-- `tests/test_tiles.py` checks both.
+- **Map settings:** `tools/build/meta_split.py` (run by `build_site.py` for Europe and by `make_region.py` for each
+  region page it writes) writes `m.json` (meta.json without the zoomed-in settings `d3`, `tlw`, `tlhx`, `tlc`, `tlh`) and
+  `mz.json` (those settings), and points the page's preload link at `m.json`. The page reads `m.json`, falls back to
+  `meta.json` if it's missing, and fetches `mz.json` when idle (within 2 s) or at the first wheel, touch or key.
+  Europe's first visit: 78 → 41 kB gzipped; North America 58 → 29. `meta.json` stays complete for scripts, tests
+  and the public download.
+- `tests/test_tiles.py` checks the tiles and stations.
+
+## Stale data (15 Dec 2026)
+
+The daily job keeps yesterday's file when a refresh fails. `tools/uptime.py` (hourly, opens a `site-down` issue) now
+checks every daily file's `fetched` time: forecasts (30 h) and monitor readings and fires (36 h) in all three regions.
+On the map the forecast's source line reads "updated 3 hours ago" in the page's language, with ⚠ after 36 hours.
 
 ## GPU (WebGL 2) colouring (11 Dec 2026)
 

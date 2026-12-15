@@ -68,3 +68,5 @@ for a_, b_ in (('url(lib/geist.woff2)', 'url(/europe/lib/geist.woff2)'), ('href=
     assert a_ in t, a_; t = t.replace(a_, b_)
 open(out, 'w', encoding='utf8').write(t)
 print('wrote', out, len(t), 'bytes')
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build')); import meta_split   # m.json / mz.json and the preload link
+print('light meta:', meta_split.split(os.path.join(site, R.SLUG)), 'files written')

@@ -9,7 +9,9 @@ open data, free reuse with attribution). Taiwan (15 Dec 2026, when MOENV_API_KEY
 Environment's hourly AQI history (aqx_p_488; Open Government Data License 1.0), gases from ppb. For both, the same
 24-hour means are computed here from the hourly values (at least 18 of 24 hours). Roadside and traffic stations are
 written with type 'traffic', which the correction leaves out (they read above the area around them).
-Japan and Korea are not in it yet (docs/EAST_ASIA.md). Data are real-time and not validated. Standard library only.
+Korea (15 Dec 2026, when AIRKOREA_API_KEY is set): AirKorea's real-time service for the whole country in one request
+(getCtprvnRltmMesureDnsty, sidoName=전국, ver=1.3), which carries the network's own 24-hour PM2.5 and PM10 means;
+stations are matched to data/kr/stations_airkorea.csv by province and name. Japan is not in it yet (docs/EAST_ASIA.md). Data are real-time and not validated. Standard library only.
 Coordinates: data/cn/stations_cnemc*.csv, data/tw/stations_moenv.csv, Hong Kong below.
 Writes OUT/stations_now.json: {fetched, source, stations: [[lat, lon, type, pm, pm10, no2, o3, t_end, aqi], ...]}
     python tools/live_stations_ea.py <out_dir>
@@ -185,8 +187,42 @@ def taiwan():
     print('Taiwan:', len(out), 'stations'); return out
 
 
+def korea(resp=None):
+    """resp: a parsed response, for testing without a key"""
+    key = os.environ.get('AIRKOREA_API_KEY')
+    if resp is None:
+        if not key: print('Korea: no AIRKOREA_API_KEY, skipped'); return []
+        import urllib.parse
+        q = urllib.parse.urlencode({'serviceKey': key, 'returnType': 'json', 'numOfRows': 1000, 'pageNo': 1, 'sidoName': '전국', 'ver': '1.3'})
+        b = _get('https://apis.data.go.kr/B552584/ArpltnInforInqireSvc/getCtprvnRltmMesureDnsty?' + q)
+        if not b: return []
+        resp = json.loads(b)
+    items = resp.get('response', {}).get('body', {}).get('items', []) or []
+    XYk = {}
+    for r in csv.DictReader(open(os.path.join(REPO, 'data', 'kr', 'stations_airkorea.csv'), encoding='utf-8')):
+        if '폐쇄' in r['name']: continue                       # closed
+        try: XYk[(r['addr'].split()[0][:2], r['name'].strip())] = (float(r['lat']), float(r['lon']))
+        except (ValueError, IndexError): pass
+    TZ = dt.timezone(dt.timedelta(hours=9))
+    f = lambda x: None if x in (None, '', '-') else (lambda v: v if v >= 0 else None)(float(x)) if str(x).replace('.', '', 1).isdigit() else None
+    out, miss = [], 0
+    for it in items:
+        xy = XYk.get(((it.get('sidoName') or '')[:2], (it.get('stationName') or '').strip()))
+        if not xy: miss += 1; continue
+        try: t = dt.datetime.strptime(it['dataTime'].replace(' 24:00', ' 00:00'), '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
+        except (KeyError, ValueError): continue
+        if it['dataTime'].endswith('24:00'): t += dt.timedelta(days=1)
+        pm, pm10, n = f(it.get('pm25Value24')), f(it.get('pm10Value24')), f(it.get('no2Value'))
+        if pm is None and pm10 is None: continue
+        n1 = None if n is None else n * 1000 * PPB['NO2']     # ppm, this hour only: used for the index, not stored as a mean
+        out.append([round(xy[0], 4), round(xy[1], 4), 'traffic' if '도로변' in (it.get('mangName') or '') else '',
+                    r1(pm), r1(pm10), None, None, t.astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:00Z'), aqi(pm, pm10, None, n1)])
+    print('Korea:', len(out), 'stations' + (f', {miss} not matched to coordinates' if miss else '')); return out
+
+
 out = china(); src = ["China National Environmental Monitoring Centre (via quotsoft.net)"]
-for name, fn, label in (('hk', hong_kong, 'Hong Kong Environmental Protection Department'), ('tw', taiwan, "Taiwan's Ministry of Environment")):
+for name, fn, label in (('hk', hong_kong, 'Hong Kong Environmental Protection Department'), ('tw', taiwan, "Taiwan's Ministry of Environment"),
+                        ('kr', korea, 'AirKorea (Korea Environment Corporation)')):
     try:
         x = fn()
         if x: out += x; src.append(label)

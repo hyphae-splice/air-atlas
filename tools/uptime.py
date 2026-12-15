@@ -48,10 +48,12 @@ def photo(url):
 
 
 def fresh(path, hours=30):
+    """a daily file's "fetched" time is recent: a failed refresh keeps yesterday's file, which only this notices"""
     s, _, b = get(SITE + path)
     try:
-        t = datetime.strptime(json.loads(b)["fetched"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc)
-    except (ValueError, KeyError):
+        t = datetime.fromisoformat(json.loads(b)["fetched"].replace("Z", "+00:00"))
+        if t.tzinfo is None: t = t.replace(tzinfo=timezone.utc)
+    except (ValueError, KeyError, TypeError):
         return False, f"{s}, no timestamp"
     age = (datetime.now(timezone.utc) - t).total_seconds() / 3600
     return age < hours, f"fetched {t:%Y-%m-%d %H:%M}Z ({age:.0f} h ago)"
@@ -72,6 +74,11 @@ CHECKS = [
     ("North America health", lambda: data("/north-america/health.json", "regions")),
     ("Europe forecast is fresh", lambda: fresh("/europe/live.json")),
     ("North America forecast is fresh", lambda: fresh("/north-america/live.json")),
+    ("East Asia forecast is fresh", lambda: fresh("/east-asia/live.json")),
+    # the other daily files (15 Dec 2026): monitors and fires; 36 hours allows one late run
+    *[(f"{n} {what} are fresh", (lambda p: lambda: fresh(p, 36))(f"/{r}/{f}"))
+      for r, n in (("europe", "Europe"), ("north-america", "North America"), ("east-asia", "East Asia"))
+      for f, what in (("stations_now.json", "monitor readings"), ("fires_now.json", "fires"))],
     ("Photos (img.airatlas.cc)", lambda: photo("https://img.airatlas.cc/tlw/1990/0.avif")),
     ("Photos, old address", lambda: photo("https://img.airmaps.earth/north-america/tlw/1990/0.avif")),
     ("airmaps.earth redirects", lambda: moved("https://airmaps.earth/europe/cities/london/?x=1", SITE + "/europe/cities/london/?x=1")),
