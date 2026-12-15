@@ -57,12 +57,12 @@ identical, 99 % within 0.6 µg/m³, every window's mean the same to 0.01 µg/m³
 Open water: 98 % of cells identical, 0.04 % change between land and water (`work/lur_direct_water_*.json`).
 `LUR_EE=1` uses Earth Engine as before.
 
-GHSL (`lur_ghsl.py`, Europe only) is not switched yet: `lur_direct.ghsl_many` reads the JRC's 1000 km tile zips in place,
-one at a time (each layer's zip is 8–50 MB, 16 layers per tile), but the JRC server (jeodpp.jrc.ec.europa.eu) kept
-stalling on 15 Dec 2026, so the check couldn't run. To run it (20 windows on tiles R4_C19 and R3_C19, ~1.3 GB of
-downloads): `PICK=1,17,27,63,106,138,174,190,227,235,266,282,0,18,68,115,135,201,219,273 python3
-tools/build/lur_direct_predcheck.py europe 20 ghsl`; switch `lur_ghsl.py` over only if it passes like WorldCover did.
-Until then new European windows need Earth Engine for GHSL (North America and East Asia don't use it).
+GHSL (`lur_ghsl.py`, Europe only) switched too (15 Dec 2026): `lur_direct.ghsl_many` reads the JRC's 1000 km tile
+zips in place, one at a time (8–50 MB each, 16 layers per tile), deleting each after use. The files equal Earth
+Engine's in every cell (both take the nearest 100 m cell), and the 100 m NO₂ of 20 windows on tiles R4_C19 and R3_C19
+is unchanged for all 21 years (median and 95th-percentile difference 0, means equal to 0.01;
+`work/lur_direct_pred_europe_ghsl.json`). The JRC server stalls at times; downloads time out and retry. **The street
+maps no longer need Earth Engine in any region.**
 
 ## Loading in pieces (15 Dec 2026)
 

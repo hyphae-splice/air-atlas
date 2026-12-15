@@ -1,13 +1,29 @@
 """GHSL (JRC, P2023A) around each 100 m window on a 100 m local grid (the WorldCover window grid, 5 x coarser):
 built-up surface and its non-residential part, and built volume, for the epochs 2005-2025 (5-yearly), and building
-height 2018. For testing (lur_extra_test.py) and, if adopted, as model inputs.
+height 2018. Model inputs in Europe.
+Since 15 Dec 2026 read straight from the JRC's tiles (lur_direct.ghsl_many: each tile zip fetched once, read in place,
+deleted). Checked: the files equal Earth Engine's in every cell, and the 100 m NO2 of 20 windows is unchanged
+(work/lur_direct_pred_europe_ghsl.json). LUR_EE=1 uses Earth Engine as before.
 Writes <dir>/ghsl_<i>.npz: s, n, v (epochs x ny x nx; m2 or m3 per 100 m cell), h (m), epochs, geo.
     python3 lur_ghsl.py <region>"""
-import ee, json, os, sys, numpy as np
+import json, os, sys, numpy as np
 from concurrent.futures import ThreadPoolExecutor
 from lur_windows import windows, DIRS
-k = json.load(open('/home/claude/secrets/ee.json')); ee.Initialize(ee.ServiceAccountCredentials(k['client_email'], '/home/claude/secrets/ee.json'), project=k['project_id'])
 REG = sys.argv[1]; D = DIRS[REG]; W = windows(REG); EP = [2005, 2010, 2015, 2020, 2025]
+EE = os.environ.get('LUR_EE') == '1'
+if not EE:
+    import lur_direct
+    jobs = {}
+    for i in __import__('lur_windows').todo(len(W)):
+        out = f'{D}/ghsl_{i}.npz'
+        if os.path.exists(out) or not os.path.exists(f'{D}/wc_{i}.npz'): continue
+        z = np.load(f'{D}/wc_{i}.npz'); x0, y0, dx, dy = z['geo']; ny0, nx0 = z['b'].shape
+        jobs[i] = ((float(x0), float(y0), float(dx * 5), float(dy * 5)), (ny0 // 5, nx0 // 5))
+    for i, r in lur_direct.ghsl_many(jobs).items():
+        np.savez_compressed(f'{D}/ghsl_{i}.npz', **r); print(i, round(float(r['s'][-1].mean()), 0), flush=True)
+    sys.exit(0)
+import ee
+k = json.load(open('/home/claude/secrets/ee.json')); ee.Initialize(ee.ServiceAccountCredentials(k['client_email'], '/home/claude/secrets/ee.json'), project=k['project_id'])
 S = ee.ImageCollection('JRC/GHSL/P2023A/GHS_BUILT_S'); V = ee.ImageCollection('JRC/GHSL/P2023A/GHS_BUILT_V')
 bands = []
 for e in EP:
