@@ -23,7 +23,7 @@ G = {i: json.load(open(f'{D}/y/g{i}.json')) for i in ids}
 years = sorted(int(y) for y in os.listdir(f'{D}/y') if y.isdigit() and all(os.path.exists(f'{D}/y/{y}/{i}.npy') for i in ids))
 out = os.path.join(SITE, REG, 'd3')
 if R2V:   # write straight into the R2 staging folder; site/<region>/d3 becomes a link to it for local testing
-    st = f'/home/claude/dl/{REG}/d3/{R2V}'; shutil.rmtree(st, ignore_errors=True); os.makedirs(st)
+    st = os.path.join(os.environ.get('R2_STAGE', '/home/claude/dl'), REG, 'd3', R2V); shutil.rmtree(st, ignore_errors=True); os.makedirs(st)   # R2_STAGE: GitHub Actions
     if os.path.islink(out): os.remove(out)
     else: shutil.rmtree(out, ignore_errors=True)
     os.symlink(st, out); out = st
