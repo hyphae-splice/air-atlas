@@ -1,4 +1,4 @@
-name: Monitor archives (Mexico, China, Japan, Korea, Taiwan, US embassies in China; run by hand)
+name: Monitor archives (Mexico, China, Japan, Korea, Taiwan, US embassies in China, London; run by hand)
 
 # Yearly means per monitoring station from national archives, saved to the monitor-data branch:
 #   mx/sinaica_<shard>.csv  Mexico, SINAICA (INECC), validated hourly data, 1997-2016  (tools/build/fetch_sinaica.py)
@@ -8,6 +8,7 @@ name: Monitor archives (Mexico, China, Japan, Korea, Taiwan, US embassies in Chi
 #   kr/airkorea_<year>.csv  South Korea, AirKorea validated hourly data, 2001-          (tools/build/fetch_airkorea.py)
 #   tw/moenv_<year>.csv     Taiwan, MOENV yearly hourly archive, 1990-                 (tools/build/fetch_moenv_hist.py)
 #   cn/embassy_pm25.csv     China, US Embassy/consulate PM2.5, 2008-                   (tools/build/fetch_embassy.py)
+#   uk/laqn_*.json(l.gz)    London Air Quality Network yearly reports, raw, 1993-      (tools/build/fetch_laqn.py; OGL v2)
 on:
   workflow_dispatch:
     inputs:
@@ -133,3 +134,23 @@ jobs:
       - name: Save to monitor-data
         run: cp .github/save.sh /tmp/save.sh && bash /tmp/save.sh cn embassy_pm25.csv
         if: always()
+
+  london:
+    if: contains(fromJSON(inputs.what), 'london')
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/build/fetch_laqn.py
+            .github/save.sh
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python tools/build/fetch_laqn.py /tmp/laqn
+      - name: Save to monitor-data
+        if: always()
+        run: |
+          cp .github/save.sh /tmp/save.sh
+          cp /tmp/laqn/laqn_sites.json /tmp/out.csv && bash /tmp/save.sh uk laqn_sites.json
+          cp /tmp/laqn/laqn_reports.jsonl.gz /tmp/out.csv && bash /tmp/save.sh uk laqn_reports.jsonl.gz
