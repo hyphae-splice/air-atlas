@@ -1,0 +1,69 @@
+name: East Asia street-level NO2 (100 m), stage 1 - inputs, training, held-out test (run by hand)
+# 15 Dec 2026. Builds the inputs for East Asia's 79 city windows without Earth Engine, trains the street-level model
+# on the region's monitors and tests it on whole windows left out (five folds), as for Europe and North America.
+# Nothing is published: the test (cv.json) and the inputs come back as artifacts; stage 2 (predict, pack, upload) runs
+# only if the test is good. Tools: ea_lur_sat.py (1 km satellite NO2), lur_roads.py (Overture), lur_wc.py (ESA
+# WorldCover via lur_direct.py), lur_build.py fit.
+on: workflow_dispatch
+permissions: { contents: read }
+jobs:
+  sat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        years: ["2005 2008", "2009 2012", "2013 2016", "2017 2020", "2021 2024"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/build
+            site/east-asia/meta.json
+            data
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install numpy h5py fsspec aiohttp requests
+      - run: cd tools/build && python ea_lur_sat.py ${{ matrix.years }} /tmp/out
+      - uses: actions/upload-artifact@v4
+        with: { name: "ea-lur-sat-${{ strategy.job-index }}", path: /tmp/out/, retention-days: 30 }
+
+  fit:
+    needs: sat
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env: { LUR_DIR_EA: /tmp/lur_ea, JOBS: "4" }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/build
+            site/east-asia/meta.json
+            site/east-asia/st/no2.json
+            site/east-asia/b/no2
+            data
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install numpy pandas pyarrow shapely scipy scikit-learn duckdb rasterio pyproj opencv-python-headless
+      - uses: actions/download-artifact@v4
+        with: { pattern: "ea-lur-sat-*", path: /tmp/sat }
+      - name: Satellite NO2 around each window
+        run: cd tools/build && python ea_lur_sat.py merge /tmp/sat $LUR_DIR_EA
+      - name: Roads (Overture)
+        run: cd tools/build && python lur_roads.py east-asia
+      - name: Land cover (ESA WorldCover, direct)
+        run: cd tools/build && python lur_wc.py east-asia
+      - name: Train and test (five folds of whole windows)
+        run: cd tools/build && python lur_build.py east-asia fit | tee /tmp/fit.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ea-lur-fit
+          path: |
+            /tmp/fit.log
+            /tmp/lur_ea/cv.json
+            /tmp/lur_ea/train.parquet
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: ea-lur-inputs, path: /tmp/lur_ea/, retention-days: 30 }

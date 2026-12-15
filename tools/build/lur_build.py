@@ -2,7 +2,7 @@
 regression (LUR) at 20 m, averaged to 100 m.
 Predictors: road length by class in 25-1000 m buffers and distance to major roads (Overture/OpenStreetMap, 2026),
 built-up and green fraction (ESA WorldCover 2021), the 1 km NO2 of the same year (Europe: the site's 1 km NO2 field,
-dl/fine; North America: ACAG SatNO2 annual means, dl/lur_na/sat.npz), the year, and location.
+dl/fine; North America and East Asia: ACAG SatNO2 annual means, <dir>/sat.npz), the year, and location.
 Target: annual mean NO2 at every monitoring station inside a window (the site's station files, all station types),
 2005-2024. Model: gradient boosting on log NO2. Cross-validation holds out whole windows (cities).
     python3 lur_build.py <region> fit       -> train_<region>.parquet + cv.json
@@ -31,7 +31,7 @@ def satgrid(y, i):
     z = _SAT['na']; k = list(z['years']).index(y); g = z[f'g{i}']
     if ('na', i) not in _SAT: _SAT.clear(); _SAT['na'] = z; _SAT[('na', i)] = z[f's{i}']
     return _SAT[('na', i)][k], int(g[0]), int(g[1])
-SATORIGIN = {'europe': (34.005, -24.995), 'north-america': (15.005, -129.995)}[REG]
+SATORIGIN = {'europe': (34.005, -24.995), 'north-america': (15.005, -129.995), 'east-asia': (18.005, 73.005)}[REG]   # East Asia: ea_lur_sat.py
 
 def sat(y, lat, lon, i, smooth=0):
     a, R0, C0 = satgrid(y, i); r = (np.asarray(lat) - SATORIGIN[0]) / 0.01 - R0; c = (np.asarray(lon) - SATORIGIN[1]) / 0.01 - C0
