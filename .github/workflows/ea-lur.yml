@@ -4,10 +4,16 @@ name: East Asia street-level NO2 (100 m), stage 1 - inputs, training, held-out t
 # Nothing is published: the test (cv.json) and the inputs come back as artifacts; stage 2 (predict, pack, upload) runs
 # only if the test is good. Tools: ea_lur_sat.py (1 km satellite NO2), lur_roads.py (Overture), lur_wc.py (ESA
 # WorldCover via lur_direct.py), lur_build.py fit.
-on: workflow_dispatch
-permissions: { contents: read }
+on:
+  workflow_dispatch:
+    inputs:
+      sat_run:
+        description: "Reuse the satellite crops of this earlier run (its id); empty = extract them again"
+        default: ""
+permissions: { contents: read, actions: read }
 jobs:
   sat:
+    if: inputs.sat_run == ''
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
@@ -30,6 +36,7 @@ jobs:
 
   fit:
     needs: sat
+    if: always() && (needs.sat.result == 'success' || needs.sat.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 300
     env: { LUR_DIR_EA: /tmp/lur_ea, JOBS: "4" }
@@ -46,7 +53,11 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install numpy pandas pyarrow shapely scipy scikit-learn duckdb rasterio pyproj opencv-python-headless
       - uses: actions/download-artifact@v4
-        with: { pattern: "ea-lur-sat-*", path: /tmp/sat }
+        with:
+          pattern: "ea-lur-sat-*"
+          path: /tmp/sat
+          run-id: ${{ inputs.sat_run || github.run_id }}
+          github-token: ${{ github.token }}
       - name: Satellite NO2 around each window
         run: cd tools/build && python ea_lur_sat.py merge /tmp/sat $LUR_DIR_EA
       - name: Roads (Overture)

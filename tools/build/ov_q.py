@@ -1,6 +1,6 @@
 import duckdb,time,sys
 def con():
-    c=duckdb.connect();c.execute("LOAD httpfs; LOAD spatial; SET threads=16;")
+    c=duckdb.connect();c.execute("INSTALL httpfs; INSTALL spatial; LOAD httpfs; LOAD spatial; SET threads=16;")   # INSTALL: a fresh machine (GitHub Actions)
     c.execute("CREATE SECRET ov (TYPE s3, KEY_ID '', SECRET '', REGION 'us-west-2')");return c
 REL='s3://overturemaps-us-west-2/release/2026-11-18.0/theme=transportation/type=segment/*'
 if __name__=='__main__':
