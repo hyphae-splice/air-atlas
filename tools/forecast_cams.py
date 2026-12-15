@@ -221,7 +221,7 @@ def pm_correct(V, lat, lon, days, key='pm', col=3, label='PM2.5'):
     S = json.load(open(f))['stations']; t0 = dt.datetime.fromisoformat(days[0] + 'T00:00:00+00:00'); H = V[key].shape[0]
     la, lo, r = [], [], []
     for st in S:
-        if st[col] is None: continue
+        if st[col] is None or st[2] == 'traffic': continue   # roadside sites read above the area around them (Hong Kong, Taiwan)
         te = dt.datetime.strptime(st[7], '%Y-%m-%dT%H:%MZ').replace(tzinfo=dt.timezone.utc); h1 = int((te - t0).total_seconds() // 3600) + 1; h0 = h1 - 24
         if h0 < 0 or h1 > H: continue
         fv = bilinear(V[key][h0:h1], lat, lon, st[0], st[1])

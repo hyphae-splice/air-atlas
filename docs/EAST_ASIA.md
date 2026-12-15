@@ -318,3 +318,16 @@ feeds or OpenAQ hourly series per sensor). Not yet tested over several days as N
   The borders keep 30 % of Natural Earth's points (was 6 %), so coasts such as Tokyo Bay are no longer straight lines.
 - Text: the SO₂ yearly reference level no longer points to the Europe page; the dates of China's network (May 2014,
   first full year 2015) are given the same way in both places.
+
+## More live monitors (15 Dec 2026)
+
+`tools/live_stations_ea.py` now adds Hong Kong (EPD's past-24-hour feed, 18 stations, µg/m³; open data) and Taiwan
+(MOENV aqx_p_488, ~80 stations, gases from ppb at 25 °C, paged 1,000 rows at a time; runs when `MOENV_API_KEY` is set,
+which the daily workflow passes from the repository secret of that name). 24-hour means are computed from the hours
+(18 of 24 needed), ozone's highest 8-hour mean (6 of 8), US AQI as for China. Roadside/traffic stations are written
+with type 'traffic', which `pm_correct` leaves out. Test run: 1,416 monitors (China 1,333, Hong Kong 14, Taiwan 69);
+PM2.5 median monitor/forecast ratio 0.81, PM10 1.13.
+
+Japan: AEROS (soramame.env.go.jp) has a key-free API of hourly preliminary values by prefecture and month, but its terms
+say data from stations other than the national ones (most of them) should be cleared with the local governments and
+NIES first, so it isn't used yet. Korea: AirKorea's real-time API needs a key (data.go.kr).
