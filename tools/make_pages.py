@@ -116,20 +116,21 @@ PAGES = {
 '''),
 'privacy': ('Privacy', 'What Air Atlas stores and which outside services your browser contacts.', 'Privacy', f'''
 <h1>Privacy</h1>
-<p class="lead">Air Atlas has no accounts, no adverts, no cookies and no analytics or tracking scripts. This page lists everything that does involve your data.</p>
+<p class="lead">Air Atlas has no accounts, no adverts and no cookies, and doesn’t track you across websites. This page lists everything that does involve your data.</p>
 <h2>Saved in your browser</h2>
 <p>Three settings are kept in your browser’s local storage so the site remembers them next time: the region you last chose, your language, and the map background (satellite photos or plain map). They never leave your device, and you can clear them at any time in your browser settings.</p>
 <h2>Services your browser contacts</h2>
 <ul>
 <li><b>Cloudflare</b> hosts the site and the map images (airatlas.cc and img.airatlas.cc). Like any web host, it processes your IP address and browser details to deliver pages and protect the site from abuse, and keeps short-lived technical logs.</li>
 <li><b>CARTO</b> supplies the background map and place-name tiles; your browser requests them directly, so CARTO sees your IP address.</li>
+<li><b>Cloudflare Web Analytics</b> counts visits to see which pages are used and how fast they load. A small script reports the page address, the page you came from, your browser and device type, your country and loading times. It sets no cookies, stores nothing on your device and doesn’t follow you to other sites; your IP address is used to find the country and isn’t kept.</li>
 <li><b>Photon (komoot)</b>: when you search for a place on a map page, the text you type is sent to Photon to find it. Nothing is sent unless you search.</li>
 </ul>
 <h2>Email</h2>
 <p>Mail to {CONTACT} is passed on by Cloudflare Email Routing to a mailbox hosted by Google. We use your email only to reply, keep it no longer than needed for that, and do not share it.</p>
 <h2>Who is responsible</h2>
 <p>Air Atlas is an independent project run from the United Kingdom. Its operator is responsible for how this site handles personal data under UK data protection law. To ask about or exercise your rights, write to {MAIL}. You can also complain to the Information Commissioner’s Office (ico.org.uk).</p>
-<p class="upd">Last updated {UPDATED}. If anything changes, for example if we add analytics, this page will say so first.</p>
+<p class="upd">Last updated {UPDATED}. If anything changes, this page will say so first.</p>
 '''),
 }
 CSS = ('<style>.doc{max-width:72ch;margin:0 auto;padding:10px max(3vw,14px) 48px}.doc h1{font-size:clamp(30px,4vw,44px);letter-spacing:-.02em;margin:14px 0 14px}'
