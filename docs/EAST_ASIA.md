@@ -341,3 +341,13 @@ reads 1 km ACAG SatNO2 crops around each window (`tools/build/ea_lur_sat.py`; 20
 the site's 0.1° map), fetches roads (Overture) and land cover (ESA WorldCover, direct), trains the model and tests it
 on whole windows left out (five folds), as for Europe and North America. Nothing is published by stage 1; stage 2
 (predict, pack, upload to R2, page settings) follows only if the held-out test is as good as the other regions'.
+
+### Stage 1 result and stage 2 (15 Dec 2026)
+
+Held-out test (five folds of whole windows, 13,073 monitor-years, 918 monitors, 75 windows): R² 0.71, RMSE 9.0 µg/m³,
+bias −1.3 (Europe's model 0.60, North America's 0.75); roadside 0.60 (Europe 0.35, North America 0.59); background
+0.74; 2005–09 0.63, 2020–24 0.73. The 1 km satellite input alone: 0.58. Passed, so stage 2
+(`.github/workflows/ea-lur-predict.yml`) predicted 2005–2025 for the 79 windows, left open water to the coarser map,
+packed one PNG per window and year (53 MB) and uploaded them to img.airatlas.cc/east-asia/d3/v20261215/; meta.json's
+`d3` came back as an artifact and was applied. Examples (window means): Shanghai 48.9 → 33.2 µg/m³ (2005 → 2024),
+Xi'an 35.8 → 33.4.
