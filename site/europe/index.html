@@ -459,7 +459,7 @@ function grid(lat0,lon0,d,nx,ny,data){return {lat0,lon0,d,nx,ny,data}}
 const BY={};function baseYear(k,y){const key=k+y;if(BY[key])return BY[key];const b=M.base;return BY[key]=pngBytes(`b/${k}/${y}.png`).then(p=>{(BASE[k]=BASE[k]||{})[y]=grid(b.lat0,b.lon0,b.d,b.nx,b.ny,p.d);if(k===ind&&(y===frame||(tween&&(y===tween.a||y===tween.b))))draw()}).catch(e=>{delete BY[key];throw e})}
 /* background years: only the two either side and the default compare year at first (11 Dec 2026: preloading all ~36
    years was ~0.9 MB of a 1.2 MB first visit); the rest once someone reaches for the timeline (BALL), or all at once on play */
-const BALL={};function baseRest(k,all){if(all)BALL[k]=1;const pref=RG.cmp0||2005,ys=M.years.slice().sort((a,b)=>Math.abs(a-frame)-Math.abs(b-frame)).filter(y=>!(BASE[k]&&BASE[k][y])&&(BALL[k]||Math.abs(y-frame)<=2||y===pref));let i=0;const next=()=>{if(i>=ys.length)return;const y=ys[i++];baseYear(k,y).finally(()=>(window.requestIdleCallback||setTimeout)(next,{timeout:800}))};(window.requestIdleCallback||setTimeout)(next,{timeout:1500})}
+const BALL={};function baseRest(k,all){if(all){BALL[k]=1;if(ST[k]&&ST[k].split)stAll(k)}const pref=RG.cmp0||2005,ys=M.years.slice().sort((a,b)=>Math.abs(a-frame)-Math.abs(b-frame)).filter(y=>!(BASE[k]&&BASE[k][y])&&(BALL[k]||Math.abs(y-frame)<=2||y===pref));let i=0;const next=()=>{if(i>=ys.length)return;const y=ys[i++];baseYear(k,y).finally(()=>(window.requestIdleCallback||setTimeout)(next,{timeout:800}))};(window.requestIdleCallback||setTimeout)(next,{timeout:1500})}
 function baseAll(k){return Promise.all(M.years.map(y=>baseYear(k,y)))}
 {const sc=document.getElementById('scale'),pb=document.getElementById('play'),go=()=>{if(M&&M.bsplit&&ind!=='live'&&!BALL[ind])baseRest(ind,true)};
  for(const el of [sc,pb])if(el){el.addEventListener('pointerdown',go,{passive:true});el.addEventListener('pointerenter',go,{passive:true});el.addEventListener('focus',go,true);el.addEventListener('keydown',go)}   /* reaching for the timeline or play: fetch the rest */
@@ -472,8 +472,23 @@ async function loadBase(k,y0){if(k==='live')return;if(!M.bsplit){if(BASE[k])retu
 {const F=window.fetch.bind(window);window.fetch=async(u,o)=>{const url=String(u&&u.url||u),mine=!/^https?:/.test(url)||url.startsWith(location.origin)||url.includes('img.airatlas.cc');
  for(let i=0;;i++){try{return await F(u,o)}catch(e){if(!mine||i>=2||(o&&o.signal&&o.signal.aborted)||(o&&o.method&&o.method!=='GET'))throw e;await new Promise(r=>setTimeout(r,i?2500:800))}}}}
 function showLoad(t){const l=$('loading');if(t){l.textContent=t;l.style.display='grid'}else l.style.display='none'}
-const d1Busy={},D1S={};function getD1(k,y){const c=M.d1[k];return c&&c.stack?(D1S[k]&&D1S[k][y]):D1[k+y]}
-function needD1(k,y){const c0=M.d1[k];if(c0&&c0.stack){if(D1S[k]||d1Busy[k])return;d1Busy[k]=1;pngBytes(`d1/${k}.png`).then(p=>{const n=c0.nx*c0.ny;D1S[k]={};M.years.forEach((yy,j)=>D1S[k][yy]=grid(RG.lat0+c0.d/2,RG.lon0+c0.d/2,c0.d,c0.nx,c0.ny,p.d.subarray(j*n,(j+1)*n)));drawData()}).catch(()=>{}).finally(()=>delete d1Busy[k]);return}
+const d1Busy={},D1S={};function getD1(k,y){const c=M.d1[k];if(c&&c.t){const m=D1T[k+y];return m&&m.have.size?m.g:null}return c&&c.stack?(D1S[k]&&D1S[k][y]):D1[k+y]}
+/* tiled detail (15 Dec 2026): 10° tiles per layer and year, d1/<k>/<year>/<i>_<j>.png, fetched for the view only, nearest
+   the centre first, and copied into one region-sized grid per layer-year (D1T), so drawing still sees a single grid;
+   its .v counts the tiles in, so the picture (and the GPU texture) is redone as each arrives */
+const D1T={},d1tBusy={},d1Pre={};let d1Raf=0;
+function d1Visible(k){if(!proj)return [];const c=M.d1[k],T=c.t,p=curProj(),pts=[];for(let i=0;i<=8;i++)for(let j=0;j<=8;j++){const ll=p.invert([W*j/8,H*i/8]);if(ll)pts.push(ll)}if(!pts.length)return [];
+ const la=pts.map(x=>x[1]),lo=pts.map(x=>x[0]),i0=Math.floor((Math.min(...la)-RG.lat0)/T.s),i1=Math.floor((Math.max(...la)-RG.lat0)/T.s),j0=Math.floor((Math.min(...lo)-RG.lon0)/T.s),j1=Math.floor((Math.max(...lo)-RG.lon0)/T.s),cl=p.invert([W/2,H/2])||[0,0],out=[];
+ for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++){const id=i+'_'+j;if(T.tiles.includes(id))out.push([id,Math.hypot(RG.lat0+(i+.5)*T.s-cl[1],(RG.lon0+(j+.5)*T.s-cl[0])*Math.cos(cl[1]*Math.PI/180))])}
+ return out.sort((a,b)=>a[1]-b[1]).map(x=>x[0])}
+function needD1T(k,y,tid){const key=k+y+'_'+tid,m0=D1T[k+y];if((m0&&m0.have.has(tid))||d1tBusy[key])return;d1tBusy[key]=1;
+ pngBytes(`d1/${k}/${y}/${tid}.png`).then(p=>{const c=M.d1[k],n=Math.round(c.t.s/c.d),[i,j]=tid.split('_').map(Number);let m=D1T[k+y];
+  if(!m){m=D1T[k+y]={have:new Set(),g:grid(RG.lat0+c.d/2,RG.lon0+c.d/2,c.d,c.nx,c.ny,new Uint8Array(c.nx*c.ny))};m.g.v=0;const ks=Object.keys(D1T);if(ks.length>14){const old=ks.find(x=>x!==ind+frame&&x!==k+y);if(old)delete D1T[old]}}
+  for(let r=0;r<p.h&&i*n+r<c.ny;r++)m.g.data.set(p.d.subarray(r*p.w,r*p.w+Math.min(p.w,c.nx-j*n)),(i*n+r)*c.nx+j*n);m.have.add(tid);m.g.v++;
+  if(k===ind&&!d1Raf)d1Raf=requestAnimationFrame(()=>{d1Raf=0;drawData()})}).catch(()=>{}).finally(()=>delete d1tBusy[key])}
+function needD1(k,y){const c0=M.d1[k];if(c0&&c0.t){if(!c0.t.years.includes(y))return;const vis=d1Visible(k);for(const tid of vis)needD1T(k,y,tid);
+  const pk=k+y+':'+vis.join(',');if(!d1Pre[pk]&&!playing){d1Pre[pk]=1;(window.requestIdleCallback||setTimeout)(()=>{if(level()<1||ind!==k)return;for(const yy of [y+1,y-1])if(c0.t.years.includes(yy))for(const tid of vis)needD1T(k,yy,tid)},{timeout:2500})}   /* then the years either side, for the ← → keys */
+  return}if(c0&&c0.stack){if(D1S[k]||d1Busy[k])return;d1Busy[k]=1;pngBytes(`d1/${k}.png`).then(p=>{const n=c0.nx*c0.ny;D1S[k]={};M.years.forEach((yy,j)=>D1S[k][yy]=grid(RG.lat0+c0.d/2,RG.lon0+c0.d/2,c0.d,c0.nx,c0.ny,p.d.subarray(j*n,(j+1)*n)));drawData()}).catch(()=>{}).finally(()=>delete d1Busy[k]);return}
  const key=k+y;if(D1[key]||d1Busy[key]||!M.d1[k])return;d1Busy[key]=1;const c=M.d1[k];
  pngBytes(`d1/${k}_${y}.png`).then(p=>{D1[key]=grid(RG.lat0+c.d/2,RG.lon0+c.d/2,c.d,c.nx,c.ny,p.d);const ks=Object.keys(D1);if(ks.length>14)delete D1[ks[0]];drawData()}).catch(()=>{}).finally(()=>delete d1Busy[key])}
 const d2Busy={};function needD2(k,tid){const key=k+'_'+tid;if(D2[key]||d2Busy[key])return;d2Busy[key]=1;const [i,j]=tid.split('_').map(Number),c=M.d2;
@@ -610,7 +625,12 @@ let EMV=false;function emChart(){const el=$('emis');if(!FEAT.emis){el.hidden=tru
 function stationEAQI(r){const B={pm:[0,10,20,25,50,75,800],pm10:[0,20,40,50,100,150,1200],no2:[0,40,90,120,230,340,1000],o3:[0,50,100,130,240,380,800]},I=[0,20,40,60,80,100,500];let m=null;
  for(const k in B){const v=r[k];if(v==null)continue;const b=B[k];let x=500;for(let i=1;i<b.length;i++)if(v<=b[i]){x=I[i-1]+(v-b[i-1])/(b[i]-b[i-1])*(I[i]-I[i-1]);break}m=m==null?x:Math.max(m,x)}return m}
 function loadOfficial(){if(OFFI)return;OFFI=[];if(RG.liveSt===false)return;fetch('stations_now.json').then(r=>r.json()).then(j=>{OFFI=j.stations.map(([la,lo,typ,pm,pm10,no2,o3,t,aqi])=>{const r={pm,pm10,no2,o3,t,typ,aqi};return [la,lo,USAQI&&aqi!=null?aqi:stationEAQI(r),'official',r]}).filter(x=>x[2]!=null);OFFI.fetched=j.fetched;if(ind==='live')draw()}).catch(()=>{})}
-const STQ=new Set();async function loadStations(k){if(ST[k]||STQ.has(k)||!['pm','no2','pm10','o3','so2'].includes(k))return;if(W<600&&zoomT.k<4)return;STQ.add(k);try{ST[k]=await fetch(`st/${k}.json`).then(r=>r.json());draw()}catch(e){}finally{STQ.delete(k)}}
+const STQ=new Set();async function loadStations(k){if(ST[k]||STQ.has(k)||!['pm','no2','pm10','o3','so2'].includes(k))return;if(W<600&&zoomT.k<4)return;STQ.add(k);
+ try{if(M.stsplit){const y=frame,[S,V]=await Promise.all([fetch(`st/${k}/s.json`).then(r=>r.json()),fetch(`st/${k}/${y}.json`).then(r=>r.ok?r.json():[])]);ST[k]={s:S,v:{[y]:V},split:1,q:{}};if(BALL[k])stAll(k)}
+  else ST[k]=await fetch(`st/${k}.json`).then(r=>r.json());draw()}catch(e){}finally{STQ.delete(k)}}
+/* stations split by year (st/<k>/<year>.json, 15 Dec 2026): the list and the year on screen first, other years as they're shown */
+function stYear(k,y){const s=ST[k];if(!s||!s.split||s.v[y]||s.q[y]||!M.years.includes(y))return Promise.resolve();return s.q[y]=fetch(`st/${k}/${y}.json`).then(r=>r.ok?r.json():[]).then(v=>{s.v[y]=v;s._by=null;if(k===ind)draw()}).catch(()=>{delete s.q[y]})}
+function stAll(k){const s=ST[k];if(!s||!s.split)return Promise.resolve();return Promise.all(M.years.map(y=>stYear(k,y)))}
 /* Forecast, file version 2 (3 Dec 2026): daily fields and hourly fields as PNGs (live/d_<v>.png, live/h_<v>_<day>.png;
    0 = no data, else 1 + value x scale), per-city hourly values in live.json. LH = hour of the chosen day (UTC) or null
    for the whole day; LVAR = 'eaqi' (the index) or 'no2'. */
@@ -672,7 +692,7 @@ function sampleQ(G,lon,lat){if(!G)return 0;const gx=(lon-G.lon0)/(G.dx||G.d),gy=
  if(r>=0&&c>=0){const q=D[r*nx+c];if(q){const t=(1-a)*(1-b);s+=q*t;w+=t}}if(r>=0&&c+1<nx){const q=D[r*nx+c+1];if(q){const t=a*(1-b);s+=q*t;w+=t}}
  if(r+1<G.ny&&c>=0){const q=D[(r+1)*nx+c];if(q){const t=(1-a)*b;s+=q*t;w+=t}}if(r+1<G.ny&&c+1<nx){const q=D[(r+1)*nx+c+1];if(q){const t=a*b;s+=q*t;w+=t}}return w>0.3?s/w:0}
 function level(){if(ind==='live'||playing)return 0;const k=zoomT.k;if(k>=10&&M.d3&&ind===M.d3.ind&&d3Years().includes(frame)&&d3Visible().length)return 3;return k>=7&&M.d2.tiles[ind]&&frame===M.d2.year?2:k>=2.2&&M.d1[ind]?1:0}
-function sourcesFor(f){if(ind==='live')return [liveGrid(f)];const out=[],L=level();if(L>=1){const g=getD1(ind,f);if(g)out.push(g);else needD1(ind,f)}if(BASE[ind]&&BASE[ind][f])out.push(BASE[ind][f]);else if(M.bsplit&&ind!=='live')baseYear(ind,f).catch(()=>{});return out}
+function sourcesFor(f){if(ind==='live')return [liveGrid(f)];const out=[],L=level();if(L>=1){const c1=M.d1[ind];if(c1&&c1.t)needD1(ind,f);const g=getD1(ind,f);if(g)out.push(g);else if(!(c1&&c1.t))needD1(ind,f)}if(BASE[ind]&&BASE[ind][f])out.push(BASE[ind][f]);else if(M.bsplit&&ind!=='live')baseYear(ind,f).catch(()=>{});return out}
 function visibleTiles(){if(!proj)return [];const p=curProj(),c=M.d2,pts=[];for(let i=0;i<=8;i++)for(let j=0;j<=8;j++){const ll=p.invert([W*j/8,H*i/8]);if(ll)pts.push(ll)}if(!pts.length)return [];
  const la=pts.map(x=>x[1]),lo=pts.map(x=>x[0]),i0=Math.floor((Math.min(...la)-RG.lat0)/c.tile),i1=Math.floor((Math.max(...la)-RG.lat0)/c.tile),j0=Math.floor((Math.min(...lo)-RG.lon0)/c.tile),j1=Math.floor((Math.max(...lo)-RG.lon0)/c.tile),out=[];
  for(let i=Math.max(0,i0);i<=Math.min(7,i1);i++)for(let j=Math.max(0,j0);j<=Math.min(13,j1);j++)out.push(i+'_'+j);return out.filter(t=>M.d2.tiles[ind].includes(t))}
@@ -711,7 +731,7 @@ function rasterSetup(){const {w,h,lo,la,fd}=look,d=img.data,L=ind==='live'&&LVAR
  const LV=level(),L2=LV>=2&&!!M.d2.tiles[ind]&&frame===M.d2.year,tiles={},cg=[];   /* 1 km tiles exist for one year only */if(LV===3){for(const [i,g] of d3Visible()){const G=D3[frame+':'+i];if(G)cg.push(G);else needD3(g.a,frame)}}if(L2){for(const tid of visibleTiles()){const g=D2[ind+'_'+tid];if(g)tiles[tid]=g;else needD2(ind,tid)}}
  const tsz=M.d2.tile,AF=zoomT.k<=3?1:Math.max(.62,1-(zoomT.k-3)*.042);  /* let streets show through when zoomed in */
  /* same inputs as last time (look, layer, frame, loaded grids): the canvas already holds this picture */
- const rk=[oid(look),oid(img),ind,frame,tween?`${tween.a}-${tween.b}-${tween.t}`:'',LV,Object.keys(tiles).map(k=>k+':'+oid(tiles[k])).join('.'),cg.map(oid).join('.'),A.map(oid).join('.'),oid(B),AF.toFixed(3),oid(L),LS.map(o=>oid(o.R)).join('.')].join('|');return {w,h,lo,la,fd,d,L,LS,A,B,t,L2,tiles,cg,tsz,AF,rk}}
+ const rk=[oid(look),oid(img),ind,frame,tween?`${tween.a}-${tween.b}-${tween.t}`:'',LV,Object.keys(tiles).map(k=>k+':'+oid(tiles[k])).join('.'),cg.map(oid).join('.'),A.map(g=>oid(g)+'v'+(g.v||0)).join('.'),oid(B),AF.toFixed(3),oid(L),LS.map(o=>oid(o.R)).join('.')].join('|');return {w,h,lo,la,fd,d,L,LS,A,B,t,L2,tiles,cg,tsz,AF,rk}}
 /* colour rows y0..y1 (and columns x0..x1) of the picture described by S (rasterSetup) */
 function rasterRows(S,y0,y1,x0,x1){const {w,lo,la,fd,d,L,LS,A,B,t,L2,tiles,cg,tsz,AF}=S;x0=x0||0;x1=x1==null?w:x1;
  for(let yy=y0;yy<y1;yy++)for(let i=yy*w+x0,ie=yy*w+x1;i<ie;i++){const x=lo[i];if(x!==x){d[i*4+3]=0;continue}const y=la[i];let q=0;
@@ -762,7 +782,7 @@ void main(){ivec2 P=ivec2(gl_FragCoord.xy);float x=texelFetch(uLo,P,0).r;if(isna
  gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.pixelStorei(gl.PACK_ALIGNMENT,1);
  let lost=false;const slow=[];gl.canvas.addEventListener('webglcontextlost',e=>{lost=true;e.preventDefault()});
  const tex=(w,h,ifmt,fmt,type,data)=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE15);gl.bindTexture(gl.TEXTURE_2D,t);   /* own slot: creating a texture must not replace one bound for drawing */for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_MAG_FILTER,gl.NEAREST],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);gl.texImage2D(gl.TEXTURE_2D,0,ifmt,w,h,0,fmt,type,data);return t};
- const GT=new WeakMap(),grid=G=>{let t=GT.get(G);if(!t){t=tex(G.nx,G.ny,gl.R8,gl.RED,gl.UNSIGNED_BYTE,G.data);GT.set(G,t)}return t};   /* each grid uploaded once */
+ const GT=new WeakMap(),grid=G=>{let t=GT.get(G);if(!t){t=tex(G.nx,G.ny,gl.R8,gl.RED,gl.UNSIGNED_BYTE,G.data);t.v=G.v;GT.set(G,t)}else if(t.v!==G.v){gl.activeTexture(gl.TEXTURE15);gl.bindTexture(gl.TEXTURE_2D,t);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,G.nx,G.ny,gl.RED,gl.UNSIGNED_BYTE,G.data);t.v=G.v}return t};   /* each grid uploaded once; a tiled grid again as tiles arrive (.v) */   /* each grid uploaded once */
  /* coordinates relative to the view centre (subtracted in 64-bit JavaScript): 32-bit floats near ±74° lose ~4e-6°,
     enough to flip which grid cells count at window edges; relative values keep ~100x more */
  const LT=new WeakMap(),lookT=lk=>{let t=LT.get(lk);if(!t){const n=lk.w*lk.h;let i0=(lk.h>>1)*lk.w+(lk.w>>1);while(i0<n&&lk.lo[i0]!==lk.lo[i0])i0++;if(i0>=n)i0=lk.lo.findIndex(v=>v===v);
@@ -943,7 +963,7 @@ function updChip(){const e=$('srcchip');if(!e)return;e.textContent=srcText()+(in
 /* ---------- drawing ---------- */
 document.querySelector('nav.regions')?.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const r=a.getAttribute('href').split('/').filter(Boolean)[0];try{localStorage.setItem('region',r)}catch(_){}});
 function stationsNow(){if(playing)return [];   /* the time-lapse shows only the city dots; monitors come back on pause */
- if(ind==='live'){const now=LIVE&&frame<=liveToday()&&OFFI?OFFI:[];if(LVAR==='no2')return now.filter(o=>o[4].no2!=null).map(o=>[o[0],o[1],o[4].no2,'official',o[4]]);return [...(LIVE&&LIVE.sensors||[]).map(s=>[s[0],s[1],s[2],'sensor']),...now]}const s=ST[ind];if(!s)return [];const f=tween?(tween.t<.5?tween.a:tween.b):frame;return (s.v[f]||[]).map(([i,v])=>[s.s[i][0],s.s[i][1],v,s.s[i][3],s.s[i][2],i])}
+ if(ind==='live'){const now=LIVE&&frame<=liveToday()&&OFFI?OFFI:[];if(LVAR==='no2')return now.filter(o=>o[4].no2!=null).map(o=>[o[0],o[1],o[4].no2,'official',o[4]]);return [...(LIVE&&LIVE.sensors||[]).map(s=>[s[0],s[1],s[2],'sensor']),...now]}const s=ST[ind];if(!s)return [];const f=tween?(tween.t<.5?tween.a:tween.b):frame;if(s.split&&!s.v[f])stYear(ind,f);return (s.v[f]||[]).map(([i,v])=>[s.s[i][0],s.s[i][1],v,s.s[i][3],s.s[i][2],i])}
 function cityVal(c,k,f){if(k==='live')return liveVal(c,f);const v=c.v[k][M.years.indexOf(f)];return v==null?null:v}
 /* 100 m: start loading the windows in view from zoom 5 (the layer shows from 10), nearest the centre first, and at street
    level the neighbouring years once this year's are in, so zooming in and stepping years find them ready (4 Dec 2026) */
@@ -1106,7 +1126,7 @@ function closePol(){PSEL=null;$('pcard').hidden=true;$('pcard').setAttribute('ar
 const SRCN={eea:'European Environment Agency',emep:'EMEP rural network',acag:'ground monitor (ACAG compilation)',defra:'UK-AIR (DEFRA)','epa-ie':'EPA Ireland',openaq:'national network, via OpenAQ',aqs:'US EPA Air Quality System',naps:'Environment and Climate Change Canada (NAPS)',sinaica:'INECC SINAICA (Mexico), via OpenAQ',airnow:'AirNow, via OpenAQ',rama:'Mexico City SEDEMA (SIMAT, RAMA network)','jp-nies':'NIES (Japan)','jp-moe':'Ministry of the Environment (Japan)','kr-airkorea':'AirKorea (Korea Environment Corporation)','tw-moenv':'Ministry of Environment (Taiwan)','hk-epd':'Hong Kong Environmental Protection Department','mn-agaar':'Mongolia air quality agency, via OpenAQ','cn-leeds':'China national network (CNEMC), University of Leeds archive','cn-yearbook':'China Statistical Yearbook (city average of official monitors)','us-embassy':'US Embassy or consulate monitor (US State Department)'};
 function niceTicks(lo,hi,n){const s=(hi-lo)/n,m=10**Math.floor(Math.log10(s||1)),st=[1,2,2.5,5,10].map(x=>x*m).find(x=>x>=s)||m*10,r=[];for(let v=Math.ceil(lo/st)*st;v<=hi+1e-9;v+=st)r.push(+v.toFixed(6));return r}
 function stSeries(k,i){const s=ST[k];if(!s)return [];if(!s._by){const by={};for(const y in s.v)for(const [j,v] of s.v[y])(by[j]=by[j]||[]).push([+y,v]);for(const j in by)by[j].sort((a,b)=>a[0]-b[0]);s._by=by}return s._by[i]||[]}
-function openStation(i){const k=ind,s=ST[k];if(!s||!s.s[i])return;PSEL=null;const q=s.s[i],ser=stSeries(k,i),P=IND[k],c=$('pcard');if(!ser.length)return;
+function openStation(i){const k=ind,s=ST[k];if(s&&s.split&&!s.all){s.all=1;stAll(k).then(()=>openStation(i));return}   /* its history needs every year */if(!s||!s.s[i])return;PSEL=null;const q=s.s[i],ser=stSeries(k,i),P=IND[k],c=$('pcard');if(!ser.length)return;
  const W=340,H=130,L=34,Rr=8,T=10,B=22,y0=ser[0][0],y1=ser[ser.length-1][0],xs=y=>L+(y1>y0?(y-y0)/(y1-y0):.5)*(W-L-Rr),aqg=P.who.length?Math.min(...P.who.map(t=>t.v)):null,mx=Math.max(...ser.map(d=>d[1]),aqg||0)*1.1||1,ys=v=>H-B-(v/mx)*(H-B-T);
  let g='';for(const tk of niceTicks(0,mx,4))g+=`<line x1="${L}" x2="${W-Rr}" y1="${ys(tk)}" y2="${ys(tk)}" stroke="var(--rule)"/><text x="${L-5}" y="${ys(tk)+4}" text-anchor="end" font-size="10.5" fill="var(--mute)">${tk}</text>`;
  if(aqg!=null)g+=`<line x1="${L}" x2="${W-Rr}" y1="${ys(aqg)}" y2="${ys(aqg)}" stroke="#2f9e44" stroke-dasharray="4 3"/><text x="${W-Rr}" y="${ys(aqg)-3}" text-anchor="end" font-size="10.5" fill="#2f9e44">WHO ${aqg}</text>`;

@@ -28,7 +28,7 @@ MASTER = '/home/claude/site5/index.html'
 PY = sys.executable
 # static checks first (fast, no browser), then the browser tests; test5 and test_na need the local servers
 TESTS = [('test_meta.py', []), ('test_csp.py', ['site']), ('test_i18n.py', []), ('test_cities.py', ['site']),
-         ('test_na.py', []), ('test5.py', []), ('test_share.py', []), ('test_d3years.py', []), ('test_gpu.py', [])]
+         ('test_na.py', []), ('test5.py', []), ('test_share.py', []), ('test_d3years.py', []), ('test_gpu.py', []), ('test_tiles.py', [])]
 
 
 def run(args, **kw):
@@ -41,7 +41,7 @@ def run(args, **kw):
 
 
 EU_DATA_FILES = ['health.json']
-EU_DATA_DIRS = ['st', 'b', 'd1', 'd2']
+EU_DATA_DIRS = ['st', 'b', 'd2']   # d1 is cut into tiles instead (europe_tiles)
 
 
 def europe_data():
@@ -61,6 +61,10 @@ def europe_data():
     m, r = json.load(open(os.path.join(src, 'meta.json'))), json.load(open(os.path.join(dst, 'meta.json')))
     for k, v in r.items():
         m.setdefault(k, v)                      # settings only the repo has (none today) are kept
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'build')); import d1_tiles   # the 5-10 km detail, as 10 degree tiles
+    t, nt = d1_tiles.tiles(os.path.join(src, 'd1'), os.path.join(dst, 'd1'), m['d1'], m['years']); n += nt
+    for k, v in t.items(): m['d1'][k]['t'] = v
+    for f in glob.glob(os.path.join(dst, 'd1', '*.png')): os.remove(f); n += 1   # the old whole-region images
     if m != r:
         json.dump(m, open(os.path.join(dst, 'meta.json'), 'w'), separators=(',', ':')); n += 1
     print(f'  ok  Europe data: {n} files updated from the master folder')
@@ -72,6 +76,9 @@ def build():
         europe_data()
     if os.path.exists(MASTER):
         shutil.copyfile(MASTER, os.path.join(SITE, 'europe', 'index.html')); print('  ok  Europe master copied in')
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'build')); import st_split   # station files by year (st/<k>/<year>.json)
+    for rd in sorted(glob.glob(os.path.join(SITE, '*', 'st'))):
+        print(f'  ok  stations by year: {os.path.basename(os.path.dirname(rd))}, {st_split.split(os.path.dirname(rd))} files written')
     for cfg in sorted(glob.glob(os.path.join(ROOT, 'tools', 'regions', '*.py'))):
         name = os.path.basename(cfg)[:-3]
         if os.path.isdir(os.path.join(SITE, name.replace('_', '-'))):

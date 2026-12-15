@@ -48,6 +48,22 @@ Pacific time; when it runs out the project is in restricted mode (few concurrent
 new street-level inputs (`lur_ghsl.py`, `lur_landuse.py`). The population grid for East Asia comes from the JRC server
 instead (`ea_popdens.py`), so it does not need Earth Engine.
 
+## Loading in pieces (15 Dec 2026)
+
+- **Detail maps (5–10 km, Europe):** `tools/build/d1_tiles.py` cuts each layer-year into 10° tiles,
+  `site/europe/d1/<k>/<year>/<i>_<j>.png` (tile i, j = rows i·n…, columns j·n… of the old whole-region image, row 0 at the
+  southern edge; sea-only tiles left out), and writes `meta.d1[k].t = {s, tiles, years}`. `build_site.py --europe-data`
+  does this from the master folder's `d1/` instead of copying the whole images. The page fetches the tiles in view,
+  nearest the centre first, then the years either side when idle, and copies them into one region-sized grid per
+  layer-year, so drawing (JavaScript and GPU) still sees one grid; its `.v` counts tiles in, which redoes the picture and
+  re-uploads the GPU texture. Zooming into Milan on PM10: 2.4 MB → 17 kB; Paris NO₂: 289 → 84 kB. Pixel-identical.
+- **Stations:** `tools/build/st_split.py` (run by `build_site.py` for every region) writes `st/<k>/s.json` and
+  `st/<k>/<year>.json` next to `st/<k>.json` (still the build scripts' file) and sets `meta.stsplit`. The page fetches the
+  list and the year on screen (Europe NO₂: 233 → 44 kB gzipped on a first visit), other years as they're shown, and
+  every year when someone reaches for the timeline or opens a station's history.
+- Base maps (`b/<k>/<year>.png`, 20–70 kB), 1 km tiles (`d2/`) and 100 m windows (`d3/`) were already loaded this way.
+- `tests/test_tiles.py` checks both.
+
 ## GPU (WebGL 2) colouring (11 Dec 2026)
 
 `GPUC` in the page (after `raster()`; not `GPU`, which is a browser built-in for WebGPU): a WebGL 2 fragment shader with the same rules as `rasterRows` — the 4-texel
