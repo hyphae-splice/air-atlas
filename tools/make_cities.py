@@ -151,7 +151,10 @@ def chart(years, vals, src, est, p, std=None, mark=None, w=340, h=150):
     def ref(v, label, cls):
         if v is None or v > hi: return
         right = cls == 'who'     # WHO label on the right, standards on the left, so close lines never overprint
-        g.append(f'<line x1="{L}" x2="{w - R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" class="{cls}"/><text x="{w - R if right else L + 4}" y="{Y(v) - 3:.1f}" text-anchor="{"end" if right else "start"}" class="{cls}t">{esc(label)}</text>')
+        ty = Y(v) - 3   # label above its line, unless the city's line passes through that spot: then below it
+        near = [Y(vv) for yy, vv in pts if X(yy) > (w - R) - 70] if right else [Y(vv) for yy, vv in pts if X(yy) < L + 90]
+        if any(ty - 12 <= q <= ty + 4 for q in near): ty = Y(v) + 11
+        g.append(f'<line x1="{L}" x2="{w - R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" class="{cls}"/><text x="{w - R if right else L + 4}" y="{ty:.1f}" text-anchor="{"end" if right else "start"}" class="{cls}t">{esc(label)}</text>')
     ref(p['aqg'], f"WHO {p['aqg']}" if p['aqg'] else '', 'who')
     if std: ref(std[0], f'{std[1]} {std[0]}', 'std')
     if mark: ref(mark[0], f'{mark[1]} {mark[0]}', 'std')
@@ -314,8 +317,8 @@ def build(region):
                 rest.append(T('deaths', f'Among the {h["pop"][hj] / 1e6:.1f} million people within 15 km, about <b>{fmtk(d[0])} early deaths a year</b> (range {fmtk(d[1])}–{fmtk(d[2])}) are linked to PM2.5 above the WHO guideline, by the European Environment Agency’s method.',
                              pop=f'{h["pop"][hj] / 1e6:.1f}', d=fmtk(d[0]), lo=fmtk(d[1]), hi=fmtk(d[2])))
         stats = []
-        if pm is not None: stats.append((f'{num(pm)}', f'PM2.5 in {last}, µg/m³ (WHO: 5)'))
-        if no2 is not None: stats.append((f'{num(no2)}', f'NO₂ in {last}, µg/m³ (WHO: 10)'))
+        if pm is not None: stats.append((f'{num(pm)}', f'PM2.5 in {last}, µg/m³'))
+        if no2 is not None: stats.append((f'{num(no2)}', f'NO₂ in {last}, µg/m³'))
         if first_pm is not None and pm is not None and first_pm < j_last:
             pc = round((pm / V['pm'][first_pm] - 1) * 100); stats.append((f'{"+" if pc > 0 else "−" if pc < 0 else ""}{abs(pc)}%', f'PM2.5 change since {years[first_pm]}'))
         first_no2 = next((j for j, v in enumerate(V['no2']) if v is not None and j >= J0), None)   # NO2, as on the map (4 Dec 2026; was life expectancy, still in the text)
@@ -557,7 +560,8 @@ def street_html(base, s, cname, meta=None, i=None, rg=None, last=None):
     estimate of its latest year, others on their latest NO2 year at 1 km"""
     if not has100(meta, i):
         if i is None: return ''
-        return (f'<figure class="sm xp live">' + map_frame(f'../../#no2-{last}-{s}~km=40', f'Interactive air quality map of {cname}') + '</figure>')
+        fine = bool((meta or {}).get('d1')) or bool(((meta or {}).get('d2') or {}).get('tiles'))   # 1 km detail; without it (East Asia, 10 km) a 40 km view is a blur
+        return (f'<figure class="sm xp live">' + map_frame(f'../../#no2-{last}-{s}~km={40 if fine else 160}', f'Interactive air quality map of {cname}') + '</figure>')
     d3 = meta['d3']; d3y = max(d3.get('years') or [d3.get('year', 2024)])
     return (f'<figure class="sm xp live">' + map_frame(f'../../#no2-{d3y}-{s}~km=20', f'Interactive street-level NO₂ map of {cname}') + '</figure>')
 

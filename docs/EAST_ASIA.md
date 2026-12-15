@@ -65,7 +65,7 @@ Corrected 2024 cells: Beijing PM2.5 38.5 (satellite 45.9), Shanghai 31.0, Tokyo 
 
 **Taiwan (started 9 Dec 2026).** MOENV's yearly archive of hourly data for all stations, 1982–2025, is listed on airtw.moenv.gov.tw (歷年監測資料) as Google Drive files (zip, or 7-Zip from about 2018); `tools/build/fetch_moenv_hist.py` reads them (tested: 2010, 75 stations; 2024, 77; 1995, 66 with PM10 and gases only). Stations and types from the ministry's station list (`data/tw/stations_moenv.csv`, dataset AQX_P_07: 8 traffic, 5 industrial, 3 background). Workflow job `taiwan`, 1990–2025.
 
-**Before the page shows trends:** Taiwan before 2023 (until its archive is in), so their earlier years are uncorrected and would show part of the satellite's high bias as a fall (Seoul PM2.5: 25.1 in 2015 uncorrected, 17.5 in 2024 corrected). AirKorea's validated yearly data and Taiwan's MOENV archive close that gap; China before 2015 likewise has no monitors here. Years without satellite maps (PM2.5 2025, NO₂ before 2005 and 2025) need a base first (CAMS, as North America's early years).
+**Trends (updated 15 Dec 2026):** Korea's and Taiwan's archives are now in (`monitor-data` branch, `kr/`, `tw/`), so their years are corrected; city trends on the page are given from 2014, the first year of China's national network, because China's earlier years are the satellite estimate alone (striped bars).
 
 ## Decisions to make
 - Forecast index: China's AQI (HJ 633), Japan and Korea have their own scales; the US AQI is a neutral common choice, the European index matches the Europe page. Proposed: US AQI (as North America), with the national scales named in the tooltips.
@@ -306,3 +306,15 @@ forecast then scales PM2.5 near monitors as in North America (`pm_correct`). Fir
 from ~200 to ~80 µg/m³ against 38–61 at its monitors over the last day. OpenAQ has Japan (~1,480 monitors), Korea
 (~630), Taiwan (~90) and Hong Kong live, but only as latest hours; adding them needs 24-hour means (their national
 feeds or OpenAQ hourly series per sensor). Not yet tested over several days as North America's was.
+
+## Polish (15 Dec 2026)
+
+- Forecast: PM10 is now corrected with China's monitors the same way as PM2.5 (`pm_correct(..., 'pm10', 4)`, East Asia
+  only). CAMS's desert dust ran far above the monitors: Beijing's PM10 forecast fell from 178 to 55 µg/m³ for a day when
+  its monitors read 23 over the previous 24 hours; median monitor/forecast ratio 1.16 over 1,336 monitors. Japan, Korea,
+  Taiwan and Hong Kong are still uncorrected: OpenAQ gives only their latest hour, and 24-hour means would need an OpenAQ
+  key as a GitHub secret (or the national feeds).
+- City pages open their map at ~160 km (was 40 km): East Asia has only the 10 km grid, which looked like a blur at 40 km.
+  The borders keep 30 % of Natural Earth's points (was 6 %), so coasts such as Tokyo Bay are no longer straight lines.
+- Text: the SO₂ yearly reference level no longer points to the Europe page; the dates of China's network (May 2014,
+  first full year 2015) are given the same way in both places.

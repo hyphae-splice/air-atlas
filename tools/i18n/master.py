@@ -132,6 +132,7 @@ P = [
     (r"^(\d{4}): (.+) µg/m³ · (.+)× the WHO guideline$", "{1}: {2} µg/m³ · {3}× the WHO guideline"),
     (r"^(\d{4}): (.+) µg/m³ · WHO sets only a 24-hour level \(40\)$", "{1}: {2} µg/m³ · WHO sets only a 24-hour level (40)"),
     (r"^No value for (\d{4})$", "No value for {1}"),
+    (r"^No value for (\d{4})\. (\d{4})–(\d{4}): (.+)%$", "No value for {1}. {2}–{3}: {4}%"),
     (r"^([\d,]+) deaths$", "{1} deaths"),
     (r"^US yearly standard: (\d+) µg/m³, beyond this scale$", "US yearly standard: {1} µg/m³, beyond this scale"),
     (r"^US yearly standard: (\d+)$", "US yearly standard: {1}"),
@@ -198,8 +199,8 @@ P = [
     (r"^(.+): hourly (air quality index|NO₂) for (\d+) days$", "{1}: hourly {t2} for {3} days"),
     (r"^(CAMS European forecast|CAMS global forecast) · updated (.+)$", "{t1} · updated {2}"),
     # city pages
-    (r"^PM2\.5 in (\d{4}), µg/m³ \(WHO: 5\)$", "PM2.5 in {1}, µg/m³ (WHO: 5)"),
-    (r"^NO₂ in (\d{4}), µg/m³ \(WHO: 10\)$", "NO₂ in {1}, µg/m³ (WHO: 10)"),
+    (r"^PM2\.5 in (\d{4}), µg/m³$", "PM2.5 in {1}, µg/m³"),
+    (r"^NO₂ in (\d{4}), µg/m³$", "NO₂ in {1}, µg/m³"),
     (r"^PM2\.5 change since (\d{4})$", "PM2.5 change since {1}"),
     (r"^NO₂ change since (\d{4})$", "NO₂ change since {1}"),
     (r"^Every pollutant since (\d{4})$", "Every pollutant since {1}"),

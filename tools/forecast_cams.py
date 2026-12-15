@@ -207,36 +207,39 @@ def sensors():
     except Exception as e: print('sensors failed', e)
     return out
 
-def pm_correct(V, lat, lon, days):
+def pm_correct(V, lat, lon, days, key='pm', col=3, label='PM2.5'):
     """North America (3 Dec 2026): scale the PM2.5 forecast by how it compared with the AirNow monitors over their last
     24 hours (stations_now.json, written first by live_stations_na.py). Per monitor r = ln((obs + 1) / (forecast + 1)),
     capped at +/-1.5; smoothed into a field with a Gaussian of 75 km, shrunk towards no change where monitors are few
     (C = sum w r / (sum w + 2)); every hour's PM2.5 becomes (pm + 1) e^C - 1. Tested on 27 Nov - 3 Dec 2026
     (tools/build/pm_corr_check_na.py): RMSE at the monitors 5.3 -> 4.1 ug/m3 one day ahead, 5.4 -> 4.8 two days,
-    4.9 -> 4.2 three days; bias +1.3 -> +0.1."""
+    4.9 -> 4.2 three days; bias +1.3 -> +0.1.
+    East Asia (15 Dec 2026) also corrects PM10 the same way (key='pm10', col=4): CAMS's desert dust there runs far above
+    China's monitors (Beijing: PM10 forecast 178 against PM2.5 47, monitors' PM10 much nearer their PM2.5)."""
     f = os.path.join(OUT, 'stations_now.json')
-    if not os.path.exists(f): print('no monitor file: PM2.5 not corrected'); return None
-    S = json.load(open(f))['stations']; t0 = dt.datetime.fromisoformat(days[0] + 'T00:00:00+00:00'); H = V['pm'].shape[0]
+    if not os.path.exists(f): print(f'no monitor file: {label} not corrected'); return None
+    S = json.load(open(f))['stations']; t0 = dt.datetime.fromisoformat(days[0] + 'T00:00:00+00:00'); H = V[key].shape[0]
     la, lo, r = [], [], []
     for st in S:
-        if st[3] is None: continue
+        if st[col] is None: continue
         te = dt.datetime.strptime(st[7], '%Y-%m-%dT%H:%MZ').replace(tzinfo=dt.timezone.utc); h1 = int((te - t0).total_seconds() // 3600) + 1; h0 = h1 - 24
         if h0 < 0 or h1 > H: continue
-        fv = bilinear(V['pm'][h0:h1], lat, lon, st[0], st[1])
+        fv = bilinear(V[key][h0:h1], lat, lon, st[0], st[1])
         if not np.isfinite(fv).all(): continue
-        la.append(st[0]); lo.append(st[1]); r.append(float(np.clip(np.log((st[3] + 1) / (fv.mean() + 1)), -1.5, 1.5)))
-    if len(r) < 50: print('too few monitors in the window: PM2.5 not corrected', len(r)); return None
+        la.append(st[0]); lo.append(st[1]); r.append(float(np.clip(np.log((st[col] + 1) / (fv.mean() + 1)), -1.5, 1.5)))
+    if len(r) < 50: print(f'too few monitors in the window: {label} not corrected', len(r)); return None
     Y, X = np.meshgrid(lat, lon, indexing='ij'); num = np.zeros(Y.shape); den = np.zeros(Y.shape)
     for a, b, v in zip(la, lo, r):
         w = np.exp(-(((Y - a) * 111) ** 2 + ((X - b) * 111 * math.cos(math.radians(a))) ** 2) / (2 * 75.0 ** 2)); num += w * v; den += w
     C = (num / (den + 2)).astype(np.float32)
-    V['pm'] = np.maximum((V['pm'] + 1) * np.exp(C)[None] - 1, 0)
-    print(f'PM2.5 corrected with {len(r)} monitors; median monitor ratio {math.exp(np.median(r)):.2f}', flush=True)
+    V[key] = np.maximum((V[key] + 1) * np.exp(C)[None] - 1, 0)
+    print(f'{label} corrected with {len(r)} monitors; median monitor ratio {math.exp(np.median(r)):.2f}', flush=True)
     return {'monitors': len(r), 'median_ratio': round(math.exp(float(np.median(r))), 2)}
 
 def main():
     t0 = time.time(); V, lat, lon, days, run = fetch(); print('downloaded', run, days, f'{time.time() - t0:.0f}s', flush=True)
     corr = None if EU else pm_correct(V, lat, lon, days)
+    corr10 = pm_correct(V, lat, lon, days, 'pm10', 4, 'PM10') if REG == 'east-asia' else None
     M = make_mask(lat, lon); V['eaqi'] = index(V)
     for k in V: V[k][:, ~M] = np.nan
     nd = len(days); H = nd * 24
@@ -261,7 +264,7 @@ def main():
     J = {'v': 2, 'fetched': time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime()), 'run': run, 'days': days, 'hours': H, 'index': 'eu' if EU else 'us',
          'source': 'CAMS European air quality forecast (ensemble)' if EU else 'CAMS global atmospheric composition forecast',
          'grid': {'lat0': round(float(lat[0]), 4), 'lon0': round(float(lon[0]), 4), 'd': round(float(lat[1] - lat[0]), 4), 'dx': round(float(lon[1] - lon[0]), 4), 'ny': int(len(lat)), 'nx': int(len(lon))},
-         'scale': SCALE, 'hourly': list(HOURLY), 'mask': base64.b64encode(mb).decode(), 'pm_corr': corr, 'cities': C, 'sensors': sensors() if EU else []}
+         'scale': SCALE, 'hourly': list(HOURLY), 'mask': base64.b64encode(mb).decode(), 'pm_corr': corr, 'pm10_corr': corr10, 'cities': C, 'sensors': sensors() if EU else []}
     json.dump(J, open(os.path.join(OUT, 'live.json'), 'w'), separators=(',', ':'))
     print('done', run, days[0], 'to', days[-1], int(M.sum()), 'land cells', len(J['sensors']), 'sensors', f'{time.time() - t0:.0f}s')
 
