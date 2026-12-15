@@ -8,21 +8,27 @@ writes <out_dir>/laqn_sites.json and <out_dir>/laqn_reports.jsonl.gz ({site, yea
 import gzip, json, os, sys, time, urllib.request
 
 OUT = sys.argv[1]; Y0, Y1 = (int(sys.argv[2]), int(sys.argv[3])) if len(sys.argv) > 3 else (1993, 2025)
-API = 'https://api.erg.ic.ac.uk/AirQuality'
+HOSTS = ['https://api.erg.ic.ac.uk/AirQuality', 'http://api.erg.ic.ac.uk/AirQuality', 'https://api.erg.kcl.ac.uk/AirQuality']   # the API has moved before; the first that answers is kept
+API = HOSTS[0]
 os.makedirs(OUT, exist_ok=True)
 
 
-def get(path):
-    for i in range(4):
+def get(path, tries=4):
+    global API
+    for i in range(tries):
         try:
             req = urllib.request.Request(API + path, headers={'User-Agent': 'air-atlas/1.0 (https://airatlas.cc; info@airatlas.cc)', 'Accept': 'application/json'})
-            return json.loads(urllib.request.urlopen(req, timeout=90).read().decode('utf-8-sig'))
+            return json.loads(urllib.request.urlopen(req, timeout=150).read().decode('utf-8-sig'))
         except Exception as e:
             err = e; time.sleep(5 * (i + 1))
     print('failed', path, str(err)[:100], flush=True); return None
 
 
-sites = get('/Information/MonitoringSites/GroupName=London/Json')
+sites = None
+for h in HOSTS:   # find a host that answers (15 Dec 2026: the TLS handshake timed out from GitHub's runners)
+    API = h; sites = get('/Information/MonitoringSites/GroupName=London/Json', tries=3)
+    if sites: print('using', h, flush=True); break
+if not sites: sys.exit('the London Air API did not answer on any address')
 json.dump(sites, open(os.path.join(OUT, 'laqn_sites.json'), 'w'))
 S = sites['Sites']['Site']; S = S if isinstance(S, list) else [S]
 print(len(S), 'sites', flush=True)
