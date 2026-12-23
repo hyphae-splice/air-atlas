@@ -11,12 +11,15 @@ Environment's hourly AQI history (aqx_p_488; Open Government Data License 1.0), 
 written with type 'traffic', which the correction leaves out (they read above the area around them).
 Korea (15 Dec 2026, when AIRKOREA_API_KEY is set): AirKorea's real-time service for the whole country in one request
 (getCtprvnRltmMesureDnsty, sidoName=전국, ver=1.3), which carries the network's own 24-hour PM2.5 and PM10 means;
-stations are matched to data/kr/stations_airkorea.csv by province and name. Japan is not in it yet (docs/EAST_ASIA.md). Data are real-time and not validated. Standard library only.
+stations are matched to data/kr/stations_airkorea.csv by province and name. 
+Japan (23 Dec 2026): the nine national stations (国設局) in the Ministry of the Environment's AEROS / Soramame-kun API,
+under its Public Data License 1.0 (credit, and say the data were processed). ONLY these nine: the API's terms say other
+stations' data need the local governments' and NIES's agreement (docs/EAST_ASIA.md). Data are real-time and not validated. Standard library only.
 Coordinates: data/cn/stations_cnemc*.csv, data/tw/stations_moenv.csv, Hong Kong below.
 Writes OUT/stations_now.json: {fetched, source, stations: [[lat, lon, type, pm, pm10, no2, o3, t_end, aqi], ...]}
     python tools/live_stations_ea.py <out_dir>
 """
-import csv, datetime as dt, io, json, os, sys, urllib.request
+import time, csv, datetime as dt, io, json, os, sys, urllib.request
 
 OUT = sys.argv[1]
 REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -220,9 +223,43 @@ def korea(resp=None):
     print('Korea:', len(out), 'stations' + (f', {miss} not matched to coordinates' if miss else '')); return out
 
 
+JP = {'01102020': (43.0817, 141.3333), '04501010': (38.5536, 141.1719), '13104010': (35.6819, 139.7144), '14131030': (35.5150, 139.7122),
+      '23101010': (35.1750, 136.9756), '27115010': (34.6825, 135.5192), '28202020': (34.7256, 135.4136), '32201060': (35.4747, 133.0131),
+      '40202010': (33.0300, 130.4458)}   # Sapporo, Nonodake, Tokyo (Shinjuku), Kawasaki, Nagoya, Osaka, Amagasaki, Matsue, Omuta
+
+
+def japan():
+    """one small request per national station, a second apart (the API asks for no high-frequency use). The API runs about
+    half a day behind; a station silent for more than 36 hours is left out. SPM is not PM10, so PM10 stays empty."""
+    TZ = dt.timezone(dt.timedelta(hours=9)); now = dt.datetime.now(TZ); a = (now - dt.timedelta(days=3)).strftime('%Y%m'); b = now.strftime('%Y%m')
+    def f(x):
+        try: v = float(x)
+        except (TypeError, ValueError): return None
+        return max(v, 0.0) if v > -10 else None                # small negatives are instrument noise around zero
+    out = []
+    for i, (code, (la, lo)) in enumerate(JP.items()):
+        if i: time.sleep(1)
+        r = _get(f'https://soramame.env.go.jp/soramame/api/data_search?Start_YM={a}&End_YM={b}&TDFKN_CD={code[:2]}&SKT_CD={code}&REQUEST_DATA=NO2,PM2_5,OX', tries=2)
+        try: rows = json.loads(r) if r else []
+        except ValueError: rows = []
+        H = {}
+        for x in rows:
+            if x.get('SKT_CD') != code: continue
+            t = dt.datetime.strptime(x['SKT_DATE'], '%Y/%m/%d').replace(tzinfo=TZ) + dt.timedelta(hours=int(x['SKT_TIME']))   # hour ending, 01-24
+            no2, ox = f(x.get('NO2')), f(x.get('OX'))
+            H[t] = dict(pm=f(x.get('PM2_5')), pm10=None, no2=None if no2 is None else no2 * 1000 * PPB['NO2'], o3=None if ox is None else ox * 1000 * PPB['O3'])
+        H = {t: v for t, v in H.items() if any(q is not None for q in v.values())}
+        if not H or now - max(H) > dt.timedelta(hours=36): print('Japan: no recent data for', code); continue
+        last = max(H); pm, pm10, no2, o8, n1 = from_hours(H, last)
+        if pm is None and no2 is None: continue
+        out.append([la, lo, '', r1(pm), None, r1(no2), r1(o8), last.astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:00Z'), aqi(pm, None, o8, n1)])
+    print('Japan:', len(out), 'national stations'); return out
+
+
 out = china(); src = ["China National Environmental Monitoring Centre (via quotsoft.net)"]
 for name, fn, label in (('hk', hong_kong, 'Hong Kong Environmental Protection Department'), ('tw', taiwan, "Taiwan's Ministry of Environment"),
-                        ('kr', korea, 'AirKorea (Korea Environment Corporation)')):
+                        ('kr', korea, 'AirKorea (Korea Environment Corporation)'),
+                        ('jp', japan, "Japan's Ministry of the Environment, AEROS (Soramame-kun), national stations, processed by airatlas.cc")):
     try:
         x = fn()
         if x: out += x; src.append(label)

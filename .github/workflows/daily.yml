@@ -45,7 +45,7 @@ jobs:
       - name: Active fires in North America, last 7 days (NASA FIRMS)
         if: ${{ !contains(steps.reuse.outputs.reused, 'na_fires') }}
         run: python tools/fires_now.py site/north-america || echo "North America fires refresh failed, keeping previous"
-      - name: Latest monitors in China, Hong Kong, Taiwan and Korea (preview; for the East Asia forecast correction)
+      - name: Latest monitors in China, Hong Kong, Taiwan, Korea and Japan (preview; for the East Asia forecast correction)
         env: { MOENV_API_KEY: "${{ secrets.MOENV_API_KEY }}", AIRKOREA_API_KEY: "${{ secrets.AIRKOREA_API_KEY }}" }   # Taiwan, Korea skipped until these secrets exist
         run: python tools/live_stations_ea.py site/east-asia || echo "East Asia monitor refresh failed, keeping previous"
       - name: Forecast for East Asia (preview; CAMS global, 0.4 deg, US AQI, PM2.5 and PM10 corrected with the monitors)

@@ -351,3 +351,17 @@ bias −1.3 (Europe's model 0.60, North America's 0.75); roadside 0.60 (Europe 0
 packed one PNG per window and year (53 MB) and uploaded them to img.airatlas.cc/east-asia/d3/v20261215/; meta.json's
 `d3` came back as an artifact and was applied. Examples (window means): Shanghai 48.9 → 33.2 µg/m³ (2005 → 2024),
 Xi'an 35.8 → 33.4.
+
+## Japan's live monitors: AEROS / Soramame-kun (23 Dec 2026)
+
+`live_stations_ea.py japan()` reads the nine national stations (国設局: Sapporo, Nonodake, Tokyo Shinjuku, Kawasaki,
+Nagoya, Osaka, Amagasaki, Matsue, Omuta) from the Ministry of the Environment's key-free API, one request per station.
+The API page says national stations' data follow the Ministry's site rules (Public Data License 1.0: credit, and say
+the data were processed) and that every other station's data need the local governments' and NIES's agreement, so only
+the nine are used until they reply. Whole-prefecture requests time out on their side (502 after 60 s); one station takes
+~1 s. The API runs about half a day behind; Sapporo had been silent since 19 Dec and is skipped (36-hour rule). SPM is
+not PM10, so Japan has no PM10 correction. With 75 km smoothing and shrinkage nine stations correct the forecast only
+partly, and only around those cities.
+
+Page: map framed clear of the buttons (`padr`), a selected city's label flips left at the right edge, forecast day boxes
+use the legend's short names when narrow, help text and credits cover the forecast and the street maps.
